@@ -1,0 +1,14 @@
+You are adjudicating round 10 of the Additional File 1 (AF1) review loop for a systematic review manuscript in /data2/project/ahnbi_c2/paper_EHR_survival_review (ICU EHR mortality-prediction models; 183 studies, 329 tasks). Two reviewers proposed cell changes for R181–R183. Decide each proposal against the source text. Do not edit the workbook or any project file except the two outputs below.
+
+Inputs (in additional_file_review/):
+- rounds/round10/claude_proposals.json (12) + claude_review.md; rounds/round10/gpt_proposals.json (7) + gpt_review.md
+- Current workbook: revisions/rev11_v5.84/Additional_File_1_rev11.xlsx (sheet Columns = codebook)
+- Source texts: source_map.json maps R# -> source text path (relative to project root); PDFs in references/pdf for image-only tables/figures.
+- Binding: CODING_RULES.md (G1–G23, R1–R35, D01), author_decisions/decisions.json + choices.json (D01–D17). open_items.json read only.
+
+Rules: accept only what the source states explicitly, by the codebook definition and the rules. When the reviewers disagree, re-read the source and decide. Genuinely ambiguous or needs a new rule -> open with a concrete rule_question. Only category values that already exist in the column; proposed value equal to current -> reject. structural=true for task add/delete/redesign. For AUROC_records proposals keep the key format 'R# | task key | family' with family names as used in the AUROC_records sheet, and final_value = the full cell (values in source order, ';'-separated).
+
+Outputs (JSON lists, one entry per proposal, proposal order): fields {"sheet","key","column","current","final_value","decision": "accept"|"reject"|"open"|"covered","structural","both_raised","quote","line","rule_question","note"}
+- rounds/round10/adjudicated_claude.json
+- rounds/round10/adjudicated_gpt.json
+A cell both raised: decide in the Claude file; mark the GPT entry covered when the final value is the same (if GPT's value differs and is right, accept GPT's and reject Claude's). Final report: counts, accepted changes, open questions, accepted derived-column changes ('Two or more models compared', 'Model comparison: highest step met', Reporting columns, AUROC_records). Do not ask questions.

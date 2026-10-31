@@ -1,0 +1,178 @@
+[
+ {
+  "sheet": "Tasks",
+  "key": "R1-T01",
+  "column": "6D. What counts as death",
+  "current": "Not stated",
+  "proposed": "Death before the end of the stay",
+  "type": "ambiguous",
+  "quote": "this article presents a novel approach for ICU mortality prediction, based on the use of daily intermediate events. | the selected daily events do provide useful information for predicting ICU mortality.",
+  "line": "EHM209 L97-98, L549-550 (label variable: L172 'death  The occurrence of death')",
+  "note": "OI-505. R30(라벨 이름이 사망 장소를 밝히면 그 장소의 사망): 보고서가 자기 예측 대상을 'ICU mortality'로 명명(L98, L550). 라벨 변수 자체는 'The occurrence of death'뿐이라 R30 적용 범위(과제명 대 변수명) 판단이 필요해 ambiguous."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R1-T01",
+  "column": "6D. Detail",
+  "current": null,
+  "proposed": "ICU stay",
+  "type": "ambiguous",
+  "quote": "this article presents a novel approach for ICU mortality prediction, based on the use of daily intermediate events. | the selected daily events do provide useful information for predicting ICU mortality.",
+  "line": "EHM209 L97-98, L549-550 (label variable: L172 'death  The occurrence of death')",
+  "note": "OI-506. R30(라벨 이름이 사망 장소를 밝히면 그 장소의 사망): 보고서가 자기 예측 대상을 'ICU mortality'로 명명(L98, L550). 라벨 변수 자체는 'The occurrence of death'뿐이라 R30 적용 범위(과제명 대 변수명) 판단이 필요해 ambiguous."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R1-T01",
+  "column": "Place of death counted",
+  "current": "Not stated",
+  "proposed": "ICU death",
+  "type": "ambiguous",
+  "quote": "this article presents a novel approach for ICU mortality prediction, based on the use of daily intermediate events. | the selected daily events do provide useful information for predicting ICU mortality.",
+  "line": "EHM209 L97-98, L549-550 (label variable: L172 'death  The occurrence of death')",
+  "note": "OI-507. R30(라벨 이름이 사망 장소를 밝히면 그 장소의 사망): 보고서가 자기 예측 대상을 'ICU mortality'로 명명(L98, L550). 라벨 변수 자체는 'The occurrence of death'뿐이라 R30 적용 범위(과제명 대 변수명) 판단이 필요해 ambiguous."
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R1-T01",
+  "column": "D. What counts as death",
+  "current": "Not stated",
+  "proposed": "Stated",
+  "type": "ambiguous",
+  "quote": "this article presents a novel approach for ICU mortality prediction, based on the use of daily intermediate events. | the selected daily events do provide useful information for predicting ICU mortality.",
+  "line": "EHM209 L97-98, L549-550 (label variable: L172 'death  The occurrence of death')",
+  "note": "OI-508. R30(라벨 이름이 사망 장소를 밝히면 그 장소의 사망): 보고서가 자기 예측 대상을 'ICU mortality'로 명명(L98, L550). 라벨 변수 자체는 'The occurrence of death'뿐이라 R30 적용 범위(과제명 대 변수명) 판단이 필요해 ambiguous."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R31-T01",
+  "column": "6C. Hours of history per record",
+  "current": "Everything since ICU admission",
+  "proposed": "Not stated",
+  "type": "ambiguous",
+  "quote": "the phenotypes derived by CNTF can well represent the patients at times across the whole hospital stay ... given the data accumulated over the whole hospital stay. | if the observation window is a hospital stay",
+  "line": "EHM017 L268-270, L805-807, L832-841",
+  "note": "OI-531. 누적 이력의 시작점이 ICU 입실로 명시되지 않음(입원 기간 'hospital stay' 누적; L777-780은 hospital stay와 ICU stay를 섞어 씀). G12(불명확한 'stay'는 ICU 입실 기준으로 쓰지 않음) 유추. 6C에 '입원 이후 전부' 범주가 없어 기존 값 중 'Not stated'만 가능; Reporting C(현재 Stated)는 이력 규칙 자체는 명시되어 있으므로 유지 여부를 통합자가 판단. 범주 추가가 필요하면 저자 결정 사안."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R31-T02",
+  "column": "6C. Hours of history per record",
+  "current": "Everything since ICU admission",
+  "proposed": "Not stated",
+  "type": "ambiguous",
+  "quote": "the phenotypes derived by CNTF can well represent the patients at times across the whole hospital stay ... given the data accumulated over the whole hospital stay. | if the observation window is a hospital stay",
+  "line": "EHM017 L268-270, L805-807, L832-841",
+  "note": "OI-532. 누적 이력의 시작점이 ICU 입실로 명시되지 않음(입원 기간 'hospital stay' 누적; L777-780은 hospital stay와 ICU stay를 섞어 씀). G12(불명확한 'stay'는 ICU 입실 기준으로 쓰지 않음) 유추. 6C에 '입원 이후 전부' 범주가 없어 기존 값 중 'Not stated'만 가능; Reporting C(현재 Stated)는 이력 규칙 자체는 명시되어 있으므로 유지 여부를 통합자가 판단. 범주 추가가 필요하면 저자 결정 사안."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T01",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "proposed": "hospital stay",
+  "type": "error",
+  "quote": "right-censored (i.e., discharged from the hospital and lost to follow-up) | by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks",
+  "line": "EHM057.txt L717-718, L965-966",
+  "note": "OI-638: the death scope is the hospital stay (hospital discharge censors). 'hospital stay' (6D. Detail) and 'Cause-specific death' (Place of death counted) are separate columns, so both can be held; accepted in round06/round08 adjudication but never applied."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T02",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "proposed": "hospital stay",
+  "type": "error",
+  "quote": "right-censored (i.e., discharged from the hospital and lost to follow-up) | by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks",
+  "line": "EHM057.txt L717-718, L965-966",
+  "note": "OI-638: the death scope is the hospital stay (hospital discharge censors). 'hospital stay' (6D. Detail) and 'Cause-specific death' (Place of death counted) are separate columns, so both can be held; accepted in round06/round08 adjudication but never applied."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T03",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "proposed": "hospital stay",
+  "type": "error",
+  "quote": "right-censored (i.e., discharged from the hospital and lost to follow-up) | by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks",
+  "line": "EHM057.txt L717-718, L965-966",
+  "note": "OI-638: the death scope is the hospital stay (hospital discharge censors). 'hospital stay' (6D. Detail) and 'Cause-specific death' (Place of death counted) are separate columns, so both can be held; accepted in round06/round08 adjudication but never applied."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T04",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "proposed": "hospital stay",
+  "type": "error",
+  "quote": "right-censored (i.e., discharged from the hospital and lost to follow-up) | by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks",
+  "line": "EHM057.txt L717-718, L965-966",
+  "note": "OI-638: the death scope is the hospital stay (hospital discharge censors). 'hospital stay' (6D. Detail) and 'Cause-specific death' (Place of death counted) are separate columns, so both can be held; accepted in round06/round08 adjudication but never applied."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T05",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "proposed": "hospital stay",
+  "type": "error",
+  "quote": "right-censored (i.e., discharged from the hospital and lost to follow-up) | by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks",
+  "line": "EHM057.txt L717-718, L965-966",
+  "note": "OI-638: the death scope is the hospital stay (hospital discharge censors). 'hospital stay' (6D. Detail) and 'Cause-specific death' (Place of death counted) are separate columns, so both can be held; accepted in round06/round08 adjudication but never applied."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T06",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "proposed": "hospital stay",
+  "type": "error",
+  "quote": "right-censored (i.e., discharged from the hospital and lost to follow-up) | by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks",
+  "line": "EHM057.txt L717-718, L965-966",
+  "note": "OI-638: the death scope is the hospital stay (hospital discharge censors). 'hospital stay' (6D. Detail) and 'Cause-specific death' (Place of death counted) are separate columns, so both can be held; accepted in round06/round08 adjudication but never applied."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T07",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "proposed": "hospital stay",
+  "type": "error",
+  "quote": "right-censored (i.e., discharged from the hospital and lost to follow-up) | by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks",
+  "line": "EHM057.txt L717-718, L965-966",
+  "note": "OI-638: the death scope is the hospital stay (hospital discharge censors). 'hospital stay' (6D. Detail) and 'Cause-specific death' (Place of death counted) are separate columns, so both can be held; accepted in round06/round08 adjudication but never applied."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T08",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "proposed": "hospital stay",
+  "type": "error",
+  "quote": "right-censored (i.e., discharged from the hospital and lost to follow-up) | by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks",
+  "line": "EHM057.txt L717-718, L965-966",
+  "note": "OI-638: the death scope is the hospital stay (hospital discharge censors). 'hospital stay' (6D. Detail) and 'Cause-specific death' (Place of death counted) are separate columns, so both can be held; accepted in round06/round08 adjudication but never applied."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R65",
+  "column": "Validation (strongest route)",
+  "current": "Only on the same data",
+  "proposed": "Beyond the development data",
+  "type": "ambiguous",
+  "quote": "Data is split temporally, and evaluations utilize tenfold cross-validation (stratified splits) followed by simulated prospective hold-out validation.",
+  "line": "EHM051.txt L19-21 (abstract); methods L130-136 give 80/20 split without a time boundary",
+  "note": "OI-573: explicit 'split temporally' + 'simulated prospective hold-out' = period split (R18 -> a later time period). Ambiguous because stated only in the abstract; methods neither confirm nor contradict (no 'random'). If not accepted, keep."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R65",
+  "column": "Validation details",
+  "current": null,
+  "proposed": "a later time period",
+  "type": "ambiguous",
+  "quote": "Data is split temporally, and evaluations utilize tenfold cross-validation (stratified splits) followed by simulated prospective hold-out validation.",
+  "line": "EHM051.txt L19-21",
+  "note": "OI-574: companion of OI-573 (R18). Tasks 'I. Validation' / 'I. Validation details' follow the study value."
+ }
+]

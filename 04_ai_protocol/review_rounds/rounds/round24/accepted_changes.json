@@ -1,0 +1,161 @@
+[
+ {
+  "sheet": "Tasks",
+  "key": "R66-T01",
+  "column": "6A. Who is included at the prediction time",
+  "current": "Still in the ICU and alive at the prediction time",
+  "new": "Chosen by what happened after that time",
+  "why": "G13: excluding hospital admissions with multiple ICU stays or later ICU/ward transfers needs information after the 48 h prediction time, which takes precedence over the 48 h minimum-ICU-stay reading. OI-667 (resolved rev13) states the rule applies to every task with this exclusion; R89-T01, R123-T01, R124-T01 are coded so. OI-145/OI-232 decided only Cohort rules (no 'One ICU stay per patient'), no",
+  "quote": "The exclusion criteria were as follows: any hospital admission with multiple ICU stays or transfers between different ICUs or wards, which would reduce the ambiguity of outcomes associated with hospital admissions rather than ICU stays; patients younger than 16; patients whose initial ICU stay was missing or less than 48 h",
+  "line": "EHM196.txt L124-130",
+  "source": "rounds/round24/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R66-T01",
+  "column": "6A. Detail",
+  "current": "minimum ICU stay as long as the history",
+  "new": "another selection based on later events",
+  "why": "Companion of the accepted R66-T01 6A change; same detail as R89-T01, R123-T01, R124-T01.",
+  "quote": "any hospital admission with multiple ICU stays or transfers between different ICUs or wards",
+  "line": "EHM196.txt L124-126",
+  "source": "rounds/round24/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R84-T01",
+  "column": "6A. Who is included at the prediction time",
+  "current": "Still in the ICU and alive at the prediction time",
+  "new": "Chosen by what happened after that time",
+  "why": "G13/OI-667: the Harutyunyan benchmark exclusion (multiple ICU stays or any ICU/ward transfer during the hospitalization) needs post-prediction information, so it takes precedence over 'ICU stays of less than 48 hours' (L179-181). OI-483 called R84-T01 out of scope and did not decide it; OI-667 lists R84 among the tasks the rule applies to. Reporting A stays 'Stated'.",
+  "quote": "Hospital admissions that had multiple ICU stays or had any transfers between ICU units or wards during the period of hospitalization. ... These admissions correspond to 11,346 records.",
+  "line": "EHM070.txt L173-178",
+  "source": "rounds/round24/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R84-T01",
+  "column": "6A. Detail",
+  "current": "minimum ICU stay as long as the history",
+  "new": "another selection based on later events",
+  "why": "Companion of the accepted R84-T01 6A change; matches R89-T01, R123-T01, R124-T01.",
+  "quote": "Hospital admissions that had multiple ICU stays or had any transfers between ICU units or wards during the period of hospitalization.",
+  "line": "EHM070.txt L174-175",
+  "source": "rounds/round24/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R82-T01",
+  "column": "6A. Detail",
+  "current": "ICU stay longer than the prediction time",
+  "new": "another selection based on later events",
+  "why": "The 30 h selection is on the hospital stay (Fig. 9 'in-hospital hours stayed'; Studies restriction already 'stay>=30h (hospital stay, rule R2)'; R2/R7). 'ICU stay longer than the prediction time' asserts an ICU-stay basis the report does not state. Round05 adjudicated_claude flagged this companion detail ('another selection', not the ICU-stay detail); under 'Chosen by what happened after that time",
+  "quote": "The stay period is 24 h to 250 h. Since most patients had stayed for 24–40 h, we picked the 30 h cohort. We only utilized the 24 h of clinical measurement ... Fig. 9 shows the histogram of the number of patients with regard to the length of stay in the hospital. ... Fig. 9. A histogram chart for in-hospital hours stayed by count.",
+  "line": "EHM068.txt L536-541, L813-815, L866",
+  "source": "rounds/round24/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R80",
+  "column": "Cohort rules",
+  "current": "Required measurements",
+  "new": "No cohort rule stated",
+  "why": "Re-read EHM066 in full: no inclusion or exclusion rule is stated; the only extraction statement cites the previous work and MIMIC-Extract, and benchmark criteria are not imported from the cited pipeline (R122 precedent). 'Required measurements' was inferred from every sample having time series and notes (Table 1), a sample description, not a stated rule. Same as R103 (MedFuse pairing, round06), R9",
+  "quote": "We follow the previous work (Bardak and Tan, 2021a) to extract the time series data and clinical notes from the raw dataset with the publicly available tool MIMIC-Extract (Wang et al., 2020). The detailed statistical information of the dataset is shown in Table 1.",
+  "line": "EHM066.txt L596-598, L687-690; Table 1 L513-543",
+  "source": "rounds/round24/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R67-T01",
+  "column": "6A. Who is included at the prediction time",
+  "current": "Not stated",
+  "new": "Chosen by what happened after that time",
+  "why": "G13: excluding patients whose (total) ICU stay exceeded 30 days uses the length of stay, information that exists only after the 72 h ICU input window, so 6A is 'Chosen by what happened after that time' (G13 names total length of stay explicitly). Round01 rejected 6A on a different basis (the >=64 h data rule) with the reason that the prediction time is not stated; that reading has since been super",
+  "quote": "Exclusion criteria included patients under the age of 18 and patients whose ICU stay was less than 3 days. ... The proposed model generated a prognosis for a period of 7, 14, or 28 days. Thus, we excluded patients whose ICU stay exceeded 30 days. || Model training was performed by using data obtained in the ICU over 72 h.",
+  "line": "EHM054 L85-91, L151-153, L456-457",
+  "source": "rounds/round24/adjudicated_gpt.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R67-T02",
+  "column": "6A. Who is included at the prediction time",
+  "current": "Not stated",
+  "new": "Chosen by what happened after that time",
+  "why": "Same cohort rule as R67-T01; G13: excluding patients whose (total) ICU stay exceeded 30 days uses the length of stay, information that exists only after the 72 h ICU input window, so 6A is 'Chosen by what happened after that time' (G13 names total length of stay explicitly). Round01 rejected 6A on a different basis (the >=64 h data rule) with the reason that the prediction time is not stated; that",
+  "quote": "Exclusion criteria included patients under the age of 18 and patients whose ICU stay was less than 3 days. ... The proposed model generated a prognosis for a period of 7, 14, or 28 days. Thus, we excluded patients whose ICU stay exceeded 30 days. || Model training was performed by using data obtained in the ICU over 72 h.",
+  "line": "EHM054 L85-91, L151-153, L456-457",
+  "source": "rounds/round24/adjudicated_gpt.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R67-T03",
+  "column": "6A. Who is included at the prediction time",
+  "current": "Not stated",
+  "new": "Chosen by what happened after that time",
+  "why": "Same cohort rule as R67-T01; G13: excluding patients whose (total) ICU stay exceeded 30 days uses the length of stay, information that exists only after the 72 h ICU input window, so 6A is 'Chosen by what happened after that time' (G13 names total length of stay explicitly). Round01 rejected 6A on a different basis (the >=64 h data rule) with the reason that the prediction time is not stated; that",
+  "quote": "Exclusion criteria included patients under the age of 18 and patients whose ICU stay was less than 3 days. ... The proposed model generated a prognosis for a period of 7, 14, or 28 days. Thus, we excluded patients whose ICU stay exceeded 30 days. || Model training was performed by using data obtained in the ICU over 72 h.",
+  "line": "EHM054 L85-91, L151-153, L456-457",
+  "source": "rounds/round24/adjudicated_gpt.json"
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R67-T01",
+  "column": "A. Who is included at the prediction time",
+  "current": "Not stated",
+  "new": "Stated",
+  "why": "Companion of the accepted Tasks 6A change for R67-T01: a stated selection rule placed relative to the prediction time (G13) makes Reporting A 'Stated' (as R60/R65).",
+  "quote": "Thus, we excluded patients whose ICU stay exceeded 30 days.",
+  "line": "EHM054 L90-91",
+  "source": "rounds/round24/adjudicated_gpt.json"
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R67-T02",
+  "column": "A. Who is included at the prediction time",
+  "current": "Not stated",
+  "new": "Stated",
+  "why": "Companion of the accepted Tasks 6A change for R67-T02: a stated selection rule placed relative to the prediction time (G13) makes Reporting A 'Stated' (as R60/R65).",
+  "quote": "Thus, we excluded patients whose ICU stay exceeded 30 days.",
+  "line": "EHM054 L90-91",
+  "source": "rounds/round24/adjudicated_gpt.json"
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R67-T03",
+  "column": "A. Who is included at the prediction time",
+  "current": "Not stated",
+  "new": "Stated",
+  "why": "Companion of the accepted Tasks 6A change for R67-T03: a stated selection rule placed relative to the prediction time (G13) makes Reporting A 'Stated' (as R60/R65).",
+  "quote": "Thus, we excluded patients whose ICU stay exceeded 30 days.",
+  "line": "EHM054 L90-91",
+  "source": "rounds/round24/adjudicated_gpt.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R67-T01",
+  "column": "6A. Detail",
+  "current": null,
+  "new": "another selection based on later events",
+  "why": "companion of accepted 6A (ICU stays >30 days excluded, EHM054 L90-91)",
+  "source": "additional_file_review/rounds/round24/"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R67-T02",
+  "column": "6A. Detail",
+  "current": null,
+  "new": "another selection based on later events",
+  "why": "companion of accepted 6A (ICU stays >30 days excluded, EHM054 L90-91)",
+  "source": "additional_file_review/rounds/round24/"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R67-T03",
+  "column": "6A. Detail",
+  "current": null,
+  "new": "another selection based on later events",
+  "why": "companion of accepted 6A (ICU stays >30 days excluded, EHM054 L90-91)",
+  "source": "additional_file_review/rounds/round24/"
+ }
+]

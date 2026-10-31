@@ -1,0 +1,16 @@
+You are adjudicating round 13 of the Additional File 1 (AF1) review loop for a systematic review manuscript in /data2/project/ahnbi_c2/paper_EHR_survival_review (ICU EHR mortality-prediction models; 183 studies, 329 tasks). Scope this round: the cells changed in rev14 and open items raised rev06–rev07 (rounds/round13/target_changed_cells.json, target_open_items.json). Decide each reviewer proposal against the source text. Do not edit the workbook or any project file except the outputs below.
+
+Inputs (in additional_file_review/):
+- rounds/round13/claude_proposals.json (6) + claude_review.md (also lists 138 keeps with evidence and 18 items tagged to pending decisions)
+- rounds/round13/gpt_proposals.json (62) + gpt_review.md
+- Workbook: revisions/rev14_v5.87/Additional_File_1_rev14.xlsx (sheet Columns = codebook)
+- Sources: source_map.json (R# -> text path from project root); references/pdf for image-only content.
+- Binding: CODING_RULES.md, author_decisions/decisions.json D01–D17 + choices.json. D18–D25 are pending author decisions: proposals depending on them -> "open" with the D number (do not decide).
+
+Rules: accept only what the source states explicitly, by codebook definitions and rules. Reviewers disagree -> re-read and decide. Ambiguous/new rule -> open with a concrete rule_question. Existing category values only; proposed == current -> reject. Re-raises of settled items -> reject with a pointer. structural=true for task add/delete/redesign. AUROC_records keys 'R# | task key | family'; final_value = full cell; row deletion: column "(row)", final_value "(delete row)". Year changes: decide on evidence, applied later with D10.
+
+Outputs (JSON lists, one entry per proposal, proposal order): {"sheet","key","column","current","final_value","decision": "accept"|"reject"|"open"|"covered","structural","both_raised","quote","line","rule_question","note","oi"}
+- rounds/round13/adjudicated_claude.json
+- rounds/round13/adjudicated_gpt.json
+- rounds/round13/oi_resolution.json: {"oi","status": "resolved"|"kept"|"open","decision"} for every OI in target_open_items.json (Claude's keeps confirmed against the source or the decision history -> kept; items tied to D18–D25 -> open with the D number).
+A cell both raised: decide in the Claude file; GPT entry covered when the final value matches. Final report: counts, accepted changes, open questions (grouped into general rules), accepted derived-column changes. Do not ask questions.

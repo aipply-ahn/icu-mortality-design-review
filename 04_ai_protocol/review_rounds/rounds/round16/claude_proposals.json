@@ -1,0 +1,90 @@
+[
+ {
+  "sheet": "Tasks",
+  "key": "R96-T04",
+  "column": "6B. When is the prediction made",
+  "current": "Once, a set time after another starting point",
+  "proposed": "Once, a set time after ICU admission",
+  "type": "error",
+  "quote": "We conduct the prediction based on the first 48 h of an ICU stay ... we compare the model performance when the observation window length is 8/16/24/36/40 h",
+  "line": "EHM087.txt L520, L1202-1206; zou2023lgtrl.pdf p.10 Fig. 4",
+  "note": "OI-762 (OI-726). Observation window counted from ICU stay start, same anchor as R96-T02/T03/T05/T06. Exact hour conflicts (36 h text vs 32 h Fig. 4 legend, round-11 reading), so 'First prediction (h after ICU admission)' stays blank (G2); Columns allows a blank hour."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R96-T04",
+  "column": "6B. Detail",
+  "current": null,
+  "proposed": "at 13–47 h (not 24 h)",
+  "type": "error",
+  "quote": "we compare the model performance when the observation window length is 8/16/24/36/40 h",
+  "line": "EHM087.txt L1202-1206; Fig. 4",
+  "note": "OI-763 (OI-726). Both 32 h and 36 h fall in this existing band, so the category is not in conflict; only the numeric hour is blank (G2)."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R96-T04",
+  "column": "6C. Detail",
+  "current": "length not stated",
+  "proposed": "another length",
+  "type": "error",
+  "quote": "we compare the model performance when the observation window length is 8/16/24/36/40 h",
+  "line": "EHM087.txt L1202-1206; Fig. 4",
+  "note": "OI-726. Length is stated (32 or 36 h, neither 12/24/48); only the exact value conflicts, so 'History (h)' stays blank (G2). 'length not stated' is used only in this row."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R12",
+  "column": "Year",
+  "current": 2017,
+  "proposed": 2018,
+  "type": "error",
+  "quote": "AMIA Annu Symp Proc . 2018 Apr 16;2017:994–1003.",
+  "line": "EHM217.txt L1 (single-line PMC text)",
+  "note": "OI-770. Columns: Year = year of first online publication; PMC release 16 Apr 2018 (2017 is the proceedings volume). Same as settled D10(A); apply together with the D10 R# renumbering (Study label 'Johnson and Mark 2017' follows)."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R89",
+  "column": "Year",
+  "current": 2023,
+  "proposed": 2022,
+  "type": "error",
+  "quote": "Available online 21 December 2022",
+  "line": "EHM076.txt L2",
+  "note": "OI-764, OI-770. Same as settled D10(A); apply with the D10 renumbering (Study label 'Liu et al. 2023a' follows)."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R123",
+  "column": "Year",
+  "current": 2025,
+  "proposed": 2024,
+  "type": "error",
+  "quote": "Available online 24 November 2024",
+  "line": "EHM120.txt L95 (L93 'Accepted 18 November 2024')",
+  "note": "OI-764, OI-770. First online 2024 (issue volume 2025). Apply with the D10 renumbering (Study label 'Luo et al. 2025a' affected)."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R155",
+  "column": "Year",
+  "current": 2026,
+  "proposed": 2025,
+  "type": "error",
+  "quote": "Received 16 July 2025; accepted 12 October 2025 Available online 3 November 2025",
+  "line": "EHM153.txt L109-121 (one word per line)",
+  "note": "OI-764. Issue is Medicina Intensiva 50 (2026) but first online 2025. Apply with the D10 renumbering (Study label 'Gallardo Gomez et al. 2026' follows)."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R182",
+  "column": "Year",
+  "current": 2026,
+  "proposed": 2025,
+  "type": "error",
+  "quote": "Available online 27 November 2025",
+  "line": "EHM180.txt L59 (L58 'Accepted 25 November 2025')",
+  "note": "OI-764, OI-770. Apply with the D10 renumbering (Study label 'Zeng et al. 2026' follows)."
+ }
+]

@@ -1,0 +1,236 @@
+# Additional File 1 검수 라운드 5: 검수자 claude
+
+- **대상:** `revisions/rev06_v5.79/Additional_File_1_rev06.xlsx`의 Studies, Tasks, Reporting 시트와 R81–R100의 AUROC_records, End_anchored 행
+- **기준:** 코드북(보충자료 표 S2), AF1 Columns 시트, `CODING_RULES.md`의 G1–G23과 R1–R8
+- **원문:** `source_map.json`의 텍스트를 `grep -a`로 확인했고, 줄 번호는 원 파일 기준입니다. 그림에만 있는 값은 `references/pdf/`의 PDF로 확인했습니다(R91 그림 4·6, R96 그림 4와 p.10, R98 그림, R100 p.9).
+- **제안 파일:** `claude_proposals.json`, 셀 단위 138개
+  - **error 103개, ambiguous 35개**
+  - 이 중 structural 15개: 과제 삭제, 설계 변경, 과제 추가와 그에 따른 연구 단위 과제 수, 새 범주가 필요한 격자 폭
+- **current 값:** 모든 current 값을 rev06 워크북에서 다시 읽어 일치를 확인했습니다(불일치 0).
+- **AUROC_records:** key는 `R# | task key | algorithm family`이고, proposed는 원문 순서의 전체 값 목록입니다. 새 행은 current가 빈칸입니다.
+- **범주 이름:** proposed에는 워크북에 이미 있는 범주 이름만 썼습니다. 예외는 자유 텍스트 열(제한 목록, 6D Detail, AUROC 값 목록)뿐입니다.
+- **과제 삭제:** R88-T01과 R94-T01은 Design 셀에 proposed null(행 삭제)로 적었습니다.
+- **연결 셀:** 연구 단위 값을 따르는 과제 셀(Tasks A–J, Reporting F/G)은 따로 쓰지 않고 note에 적었습니다. 예: R92·R100 비교 없음에 따른 Reporting G CI 'Does not apply', R93·R97·R99 비교 있음에 따른 'Not stated'.
+
+## 1. 확인한 범위
+
+### 전수 대조 R81–R100(20편)
+- Studies, Tasks, Reporting의 모든 코딩 셀을 원문 전문(방법, 코호트, 결과, 표)과 대조했습니다.
+- 대조한 열:
+  - 연구와 코호트: 데이터베이스, 코호트 규모와 단위(G3), 코호트 규칙과 제한 목록(R1, R2, R7)
+  - 과제 설계: 설계와 과제 수, 6A–6E와 Detail, 첫 예측, 반복 간격, 이력, 사망 창(G1), 사망 장소(R8/G20)
+  - 입력 처리: 입력 형태와 격자(G11), 결측(R3, G8), 척도화(G9), 전처리 적합(G7)
+  - 모델과 평가: 계열(G6), 모델 비교와 3.6 단계(G4, R4–R6), 검증, 보정(G10), AUPRC와 사망률, 과제·연구 최대 AUROC(G2, G16)
+  - 명세(G21), 경보 항목
+- AUROC_records는 G17에 따라 ablation과 변형을 포함한 값 목록 전체를 원문 순서로 대조했습니다.
+
+### 미결 항목 처리
+- **OI-223–226, OI-294–297(R85-T01 Reporting A–D 'Does not apply' 여부):** 현재 값 유지를 제안합니다.
+  - 근거: 본문 그림 8 캡션(main.tex L155)은 "the last row applies only to tasks from studies that compared two or more models"라고 씁니다. 본문 L151은 A를 324과제 전체 분모로 셉니다(192/324 = 59%, B 214/324 = 66%).
+  - 따라서 A–D는 모든 과제에 적용됩니다. 'does not apply'는 마지막 행(CI of the AUROC difference)에만 해당합니다.
+  - 고칠 곳은 Columns 시트의 Reporting A–D 정의입니다. 'or does not apply (study did not compare models)'를 빼도록 4개 항목(Columns 시트, error)으로 제안했습니다. 이 경우 워크북 값은 바뀌지 않습니다.
+- **OI-308(사망 장소 Sources disagree인데 6D가 'Death before the end of the stay'):** 이번 라운드 연구 중 R84-T01, R90-T01, R96-T01–T06이 해당합니다. 세 곳 모두 원문에서 장소 충돌을 확인했고, G20/R8에 따라 6D와 Reporting D를 Not stated로 제안했습니다.
+  - R96: 제목은 in-hospital mortality(L8-9)인데 레이블은 ICU 퇴실 전 사망(L501)입니다.
+  - R90: "in-hospital mortality … in the ICU"
+  - 나머지(R36, R38, R151, R183 등)는 이번 범위 밖입니다.
+- **OI-310(코호트 규칙 키워드 오탐):** 이번 범위에서 두 건을 찾았습니다.
+  - R81: CHOA가 포함한 ICU 종류(PICU/NICU/CICU)의 나열이 'Some ICU types excluded'로 들어갔습니다. G18에 따라 제거를 제안합니다.
+  - R93: 병원 체류 48시간 기준이 'A minimum ICU stay'로 들어갔습니다. R2/R7에 따라 제거를 제안합니다.
+  - 나머지 18편은 제한 목록과 규칙이 일치합니다.
+- **CODING_RULES 후속 확인:**
+  - R88-T01과 R94-T01: decompensation을 사망으로 정의하지 않으므로 G15에 따라 두 과제의 삭제를 제안합니다(structural).
+    - R88: "24시간 내 급격한 악화"
+    - R94: "in danger in the next 24 hours … similar to mortality"
+  - 4라운드 R76 일관성 플래그에 있던 R81-T01: 끝 기준 전환을 ambiguous·structural로 올렸습니다(아래 3절).
+- **R89 연도:** 4라운드에서 2023 → 2022로 수용되어 구조 보류 중입니다. rev06에는 아직 2023으로 남아 있지만 다시 제기하지 않았습니다.
+- **이번 범위 밖의 open 항목(R1, R5, R39 등 약 170개):** 이번 라운드 연구와 무관하여 다루지 않았습니다.
+
+### 원문의 한계
+- R81: 보충자료가 없고 CHOA 사망 수가 없습니다. 그림 3·4는 상자그림뿐입니다.
+- R86: 수치 결과가 상대값 그림(그림 1–3)뿐입니다. 부록 A–J 텍스트가 없어 분석 코호트 규모를 알 수 없습니다.
+- R87: 보충자료가 없고 ablation은 그림 4에만 있습니다.
+- R89: 시험 세트 교사·학생 값은 그림 2에만 있습니다. 부록 A는 검증 세트 값이라 G16에 따라 제외했습니다.
+- R91: AUROC가 그림에만 있습니다(그림 4·6에 인쇄된 라벨).
+- R92: 그림 7은 PR-AUC뿐입니다.
+- R93: 그림 6에 수치가 없습니다.
+- R94: 그림 2에 수치가 없습니다.
+- R95: 그림 4에 수치가 없습니다. 표 3(75세 초과)은 하위군이라 G16에 따라 제외했습니다.
+- R96: 보충 기술통계가 없습니다.
+- R97: 보충 표 S9·S10이 없습니다.
+- R98, R100: AUROC가 상자그림뿐입니다.
+- R99: 코호트 규모가 없고 'In 24 h', 'In 48 h', 'Category'의 정의가 없습니다.
+
+## 2. 오류(수정 제안) 목록
+- `Studies` R81 / Cohort rules: A lower age limit; Some ICU types excluded → A lower age limit
+- `Studies` R81 / Cohort restrictions as reported: Age>16 || Pediatric/neonatal/cardiac ICU → Age>16 || None
+- `Studies` R81 / Specification: task: Fully specified → Partly specified
+- `Studies` R82 / Scaling or coding: Normalised or standardised → Normalised or standardised; One-hot coded
+- `Tasks` R82-T01 / 6B. When is the prediction made: Once, a set time after ICU admission → Once, a set time after another starting point
+- `Tasks` R82-T01 / First prediction (h after ICU admission): 24 → (빈칸)
+- `Tasks` R82-T01 / 6B. Detail: at 24 h → (빈칸)
+- `Tasks` R82-T01 / 6A. Who is included at the prediction time: Not stated → Chosen by what happened after that time
+- `Reporting` R82-T01 / A. Who is included at the prediction time: Not stated → Stated
+- `Studies` R83 / Missing values filled by: Carry the last value forward → Carry the last value forward; Learned or multiple imputation
+- `Studies` R84 / Form of the EHR data (first input): Summary values (no time order) → Values on a time grid
+- `Studies` R84 / Grid width: (빈칸) → one value per hour (1 h grid)
+- `Studies` R84 / Largest cohort unit: ICU stays → not stated
+- `AUROC_records` R84 | mort48 | Linear or logistic regression / Model AUROC records: 0.612; 0.844; 0.841; 0.761; 0.853; 0.755 → 0.612; 0.755
+- `AUROC_records` R84 | mort48 | Support vector machine / Model AUROC records: 0.582; 0.844; 0.841; 0.759; 0.852 → 0.582
+- `Tasks` R84-T01 / 6D. What counts as death: Death before the end of the stay → Not stated
+- `Tasks` R84-T01 / 6D. Detail: which stay not clear → (빈칸)
+- `Reporting` R84-T01 / D. What counts as death: Stated → Not stated
+- `AUROC_records` R85 | next24 | Graph network / Model AUROC records: (빈칸) → 0.897
+- `Reporting` R86-T01 / Preprocessing fit (coded): At least one step training-only, not all stated → Not stated
+- `Studies` R87 / Algorithm families: Deep learning → Deep learning; Regression; Tree ensemble
+- `Tasks` R88-T01 / Design: Repeated prediction → (빈칸) **[structural]**
+- `Studies` R88 / Repeated prediction tasks: 1 → 0 **[structural]**
+- `Studies` R88 / Largest cohort: 41894 → 25337 **[structural]**
+- `Studies` R88 / AUPRC with the death rate: yes → no
+- `Studies` R88 / Validation (strongest route): Only on the same data → Not stated
+- `AUROC_records` R89 | IHM48 | Recurrent network / Model AUROC records: 0.8702; 0.8535; 0.8546; 0.8565; 0.8567; 0.8582; 0.8607; 0.8636 → 0.8535; 0.8546
+- `AUROC_records` R89 | IHM48 | Tree ensemble / Model AUROC records: 0.8522 → 0.8522; 0.8565; 0.8567; 0.8582; 0.8607; 0.8636; 0.8702
+- `Tasks` R90-T01 / 6D. What counts as death: Death before the end of the stay → Not stated
+- `Reporting` R90-T01 / D. What counts as death: Stated → Not stated
+- `Studies` R91 / Missing values filled by: Not stated → Another method
+- `Studies` R91 / Largest AUROC: (빈칸) → 0.817
+- `Tasks` R91-T01 / Largest AUROC of the task: (빈칸) → 0.817
+- `Tasks` R91-T01 / J. Results reported: None of these → AUROC for the task
+- `Studies` R91 / Algorithm families: Deep learning; Regression; Tree ensemble; Clinical score, as a compara… → Deep learning
+- `AUROC_records` R91 | IHM48 | Attention or transformer / Model AUROC records: (빈칸) → 0.765; 0.817
+- `Studies` R92 / Two or more models compared: yes → no
+- `Studies` R92 / Model comparison: highest step met: 1. Compared two or more models → No model comparison
+- `Studies` R93 / Two or more models compared: no → yes
+- `Studies` R93 / Model comparison: highest step met: No model comparison → 1. Compared two or more models
+- `AUROC_records` R93 | IHM48 | Attention or transformer / Model AUROC records: 0.8921 → 0.8383; 0.8521; 0.8386; 0.8495; 0.8553; 0.8524; 0.8738; 0.8853; 0.8432…
+- `AUROC_records` R93 | IHM48 | Recurrent network / Model AUROC records: (빈칸) → 0.8344; 0.8264; 0.8337; 0.8465; 0.8326; 0.8468; 0.8344; 0.8264; 0.8337…
+- `AUROC_records` R93 | IHM48 | Convolutional network / Model AUROC records: (빈칸) → 0.8374
+- `AUROC_records` R93 | IHM48 | Hybrid network / Model AUROC records: (빈칸) → 0.8336; 0.8358; 0.8454; 0.8492; 0.8724; 0.8731
+- `Studies` R93 / Largest AUROC: 0.8921 → (빈칸)
+- `Tasks` R93-T01 / Largest AUROC of the task: 0.8921 → (빈칸)
+- `Studies` R93 / Cohort rules: A minimum ICU stay; Required measurements → Required measurements
+- `Tasks` R93-T01 / 6A. Who is included at the prediction time: Still in the ICU and alive at the prediction time → Another rule
+- `Studies` R93 / Validation (strongest route): Not stated → Only on the same data
+- `Studies` R93 / Largest cohort unit: ICU stays → other (samples or records)
+- `Tasks` R94-T01 / Design: Repeated prediction → (빈칸) **[structural]**
+- `Studies` R94 / Repeated prediction tasks: 1 → 0 **[structural]**
+- `Studies` R94 / Form of the EHR data (first input): Summary values (no time order) → Values on a time grid
+- `Studies` R94 / Grid width: (빈칸) → one value per hour (1 h grid)
+- `Studies` R95 / Missing values filled by: 0/1 flag only → Another method
+- `Reporting` R95-T01 / Preprocessing fit (coded): At least one step training-only, not all stated → Not stated
+- `Tasks` R96-T01 / 6D. What counts as death: Death before the end of the stay → Not stated
+- `Reporting` R96-T01 / D. What counts as death: Stated → Not stated
+- `Tasks` R96-T02 / 6D. What counts as death: Death before the end of the stay → Not stated
+- `Reporting` R96-T02 / D. What counts as death: Stated → Not stated
+- `Tasks` R96-T03 / 6D. What counts as death: Death before the end of the stay → Not stated
+- `Reporting` R96-T03 / D. What counts as death: Stated → Not stated
+- `Tasks` R96-T04 / 6D. What counts as death: Death before the end of the stay → Not stated
+- `Reporting` R96-T04 / D. What counts as death: Stated → Not stated
+- `Tasks` R96-T05 / 6D. What counts as death: Death before the end of the stay → Not stated
+- `Reporting` R96-T05 / D. What counts as death: Stated → Not stated
+- `Tasks` R96-T06 / 6D. What counts as death: Death before the end of the stay → Not stated
+- `Reporting` R96-T06 / D. What counts as death: Stated → Not stated
+- `Studies` R96 / Validation (strongest route): Only on the same data → Beyond the development data
+- `Studies` R96 / Validation details: (빈칸) → another site or database
+- `Tasks` R96-T02 / Largest AUROC of the task: (빈칸) → 0.831
+- `Tasks` R96-T02 / J. Results reported: Calibration; AUPRC with the death rate → AUROC for the task; Calibration; AUPRC with the death rate
+- `Tasks` R96-T03 / Largest AUROC of the task: (빈칸) → 0.847
+- `Tasks` R96-T03 / J. Results reported: Calibration; AUPRC with the death rate → AUROC for the task; Calibration; AUPRC with the death rate
+- `Tasks` R96-T04 / Largest AUROC of the task: (빈칸) → 0.856
+- `Tasks` R96-T04 / J. Results reported: Calibration; AUPRC with the death rate → AUROC for the task; Calibration; AUPRC with the death rate
+- `Tasks` R96-T05 / Largest AUROC of the task: (빈칸) → 0.864
+- `Tasks` R96-T05 / J. Results reported: Calibration; AUPRC with the death rate → AUROC for the task; Calibration; AUPRC with the death rate
+- `Tasks` R96-T06 / Largest AUROC of the task: (빈칸) → 0.813
+- `Tasks` R96-T06 / J. Results reported: Calibration; AUPRC with the death rate → AUROC for the task; Calibration; AUPRC with the death rate
+- `Tasks` R96-T04 / First prediction (h after ICU admission): 36 → (빈칸)
+- `Tasks` R96-T04 / History (h): 36 → (빈칸)
+- `AUROC_records` R96 | mort48 | Hybrid network / Model AUROC records: 0.8685; 0.8733 → 0.8608; 0.8678; 0.8685; 0.8733; 0.8525; 0.8675; 0.8605; 0.8696; 0.8627…
+- `AUROC_records` R96 | mort48 | Recurrent network / Model AUROC records: (빈칸) → 0.8582; 0.8665; 0.8455; 0.8651; 0.8632; 0.8617
+- `AUROC_records` R96 | mort48 | Attention or transformer / Model AUROC records: (빈칸) → 0.8582; 0.8629; 0.8566; 0.8626; 0.8444; 0.8599; 0.8557; 0.8544
+- `AUROC_records` R96 | shorter | Hybrid network / Model AUROC records: (빈칸) → 0.778; 0.799; 0.819; 0.839; 0.846; 0.813; 0.831; 0.847; 0.856; 0.864
+- `AUROC_records` R96 | shorter | Attention or transformer / Model AUROC records: (빈칸) → 0.766; 0.788; 0.806; 0.827; 0.836; 0.809; 0.826; 0.837; 0.845; 0.854
+- `Studies` R97 / Two or more models compared: no → yes
+- `Studies` R97 / Model comparison: highest step met: No model comparison → 1. Compared two or more models
+- `Studies` R98 / Form of the EHR data (first input): Not stated → Values on a time grid
+- `Studies` R98 / Grid width: (빈칸) → one value per hour (1 h grid)
+- `Studies` R99 / Two or more models compared: no → yes
+- `Studies` R99 / Model comparison: highest step met: No model comparison → 1. Compared two or more models
+- `Studies` R100 / Two or more models compared: yes → no
+- `Studies` R100 / Model comparison: highest step met: 1. Compared two or more models → No model comparison
+- `Studies` R100 / Form of the EHR data (first input): Summary values (no time order) → Values on a time grid
+- `Studies` R100 / Grid width: (빈칸) → one value per hour (1 h grid)
+- `Studies` R100 / Missing values filled by: Carry the last value forward; Interpolation → Carry the last value forward; Another method
+- `Studies` R100 / Scaling or coding: One-hot coded → Normalised or standardised; One-hot coded
+- `Columns` Reporting / A. Who is included at the prediction time: Figure 8 / Section 3.6: stated, not stated, or does not apply (study d… → Figure 8 / Section 3.6: stated or not stated.
+- `Columns` Reporting / B. When the prediction is made: Figure 8 / Section 3.6: stated, not stated, or does not apply (study d… → Figure 8 / Section 3.6: stated or not stated.
+- `Columns` Reporting / C. Hours of history each record uses: Figure 8 / Section 3.6: stated, not stated, or does not apply (study d… → Figure 8 / Section 3.6: stated or not stated.
+- `Columns` Reporting / D. What counts as death: Figure 8 / Section 3.6: stated, not stated, or does not apply (study d… → Figure 8 / Section 3.6: stated or not stated.
+
+## 3. 애매한 값 목록과 필요한 규칙 결정
+
+- **R81 입력 형태와 격자, 계열, 명세, 끝 기준 전환**
+  - 형태: 특징을 6시간(MIMIC)·2시간(CHOA) 구간으로 묶어 sequence로 넘깁니다. G11에 따르면 격자로 읽히지만 주 모델의 입력이 무엇인지 불분명합니다.
+  - 계열: CAE+분류기 설정에도 AUROC가 있어 Deep learning을 더할지 G7(특징층은 모델 단계)로 결정해야 합니다.
+  - 끝 기준 전환(structural 5셀): 4라운드 R76/G15 플래그에 따른 것입니다. 입력이 전 재원 요약이고 LOS가 특징이지만, R76과 달리 예측을 끝에 둔다는 문장은 없습니다. G15를 "전 재원 요약 입력"에도 적용할지 워크북 전체 규칙이 필요합니다.
+- **R82 Recurrent 기록:** RIMD_GRU가 본문은 0.569, 표 2는 0.869입니다. 오타로 보이지만 G2(충돌은 고르지 않음)를 적용해 0.869를 뺄지 결정해야 합니다. 최대값 0.877은 그대로입니다.
+- **R82 제한 목록:** "30 h cohort"를 병원 체류 기준(R2)으로 읽어 제한 목록에만 넣을지, ICU 체류로 읽어 'A minimum ICU stay'를 더할지 결정해야 합니다.
+- **R83**
+  - T02 Complete-case elastic net(12 h)이 본문 0.789, 표 2 0.785입니다. G2를 적용하면 과제 최대와 LR 기록에서 빠지고, 연구 최대는 0.78 또는 0.783이 됩니다.
+  - T02·T03 사망 창: 예측 시점 뒤 12시간 gap 다음의 12–24시간 창입니다. '12; 24'가 아니라 24(G12: gap 뒤가 창의 시작)로 쓸지 결정해야 합니다.
+  - Reporting F 변환: log 변환만 명시되어 있습니다(L395-397). 이를 'Stated'로 볼지 결정해야 하며, 워크북 척도화 범주에는 log가 없습니다.
+- **R84 비교 단계 3:** LSTM 대 TCN은 같은 자료에서 85/15로 튜닝과 평가가 분리되어 있습니다. 다만 6개 정렬 조건 충족(단계 2 전제)을 명시로 볼지 판단이 필요합니다.
+- **R87 코호트:** 표 1의 366,504명은 데이터셋 통계입니다. 선정 규칙이 없어 분석 표본인지 불확실합니다(G3).
+- **R88, R90 명세 'who is included':** Harutyunyan 파이프라인 인용, 표본 추출만 있습니다. R85 선례(Partly)와 맞출지 결정해야 합니다.
+- **R89 비교 단계 4:** 검증 세트 튜닝과 모델별 95% CI가 있고 차이는 p값만 있습니다(R4). 하지만 6개 조건 명시 여부와 분할 기술 충돌이 있습니다.
+- **R90 코호트:** 30,000은 인쇄된 수가 아니라 50×600의 곱이므로 G3에 따라 빈칸을 제안했습니다.
+- **R92-T01 6B(structural):** 사망 과제의 시점이 질병 진행 과제와 같은 창(퇴원 전 40시간까지)이라면 끝 기준입니다. 사망 창 자체는 명시되지 않았습니다.
+- **R94 코호트 단위:** 21,139에 단위가 없습니다. 이 값은 Harutyunyan 벤치마크와 같은 수입니다.
+- **R95**
+  - 코호트 규칙: 벤치마크 코드만 인용합니다. 같은 경우인 R94가 'No cohort rule stated'이므로 일관성 결정이 필요합니다.
+  - 격자 폭(structural): "each hour has exact four time points"는 15분 격자이지만 1시간 미만 범주가 없습니다. 새 범주를 만들지, 'one value per hour'의 의미를 넓힐지 결정해야 합니다.
+- **R99**
+  - 표 5–7(재구현 8개 모델의 사망 AUROC)이 코딩된 h24/h48 과제와 연결되지 않습니다. 세 번째 Unclassified 과제를 추가할지 결정해야 합니다(structural). 추가하면 연구 최대 0.877 → 0.902이고, 표 5의 LR을 직접 재실행했다면 Regression 계열이 더해집니다.
+  - AUPRC: 11.5%는 [6]에서 인용한 MIMIC 전체 사망률입니다. 이 코호트 값이 아니고, "0.085:1"과도 충돌합니다.
+  - 척도화: "normalized and discretized"가 구간화(Binned)인지 불분명합니다.
+- **일관성 결정(note에 기재)**
+  - R96 AdaCare(dilated convolution + GRU): 이번 제안은 G6 구조 기술에 따라 Hybrid로 넣었습니다. R63에서는 Recurrent로 코딩되어 있어 한쪽으로 맞춰야 합니다.
+  - R89 XGB-KD(XGBoost 학생 모델): 이번에 Recurrent에서 Tree ensemble로 옮겼습니다. R149의 증류 코딩과 같은 방식입니다.
+
+
+### ambiguous 셀 목록
+- `Studies` R81 / Specification: who is included: Fully specified → Partly specified
+- `Studies` R81 / Form of the EHR data (first input): Summary values (no time order) → Values on a time grid
+- `Studies` R81 / Grid width: (빈칸) → every 2 h or longer
+- `Studies` R81 / Algorithm families: Regression; Tree ensemble; Support vector machine → Regression; Tree ensemble; Support vector machine; Deep learning
+- `Tasks` R81-T01 / Design: Single-time-point prognosis → End-anchored prediction **[structural]**
+- `Tasks` R81-T01 / 6B. When is the prediction made: Not stated → Once, with a set gap before the end **[structural]**
+- `Tasks` R81-T01 / 6E. Records used to compute the AUROC: The one record of each ICU stay → Only the record placed before the end **[structural]**
+- `Studies` R81 / Single-time-point prognosis tasks: 1 → 0 **[structural]**
+- `Studies` R81 / End-anchored prediction tasks: 0 → 1 **[structural]**
+- `Studies` R82 / Cohort restrictions as reported: Age>=15 → Age>=15 || stay>=30h (hospital stay, rule R2)
+- `AUROC_records` R82 | mort24 | Recurrent network / Model AUROC records: 0.852; 0.866; 0.855; 0.863; 0.866; 0.869; 0.875; 0.877; 0.872 → 0.852; 0.866; 0.855; 0.863; 0.866; 0.875; 0.877; 0.872
+- `Tasks` R83-T02 / Largest AUROC of the task: 0.785 → (빈칸)
+- `AUROC_records` R83 | slots12 | Linear or logistic regression / Model AUROC records: 0.785; 0.753; 0.777 → 0.753; 0.777
+- `Tasks` R83-T02 / Death window (h): 12; 24 → 24
+- `Tasks` R83-T02 / 6D. Detail: within 1–12 h → within 24 h
+- `Tasks` R83-T03 / Death window (h): 12; 24 → 24
+- `Tasks` R83-T03 / 6D. Detail: within 1–12 h → within 24 h
+- `Reporting` R83-T01 / F. Value transformation: Not stated → Stated
+- `Reporting` R83-T02 / F. Value transformation: Not stated → Stated
+- `Reporting` R83-T03 / F. Value transformation: Not stated → Stated
+- `Studies` R84 / Model comparison: highest step met: 1. Compared two or more models → 3. ... and tuning kept apart from the evaluation data
+- `Studies` R87 / Largest cohort: (빈칸) → 366504
+- `Studies` R88 / Specification: who is included: Fully specified → Partly specified
+- `Studies` R89 / Model comparison: highest step met: 1. Compared two or more models → 4. ... and a confidence interval or standard error for each model
+- `Studies` R90 / Largest cohort: 30000 → (빈칸)
+- `Studies` R90 / Specification: who is included: Fully specified → Partly specified
+- `Tasks` R92-T01 / 6B. When is the prediction made: Not stated → Once, with a set gap before the end **[structural]**
+- `Studies` R94 / Largest cohort unit: ICU stays → (빈칸)
+- `Studies` R95 / Cohort rules: Another rule only → No cohort rule stated
+- `Studies` R95 / Grid width: one value per hour (1 h grid) → (빈칸) **[structural]**
+- `Studies` R99 / Unclassified tasks: 2 → 3 **[structural]**
+- `Studies` R99 / Largest AUROC: 0.877 → 0.902 **[structural]**
+- `Studies` R99 / Algorithm families: Deep learning → Deep learning; Regression **[structural]**
+- `Studies` R99 / AUPRC with the death rate: yes → no
+- `Studies` R99 / Scaling or coding: Normalised or standardised; One-hot coded → Normalised or standardised; One-hot coded; Binned into categories
+
+VERDICT: ISSUES_FOUND

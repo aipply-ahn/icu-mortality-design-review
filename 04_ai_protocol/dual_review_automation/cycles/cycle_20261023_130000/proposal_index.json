@@ -1,0 +1,155 @@
+{
+  "note": "Values preserved; redundant cycle prefixes removed. Original reports are authoritative.",
+  "proposals": [
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "I4",
+      "old": "MIMIC-II; A hospital's own data",
+      "new": "MIMIC-II",
+      "reason": "R3 데이터베이스에 원문 근거 없는 'A hospital's own data'가 들어 있음(그림 5B 계수 오류). 원문은 MIMIC II만 명시하고, 사용 자료([10] Hug 전처리 자료)도 'from the MIMIC II database'라고 밝힘. 코드북 S3 3단계 'A value stands only if the source states it'.",
+      "evidence_id": "2fbb27ad0ec01b3e",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "G5",
+      "old": "MIMIC-II; A hospital's own data",
+      "new": "MIMIC-II",
+      "reason": "Tasks B는 연구 단위 항목(Columns 'Figure 5B (study level)')이므로 Studies I4와 같은 근거로 연동 수정.",
+      "evidence_id": "2fbb27ad0ec01b3e",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AB6",
+      "old": "Every record over the ICU stay",
+      "new": "At selected prediction times only",
+      "reason": "R4-T01은 매시 위험 점수를 내지만 AUROC를 예측 시점(시간)마다 따로 계산해 시간 축 곡선(Fig. 3)과 24시간 시점 값으로 보고함. 모든 기록을 묶은 단일 AUROC가 아님. 규칙 G14 '예측 시점별로 따로 계산한 AUROC는 At selected prediction times only. Every record는 기록을 묶어 AUROC 하나로 계산한 경우만'. 또한 평가 범위는 첫 24시간뿐이라 'over the ICU stay'도 원문과 다름. 같은 값이 R2-T01·R160-T01에 쓰임.",
+      "evidence_id": "bd21b51963437aa3",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC6",
+      "old": null,
+      "new": 0.83,
+      "reason": "R4-T01 과제 AUROC가 원문에 수치로 인쇄되었는데 공란(Columns 'blank = no AUROC reported for the task'와 모순; N-05). 24시간 시점의 10겹 교차검증 요약값 평균 0.80과 중앙값 0.83이 같은 모델·평가로 함께 보고됨. 둘 다 폴드 하나의 값이 아니라 10겹 요약 통계이며(G16의 fold별 값 제외에 해당하지 않음), 'Largest AUROC' 사전 규칙에 따라 0.83. 학습 성능 아님(검정 폴드). 기준선 SAPS-I+병동 0.77, SAPS-I 0.65는 더 작음.",
+      "evidence_id": "e994ba7c61e28805",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S6",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "AC6 기입에 연동. 입력 워크북 전 과제에서 AC 숫자 유무와 J의 'AUROC for the task' 포함이 1:1 대응(이전 회차 consistency.py). R4는 보정·AUPRC 보고 없음.",
+      "evidence_id": "78d57b7a339e959a",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Reporting",
+      "cell": "O6",
+      "old": "Not stated",
+      "new": "Stated",
+      "reason": "R4는 수치 AUROC(0.80, 0.83, 기준선 0.77·0.65)를 본문에 보고하므로 연구 단위 'AUROC reported'는 Stated. 지난 회차 R28 O66 채택 판정과 같은 기준(수치 보고 존재).",
+      "evidence_id": "78d57b7a339e959a",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC5",
+      "old": null,
+      "new": 0.83,
+      "reason": "Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'. R4의 유일한 과제 R4-T01 AC6=0.83에 연동. 입력 워크북에서 R113 외 전 연구가 round(과제 최대,3)과 일치하는 규칙을 따름.",
+      "evidence_id": "78d57b7a339e959a",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "J12",
+      "old": 13923,
+      "new": 2500,
+      "reason": "R11의 13,923명은 선정 후 데이터셋 크기일 뿐 어떤 사망 과제에서도 전체로 분석되지 않음. LR·KNN은 150~2,500명 무작위 표본으로만 5겹 교차검증, Cox는 1,000명 학습+967명 시험. Columns 'largest analysed cohort of a mortality task, after exclusions'와 규칙 G3 '모든 모델이 표본으로만 적합·평가되었으면 데이터셋 수가 아니라 분석 표본 수'에 따라 2,500. 단위 patients 유지(원문 'patients').",
+      "evidence_id": "2f4b2530040da8c8",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "H26",
+      "old": 13923,
+      "new": 2500,
+      "reason": "Tasks C는 연구 단위 항목(Columns 'Figure 5C (study level)')이라 Studies J12에 연동.",
+      "evidence_id": "09ebda1352dfb63d",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "H27",
+      "old": 13923,
+      "new": 2500,
+      "reason": "Tasks C는 연구 단위 항목이라 Studies J12에 연동(R11-T02 Cox 과제 자체 표본은 1,967명이나 연구 단위 값 사용).",
+      "evidence_id": "09ebda1352dfb63d",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "R7",
+      "old": "Summary values (no time order)",
+      "new": "Values on a time grid",
+      "reason": "R6 입력은 48시간을 2시간 간격 구간으로 나눈 뒤 구간마다 평균·최대·최소·표준편차를 계산해 이어 붙인 벡터. CODING_RULES.md G11 '연속 구간별 요약을 이어 붙이면 시간 격자. 전 구간을 요약 하나로 만들면 요약값'에 따라 시간 격자(구간 폭 2시간).",
+      "evidence_id": "6de9799813a5cf12",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "S7",
+      "old": null,
+      "new": "every 2 h or longer",
+      "reason": "R7 수정에 연동. 원문 'sampled at every second hour'(2시간 격자) → 워크북 범주 'every 2 h or longer'(tools/build_prompt125_s8_xlsx.py: 1시간 초과는 이 범주).",
+      "evidence_id": "fda7f80a20f7bce4",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "I16",
+      "old": "Summary values (no time order)",
+      "new": "Values on a time grid",
+      "reason": "Studies R7과 같은 근거(과제의 주 입력).",
+      "evidence_id": "fda7f80a20f7bce4",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "J16",
+      "old": null,
+      "new": "every 2 h or longer",
+      "reason": "Studies S7과 같은 근거.",
+      "evidence_id": "fda7f80a20f7bce4",
+      "key": null
+    },
+    {
+      "reviewer": "codex",
+      "sheet": "Reporting",
+      "cell": "O6",
+      "old": "Not stated",
+      "new": "Stated",
+      "reason": "R4 사망 예측의 교차검증 AUROC 수치 보고 존재를 확인했다. 단변량 학습 적합도와 구별되는 test set 및 10겹 교차검증 방법 진술을 추가 확인했다. 평균/중앙값 최대 선택·비교 적격성·집계 모집단의 판정과 독립적인 보고 존재 수정이다.",
+      "evidence_id": "c01bbc16ecdb9fef",
+      "key": null
+    }
+  ]
+}

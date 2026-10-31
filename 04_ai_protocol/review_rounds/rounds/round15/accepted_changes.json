@@ -1,0 +1,90 @@
+[
+ {
+  "sheet": "Tasks",
+  "key": "R70-T01",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "new": "hospital stay",
+  "why": "OI-638. The event window is the hospital stay: deaths are counted while in hospital and hospital discharge censors (MIMIC-III L717-718; eICU L736-737; 'in-hospital survival statuses' L965-966). Intended values for all 8 R70 tasks: 6D 'Death before the end of the stay' (unchanged), 6D. Detail 'hospital stay', Place of death counted 'Cause-specific death' (unchanged; deaths are counted per disease, ",
+  "quote": "'the remaining 1,353 patients (59.37%) were right-censored (i.e., discharged from the hospital and lost to follow-up)' ... 'by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks'",
+  "line": "EHM057.txt L717-718, L736-737, L965-966",
+  "source": "rounds/round15/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T02",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "new": "hospital stay",
+  "why": "OI-638. The event window is the hospital stay: deaths are counted while in hospital and hospital discharge censors (MIMIC-III L717-718; eICU L736-737; 'in-hospital survival statuses' L965-966). Intended values for all 8 R70 tasks: 6D 'Death before the end of the stay' (unchanged), 6D. Detail 'hospital stay', Place of death counted 'Cause-specific death' (unchanged; deaths are counted per disease, ",
+  "quote": "'the remaining 1,353 patients (59.37%) were right-censored (i.e., discharged from the hospital and lost to follow-up)' ... 'by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks'",
+  "line": "EHM057.txt L717-718, L736-737, L965-966",
+  "source": "rounds/round15/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T03",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "new": "hospital stay",
+  "why": "OI-638. The event window is the hospital stay: deaths are counted while in hospital and hospital discharge censors (MIMIC-III L717-718; eICU L736-737; 'in-hospital survival statuses' L965-966). Intended values for all 8 R70 tasks: 6D 'Death before the end of the stay' (unchanged), 6D. Detail 'hospital stay', Place of death counted 'Cause-specific death' (unchanged; deaths are counted per disease, ",
+  "quote": "'the remaining 1,353 patients (59.37%) were right-censored (i.e., discharged from the hospital and lost to follow-up)' ... 'by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks'",
+  "line": "EHM057.txt L717-718, L736-737, L965-966",
+  "source": "rounds/round15/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T04",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "new": "hospital stay",
+  "why": "OI-638. The event window is the hospital stay: deaths are counted while in hospital and hospital discharge censors (MIMIC-III L717-718; eICU L736-737; 'in-hospital survival statuses' L965-966). Intended values for all 8 R70 tasks: 6D 'Death before the end of the stay' (unchanged), 6D. Detail 'hospital stay', Place of death counted 'Cause-specific death' (unchanged; deaths are counted per disease, ",
+  "quote": "'the remaining 1,353 patients (59.37%) were right-censored (i.e., discharged from the hospital and lost to follow-up)' ... 'by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks'",
+  "line": "EHM057.txt L717-718, L736-737, L965-966",
+  "source": "rounds/round15/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T05",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "new": "hospital stay",
+  "why": "OI-638. The event window is the hospital stay: deaths are counted while in hospital and hospital discharge censors (MIMIC-III L717-718; eICU L736-737; 'in-hospital survival statuses' L965-966). Intended values for all 8 R70 tasks: 6D 'Death before the end of the stay' (unchanged), 6D. Detail 'hospital stay', Place of death counted 'Cause-specific death' (unchanged; deaths are counted per disease, ",
+  "quote": "'the remaining 1,353 patients (59.37%) were right-censored (i.e., discharged from the hospital and lost to follow-up)' ... 'by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks'",
+  "line": "EHM057.txt L717-718, L736-737, L965-966",
+  "source": "rounds/round15/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T06",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "new": "hospital stay",
+  "why": "OI-638. The event window is the hospital stay: deaths are counted while in hospital and hospital discharge censors (MIMIC-III L717-718; eICU L736-737; 'in-hospital survival statuses' L965-966). Intended values for all 8 R70 tasks: 6D 'Death before the end of the stay' (unchanged), 6D. Detail 'hospital stay', Place of death counted 'Cause-specific death' (unchanged; deaths are counted per disease, ",
+  "quote": "'the remaining 1,353 patients (59.37%) were right-censored (i.e., discharged from the hospital and lost to follow-up)' ... 'by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks'",
+  "line": "EHM057.txt L717-718, L736-737, L965-966",
+  "source": "rounds/round15/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T07",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "new": "hospital stay",
+  "why": "OI-638. The event window is the hospital stay: deaths are counted while in hospital and hospital discharge censors (MIMIC-III L717-718; eICU L736-737; 'in-hospital survival statuses' L965-966). Intended values for all 8 R70 tasks: 6D 'Death before the end of the stay' (unchanged), 6D. Detail 'hospital stay', Place of death counted 'Cause-specific death' (unchanged; deaths are counted per disease, ",
+  "quote": "'the remaining 1,353 patients (59.37%) were right-censored (i.e., discharged from the hospital and lost to follow-up)' ... 'by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks'",
+  "line": "EHM057.txt L717-718, L736-737, L965-966",
+  "source": "rounds/round15/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R70-T08",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "new": "hospital stay",
+  "why": "OI-638. The event window is the hospital stay: deaths are counted while in hospital and hospital discharge censors (MIMIC-III L717-718; eICU L736-737; 'in-hospital survival statuses' L965-966). Intended values for all 8 R70 tasks: 6D 'Death before the end of the stay' (unchanged), 6D. Detail 'hospital stay', Place of death counted 'Cause-specific death' (unchanged; deaths are counted per disease, ",
+  "quote": "'the remaining 1,353 patients (59.37%) were right-censored (i.e., discharged from the hospital and lost to follow-up)' ... 'by modeling the in-hospital survival statuses for subjects suffering from at least two competing risks'",
+  "line": "EHM057.txt L717-718, L736-737, L965-966",
+  "source": "rounds/round15/adjudicated_claude.json"
+ }
+]

@@ -1,0 +1,477 @@
+[
+ {
+  "study": "R11",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Carry the last value forward"
+  ],
+  "quote": "In case a missing value is encountered that falls within the hold range of the last preceding known measurement, that value is inserted.",
+  "line": 145,
+  "note": "Hold-time carry-forward used for both algorithms."
+ },
+ {
+  "study": "R17",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Mean or median"
+  ],
+  "quote": "We imputed values of these measures for patients having no observations of a test or vital sign using the median nonmissing value of each derived measure of trajectory",
+  "line": 315,
+  "note": "Applies to the clinical trajectory models (main models); kNN reported only as comparable alternative."
+ },
+ {
+  "study": "R20",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Carry the last value forward"
+  ],
+  "quote": "Missing data were imputed with the carry-forward strategy at each time-stamp.",
+  "line": 195,
+  "note": ""
+ },
+ {
+  "study": "R22",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Carry the last value forward",
+   "0/1 missingness flag"
+  ],
+  "quote": "We ﬁll-in missing value with forwarding imputation and use a mask to indicate whether the feature is missing or not.",
+  "line": 650,
+  "note": "Stated for the deep learning (DCMN) inputs."
+ },
+ {
+  "study": "R32",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Mean imputation (l.638) is only for the SAPS-II logistic-regression baseline; main BoW/LSA model has no fill."
+ },
+ {
+  "study": "R39",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Mean prefill is only in the PAVE-V ablation (l.672); main PAVE uses value embedding with no imputation (l.125)."
+ },
+ {
+  "study": "R40",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Carry the last value forward",
+   "A fixed value"
+  ],
+  "quote": "We impute the missing values using the previous value if it exists and a pre-specified normal value otherwise.",
+  "line": 121,
+  "note": "Mean fill (l.198) is for the LR baseline; binary mask (l.293) is for the replicated benchmark LSTM, not counted."
+ },
+ {
+  "study": "R45",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Carry the last value forward",
+   "Interpolation (or backward fill)"
+  ],
+  "quote": "To fill in missing values, we applied values from the closest time point.",
+  "line": 332,
+  "note": "Nearest-time-point fill: can take the previous or the next value; coded as carry-forward plus backward fill. Reviewer may prefer a single category."
+ },
+ {
+  "study": "R49",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Uses MIMIC-Extract pipeline which 'imputes missing data' (l.222) but the method is not stated."
+ },
+ {
+  "study": "R52",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Mean imputation at l.225 describes a cited study (related work)."
+ },
+ {
+  "study": "R53",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Learned or multiple imputation",
+   "0/1 missingness flag"
+  ],
+  "quote": "the missing patterns are also modeled by directly feeding a masking vector and are linearly combined with other internal representations.",
+  "line": 531,
+  "note": "Learned imputation: abstract l.22-24 'estimates the distribution of missing variables (e.g., the mean and variance) allowing to represent uncertainty in the imputed values'."
+ },
+ {
+  "study": "R56",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Carry the last value forward",
+   "Interpolation (or backward fill)",
+   "0/1 missingness flag"
+  ],
+  "quote": "we filled missing values with a forward-backward linear imputation.",
+  "line": 591,
+  "note": "Mask fed to model: l.494-495 'It further makes use of the missingness of each lab measurement (i. e., masks).' 'forward-backward linear' could be coded as interpolation only."
+ },
+ {
+  "study": "R57",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "0/1 missingness flag"
+  ],
+  "quote": "A binary mask is attached to each input to indicate imputation.",
+  "line": 936,
+  "note": "Fill method itself not named."
+ },
+ {
+  "study": "R67",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Learned or multiple imputation"
+  ],
+  "quote": "we employed the imputation method KNNImputer in the Python package Scikit-learn",
+  "line": 163,
+  "note": "KNN imputation coded as model-based imputation."
+ },
+ {
+  "study": "R71",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "A fixed value",
+   "0/1 missingness flag"
+  ],
+  "quote": "If the observation is missing, the input is set as zero for the corresponding elements",
+  "line": 296,
+  "note": "Missing indicators are input to MIAM (l.24, l.120); the attention decoder imputer is training-only (auxiliary), so not counted as fill."
+ },
+ {
+  "study": "R74",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Learned or multiple imputation"
+  ],
+  "quote": "The architecture of CDNet enables GRU and MDN to iteratively leverage the output of each other to impute missing values",
+  "line": 22,
+  "note": ""
+ },
+ {
+  "study": "R75",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Interpolation (or backward fill)",
+   "Mean or median"
+  ],
+  "quote": "Missing values are imputed using linear interpolation, as eliminating patients can bias the study.",
+  "line": 217,
+  "note": "l.219-221: never-observed variables set to the variable mean."
+ },
+ {
+  "study": "R80",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "'we utilize the Python package fancyimpute to impute the missing values' (l.706) but the algorithm is not named; borderline (fancyimpute is mostly model-based)."
+ },
+ {
+  "study": "R81",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Learned or multiple imputation"
+  ],
+  "quote": "MNAR data were imputed using Student's t-copulas and MAR data were imputed using expectation maximization (EM) after clustering.",
+  "line": 310,
+  "note": "Quote apostrophe normalised; source uses curly quote."
+ },
+ {
+  "study": "R82",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Learned or multiple imputation",
+   "0/1 missingness flag"
+  ],
+  "quote": "we use the decay mechanism to impute the missing input data and hidden states of recurrent block modules",
+  "line": 175,
+  "note": "GRU-D-style trainable decay from last observation toward the mean, with masking vector m (l.206). Could alternatively be coded carry-forward + mean; choose per project convention for GRU-D."
+ },
+ {
+  "study": "R84",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Carry the last value forward",
+   "Mean or median"
+  ],
+  "quote": "To handle missing data, we filled each value with the last measurement, and in case no measurement was taken, we use the mean value extracted from the entire dataset.",
+  "line": 195,
+  "note": "Restated at l.232."
+ },
+ {
+  "study": "R86",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "A fixed value"
+  ],
+  "quote": "If the marital status of a patient was missing, then the value was imputed as \"none.\"",
+  "line": 166,
+  "note": "Only for marital status (a 'missing' category); no other fill stated."
+ },
+ {
+  "study": "R91",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "'missing value imputation' mentioned (l.724) without a method."
+ },
+ {
+  "study": "R92",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Learned or multiple imputation"
+  ],
+  "quote": "PATNet contains three subnetworks: 1) an imputation subnetwork that generates the initial imputation based on historical observations",
+  "line": 11,
+  "note": ""
+ },
+ {
+  "study": "R93",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Learned or multiple imputation"
+  ],
+  "quote": "The Generator takes ˜Xi, M, and Z as inputs and outputs ¯X, which refers to the vector of imputed values",
+  "line": 320,
+  "note": "GAIN-based imputation module of MedCT-BERT; mask M is GAIN-internal, not counted as model input flag."
+ },
+ {
+  "study": "R95",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "0/1 missingness flag"
+  ],
+  "quote": "we 1) stack a Boolean indicator matrix (masking matrix) I to X , representing the missingness of corresponding data points in X",
+  "line": 276,
+  "note": "Fill only 'following the benchmark work [12]' with no method named, so no fill category added."
+ },
+ {
+  "study": "R97",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "KNN imputation (l.297) applies only to ADNI (non-ICU) data; ICU mortality setup uses MIMIC-III ICD-code visits with no fill."
+ },
+ {
+  "study": "R100",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Carry the last value forward",
+   "Interpolation (or backward fill)"
+  ],
+  "quote": "For the time-series variables, we use forward filling as clinicians in practice would only consider the last recorded measurement",
+  "line": 199,
+  "note": "Backward fill for leading missing values: l.203-205 'we backward fill from the closest measurement in the future'."
+ },
+ {
+  "study": "R101",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Zero padding (l.778) is sequence-length padding for phenotyping; no missing-value fill stated."
+ },
+ {
+  "study": "R103",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Only a zero matrix for a missing modality (l.554-555), not element-level missing values; borderline."
+ },
+ {
+  "study": "R107",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Only aggregation into 12-h records 'to minimize missing data' (l.729); no fill stated."
+ },
+ {
+  "study": "R115",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Model 'engineered to not require data imputation' (l.124); missingness indicators only for CatBoost baseline (l.827)."
+ },
+ {
+  "study": "R129",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Learned or multiple imputation"
+  ],
+  "quote": "The study employed The MICE imputation",
+  "line": 349,
+  "note": "MICE applied on training data within each bootstrap iteration (l.354)."
+ },
+ {
+  "study": "R131",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "'missing value imputation' listed in preprocessing (l.104) without a method."
+ },
+ {
+  "study": "R132",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "A fixed value"
+  ],
+  "quote": "An  imputed value of 86 is used for missing data.",
+  "line": 428,
+  "note": "Per-variable imputation values from MIMIC-Extract variable-range table (l.419-420)."
+ },
+ {
+  "study": "R141",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Carry the last value forward",
+   "A fixed value"
+  ],
+  "quote": "the imputed values are sourced from the nearest preceding values or replaced with a standard normal value if no prior data is available.",
+  "line": 368,
+  "note": "Applies to the imputed regular-series branch of the main CTPD model; mTAND learned-interpolation branch also used (l.374-381)."
+ },
+ {
+  "study": "R144",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Benchmark mask features are explicitly removed (l.869); fill method not stated."
+ },
+ {
+  "study": "R146",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "A fixed value",
+   "0/1 missingness flag"
+  ],
+  "quote": "M푚∈{0, 1}푛푡×푉is the observation time mask that indicates 1 when an observation in X푚is observed and 0 when unobserved.",
+  "line": 280,
+  "note": "l.284-288: unrecorded values set to 0 with mask 0; T=(t,X,M) is the I-module (mTAND) input (l.439)."
+ },
+ {
+  "study": "R151",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Median of recorded value ranges (l.225) is range conversion, not missing-value handling."
+ },
+ {
+  "study": "R157",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Only modality-level missingness (l.238, l.301); no element-level fill or flag."
+ },
+ {
+  "study": "R164",
+  "field": "Missing values",
+  "verdict": "ours correct",
+  "correct_value": [
+   "Not stated"
+  ],
+  "quote": "",
+  "line": null,
+  "note": "Inputs from diagnosis codes 'without additional data imputation' (l.384)."
+ },
+ {
+  "study": "R182",
+  "field": "Missing values",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "0/1 missingness flag"
+  ],
+  "quote": "we used missing-indicator matrix M to mark data missingness, so no imputation method was employed",
+  "line": 266,
+  "note": "V and M concatenated as model input (l.150)."
+ }
+]

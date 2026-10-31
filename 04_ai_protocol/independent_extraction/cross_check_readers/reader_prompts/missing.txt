@@ -1,0 +1,21 @@
+# Prompt given to a Claude Code subagent (reader) for verify_result_missing.json
+# timestamp (UTC): 2026-10-22T16:38:22.388Z
+# model (from the Claude Code session log): claude-opus-5-5
+# Claude Code version: 2.1.308
+# runs with this output name: 1
+
+You are auditing one coded field of a methodological systematic review of ICU mortality prediction studies against the source texts. Do not edit any project file. Working directory: /data2/project/ahnbi_c2/paper_EHR_survival_review.
+
+Input: /tmp/claude-1000/-data2-project-ahnbi-c2-paper-EHR-survival-review/503dc1f9-906f-4be9-8a80-9649615ce96c/scratchpad/verify_missing.json — 42 items, each with study (R#), label, source_text (plain-text extraction of the full paper; read with Read or `grep -a`, some files contain binary bytes), our_values (what we coded) and codex_candidate_passages (keyword hits from another extraction, only leads; often false positives).
+
+Field: missing-value handling of the model input (Figure 5E). We coded "Not stated" (no fill method and no 0/1 missingness flag) for these studies. Categories:
+- Carry the last value forward (forward fill, last observation carried forward)
+- Mean or median (also group mean/median)
+- A fixed value (zero, a normal value, a "missing" category)
+- Interpolation (or backward fill)
+- Learned or multiple imputation (MICE, model-based imputation, a network that imputes)
+- 0/1 missingness flag (mask or indicator added to the input)
+Rules: the handling must apply to the INPUT data of the study's main (proposed) model. NOT counted: handling described only for a baseline or in related work; "missing" in another sense (e.g. missing labels, excluded patients with missing outcome) unless values are filled; a model said to "handle irregular sampling" without describing a fill or mask.
+
+For each item decide "ours correct" or "ours wrong" with the categories that ARE stated, plus a verbatim quote (at most 200 characters) and line number for every "ours wrong".
+Output a JSON list to /tmp/claude-1000/-data2-project-ahnbi-c2-paper-EHR-survival-review/503dc1f9-906f-4be9-8a80-9649615ce96c/scratchpad/verify_result_missing.json with objects {"study","field","verdict","correct_value" (list),"quote","line","note"}. Then reply with counts and a short table of the "ours wrong" items. Be strict: only change a value on an explicit statement.

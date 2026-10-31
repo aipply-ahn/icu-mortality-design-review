@@ -1,0 +1,18 @@
+Project: systematic review of ICU EHR mortality prediction, root /data2/project/ahnbi_c2/paper_EHR_survival_review. The author (Korean speaker, not following the technical shorthand) must make a set of decisions; build the evidence file for a decision app. Write ONLY additional_file_review/author_decisions/decisions.json (create the folder).
+
+Sources of the decisions: additional_file_review/open_items.json (kinds "needs author", "decided, structural (held for the structural step)", "category gap", rule questions that recur across rounds), the structural sets additional_file_review/rounds/round0*/structural.json and rule_changes_structural.json, adjudications rounds/round0*/adjudicated_*.json, additional_file_review/CODING_RULES.md (esp. R21), the codebook (paper/supplement.tex Table S2; workbook additional_file_review/revisions/rev08_v5.81/Additional_File_1_rev08.xlsx, Columns sheet). Source texts: additional_file_review/source_map.json (R# -> text path; grep -a; line numbers) and references/pdf/.
+
+Include at least these decisions (merge duplicates; add any other item that clearly needs the author, max ~16):
+1. Decompensation tasks R88-T01, R94-T01, R173-T01 (delete?) and R101 (add a decompensation task?): does each report use the MIMIC-III benchmark definition (death within the next 24 h)? Show the exact report wording.
+2. Explicit "no imputation" statements (R39, R164, R135, R115; OI-131): add a missing-value category "None (stated)" or keep "Not stated".
+3. R20 supplementary 30-day and 1-year tasks (OI-110): add as tasks or not.
+4. End-anchored redesigns: R76 (5 tasks), R31-T02, R54-T01, R164-T01, R157 (3 tasks), R114-T01 (end-anchored -> unclassified) — one decision per study or grouped, with the report wording on how the prediction time is placed.
+5. R10-T02/T04 duplicate tasks (delete?).
+6. R12-T03 one prediction at a random time: new prediction-time category or keep Unclassified.
+7. Study years R12, R89 (and R117, R49 if raised): changing them renumbers the R# of studies.
+8. Observation-window variants as one task or several (R54, R75, R162).
+9. Grid finer than 1 h (R95, 15 min): new category or code as 1 h.
+10. 6A detail gap ("another selection" under "Chosen by what happened after that time").
+11. R173 CDSL task, R44 split into two tasks, R52 design under SMOTE, approximate AUROCs (R43 "80%", R45 "≈0.82") if they need the author.
+
+For each decision object: {"id","title_ko" (short, plain Korean),"why_it_matters_ko" (2–4 sentences, plain Korean, no jargon; say what in the paper changes, e.g. task count 324 -> 321, Figure 6 counts),"cells":[{"sheet","key","column","current","proposed"}],"evidence":[{"study":"R#","citation" (first author year from the workbook Studies sheet),"source":"path","lines":"L120-128","original_en" (verbatim excerpt, 2–10 lines, exactly as in the source),"translation_ko" (faithful Korean translation)}] (1–3 excerpts per decision, the passages that settle it),"options":[{"key":"A","label_ko","consequence_ko" (what exactly changes if chosen)}] (2–4 options),"recommendation":{"option":"A","reason_ko" (why, citing the excerpt and the codebook/rules)},"codebook_ko" (the relevant codebook definition, translated)}. Verify every original_en against the source text (grep -a) and give real line numbers. Final reply: the list of decision ids with titles and recommended options.

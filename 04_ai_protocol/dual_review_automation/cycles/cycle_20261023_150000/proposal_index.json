@@ -1,0 +1,195 @@
+{
+  "note": "Values preserved; redundant cycle prefixes removed. Original reports are authoritative.",
+  "proposals": [
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "R14",
+      "old": "Summary values (no time order)",
+      "new": "Events in the order recorded",
+      "reason": "R13 주 모델 GRNN-HA의 첫 입력은 입원 순서·입원 내 우선순위 순서를 보존한 ICD 코드 열(사건 열)이다. Columns \"Form of the EHR data (first input)\" 정의(주 모델 입력 우선)와 G11에 따라 Events in the order recorded. 요약값(시간 순서 없음)은 기준 모델의 n-gram 입력에만 해당.",
+      "evidence_id": "22671b1ca40f25ff",
+      "key": "R13"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "I31",
+      "old": "Summary values (no time order)",
+      "new": "Events in the order recorded",
+      "reason": "R13 주 모델 GRNN-HA의 첫 입력은 입원 순서·입원 내 우선순위 순서를 보존한 ICD 코드 열(사건 열)이다. Columns \"Form of the EHR data (first input)\" 정의(주 모델 입력 우선)와 G11에 따라 Events in the order recorded. 요약값(시간 순서 없음)은 기준 모델의 n-gram 입력에만 해당.",
+      "evidence_id": "22671b1ca40f25ff",
+      "key": "R13-T01"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "R15",
+      "old": "Summary values (no time order)",
+      "new": "Values on a time grid",
+      "reason": "R14 주 모델은 LR·NN(전 체류 평균)과 CRF(6시간 구간 열)를 투표로 결합한 모델(M1–M4, 논문의 제안·최선 모델)이다. G11 \"결합 모델에 격자 성분이 있으면 격자\"에 따라 Values on a time grid, 격자 폭 6 h → every 2 h or longer.",
+      "evidence_id": "e7b5854f0ac4b364",
+      "key": "R14"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "S15",
+      "old": null,
+      "new": "every 2 h or longer",
+      "reason": "R14 주 모델은 LR·NN(전 체류 평균)과 CRF(6시간 구간 열)를 투표로 결합한 모델(M1–M4, 논문의 제안·최선 모델)이다. G11 \"결합 모델에 격자 성분이 있으면 격자\"에 따라 Values on a time grid, 격자 폭 6 h → every 2 h or longer.",
+      "evidence_id": "e7b5854f0ac4b364",
+      "key": "R14"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "I32",
+      "old": "Summary values (no time order)",
+      "new": "Values on a time grid",
+      "reason": "R14 주 모델은 LR·NN(전 체류 평균)과 CRF(6시간 구간 열)를 투표로 결합한 모델(M1–M4, 논문의 제안·최선 모델)이다. G11 \"결합 모델에 격자 성분이 있으면 격자\"에 따라 Values on a time grid, 격자 폭 6 h → every 2 h or longer.",
+      "evidence_id": "e7b5854f0ac4b364",
+      "key": "R14-T01"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "J32",
+      "old": null,
+      "new": "every 2 h or longer",
+      "reason": "R14 주 모델은 LR·NN(전 체류 평균)과 CRF(6시간 구간 열)를 투표로 결합한 모델(M1–M4, 논문의 제안·최선 모델)이다. G11 \"결합 모델에 격자 성분이 있으면 격자\"에 따라 Values on a time grid, 격자 폭 6 h → every 2 h or longer.",
+      "evidence_id": "e7b5854f0ac4b364",
+      "key": "R14-T01"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "V16",
+      "old": "None of these stated",
+      "new": "Binned into categories",
+      "reason": "R15는 각 변수의 시간별 평균을 SAPS-I 임상 구간·백분위 경계로 구간화(이산화)해 코드워드로 만든다. 토픽 모델(HDP)은 G7상 모델 단계이고 그 앞의 구간화는 전처리 코딩이므로 Scaling or coding = Binned into categories, Reporting F Value transformation = Stated. 입력 형태(Summary values)와 결측 처리(Not stated)는 변경하지 않음.",
+      "evidence_id": "a47e1969e6af2c05",
+      "key": "R15"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "N33",
+      "old": "None of these stated",
+      "new": "Binned into categories",
+      "reason": "R15는 각 변수의 시간별 평균을 SAPS-I 임상 구간·백분위 경계로 구간화(이산화)해 코드워드로 만든다. 토픽 모델(HDP)은 G7상 모델 단계이고 그 앞의 구간화는 전처리 코딩이므로 Scaling or coding = Binned into categories, Reporting F Value transformation = Stated. 입력 형태(Summary values)와 결측 처리(Not stated)는 변경하지 않음.",
+      "evidence_id": "a47e1969e6af2c05",
+      "key": "R15-T01"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Reporting",
+      "cell": "K33",
+      "old": "Not stated",
+      "new": "Stated",
+      "reason": "R15는 각 변수의 시간별 평균을 SAPS-I 임상 구간·백분위 경계로 구간화(이산화)해 코드워드로 만든다. 토픽 모델(HDP)은 G7상 모델 단계이고 그 앞의 구간화는 전처리 코딩이므로 Scaling or coding = Binned into categories, Reporting F Value transformation = Stated. 입력 형태(Summary values)와 결측 처리(Not stated)는 변경하지 않음.",
+      "evidence_id": "a47e1969e6af2c05",
+      "key": "R15-T01"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "T17",
+      "old": "A fixed value",
+      "new": "Carry the last value forward; Mean or median; A fixed value",
+      "reason": "R16은 0 대치·평균 대치·직전값 대치 세 방법과 0/1 결측 표시(Missing Flag)를 모두 같은 사망 과제에서 평가했고 최선 모델(Forward-Indicators)도 직전값 대치+결측 표시를 쓴다. 입력의 \"A fixed value\" 단독과 결측 표시 공란은 원문보다 좁다. 여러 방법 병기 관례(Columns 정의 \"a study can use several\")에 따라 수정.",
+      "evidence_id": "d45d08bad3d204c3",
+      "key": "R16"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "U17",
+      "old": null,
+      "new": "yes",
+      "reason": "R16은 0 대치·평균 대치·직전값 대치 세 방법과 0/1 결측 표시(Missing Flag)를 모두 같은 사망 과제에서 평가했고 최선 모델(Forward-Indicators)도 직전값 대치+결측 표시를 쓴다. 입력의 \"A fixed value\" 단독과 결측 표시 공란은 원문보다 좁다. 여러 방법 병기 관례(Columns 정의 \"a study can use several\")에 따라 수정.",
+      "evidence_id": "d45d08bad3d204c3",
+      "key": "R16"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "L34",
+      "old": "A fixed value",
+      "new": "Carry the last value forward; Mean or median; A fixed value",
+      "reason": "R16은 0 대치·평균 대치·직전값 대치 세 방법과 0/1 결측 표시(Missing Flag)를 모두 같은 사망 과제에서 평가했고 최선 모델(Forward-Indicators)도 직전값 대치+결측 표시를 쓴다. 입력의 \"A fixed value\" 단독과 결측 표시 공란은 원문보다 좁다. 여러 방법 병기 관례(Columns 정의 \"a study can use several\")에 따라 수정.",
+      "evidence_id": "d45d08bad3d204c3",
+      "key": "R16-T01"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "M34",
+      "old": null,
+      "new": "yes",
+      "reason": "R16은 0 대치·평균 대치·직전값 대치 세 방법과 0/1 결측 표시(Missing Flag)를 모두 같은 사망 과제에서 평가했고 최선 모델(Forward-Indicators)도 직전값 대치+결측 표시를 쓴다. 입력의 \"A fixed value\" 단독과 결측 표시 공란은 원문보다 좁다. 여러 방법 병기 관례(Columns 정의 \"a study can use several\")에 따라 수정.",
+      "evidence_id": "d45d08bad3d204c3",
+      "key": "R16-T01"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "I18",
+      "old": "MIMIC, version not stated; A hospital's own data",
+      "new": "MIMIC-III; A hospital's own data",
+      "reason": "R17의 BIDMC 자료는 MIMIC-III 논문(참고문헌 11)을 인용한 연구용 EHR DB에서 왔다. 판이 인용으로 명시되므로 \"MIMIC, version not stated\"가 아니라 MIMIC-III.",
+      "evidence_id": "339ffe6b887f13b0",
+      "key": "R17"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "G35",
+      "old": "MIMIC, version not stated; A hospital's own data",
+      "new": "MIMIC-III; A hospital's own data",
+      "reason": "R17의 BIDMC 자료는 MIMIC-III 논문(참고문헌 11)을 인용한 연구용 EHR DB에서 왔다. 판이 인용으로 명시되므로 \"MIMIC, version not stated\"가 아니라 MIMIC-III.",
+      "evidence_id": "339ffe6b887f13b0",
+      "key": "R17-T01"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "X18",
+      "old": "no",
+      "new": "yes",
+      "reason": "R17-T01 한 과제·같은 교차검증 평가에서 세 모델 AUROC가 인쇄되고 차이 검정까지 보고됨. Columns 1단계 정의와 CODING_RULES 6라운드 R6(같은 알고리즘 변형도 AUROC 2개 이상이면 비교)에 따라 비교 있음. 보류 반론(P-0242~P-0245 독립 판정 미완료, N-03 2~5단계 미판정)에 대한 새 근거: 세 모델은 투입 변수 자체가 다르므로(Table 3 각주 b·c) 2단계 정렬 조건 \"supplied variables\" 불충족 → 최고 단계는 정확히 1이며 2~5단계는 판정 대상이 아님. Reporting G는 차이의 P값만 있고 차이의 신뢰구간이 없음(CODING_RULES 3라운드 R4: p값만 있으면 CI 아님) → Not stated. AC35 0.922/0.923(N-10) 쟁점과는 독립.",
+      "evidence_id": "749074dfb7aaf81a",
+      "key": "R17"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AD18",
+      "old": "No model comparison",
+      "new": "1. Compared two or more models",
+      "reason": "R17-T01 한 과제·같은 교차검증 평가에서 세 모델 AUROC가 인쇄되고 차이 검정까지 보고됨. Columns 1단계 정의와 CODING_RULES 6라운드 R6(같은 알고리즘 변형도 AUROC 2개 이상이면 비교)에 따라 비교 있음. 보류 반론(P-0242~P-0245 독립 판정 미완료, N-03 2~5단계 미판정)에 대한 새 근거: 세 모델은 투입 변수 자체가 다르므로(Table 3 각주 b·c) 2단계 정렬 조건 \"supplied variables\" 불충족 → 최고 단계는 정확히 1이며 2~5단계는 판정 대상이 아님. Reporting G는 차이의 P값만 있고 차이의 신뢰구간이 없음(CODING_RULES 3라운드 R4: p값만 있으면 CI 아님) → Not stated. AC35 0.922/0.923(N-10) 쟁점과는 독립.",
+      "evidence_id": "749074dfb7aaf81a",
+      "key": "R17"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "P35",
+      "old": "no",
+      "new": "yes",
+      "reason": "R17-T01 한 과제·같은 교차검증 평가에서 세 모델 AUROC가 인쇄되고 차이 검정까지 보고됨. Columns 1단계 정의와 CODING_RULES 6라운드 R6(같은 알고리즘 변형도 AUROC 2개 이상이면 비교)에 따라 비교 있음. 보류 반론(P-0242~P-0245 독립 판정 미완료, N-03 2~5단계 미판정)에 대한 새 근거: 세 모델은 투입 변수 자체가 다르므로(Table 3 각주 b·c) 2단계 정렬 조건 \"supplied variables\" 불충족 → 최고 단계는 정확히 1이며 2~5단계는 판정 대상이 아님. Reporting G는 차이의 P값만 있고 차이의 신뢰구간이 없음(CODING_RULES 3라운드 R4: p값만 있으면 CI 아님) → Not stated. AC35 0.922/0.923(N-10) 쟁점과는 독립.",
+      "evidence_id": "749074dfb7aaf81a",
+      "key": "R17-T01"
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Reporting",
+      "cell": "R35",
+      "old": "Does not apply",
+      "new": "Not stated",
+      "reason": "R17-T01 한 과제·같은 교차검증 평가에서 세 모델 AUROC가 인쇄되고 차이 검정까지 보고됨. Columns 1단계 정의와 CODING_RULES 6라운드 R6(같은 알고리즘 변형도 AUROC 2개 이상이면 비교)에 따라 비교 있음. 보류 반론(P-0242~P-0245 독립 판정 미완료, N-03 2~5단계 미판정)에 대한 새 근거: 세 모델은 투입 변수 자체가 다르므로(Table 3 각주 b·c) 2단계 정렬 조건 \"supplied variables\" 불충족 → 최고 단계는 정확히 1이며 2~5단계는 판정 대상이 아님. Reporting G는 차이의 P값만 있고 차이의 신뢰구간이 없음(CODING_RULES 3라운드 R4: p값만 있으면 CI 아님) → Not stated. AC35 0.922/0.923(N-10) 쟁점과는 독립.",
+      "evidence_id": "749074dfb7aaf81a",
+      "key": "R17-T01"
+    }
+  ]
+}

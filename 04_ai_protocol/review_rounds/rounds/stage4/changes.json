@@ -1,0 +1,83 @@
+[
+ {
+  "sheet": "Studies",
+  "key": "R43",
+  "column": "Specification: task",
+  "current": "Partly specified",
+  "new": "Fully specified",
+  "why": "D46=A: the five mortality tasks are presented as equals; the first in reporting order is in-hospital mortality (R43-T05), listed first in the task definition and in Table 1. For T05 6A-6E are all stated (6D in-hospital death; 6E does not apply, one record per stay). The round03/D38 Partly reason (no start point for the 2-d/3-d/30-d/1-y windows) concerns T01-T04 only.",
+  "source": "EHM031.txt L300-301 ('In this paper, we predict five mortality-related tasks: in-hospital mortality, 2-day and 3-day mortality (short-term mortality), and 30-day and 1-year mortality (long-term mortality).'); Table 1 L349-356 (column order In-hospital, 2-day, 3-day, 30-day, 1-year); 6A/6B/6C L301-308"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R76",
+  "column": "Specification: task",
+  "current": "Partly specified",
+  "new": "Fully specified",
+  "why": "D46=A: the multi-task model reports six outcomes as equals; in reporting order the first is ICU readmission (not a mortality task), and the first mortality task is inpatient mortality (R76-T05), also the first mortality column of Table 3. For T05 6A-6E are all stated. The round04/D38 Partly reason (no window start for 7/30/90-day and 1-year labels) concerns T01-T04 only.",
+  "source": "EHM192.txt L370-376 (two-column text reassembled): 'For each ICU stay, we sought to predict six clinical outcomes ...: ICU readmission within the same hospital encounter, inpatient mortality, 7-day mortality, 30-day mortality, 90-day mortality, and 1-year mortality.'; Table 3 L538-542 (columns ICU, Inpatient, 7-, 30-, 90-, 1-)"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R166",
+  "column": "Specification: evaluation",
+  "current": "Partly specified",
+  "new": "Fully specified",
+  "why": "D46=A: eICU and HiRID are parallel analyses of the one task; the first-reported analysis is HiRID (abstract 'HiRID and eICU', methods 'separately with the HiRID and eICU cohorts. For HiRID ... For eICU ...', Results: study population and performance on HiRID first, Table 1/2 HiRID first). The data-source paragraph names eICU first but describes datasets, not analyses. On HiRID E1-E5 are stated (ICU stays, random, 70/10/20, tuning and checkpoint on validation, held-out 20% test); the eICU-only gap (train/validation division of the remaining hospitals, E3) no longer applies. Note: the workbook study-level Largest cohort / Validation values come from eICU; this changes only the specification cell.",
+  "source": "EHM165.txt L208-210: 'We trained and evaluated models separately with the HiRID and eICU cohorts. For HiRID, we randomly split ICU stays into training/validation/test sets (70%/10%/20%).'; L205-207 (validation-set tuning); L217-219 (bootstrap of test sets); L222-228 (HiRID results first); L15 abstract"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R172",
+  "column": "Specification: task",
+  "current": "Partly specified",
+  "new": "Fully specified",
+  "why": "D46=A: the main experiment is identifiable as MIMIC-IV (R172-T02): setup in the main text and results in Table 1; eICU (T01) is a secondary replication in App. E/Tab. 2. D30 had judged task on T01 (6A Not stated). On T02, 6A is stated (only stays with at least 3 vitals or labs measured in the last 16 h), 6B/6C 48 h, 6D death during the rest of the hospital stay, 6E does not apply.",
+  "source": "UPD001.txt L695-704: 'At each ICU patient-stay we observe basic facts at admission ... as well as time-varying signals over the first 48 hours (6 vitals and 7 labs). The prediction task is to identify if the patient will die during the rest of their hospital stay. ... We keep only stays produced by Gupta et al.'s code with at least 3 vitals or labs measured in the last 16 hours.'; L755 ('For MIMIC-IV, Tab. 1 reports ...')"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R12",
+  "column": "Specification: who is included",
+  "current": "Sources disagree",
+  "new": "Fully specified",
+  "why": "D47=B: the cohort-building text fixes the unit as ICU stays (readmissions explicitly retained; 'The final cohort had 50,488 ICU stays'; Table 2 note 'all adult ICU admissions greater than 4 hours (N=50,488)'). The later '50,488 patients ... (the full cohort)' refers to the same cohort under another unit name only. W1 (MIMIC-III v1.4), W2 and W4 are stated.",
+  "source": "EHM217.txt (single-line HTML) char 8620-8780: 'Note that we otherwise retained all ICU stays, including readmissions for patients with multiple visits. The final cohort had 50,488 ICU stays.'; char 19539: 'A total of 50,488 patients were included (the full cohort).'; char 21221"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R84",
+  "column": "Specification: who is included",
+  "current": "Sources disagree",
+  "new": "Fully specified",
+  "why": "D47=B: the cohort-building text applies every exclusion to ICU stays and states 'Our final dataset has a total of 20,083 stays'; the 'patients' that follow ('Of those, 17,359 patients ... 2,724 patients') are the parts of those stays, so the unit is fixed as ICU stay. W1 (MIMIC-III named, D42), W2 and W4 are stated.",
+  "source": "EHM070.txt L173-191: 'The following stays were discarded: ... This step removed 7,910 ICU stays. ... This filter removed 20,974 ICU stays. ... Our final dataset has a total of 20,083 stays. Of those, 17,359 patients were discharged alive from the ICU (negative instances) and 2,724 patients died (positive instances)'"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R90",
+  "column": "Specification: input processing",
+  "current": "Fully specified",
+  "new": "Partly specified",
+  "why": "D48=A: I4 was Stated on the 48-h history window alone; the report does not say when each drug administration was recorded or became usable. I4 Not stated -> input processing Partly (D40). I1-I3 unchanged (Does not apply / Stated / Does not apply).",
+  "source": "ETM079.txt L148-150: 'The types of medication administered within 48 hours of ICU admission (presence or absence of 1329 drugs), were used as the only predictors'"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R12",
+  "column": "Specification: task",
+  "current": "Partly specified",
+  "new": "Fully specified",
+  "why": "D46=A: main experiment identifiable (title and abstract lead with the random-time real-time experiment; the first-24-h benchmark is \"also compared\"), so selected experiment R12-T03. For T03 6A-6E are all stated (6A: window at a random time before ICU discharge or code-status change, at least W hours before discharge; 6B random time; 6C W = 4 h, labs 24 h further back; 6D in-hospital mortality; 6E one window per stay). The T01 Partly reason (6A not stated) does not apply.",
+  "source": "EHM217.txt char 1983-2312 (abstract); char 15475-16100; char 21561-21760 (Table 4 caption); char 10531; char 13254"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R51",
+  "column": "Specification: task",
+  "current": "Sources disagree",
+  "new": "Partly specified",
+  "why": "D46=A: the two prediction windows are presented as equals; the first reported is 72 hrs, so selected experiment R51-T02. The Sources disagree on 6B belonged to the discharge window (T01: end of ICU stay vs discharge summary). For T02 6B/6C stated (72 h from admission), 6D stated, but 6A (who is included at 72 h) is not stated -> Partly (D30=A).",
+  "source": "EHM037.txt L455-457; L540-541; L438-440; Tasks/Reporting R51-T02 6A Not stated"
+ }
+]

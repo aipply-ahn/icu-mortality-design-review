@@ -1,0 +1,15 @@
+You are adjudicating round 23 of the Additional File 1 (AF1) review loop for a systematic review manuscript in /data2/project/ahnbi_c2/paper_EHR_survival_review (ICU EHR mortality-prediction models; 183 studies, 329 tasks). Second full pass, batch 2: 20 studies (rounds/round23/random_sample.json) checked cell by cell, plus the cells changed in rev24. Decide each reviewer proposal against the source text. Do not edit the workbook or any project file except the outputs below.
+
+Inputs (in additional_file_review/):
+- rounds/round23/claude_proposals.json (20) + claude_review.md; rounds/round23/gpt_proposals.json (27) + gpt_review.md
+- Workbook: revisions/rev24_v5.97/Additional_File_1_rev24.xlsx (sheet Columns = codebook)
+- Sources: source_map.json (R# -> text path from project root); references/pdf for image-only tables/figures (render pages when needed).
+- Binding: CODING_RULES.md, author_decisions/decisions.json D01–D17 + choices.json; rules settled in rounds 1–22 (rounds/*/integration.md, adjudicated_*.json, open_items.json kept/resolved). D18–D30 are pending author decisions: dependent proposals -> "open" with the D number. Settled precedents: G2 (conflicting printed values -> blank, drop both from AUROC_records); OI-728 (J keeps 'AUROC for the task' when blanked under G2); mode imputation and backward fill = 'Another method'; AUROC_records holds only 0.3–1 values and no clinical-score rows (G17); R23 (figure AUROCs only if printed); R24 (training AUC excluded); R27 (values copied from other papers excluded).
+- IMPORTANT: proposals that would reverse an author decision (e.g. R45 contradicts D17=A, which blanked R45's AUROC because no exact value was printed; the reviewer now reports exact values in the Fig. 3 legend) must be decided "open" with rule_question "author decision D17 revisit: new evidence ..." and a full note with quote and page; do not accept them. Verify the evidence (render viton2020heatmaps.pdf p.4) and state in the note whether the new evidence holds and whether the LSTM value is copied from [36].
+
+Rules: accept only what the source states explicitly. Reviewers disagree -> re-read and decide. Ambiguous/new rule -> open. Existing category values only; proposed == current -> reject. Re-raises of settled items -> reject with pointer. AUROC_records keys 'R# | task key | family', final_value = full cell. Year changes -> later with D10.
+
+Outputs (JSON lists, one entry per proposal, proposal order): {"sheet","key","column","current","final_value","decision": "accept"|"reject"|"open"|"covered","structural","both_raised","quote","line","rule_question","note","oi"}
+- rounds/round23/adjudicated_claude.json
+- rounds/round23/adjudicated_gpt.json
+A cell both raised: decide in the Claude file; GPT entry covered when final values match. Final report: counts, accepted changes by column, open questions (incl. the D17 revisit with the evidence), accepted derived-column changes. Do not ask questions.

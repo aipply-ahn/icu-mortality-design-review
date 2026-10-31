@@ -1,0 +1,14 @@
+{
+  "artifact_validation_passed": true,
+  "input_sha256": "71b1ebb954d230771e306c2b41a23100b5a2bf03aa9a69006e757b6365e95209",
+  "output_sha256": "f8035ec09d2ff534b8bdadee1c01a27fdf9e0713f6c6716c5d557ef86aaec492",
+  "changed_cells": 14,
+  "sheets": 12,
+  "canonical_counts": {
+    "Studies": 183,
+    "Tasks": 324,
+    "Reporting": 324
+  },
+  "formulas_preserved": 0,
+  "scientific_signoff": false
+}

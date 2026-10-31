@@ -1,0 +1,47 @@
+[
+ {
+  "sheet": "Studies",
+  "key": "R19",
+  "column": "Missing values filled by",
+  "current": "Carry the last value forward; Mean or median",
+  "final_value": "Carry the last value forward; Mean or median; Another method",
+  "decision": "accept",
+  "structural": false,
+  "both_raised": true,
+  "quote": "To fill-in missing values, we performed forward and backward imputation. For some patients, certain features might be completely missing. We performed mean imputation for these cases during the training and validation stage of the experiments.",
+  "line": "EHM009 L807-810",
+  "rule_question": "",
+  "note": "verified against source",
+  "oi": ""
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R118-T01",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "final_value": "hospital stay",
+  "decision": "accept",
+  "structural": false,
+  "both_raised": false,
+  "quote": "focusing on predicting Length of Stay (LoS) and In-Hospital Mortality (IHM)",
+  "line": "ji2025ehr.pdf p.1 (Abstract; image-only PDF, EHM115.txt has no text)",
+  "rule_question": "",
+  "note": "verified against source",
+  "oi": ""
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R118-T01",
+  "column": "Place of death counted",
+  "current": "Not stated",
+  "final_value": "Hospital death",
+  "decision": "accept",
+  "structural": false,
+  "both_raised": false,
+  "quote": "focusing on predicting Length of Stay (LoS) and In-Hospital Mortality (IHM)",
+  "line": "ji2025ehr.pdf p.1 (Abstract)",
+  "rule_question": "",
+  "note": "verified against source",
+  "oi": ""
+ }
+]

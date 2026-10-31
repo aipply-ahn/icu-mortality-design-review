@@ -1,0 +1,19 @@
+# Prompt given to a Claude Code subagent (reader) for verify_result_w2_train_a.json
+# timestamp (UTC): 2026-10-22T17:04:14.957Z
+# model (from the Claude Code session log): claude-opus-5-5
+# Claude Code version: 2.1.308
+# runs with this output name: 1
+
+You are auditing one coded field of a methodological systematic review of ICU mortality prediction studies against the source texts. Do not edit any project file. Working directory: /data2/project/ahnbi_c2/paper_EHR_survival_review.
+
+Input: /tmp/claude-1000/-data2-project-ahnbi-c2-paper-EHR-survival-review/503dc1f9-906f-4be9-8a80-9649615ce96c/scratchpad/verify_w2_train_a.json — 43 items (field, study R#, label, source_text = plain-text extraction of the full paper; use Read or `grep -a`, files may contain binary bytes; our_values; codex_candidate_passages = weak keyword hits, often false positives). Search the WHOLE source text yourself (e.g. grep -ai for "training set", "training data", "fit", "computed on", "statistics", "normaliz", "imput", "scaler", "leak").
+
+Field: Training-only fitting of preprocessing (we coded "not stated"). Decide one value:
+- "all": the paper explicitly states that EVERY preprocessing step that is fitted to data (imputation values, scaling/normalisation parameters, encoders, feature selection fitted on data) was fitted on the training data only.
+- "partial": it states this for at least one step but not for all fitted steps.
+- "beyond training": it states that at least one fitted step used data beyond the training set (whole dataset, test data) — e.g. normalisation or imputation on the full dataset before splitting, SMOTE before splitting.
+- "not stated": none of the above is stated (correct as coded).
+Only the preprocessing of the study's main (proposed) model counts; model training itself, hyperparameter tuning and a bare "data were split" do not count.
+
+For every value other than "not stated", give a verbatim quote (at most 200 characters) and its line number (`grep -an` numbering).
+Output a JSON list to /tmp/claude-1000/-data2-project-ahnbi-c2-paper-EHR-survival-review/503dc1f9-906f-4be9-8a80-9649615ce96c/scratchpad/verify_result_w2_train_a.json with objects {"study","field","verdict":"ours correct"|"ours wrong","correct_value","quote","line","note"}. Then reply with counts and a short table of the "ours wrong" items, flagging borderline calls. Be strict: only change a value on an explicit statement.

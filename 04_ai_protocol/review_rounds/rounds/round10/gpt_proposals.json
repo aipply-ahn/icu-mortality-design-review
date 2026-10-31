@@ -1,0 +1,79 @@
+[
+ {
+  "sheet": "various",
+  "key": "OI-308 / R183-T01",
+  "column": "6D. What counts as death",
+  "current": "Not stated",
+  "proposed": "Not stated",
+  "type": "ambiguous",
+  "quote": "death during ICU stay",
+  "line": "R183: 49; 630–632",
+  "note": "유지. 49행은 ICU 내 사망, 630–632행은 “died during the hospital stay”로 서로 다른 사망 장소를 기술한다. G20/R8에 따라 6D와 Reporting D는 Not stated, Place of death counted는 Sources disagree를 유지한다. R183은 이미 규칙이 반영되어 추가 변경이 없다. OI-308의 다른 연구는 이번 제공 자료로 판정할 수 없다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R181",
+  "column": "Cohort rules",
+  "current": "One ICU stay per patient; Required measurements",
+  "proposed": "Required measurements",
+  "type": "error",
+  "quote": "For cohort selection, we included only one admission per\npatient, selecting the most recent record for patients with\nmultiple admissions.",
+  "line": "R181: 965–967",
+  "note": "환자당 입원 하나를 선택했다고 명시했지만, 해당 입원 안에서 ICU 체류도 하나만 선택했다는 문구는 없다. 환자당 ICU 체류 하나로 확대 해석하지 않는다. 진단·시술 코드 결측 제외는 967–969행에 명시되어 Required measurements는 유지한다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R181-T01",
+  "column": "History (h)",
+  "current": "24",
+  "proposed": null,
+  "type": "error",
+  "quote": "These vital signs were collected within the first 24 hours of\nICU admission",
+  "line": "R181: 1924–1925; 1908–1914; 1935–1937",
+  "note": "24시간은 활력징후에만 명시되어 있다. 주 모델은 퇴원 장소와 명시적 시각표시가 없는 진단·시술 코드도 입력받는다. 전체 입력 기록의 history가 24시간이라고 인정할 수 없으므로 비운다. 기존 6C 및 Reporting C의 Not stated는 유지한다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R182",
+  "column": "Year",
+  "current": 2026,
+  "proposed": 2025,
+  "type": "error",
+  "quote": "Available online 27 November 2025",
+  "line": "R182: 59",
+  "note": "Columns의 Year 정의는 최초 온라인 출판 연도이다. 저널 권호 연도 및 Study의 저널 버전 표기는 별개로 유지한다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R182",
+  "column": "Databases",
+  "current": "MIMIC, version not stated; eICU",
+  "proposed": "MIMIC-III; MIMIC-IV; eICU",
+  "type": "error",
+  "quote": "Medical Information Mart for Intensive Care III (MIMIC-III) [17],",
+  "line": "R182: 76–79",
+  "note": "바로 이어지는 78–79행에 MIMIC-IV와 eICU-CRD도 명시되어 있다. MIMIC의 세대가 불명확한 연구가 아니다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R182",
+  "column": "Two or more models compared",
+  "current": "yes",
+  "proposed": "no",
+  "type": "error",
+  "quote": "Each subplot in Fig. 3 showed the mean and 95 % CI of",
+  "line": "R182: 303–308; 393; 436; 518",
+  "note": "제공 원문에는 사망 과제의 모델별 수치 AUROC가 인쇄되어 있지 않다. 그림 설명과 정성적 비교만으로는 G4/R23의 수치 AUROC 비교 요건을 충족하지 않는다. Table 4의 수치는 여러 과제에 걸친 BWT이며 사망 과제 AUROC가 아니다. AUROC 보고 상태 Stated 및 최대 AUROC 빈칸은 유지한다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R182",
+  "column": "Model comparison: highest step met",
+  "current": "3. ... and tuning kept apart from the evaluation data",
+  "proposed": null,
+  "type": "error",
+  "quote": "BWT of AUROC (mean [95 % CI]) for the CL models under the six orders.",
+  "line": "R182: 445; 303–308",
+  "note": "수치 AUROC에 근거한 비교의 1단계부터 인정되지 않으므로 3단계 값을 제거한다. null은 빈칸 제안이며 새 범주가 아니다. 비교 없음에 대응하는 기존 단계 범주가 실제 워크북에 있다면 통합 시 그 범주를 적용해야 한다."
+ }
+]

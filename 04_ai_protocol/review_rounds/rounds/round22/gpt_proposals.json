@@ -1,0 +1,233 @@
+[
+ {
+  "sheet": "Tasks",
+  "key": "R2-T01",
+  "column": "Death window (h)",
+  "current": null,
+  "proposed": 720,
+  "type": "error",
+  "quote": "Our study outcome was mortality in the ICU or within 30 days of ICU discharge.",
+  "line": "R2 L1",
+  "note": "G1에 따라 명시된 30일 창을 720시간으로 기록한다. ICU 퇴원이라는 시작점과 복합 결과 정의는 기존 6D에 남긴다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R2-T02",
+  "column": "Death window (h)",
+  "current": null,
+  "proposed": 720,
+  "type": "error",
+  "quote": "Our study outcome was mortality in the ICU or within 30 days of ICU discharge.",
+  "line": "R2 L1",
+  "note": "G1에 따라 명시된 30일 창을 720시간으로 기록한다. ICU 퇴원이라는 시작점과 복합 결과 정의는 기존 6D에 남긴다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R3",
+  "column": "Largest cohort",
+  "current": null,
+  "proposed": 2000,
+  "type": "error",
+  "quote": "Then, we selected the two thousand highest scoring patients.",
+  "line": "R3 L1",
+  "note": "전체 코호트는 approximately ten thousand로만 제시되어 사용할 수 없지만, 별도로 사망 예측을 평가한 고중증도 코호트는 정확히 2000명으로 명시되어 있다. G3에 따라 이 수를 사용한다. 하위군 AUROC를 제외하는 G16은 코호트 수의 제외 규칙이 아니다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R3",
+  "column": "Largest cohort unit",
+  "current": null,
+  "proposed": "patients",
+  "type": "error",
+  "quote": "Then, we selected the two thousand highest scoring patients.",
+  "line": "R3 L1",
+  "note": "Largest cohort에 제안한 2000의 원문 단위이다."
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R8-T01",
+  "column": "Preprocessing fit (coded)",
+  "current": "At least one step training-only, not all stated",
+  "proposed": "Not stated",
+  "type": "error",
+  "quote": "Time series were detrended, and Gaussian noise was used to fill in the missing or invalid values.",
+  "line": "R8: 88–90",
+  "note": "결측 채움의 적합 범위를 밝히지 않았다. 학습 자료에서 적합했다고 명시한 SVAR와 모드 정렬(121–125, 164–168줄)은 G7의 결측 채움·척도화·코딩·이산화에 해당하지 않으므로 training-only의 근거로 사용할 수 없다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R9",
+  "column": "Grid width",
+  "current": "one value per hour (1 h grid)",
+  "proposed": "finer than 1 h",
+  "type": "error",
+  "quote": "Minute-by-minute BP time series from MIMIC II were modeled as a switching AR(3) process",
+  "line": "R9: 187–189",
+  "note": "G11에 따라 학습되는 SVAR 특징층도 모델의 일부이므로 첫 입력의 격자는 분 단위다. 427–430, 516–520줄의 시간별 위험 점수는 예시 환자의 출력 갱신 간격이며 입력 격자가 아니다."
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R9-T01",
+  "column": "F. Value transformation",
+  "current": "Not stated",
+  "proposed": "Stated",
+  "type": "error",
+  "quote": "HR and BP time series were detrended.",
+  "line": "R9: 128",
+  "note": "추세 제거라는 값 변환을 명시했다. 정규화·표준화 범주를 추가하자는 제안은 아니며, 변환의 보고 여부만 수정한다."
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R9-T02",
+  "column": "F. Value transformation",
+  "current": "Not stated",
+  "proposed": "Stated",
+  "type": "error",
+  "quote": "HR and BP time series were detrended.",
+  "line": "R9: 128",
+  "note": "두 사망 과제에 공통으로 사용한 시계열의 추세 제거가 명시되어 있다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R9-T01",
+  "column": "Place of death counted",
+  "current": "Death in any place",
+  "proposed": "Not stated",
+  "type": "error",
+  "quote": "28-day mortality of this cohort was approximately 19% (85 out of 453).",
+  "line": "R9: 133–134",
+  "note": "28일 사망이라는 기간만 제시하며 사망 장소는 명시하지 않는다. 병원 밖 사망까지 포함한다고 추론할 수 없다. 6D와 Reporting D의 기존 Not stated는 유지한다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R18-T09",
+  "column": "Largest AUROC of the task",
+  "current": 0.836,
+  "proposed": 0.851,
+  "type": "error",
+  "quote": "svmRadialWeights   0.867 (0.010)   0.849 (0.081)   0.884 (0.008)   0.864 (0.012)   0.878 (0.011)   0.851 (0.011)   0.867 (0.010)   0.833 (0.014)   0.851 (0.012)",
+  "line": "R18: 619–637",
+  "note": "Table 2의 Day 5 Simple 열에서 SVM AUROC는 0.833이므로 이것이 최대다. 같은 열의 DeepNN 0.836보다 avNNet 0.827, adaboost 0.820, parRF 0.813, glm 0.823도 낮다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R27",
+  "column": "Two or more models compared",
+  "current": "yes",
+  "proposed": "no",
+  "type": "error",
+  "quote": "Model performance is measured by accuracy.",
+  "line": "R27:791",
+  "note": "表III也明确报告TEST-SET ACCURACY（928行），不是AUROC。按G4，准确率比较不满足本列的模型比较定义。"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R27",
+  "column": "Model comparison: highest step met",
+  "current": "1. Compared two or more models",
+  "proposed": "No model comparison",
+  "type": "error",
+  "quote": "We present test set accuracy of all experiments in Table III.",
+  "line": "R27:905",
+  "note": "같은 과제·평가에서 둘 이상의 수치 AUROC가 보고되지 않아 G4의 1단계를 충족하지 않는다."
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R27-T01",
+  "column": "G. Confidence interval of the AUROC difference between two models",
+  "current": "Not stated",
+  "proposed": "Does not apply",
+  "type": "error",
+  "quote": "PERFORMANCE COMPARISON OF BASELINE METHODS AND THE PROPOSED METHOD (TEST-SET ACCURACY).",
+  "line": "R27:928",
+  "note": "AUROC 모델 비교가 없으므로 적용 대상이 아니다. 이 열은 Reporting A–D에 대한 R13의 적용 대상이 아니다."
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R27-T01",
+  "column": "Preprocessing fit (coded)",
+  "current": "At least one step training-only, not all stated",
+  "proposed": "Not stated",
+  "type": "error",
+  "quote": "For all 3 cohorts, we learn local word embeddings using all notes that belong to patients from the training set.",
+  "line": "R27:781–783",
+  "note": "학습 자료 한정이 명시된 단계는 임베딩 학습이다. G7에서 임베딩은 모델 단계이므로 결측 채움·척도화·코딩·이산화의 training-only 근거로 인정하지 않는다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R34",
+  "column": "Cohort rules",
+  "current": "A minimum ICU stay; Required measurements",
+  "proposed": "A minimum ICU stay; Required measurements",
+  "type": "ambiguous",
+  "quote": "adult patient data using the MIMIC-III database.",
+  "line": "113",
+  "note": "OI-736: 원래 값 유지 권고. 숫자로 명시된 나이 기준이 없으므로 기존 라운드의 'adult만으로 A lower age limit을 추가하지 않음' 관례를 유지한다. 다른 연구에도 같은 기준을 적용할 일반 규칙 확정이 필요하다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R143-T01",
+  "column": "6B. Detail",
+  "current": "0–6 h before",
+  "proposed": null,
+  "type": "error",
+  "quote": "at the time of discharge, we extract the mean if the data within the",
+  "line": "417",
+  "note": "417–421줄은 퇴원 시점 특징을 위한 마지막 24시간 또는 그 이전 24시간의 평균 추출을 설명한다. 퇴원 전 0–6시간이라는 예측 간격은 명시하지 않는다. 끝 기준 설계와 별개로 이 수치 상세는 비운다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R145-T01",
+  "column": "Place of death counted",
+  "current": "Not stated",
+  "proposed": "Hospital death",
+  "type": "error",
+  "quote": "model for predicting in-hospital mortality in ICU patients.",
+  "line": "249",
+  "note": "248–258줄은 병원 내 사망 예측을 정적·동적 과제로 구분하고, 동적 과제의 창을 다음 24시간으로 설명한다. 사망 장소는 명시되어 있다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R145-T02",
+  "column": "Place of death counted",
+  "current": "Not stated",
+  "proposed": "Hospital death",
+  "type": "error",
+  "quote": "model for predicting in-hospital mortality in ICU patients.",
+  "line": "249",
+  "note": "248–263줄에서 병원 내 사망 예측의 정적 과제로 12-hour to 1-day mortality를 명시한다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R145-T03",
+  "column": "Place of death counted",
+  "current": "Not stated",
+  "proposed": "Hospital death",
+  "type": "error",
+  "quote": "model for predicting in-hospital mortality in ICU patients.",
+  "line": "249",
+  "note": "248–263줄에서 병원 내 사망 예측의 정적 과제로 12-hour to 2-day mortality를 명시한다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R145-T04",
+  "column": "Place of death counted",
+  "current": "Not stated",
+  "proposed": "Hospital death",
+  "type": "error",
+  "quote": "model for predicting in-hospital mortality in ICU patients.",
+  "line": "249",
+  "note": "248–263줄에서 병원 내 사망 예측의 정적 과제로 12-hour to 4-day mortality를 명시한다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R145-T05",
+  "column": "Place of death counted",
+  "current": "Not stated",
+  "proposed": "Hospital death",
+  "type": "error",
+  "quote": "model for predicting in-hospital mortality in ICU patients.",
+  "line": "249",
+  "note": "248–263줄에서 병원 내 사망 예측의 정적 과제로 12-hour to 7-day mortality를 명시한다."
+ }
+]

@@ -1,0 +1,372 @@
+[
+ {
+  "study": "R1",
+  "field": "Calibration",
+  "verdict": "ours correct",
+  "correct_value": "no",
+  "quote": "optimized in the study of Le Gall and his collaborators [18] by applying a Hosmer- Lemeshow goodness-of-ﬁt test to an international database with a total of 13152",
+  "line": 303,
+  "note": "Only the original SAPS II (Le Gall) Hosmer-Lemeshow fit is mentioned; \"calibrated\" elsewhere means parameter fitting. No calibration assessment of own models.",
+  "source": "EHM209"
+ },
+ {
+  "study": "R10",
+  "field": "Calibration",
+  "verdict": "ours correct",
+  "correct_value": "no",
+  "quote": "Hosmer-Lemeshow statistic. A great deal of models submitted by participants largely outperformed the baseline",
+  "line": 26,
+  "note": "Hosmer-Lemeshow mentioned only for the PhysioNet challenge background; no Brier/calibration of own model.",
+  "source": "EHM002"
+ },
+ {
+  "study": "R65",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "To compare the default probabilistic accuracy (calibration) of all four models, we pre- sent Brier scores for each task and validation procedure. Results for both cross-validation and hold-out valida-",
+  "line": 238,
+  "note": "Brier scores reported for hold-out and cross-validation (Table 3, lines 482-512).",
+  "source": "EHM051"
+ },
+ {
+  "study": "R66",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "tive data. Calibration is assessed by the Brier score viaNon‑time series model construction",
+  "line": 207,
+  "note": "Brier score reported in results table (line 275) and text (line 312).",
+  "source": "EHM196"
+ },
+ {
+  "study": "R68",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "sensitivity, speciﬁcity, and Brier score, are shown in Table 2.",
+  "line": 363,
+  "note": "Brier score among evaluation metrics, values in Table 2.",
+  "source": "EHM055"
+ },
+ {
+  "study": "R82",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "the best brier score with 0.069, which means the probability score for each positive sample is higher for the GRU model than any other model.",
+  "line": 789,
+  "note": "Brier score reported per fold (Tables 6-8).",
+  "source": "EHM068"
+ },
+ {
+  "study": "R100",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "concordance but also its calibration as measured by IBS and",
+  "line": 597,
+  "note": "Integrated Brier Score reported explicitly as calibration measure (survival model).",
+  "source": "EHM167"
+ },
+ {
+  "study": "R113",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "Lastly, the calibration of the models was evaluated using a calibration curve, as described by Wilks (1990)30. The curve included 95% conﬁdence bands. The need for recalibration was determined by whet",
+  "line": 420,
+  "note": "Calibration curve with confidence bands evaluated; calibration plot in Supplementary Fig. 1.",
+  "source": "EHM110"
+ },
+ {
+  "study": "R114",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "a mean Brier score of 0.092, demonstrating strong calibration fidelity. The mean calibration slope was 0.98 and the calibration-in-the-large was −0.01, indicating negligible systematic",
+  "line": 1327,
+  "note": "Brier score, reliability diagrams, calibration slope 0.98 and calibration-in-the-large reported (section 4.9).",
+  "source": "EHM112"
+ },
+ {
+  "study": "R115",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "Calibration curves and Brier scores for each cohort are shown in   mortality, instability, MV, and VP prediction are shown in Supple-",
+  "line": 383,
+  "note": "Calibration curves and Brier scores per cohort (after isotonic recalibration).",
+  "source": "EHM191"
+ },
+ {
+  "study": "R116",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "F1 score, and Brier score. The LSTM-optimized models significantly outperformed LR model using conventional scoring",
+  "line": 23,
+  "note": "Brier score reported for all models (tables lines 581-653).",
+  "source": "EHM113"
+ },
+ {
+  "study": "R128",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "is. Also, the Brier score shows a good calibration of the model. Especially in the case of the",
+  "line": 460,
+  "note": "Brier score reported in Tables 3 and 4.",
+  "source": "EHM102"
+ },
+ {
+  "study": "R143",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "AUPRC and 16.34% in Brier Score, compared to the second-best mod-",
+  "line": 599,
+  "note": "Brier Score reported in result tables (lines 469, 543).",
+  "source": "ETM140"
+ },
+ {
+  "study": "R149",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "Calibration was evaluated using reliability diagrams and expected calibration error.",
+  "line": 1310,
+  "note": "Reliability diagrams and ECE on MIMIC-IV held-out test set (Table 6).",
+  "source": "EHM147"
+ },
+ {
+  "study": "R154",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "to ACC and AUPRC, we report Brier Score and ECE to",
+  "line": 1169,
+  "note": "Brier Score and ECE reported (defined lines 993-1000).",
+  "source": "EHM152"
+ },
+ {
+  "study": "R156",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "calibration. For instance, under Cause 1 with the CSM, FCRN attained a mean IBS of 0.153, compared to 0.167",
+  "line": 673,
+  "note": "Integrated Brier Score reported for competing-risks survival models, framed as calibration.",
+  "source": "EHM154"
+ },
+ {
+  "study": "R166",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "an AUPRC of 0.372 (95% CI, 0.313-0.432), and a Brier score of",
+  "line": 239,
+  "note": "Brier scores with 95% CI reported for each model/cohort.",
+  "source": "EHM165"
+ },
+ {
+  "study": "R167",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "model integrating structured data points had AUROC, AUPRC, and Brier scores of 0.92 [95%",
+  "line": 74,
+  "note": "Brier score with 95% CI reported in abstract and tables.",
+  "source": "EHM164"
+ },
+ {
+  "study": "R177",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "In terms of calibration, however, AdaICU does not achieve the best Brier score in this ablation study. Although the full model yields a Brier score of 0.1500, the w/o CNN and w/o LSTM variants obtain ",
+  "line": 1497,
+  "note": "Brier score reported in all results tables (lines 1305, 1356, 1407).",
+  "source": "EHM183"
+ },
+ {
+  "study": "R178",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "C-index values of 0.852 and 0.845, respectively. Calibration curves",
+  "line": 262,
+  "note": "Calibration curves of the nomogram for mortality (Figure, line 607).",
+  "source": "EHM139"
+ },
+ {
+  "study": "R180",
+  "field": "Calibration",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "in contrast, the GRU and RNN showed relatively poor performance. Calibration curves from the MIMIC-IV, MIMIC-III, and eICU databases (Fig. 3) provided additional insights",
+  "line": 447,
+  "note": "Calibration curves for MIMIC-IV internal and eICU/MIMIC-III external cohorts (Fig. 3).",
+  "source": "EHM178"
+ },
+ {
+  "study": "R37",
+  "field": "AUPRC context",
+  "verdict": "ours correct",
+  "correct_value": "no",
+  "quote": "For in-hospital mortality and decompensation prediction tasks,",
+  "line": 467,
+  "note": "AUPRC reported but no in-hospital mortality rate of the cohort stated in main text. (Note: paper does show a calibration plot, line 707.)",
+  "source": "EHM024"
+ },
+ {
+  "study": "R55",
+  "field": "AUPRC context",
+  "verdict": "ours correct",
+  "correct_value": "no",
+  "quote": "AUC-PRC baseline of 0.09 corresponds to always predicting TABLE I",
+  "line": 248,
+  "note": "Borderline: \"AUC-PRC baseline of 0.09 corresponds to always predicting positive\" implies ~9% positive rate, but no explicit death rate/prevalence is stated. Kept per strict rule; reviewer may consider upgrading.",
+  "source": "EHM042"
+ },
+ {
+  "study": "R62",
+  "field": "AUPRC context",
+  "verdict": "ours correct",
+  "correct_value": "no",
+  "quote": "tively, similar to [6]. The statistics of the selected patients in eICU and MIMIC-IV v1.0 datasets for the two tasks are shown in Supplementary",
+  "line": 495,
+  "note": "Patient/outcome statistics deferred to Supplementary Tables S1-S2; main text gives no death rate.",
+  "source": "EHM048"
+ },
+ {
+  "study": "R98",
+  "field": "AUPRC context",
+  "verdict": "ours correct",
+  "correct_value": "no",
+  "quote": "ment programmes [25]. For preprocessing of MIMIC",
+  "line": 400,
+  "note": "Sample counts given (14,681/3,236/3,222; 8,000) but no mortality rate.",
+  "source": "EHM090"
+ },
+ {
+  "study": "R125",
+  "field": "AUPRC context",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "The average in-hospital mortality rate in this subset was 10.1%. We used the pretrained MITST model from the BG prediction task and fine-tuned it on this new task. To balance transferability and effic",
+  "line": 1681,
+  "note": "Mortality generalization task: \"The average in-hospital mortality rate in this subset was 10.1%.\" AUPRC for mortality in Table 5.",
+  "source": "EHM187"
+ },
+ {
+  "study": "R127",
+  "field": "AUPRC context",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "19,414 patients, with 9.75% in the positive class (ICU mor- tality), thus exhibiting a high degree of class imbalance that",
+  "line": 387,
+  "note": "9.75% positive class (ICU mortality); AUPRC reported; baseline AUPRC ~0.10 reflecting 10% prevalence (line 589).",
+  "source": "EHM123"
+ },
+ {
+  "study": "R174",
+  "field": "AUPRC context",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "Discrimination and Calibration (RQ1): AUROC, AUPRC (baseline prevalence = 0.084), Brier score, ECE.",
+  "line": 711,
+  "note": "AUPRC with baseline mortality prevalence 0.084 (also lines 852, 915).",
+  "source": "EHM172"
+ },
+ {
+  "study": "R177",
+  "field": "AUPRC context",
+  "verdict": "ours wrong",
+  "correct_value": "yes",
+  "quote": "Mortality Rate",
+  "line": 805,
+  "note": "Table 2 \"Mortality Rate\" per ICU domain: 4.86%, 12.66%, 19.85%, 14.91% (lines 806-809); AUPRC computed on target domains of these data.",
+  "source": "EHM183"
+ },
+ {
+  "study": "R137",
+  "field": "Validation",
+  "verdict": "ours correct",
+  "correct_value": "Not stated",
+  "quote": "Third, while we achieved calibration on the in-domain test set, deep learning models",
+  "line": 407,
+  "note": "Only a \"validation set\" (line 282) and \"in-domain test set\" are mentioned; the paper never says how test data were separated (no split ratio, CV or other). Borderline toward \"internal split\".",
+  "source": "EHM131"
+ },
+ {
+  "study": "R176",
+  "field": "Validation",
+  "verdict": "ours wrong",
+  "correct_value": "Another site or database (external validation on eICU; MIMIC-IV train/validation/test split internally)",
+  "quote": "For all evaluations, we used the CW-24 MIMIC-IV subset as the primary benchmark and the eICU subset as the external validation cohort. ALFIA, its derivative models, and all comparison baselines were t",
+  "line": 1743,
+  "note": "Trained on MIMIC-IV, evaluated on eICU as external validation cohort (lines 251-259, 1046-1047).",
+  "source": "EHM176"
+ },
+ {
+  "study": "R6",
+  "field": "Algorithms",
+  "verdict": "ours wrong",
+  "correct_value": "Tree ensemble (random forest)",
+  "quote": "In this study, the PhysioNet challenge dataset is used to develop a random forest classifier [4] to simultaneously predict and assign a risk value to ICU patients. The",
+  "line": 51,
+  "note": "Random forest classifier, 10-fold CV.",
+  "source": "EHM207"
+ },
+ {
+  "study": "R85",
+  "field": "Algorithms",
+  "verdict": "ours wrong",
+  "correct_value": "Deep learning (graph neural network, GraphSAGE)",
+  "quote": "we propose in this article a modeling of patient records as temporal graphs, input into GNNs.",
+  "line": 70,
+  "note": "Comparators LR and LSTM results are copied from Harutyunyan et al. (Table 2), not re-run; if counted, add regression.",
+  "source": "EHM071"
+ },
+ {
+  "study": "R91",
+  "field": "Algorithms",
+  "verdict": "ours wrong",
+  "correct_value": "Deep learning (Transformer); comparators: clinical score (SAPS-II, APS-III), regression (LR), tree ensemble (RF, GBDT), other (KNN), deep learning (LSTM)",
+  "quote": "I&8 mortality risk prediction. Transformer module is utilized",
+  "line": 24,
+  "note": "Comparators listed at lines 860-866.",
+  "source": "EHM082"
+ },
+ {
+  "study": "R142",
+  "field": "Algorithms",
+  "verdict": "ours wrong",
+  "correct_value": "Deep learning (Bi-LSTM/attention/GAT multimodal network)",
+  "quote": "1) Text Encoder: Bi-LSTM with Causal Attention[4]",
+  "line": 255,
+  "note": "Baselines are also deep/PLM models (lines 696-715).",
+  "source": "EHM138"
+ },
+ {
+  "study": "R168",
+  "field": "Algorithms",
+  "verdict": "ours wrong",
+  "correct_value": "Deep learning (Bi-GRU with LLM-derived features, cross-attention); comparators include ML/DL, LLM-based and ICU scoring systems (clinical score)",
+  "quote": "records are encoded by a Bi-GRU, while ICU severity scores",
+  "line": 24,
+  "note": "Abstract lines 22-31; SAPS II/APS III comparators line 617.",
+  "source": "EHM166"
+ },
+ {
+  "study": "R93",
+  "field": "Databases",
+  "verdict": "ours wrong",
+  "correct_value": "MIMIC-III",
+  "quote": "fusion. We conduct experiments on the MIMIC-III dataset with",
+  "line": 24,
+  "note": "Also line ~\"We utilized a freely available, public resource ... MIMIC-III\" in Data Description.",
+  "source": "EHM084"
+ }
+]

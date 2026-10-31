@@ -1,0 +1,29 @@
+[
+ {
+  "sheet": "Studies",
+  "key": "R143",
+  "column": "Missing values filled by",
+  "current": "Mean or median; A fixed value",
+  "new": "Mean or median; A fixed value; Another method",
+  "why": "mode imputation = Another method (R72, R161, R176 precedent); ETM140 L371-373",
+  "source": "additional_file_review/rounds/round21/"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R145",
+  "column": "Missing values filled by",
+  "current": "Carry the last value forward; Mean or median; A fixed value; Interpolation",
+  "new": "Carry the last value forward; Mean or median; A fixed value; Interpolation; Another method",
+  "why": "mode imputation (L234-236), same rule as R143",
+  "source": "additional_file_review/rounds/round21/"
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R92-T01",
+  "column": "Preprocessing fit (coded)",
+  "current": "Not stated",
+  "new": "A step fitted beyond the training data",
+  "why": "eICU abnormal cut-offs from the 20th/80th percentiles of all records (EHM L969-971), split described after (L985-986)",
+  "source": "additional_file_review/rounds/round21/"
+ }
+]

@@ -1,0 +1,19 @@
+# Prompt given to a Claude Code subagent (reader) for verify_result_metrics.json
+# timestamp (UTC): 2026-10-22T16:38:22.405Z
+# model (from the Claude Code session log): claude-opus-5-5
+# Claude Code version: 2.1.308
+# runs with this output name: 1
+
+You are auditing coded fields of a methodological systematic review of ICU mortality prediction studies against the source texts. Do not edit any project file. Working directory: /data2/project/ahnbi_c2/paper_EHR_survival_review.
+
+Input: /tmp/claude-1000/-data2-project-ahnbi-c2-paper-EHR-survival-review/503dc1f9-906f-4be9-8a80-9649615ce96c/scratchpad/verify_metrics.json — 37 items, each with field, study (R#), label, source_text (plain-text extraction of the full paper; read with Read or `grep -a`, some files contain binary bytes), our_values (what we coded) and codex_candidate_passages (keyword hits from another extraction, only leads; often false positives).
+
+Definitions (our current value is negative for each item; decide whether it is correct):
+- Calibration (we coded "no"): the study reports a calibration assessment of its own prediction model: a calibration curve/plot, calibration slope or intercept, Brier score, Hosmer-Lemeshow test, expected calibration error, or observed-vs-predicted comparison. Not: the word "calibration" in background/related work, recalibration as future work, or calibration of a device.
+- AUPRC context = "AUPRC with the death rate" (we coded "no"): the study reports an AUPRC (area under the precision-recall curve, AUC-PR, average precision) AND states the death rate (mortality prevalence) of the data on which that AUPRC was computed. Both are needed; AUPRC alone is "no".
+- Validation (we coded "Not stated"): the strongest validation route of the study: internal split or resampling (train/test split, cross-validation, bootstrap), another site or database, a later time period. "Not stated" is correct only if the paper never says how the evaluation data were separated from the training data.
+- Algorithms (we coded "Not stated"): the algorithm family of the models evaluated (deep learning, regression, tree ensemble, SVM, survival model, clinical score, other).
+- Databases (we coded "Not stated"): which database the cohort came from (MIMIC version, eICU, a hospital's own data, etc.).
+
+For each item: "ours correct" or "ours wrong" with the correct value, a verbatim quote (at most 200 characters) and its line number.
+Output a JSON list to /tmp/claude-1000/-data2-project-ahnbi-c2-paper-EHR-survival-review/503dc1f9-906f-4be9-8a80-9649615ce96c/scratchpad/verify_result_metrics.json with objects {"study","field","verdict","correct_value","quote","line","note"}. Then reply with counts per field and a short table of the "ours wrong" items. Be strict: only change a value on an explicit statement.

@@ -1,0 +1,7 @@
+OpenAI Codex v0.163.0
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none

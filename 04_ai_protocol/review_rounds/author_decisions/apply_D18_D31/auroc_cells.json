@@ -1,0 +1,236 @@
+[
+ {
+  "sheet": "AUROC_records",
+  "key": "R179 | mort24 | Recurrent network",
+  "column": "Model AUROC records",
+  "current": "0.783; 0.823; 0.817; 0.858; 0.808; 0.847; 0.826; 0.861; 0.841; 0.891; 0.868; 0.916",
+  "new": "0.783; 0.823; 0.817; 0.858; 0.808; 0.847; 0.826; 0.861; 0.841; 0.891; 0.868; 0.916; 0.819; 0.805; 0.829; 0.852; 0.861; 0.804; 0.796; 0.839; 0.793; 0.785; 0.837; 0.791; 0.779; 0.836",
+  "unchanged": {
+   "AUROC used (largest)": 0.916,
+   "First-listed AUROC": 0.783,
+   "Task ID": "R179-T01",
+   "Prediction setting": "Single-time-point"
+  },
+  "why": "D21=A: re-runs of the same task and model under changed training conditions are model variants (R6, G17: no hidden exclusion rule; precedents R164 k, R169 imputation). Max and first value unchanged. EHM177 Table 2 (eICU, after Table 1 in the source): eps 1.0 RDP 0.819, Naive 0.805; eps 3.2 Naive 0.829 (eps 3.2 RDP 0.841 = primary configuration, already in the cell, not repeated); eps 5.0 0.852; eps inf 0.861. Table 3 rows f=2, 4, 6 (FedAvg, FedAvg+DP, BlockFedMed): 0.804, 0.796, 0.839; 0.793, 0.785, 0.837; 0.791, 0.779, 0.836 (f=0 row repeats Table 1, not repeated). 14 values.",
+  "decision": "D21"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R177 | IHM48 | Hybrid network",
+  "column": "Model AUROC records",
+  "current": "0.846; 0.798; 0.856; 0.785; 0.796; 0.803; 0.865; 0.744; 0.766; 0.91; 0.763; 0.74; 0.804; 0.851; 0.761; 0.783; 0.802; 0.856; 0.802; 0.825; 0.748; 0.802; 0.817; 0.9; 0.778; 0.762; 0.872",
+  "new": "0.846; 0.798; 0.856; 0.785; 0.796; 0.803; 0.865; 0.744; 0.766; 0.91; 0.763; 0.74; 0.804; 0.851; 0.761; 0.783; 0.802; 0.856; 0.802; 0.825; 0.748; 0.802; 0.817; 0.9; 0.778; 0.762; 0.872; 0.866; 0.829; 0.8776; 0.9093",
+  "unchanged": {
+   "AUROC used (largest)": 0.91,
+   "First-listed AUROC": 0.846,
+   "Task ID": "R177-T01",
+   "Prediction setting": "Single-time-point"
+  },
+  "why": "D21=A: re-runs of the same task and model under changed training conditions are model variants (R6, G17: no hidden exclusion rule; precedents R164 k, R169 imputation). Max and first value unchanged. AdaICU (own model, Hybrid cell): Fig. 6 text \"reaching its highest value at a ratio of 0.8 (AUROC = 0.866) ... to 0.9, the AUROC decreased markedly to 0.829\" (EHM183 L1455); Fig. 7 text \"the AUROC increases steadily from 0.8776 to 0.9093\" (L1505-1506). Last existing value 0.872 is at L1255, so appending keeps source order.",
+  "decision": "D21"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R181 | mort | Attention or transformer",
+  "column": "Model AUROC records",
+  "current": "0.8322; 0.8969; 0.9528; 0.9817; 0.9421; 0.9738; 0.9445; 0.9746; 0.9483; 0.9774; 0.9467; 0.9765",
+  "new": "0.8322; 0.8969; 0.9528; 0.9817; 0.9276; 0.7573; 0.9421; 0.9738; 0.9445; 0.9746; 0.9483; 0.9774; 0.9467; 0.9765",
+  "unchanged": {
+   "AUROC used (largest)": 0.9817,
+   "First-listed AUROC": 0.8322,
+   "Task ID": "R181-T01",
+   "Prediction setting": "Single-time-point"
+  },
+  "why": "D21=A: re-runs of the same task and model under changed training conditions are model variants (R6, G17: no hidden exclusion rule; precedents R164 k, R169 imputation). Max and first value unchanged. Data sufficiency with 20% training data: DOCD 0.9276, Transformer \"from 0.8969 to 0.7573\" (EHM179 L1345-1349). Source order: the paragraph is in the left column of PDF p.9 and Table III (ablation 0.9421 ... 0.9765) is at the top of the right column, so the two values go between the Table I values and the Table III values (rev31 appended them at the end; max 0.9817 and first 0.8322 are the same either way). Remaining 40-80% values are only in Fig. 5 (R23, not counted).",
+  "decision": "D21"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R181 | mort | Recurrent network",
+  "column": "Model AUROC records",
+  "current": "0.8513; 0.8695; 0.9247; 0.8907; 0.9443; 0.9021; 0.9475",
+  "new": "0.8513; 0.8695; 0.9247; 0.8907; 0.9443; 0.9021; 0.9475; 0.7889",
+  "unchanged": {
+   "AUROC used (largest)": 0.9475,
+   "First-listed AUROC": 0.8513,
+   "Task ID": "R181-T01",
+   "Prediction setting": "Single-time-point"
+  },
+  "why": "D21=A: re-runs of the same task and model under changed training conditions are model variants (R6, G17: no hidden exclusion rule; precedents R164 k, R169 imputation). Max and first value unchanged. LSTM with 20% training data 0.7889 (EHM179 L1350). The full-data LSTM value in the same sentence (0.9226) differs from Table I (LSTM MIMIC-IV 0.9126), which is why LSTM MIMIC-IV is absent from the cell (G2); 0.7889 itself is not in conflict.",
+  "decision": "D21"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R183 | IHM48 | Attention or transformer",
+  "column": "Model AUROC records",
+  "current": "0.85; 0.531; 0.871; 0.691; 0.738; 0.891; 0.863; 0.866; 0.85; 0.883; 0.888",
+  "new": "0.85; 0.531; 0.871; 0.691; 0.738; 0.891; 0.863; 0.866; 0.85; 0.883; 0.888; 0.889; 0.89; 0.882; 0.882; 0.89; 0.887",
+  "unchanged": {
+   "AUROC used (largest)": 0.891,
+   "First-listed AUROC": 0.85,
+   "Task ID": "R183-T01",
+   "Prediction setting": "Single-time-point"
+  },
+  "why": "D21=A: re-runs of the same task and model under changed training conditions are model variants (R6, G17: no hidden exclusion rule; precedents R164 k, R169 imputation). Max and first value unchanged. Same rule applied beyond the four cells named in D21 (found in framework stage 2, S06/S19): UniRiskP hyperparameter sensitivity, Table 10 (lambda 0.05/0.10/0.20: 0.889, 0.890, 0.882) and Table 11 (OT 0.01/0.05/0.10: 0.882, 0.890, 0.887) (EHM181 L1139-1149); main setting 0.891 (lambda 0.08, OT 0.03) already in the cell. Same type as the R164 k-sensitivity precedent.",
+  "decision": "D21"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R169 | var_obs12_win48 | Hybrid network",
+  "column": "(row)",
+  "current": "(no row)",
+  "new": {
+   "Study #": "R169",
+   "Task": "var_obs12_win48",
+   "Task ID": "R169-T02",
+   "Prediction setting": "Single-time-point",
+   "Algorithm family": "Hybrid network",
+   "Model AUROC records": "0.851",
+   "AUROC used (largest)": 0.851,
+   "First-listed AUROC": 0.851
+  },
+  "why": "D21=A: new task (window variant). Proposed multimodal model (family Hybrid, as the R169-T01 Hybrid cell). \"(mortality AUROC: 0.876 → 0.868 → 0.851)\" 12 h window (EHM168 L874-876). LSTM-only baseline values are not printed (\"held at every window length\"), so no Recurrent cell.",
+  "decision": "D21"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R169 | var_obs18_win48 | Hybrid network",
+  "column": "(row)",
+  "current": "(no row)",
+  "new": {
+   "Study #": "R169",
+   "Task": "var_obs18_win48",
+   "Task ID": "R169-T03",
+   "Prediction setting": "Single-time-point",
+   "Algorithm family": "Hybrid network",
+   "Model AUROC records": "0.868",
+   "AUROC used (largest)": 0.868,
+   "First-listed AUROC": 0.868
+  },
+  "why": "D21=A: new task (window variant). Proposed multimodal model (family Hybrid, as the R169-T01 Hybrid cell). \"(mortality AUROC: 0.876 → 0.868 → 0.851)\" 18 h window (EHM168 L874-876). LSTM-only baseline values are not printed (\"held at every window length\"), so no Recurrent cell.",
+  "decision": "D21"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R169 | var_obs24_win24 | Hybrid network",
+  "column": "(row)",
+  "current": "(no row)",
+  "new": {
+   "Study #": "R169",
+   "Task": "var_obs24_win24",
+   "Task ID": "R169-T04",
+   "Prediction setting": "Single-time-point",
+   "Algorithm family": "Hybrid network",
+   "Model AUROC records": "0.884",
+   "AUROC used (largest)": 0.884,
+   "First-listed AUROC": 0.884
+  },
+  "why": "D21=A: new task (window variant). Proposed multimodal model (family Hybrid, as the R169-T01 Hybrid cell). \"A shorter 24-hour horizon gave slightly higher discrimination (AUROC 0.884)\" (EHM168 L881-882). LSTM-only baseline values are not printed (\"held at every window length\"), so no Recurrent cell.",
+  "decision": "D21"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R169 | var_obs24_win72 | Hybrid network",
+  "column": "(row)",
+  "current": "(no row)",
+  "new": {
+   "Study #": "R169",
+   "Task": "var_obs24_win72",
+   "Task ID": "R169-T05",
+   "Prediction setting": "Single-time-point",
+   "Algorithm family": "Hybrid network",
+   "Model AUROC records": "0.861",
+   "AUROC used (largest)": 0.861,
+   "First-listed AUROC": 0.861
+  },
+  "why": "D21=A: new task (window variant). Proposed multimodal model (family Hybrid, as the R169-T01 Hybrid cell). \"extending it to 72 hours modestly reduced performance (0.861)\" (EHM168 L882-883). LSTM-only baseline values are not printed (\"held at every window length\"), so no Recurrent cell.",
+  "decision": "D21"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R183 | IHM48 | Convolutional network",
+  "column": "Model AUROC records",
+  "current": "0.862",
+  "new": "0.862; 0.62",
+  "unchanged": {
+   "AUROC used (largest)": 0.862,
+   "First-listed AUROC": 0.862,
+   "Task ID": "R183-T01",
+   "Prediction setting": "Single-time-point"
+  },
+  "why": "D24=B: XLNetCNN goes to the family the report describes (\"convolution-based local feature extraction\", EHM181 L900-905, L1002); the transformer part is only in the name and the cited title (OI-680 precedent). Table 2 radiology-report IHM: XLNetCNN 0.620 (EHM181 L874), after 0.862 (L820).",
+  "decision": "D24"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R23 | IHM48 | Recurrent network",
+  "column": "(row)",
+  "current": {
+   "Study #": "R23",
+   "Task": "IHM48",
+   "Task ID": "R23-T01",
+   "Prediction setting": "Single-time-point",
+   "Algorithm family": "Recurrent network",
+   "Model AUROC records": "0.852",
+   "AUROC used (largest)": 0.852,
+   "First-listed AUROC": 0.852
+  },
+  "new": "(delete row)",
+  "why": "D26=A: TimeNet-48 = pretrained RNN encoder features + \"linear mapping ... LASSO-regularized\" classifier (EHM025 L285-292); the AUROC goes to the classifier family. Row replaced by the Linear or logistic regression row below.",
+  "decision": "D26"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R23 | IHM48 | Linear or logistic regression",
+  "column": "(row)",
+  "current": "(no row)",
+  "new": {
+   "Study #": "R23",
+   "Task": "IHM48",
+   "Task ID": "R23-T01",
+   "Prediction setting": "Single-time-point",
+   "Algorithm family": "Linear or logistic regression",
+   "Model AUROC records": "0.852",
+   "AUROC used (largest)": 0.852,
+   "First-listed AUROC": 0.852
+  },
+  "why": "D26=A: TimeNet-48 0.852 (0.831, 0.872) (EHM025 L604-620) moved from Recurrent network. LR 0.848 and LSTM 0.855 in the same table are taken from [10] (cited, R27), so R23 still has one family cell.",
+  "decision": "D26"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R45 | IHM | Convolutional network",
+  "column": "(row)",
+  "current": "(no row)",
+  "new": {
+   "Study #": "R45",
+   "Task": "IHM",
+   "Task ID": "R45-T01",
+   "Prediction setting": "Single-time-point",
+   "Algorithm family": "Convolutional network",
+   "Model AUROC records": "0.8207",
+   "AUROC used (largest)": 0.8207,
+   "First-listed AUROC": 0.8207
+  },
+  "why": "D31=B: Fig. 3 legend \"CNN_channel, AUC=0.8207\" (viton2020heatmaps.pdf p.4).",
+  "decision": "D31"
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R45 | IHM | Recurrent network",
+  "column": "(row)",
+  "current": "(no row)",
+  "new": {
+   "Study #": "R45",
+   "Task": "IHM",
+   "Task ID": "R45-T01",
+   "Prediction setting": "Single-time-point",
+   "Algorithm family": "Recurrent network",
+   "Model AUROC records": "0.84",
+   "AUROC used (largest)": 0.84,
+   "First-listed AUROC": 0.84
+  },
+  "why": "D31=B: Fig. 3 legend \"LSTM, AUC=0.8400\" (viton2020heatmaps.pdf p.4); comparator run by the authors on their own 75/25 split (EHM032 L336-364), not a cited value.",
+  "decision": "D31"
+ }
+]

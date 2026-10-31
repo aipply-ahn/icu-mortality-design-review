@@ -1,0 +1,766 @@
+{
+ "note": "Structural specifications and build-rule changes for author decisions D18-D31 (D25 and D10 excluded). Baseline: additional_file_review/revisions/rev30_v6.03/Additional_File_1_rev30.xlsx (330 tasks). Field vocabulary as in results/derived/prompt132_review/structural_specs.json. After these: 335 tasks (single-time-point 207 -> 211, unclassified 25 -> 26).",
+ "new_tasks": [
+  {
+   "decision": "D19=A",
+   "study": "R99",
+   "study_id": "EHM094",
+   "template_task_id": "P81T:EHM094:h48",
+   "new_adjudicated_id": "P81T:EHM094:tables5to7",
+   "task_key": "tables5to7",
+   "resulting_task_id": "R99-T03",
+   "task_id_check": "Task IDs are numbered in task_key order within the study (tools/build_prompt125_s8_xlsx.py L317). Existing keys h24 (R99-T01), h48 (R99-T02); \"tables5to7\" sorts after both, so no existing Task ID changes.",
+   "fields": {
+    "task_key": "tables5to7",
+    "adjudicated_task_id": "P81T:EHM094:tables5to7",
+    "task_id": "P81R:EHM094:task:tables5to7",
+    "source_task_key": "tables5to7",
+    "current_source_task": {
+     "key": "tables5to7",
+     "history": "Tables 5-7 comparison experiment (ChartEvents and LabEvents only); origin/cutoff not stated",
+     "schedule": "Unresolved",
+     "label": "Mortality; endpoint ascertainment unresolved; Table 7 train/test death:survival ratio set to 1:6"
+    },
+    "label_readjudication": {
+     "rationale": "D19=A: separate mortality evaluation of Tables 5-7; whether 24 h or 48 h (Table 1 rows) is not stated, so timing stays Unresolved (design Unclassified). Output Single risk as the template.",
+     "confidence": "medium"
+    }
+   },
+   "fields_unchanged_from_template": "All other ledger fields of P81T:EHM094:h48 (schedule_class unresolved, time_origin unresolved, history_form unresolved, endpoint \"mortality unspecified\", horizon null, origin_group/prediction_* Unresolved, mortality_event_scope Unresolved, output_type Single risk, fixed_horizon_status Unresolved).",
+   "entry": {
+    "entry_display": "Unresolved",
+    "state": "unresolved",
+    "entry_rule_v520": "entry unresolved"
+   },
+   "auroc_rows": [],
+   "auroc_rows_note": "Not added to AUROC_records: unclassified tasks are excluded (G17). Task maximum is set through task_auroc_override.",
+   "task_auroc_override": {
+    "P81T:EHM094:tables5to7": {
+     "task_id": "R99-T03",
+     "value": 0.902,
+     "quote": "Table 7 The mortality prediction results compared with the latest methods ... Dual-VAE (ours) 0.920 0.667 0.877 0.758 0.902 0.772",
+     "line": "EHM094 L2022-2085",
+     "note": "D19=A"
+    }
+   },
+   "model_comparison": "R99 joins the model-comparison set (step 1): Table 7 Dual-VAE 0.902 vs BEHRT 0.897, HI-BEHRT 0.899, T-BEHRT 0.891, HiTANet 0.841, BRLTM 0.853, MUFASA 0.868, SETOR 0.865 (re-implemented by the authors, L2004-2016, R32); Table 5 adds Logistic regression 0.848, channel-wise LSTM 0.861, multitask channel-wise LSTM 0.874. Study families become Deep learning; Regression.",
+   "caution": "Table 5 LR 0.848 equals the published Harutyunyan et al. 2019 (ref [19]) in-hospital mortality LR value (Fig. 2 of harutyunyan2019multitask.pdf); channel-wise LSTM (0.861 vs 0.862) and multitask channel-wise LSTM (0.874 vs 0.870) differ. If Table 5 is read as cited benchmark values (R27), \"Regression\" would not be added; model comparison stays yes through Table 7.",
+   "evidence": [
+    {
+     "quote": "We give the mortality accuracy results compared with the benchmarks [19], as shown in Table 5 (natural proportion in the test set) and Table 6 (natural proportion).",
+     "line": "EHM094 L1978-1981"
+    },
+    {
+     "quote": "only events from two tables (ChartEvents and LabEvents) are used in the experiment",
+     "line": "EHM094 L1982-1985"
+    },
+    {
+     "quote": "in the training set and test set, the ratio of mortality to non-mortality was adjusted to 1:6 according to the random sampling",
+     "line": "EHM094 L2009-2011"
+    },
+    {
+     "quote": "Table 5 ... Dual VAE 0.879 0.250 0.900 0.391 0.889 0.575",
+     "line": "EHM094 L2110-2145"
+    }
+   ],
+   "workbook_rows": {
+    "Tasks": {
+     "Task ID": "R99-T03",
+     "Study #": "R99",
+     "Study": "Li et al. 2024",
+     "Task": "tables5to7",
+     "Design": "Unclassified",
+     "A. Cohort rules": "No cohort rule stated",
+     "B. Databases": "MIMIC-III",
+     "C. Largest cohort": null,
+     "D. Form of the EHR data": "Events in the order recorded",
+     "D. Grid width": null,
+     "E. Missing values": "Filled in",
+     "E. Filled by": "A fixed value",
+     "E. 0/1 missingness flag": "yes",
+     "F. Scaling or coding": "Normalised or standardised; One-hot coded",
+     "G. Algorithm families": "Deep learning; Regression",
+     "H. Models compared": "yes",
+     "I. Validation": "Only on the same data",
+     "I. Validation details": null,
+     "J. Results reported": "AUROC for the task; AUPRC with the death rate",
+     "6A. Who is included at the prediction time": "Not stated",
+     "6A. Detail": null,
+     "6B. When is the prediction made": "Not classified (number of records not stated or conflicting)",
+     "6B. Detail": null,
+     "6C. Hours of history per record": "Not stated",
+     "6C. Detail": null,
+     "6D. What counts as death": "Not stated",
+     "6D. Detail": null,
+     "6E. Records used to compute the AUROC": "Not classified",
+     "Largest AUROC of the task": 0.902,
+     "First prediction (h after ICU admission)": null,
+     "Repeat interval (h)": null,
+     "History (h)": null,
+     "Death window (h)": null,
+     "Place of death counted": "Not stated"
+    },
+    "Reporting": {
+     "Task ID": "R99-T03",
+     "Study #": "R99",
+     "Design": "Unclassified",
+     "A. Who is included at the prediction time": "Not stated",
+     "B. When the prediction is made": "Not stated",
+     "C. Hours of history each record uses": "Not stated",
+     "D. What counts as death": "Not stated",
+     "E. Which records are used to compute the AUROC": "Not stated",
+     "F. Form of the EHR data": "Stated",
+     "F. Missing-value handling": "Stated",
+     "F. Value transformation": "Stated",
+     "F. Every filling and scaling step fitted on training data only": "Not stated",
+     "F. When each value became available": "Not stated",
+     "G. Where the model was validated": "Stated",
+     "G. AUROC reported (study)": "Stated",
+     "G. Calibration reported (study)": "Not stated",
+     "G. AUPRC with the death rate (study)": "Stated",
+     "G. Confidence interval of the AUROC difference between two models": "Not stated",
+     "Preprocessing fit (coded)": "Not stated",
+     "Value availability (coded)": "Not stated"
+    }
+   }
+  },
+  {
+   "decision": "D21=A",
+   "study": "R169",
+   "study_id": "EHM168",
+   "template_task_id": "P81T:EHM168:mort48",
+   "new_adjudicated_id": "P81T:EHM168:var_obs12_win48",
+   "task_key": "var_obs12_win48",
+   "resulting_task_id": "R169-T02",
+   "task_id_check": "Existing key mort48 = R169-T01; every \"var_...\" key sorts after \"mort48\", so R169-T01 keeps its ID. Among the new keys the order is var_obs12_win48 < var_obs18_win48 < var_obs24_win24 < var_obs24_win72 (T02..T05); the D21 text lists 18 h first, the IDs follow key order instead.",
+   "fields": {
+    "task_key": "var_obs12_win48",
+    "adjudicated_task_id": "P81T:EHM168:var_obs12_win48",
+    "task_id": "P81R:EHM168:task:var_obs12_win48",
+    "source_task_key": "var_obs12_win48",
+    "first_prediction_hours": 12,
+    "history_hours": [
+     12
+    ],
+    "horizon_hours": 48,
+    "current_source_task": {
+     "key": "var_obs12_win48",
+     "history": "First12h",
+     "schedule": "One-time at12h",
+     "label": "Mortality in next48h stated; named in-hospital elsewhere",
+     "risk_set": "First48h missingness selection reaches beyond24h cutoff"
+    },
+    "label_readjudication": {
+     "rationale": "D21=A sensitivity retraining (observation window 12 h); otherwise as mort48: mortality named in-hospital but assessed in the 48 h after the prediction point, so reference and horizon stay Conflict.",
+     "confidence": "medium"
+    }
+   },
+   "fields_unchanged_from_template": "schedule_class single, time_origin ICU admission, history_form fixed, history_geometry Fixed window / snapshot, endpoint hospital death, mortality_event_scope Hospital death, prediction_multiplicity One-time, prediction_time_sampling Admission / forward schedule, label_reference Conflict, fixed_horizon_status Conflict, risk_set_source (inclusion ICU stay > 24 h, missing-vital exclusion over the first 48 h).",
+   "entry": {
+    "entry_display": "Future stay / data required",
+    "state": "post",
+    "entry_rule_v520": "future-stay or future-data conditioning"
+   },
+   "entry_note": "Same cohort as mort48 (\"ICU length of stay exceeding 24 hours\", EHM168 L196; missing vitals over the first 48 hours, L199-200): 6A \"Chosen by what happened after that time\", detail \"ICU stay longer than the prediction time\".",
+   "auroc_rows": [
+    {
+     "model": "Proposed",
+     "family": "Hybrid",
+     "AUROC": 0.851,
+     "context": "Section 3.8 sensitivity analysis, observation window 12 h"
+    }
+   ],
+   "auroc_rows_note": "Implemented in the current overlay as a typed_eval_overlay \"cells\" entry (family Hybrid, values [0.851], source D21=A); either route gives one Hybrid cell.",
+   "task_auroc_override": {
+    "P81T:EHM168:var_obs12_win48": {
+     "task_id": "R169-T02",
+     "value": 0.851,
+     "quote": "\"Shortening the observation window from 24 hours to 18 and then 12 hours led to a gradual, predictable decline in discrimination (mortality AUROC: 0.876 → 0.868 → 0.851)\"",
+     "line": "EHM168 L873-876",
+     "note": "D21=A"
+    }
+   },
+   "evidence": [
+    {
+     "quote": "For each analysis, the rest of the pipeline was held constant, and the model was retrained and re-evaluated on identical patient-level partitions.",
+     "line": "EHM168 L870-872"
+    },
+    {
+     "quote": "\"Shortening the observation window from 24 hours to 18 and then 12 hours led to a gradual, predictable decline in discrimination (mortality AUROC: 0.876 → 0.868 → 0.851)\"",
+     "line": "EHM168 L873-876"
+    }
+   ],
+   "workbook_rows": {
+    "Tasks": {
+     "Task ID": "R169-T02",
+     "Study #": "R169",
+     "Study": "Momenzadeh and Oshaghi 2026",
+     "Task": "var_obs12_win48",
+     "Design": "Single-time-point prognosis",
+     "A. Cohort rules": "A minimum ICU stay; A lower age limit; Required measurements",
+     "B. Databases": "MIMIC-IV",
+     "C. Largest cohort": 50318,
+     "D. Form of the EHR data": "Values on a time grid",
+     "D. Grid width": "one value per hour (1 h grid)",
+     "E. Missing values": "Filled in",
+     "E. Filled by": "Carry the last value forward; Mean or median; Another method",
+     "E. 0/1 missingness flag": null,
+     "F. Scaling or coding": "Normalised or standardised; One-hot coded",
+     "G. Algorithm families": "Deep learning; Regression; Clinical score, as a comparator; Other; Not stated",
+     "H. Models compared": "yes",
+     "I. Validation": "Only on the same data",
+     "I. Validation details": null,
+     "J. Results reported": "AUROC for the task; Calibration; AUPRC with the death rate",
+     "6A. Who is included at the prediction time": "Chosen by what happened after that time",
+     "6A. Detail": "ICU stay longer than the prediction time",
+     "6B. When is the prediction made": "Once, a set time after ICU admission",
+     "6B. Detail": "at 0–12 h",
+     "6C. Hours of history per record": "A set number of hours up to the prediction time",
+     "6C. Detail": "12 h",
+     "6D. What counts as death": "Not stated",
+     "6D. Detail": null,
+     "6E. Records used to compute the AUROC": "The one record of each ICU stay",
+     "Largest AUROC of the task": 0.851,
+     "First prediction (h after ICU admission)": 12,
+     "Repeat interval (h)": null,
+     "History (h)": "12",
+     "Death window (h)": 48,
+     "Place of death counted": "Hospital death"
+    },
+    "Reporting": {
+     "Task ID": "R169-T02",
+     "Study #": "R169",
+     "Design": "Single-time-point prognosis",
+     "A. Who is included at the prediction time": "Stated",
+     "B. When the prediction is made": "Stated",
+     "C. Hours of history each record uses": "Stated",
+     "D. What counts as death": "Not stated",
+     "E. Which records are used to compute the AUROC": "Set by the design",
+     "F. Form of the EHR data": "Stated",
+     "F. Missing-value handling": "Stated",
+     "F. Value transformation": "Stated",
+     "F. Every filling and scaling step fitted on training data only": "Not stated",
+     "F. When each value became available": "Not stated",
+     "G. Where the model was validated": "Stated",
+     "G. AUROC reported (study)": "Stated",
+     "G. Calibration reported (study)": "Stated",
+     "G. AUPRC with the death rate (study)": "Stated",
+     "G. Confidence interval of the AUROC difference between two models": "Not stated",
+     "Preprocessing fit (coded)": "A step fitted beyond the training data",
+     "Value availability (coded)": "Not stated"
+    }
+   }
+  },
+  {
+   "decision": "D21=A",
+   "study": "R169",
+   "study_id": "EHM168",
+   "template_task_id": "P81T:EHM168:mort48",
+   "new_adjudicated_id": "P81T:EHM168:var_obs18_win48",
+   "task_key": "var_obs18_win48",
+   "resulting_task_id": "R169-T03",
+   "task_id_check": "Existing key mort48 = R169-T01; every \"var_...\" key sorts after \"mort48\", so R169-T01 keeps its ID. Among the new keys the order is var_obs12_win48 < var_obs18_win48 < var_obs24_win24 < var_obs24_win72 (T02..T05); the D21 text lists 18 h first, the IDs follow key order instead.",
+   "fields": {
+    "task_key": "var_obs18_win48",
+    "adjudicated_task_id": "P81T:EHM168:var_obs18_win48",
+    "task_id": "P81R:EHM168:task:var_obs18_win48",
+    "source_task_key": "var_obs18_win48",
+    "first_prediction_hours": 18,
+    "history_hours": [
+     18
+    ],
+    "horizon_hours": 48,
+    "current_source_task": {
+     "key": "var_obs18_win48",
+     "history": "First18h",
+     "schedule": "One-time at18h",
+     "label": "Mortality in next48h stated; named in-hospital elsewhere",
+     "risk_set": "First48h missingness selection reaches beyond24h cutoff"
+    },
+    "label_readjudication": {
+     "rationale": "D21=A sensitivity retraining (observation window 18 h); otherwise as mort48: mortality named in-hospital but assessed in the 48 h after the prediction point, so reference and horizon stay Conflict.",
+     "confidence": "medium"
+    }
+   },
+   "fields_unchanged_from_template": "schedule_class single, time_origin ICU admission, history_form fixed, history_geometry Fixed window / snapshot, endpoint hospital death, mortality_event_scope Hospital death, prediction_multiplicity One-time, prediction_time_sampling Admission / forward schedule, label_reference Conflict, fixed_horizon_status Conflict, risk_set_source (inclusion ICU stay > 24 h, missing-vital exclusion over the first 48 h).",
+   "entry": {
+    "entry_display": "Future stay / data required",
+    "state": "post",
+    "entry_rule_v520": "future-stay or future-data conditioning"
+   },
+   "entry_note": "Same cohort as mort48 (\"ICU length of stay exceeding 24 hours\", EHM168 L196; missing vitals over the first 48 hours, L199-200): 6A \"Chosen by what happened after that time\", detail \"ICU stay longer than the prediction time\".",
+   "auroc_rows": [
+    {
+     "model": "Proposed",
+     "family": "Hybrid",
+     "AUROC": 0.868,
+     "context": "Section 3.8 sensitivity analysis, observation window 18 h"
+    }
+   ],
+   "auroc_rows_note": "Implemented in the current overlay as a typed_eval_overlay \"cells\" entry (family Hybrid, values [0.868], source D21=A); either route gives one Hybrid cell.",
+   "task_auroc_override": {
+    "P81T:EHM168:var_obs18_win48": {
+     "task_id": "R169-T03",
+     "value": 0.868,
+     "quote": "\"Shortening the observation window from 24 hours to 18 and then 12 hours led to a gradual, predictable decline in discrimination (mortality AUROC: 0.876 → 0.868 → 0.851)\"",
+     "line": "EHM168 L873-876",
+     "note": "D21=A"
+    }
+   },
+   "evidence": [
+    {
+     "quote": "For each analysis, the rest of the pipeline was held constant, and the model was retrained and re-evaluated on identical patient-level partitions.",
+     "line": "EHM168 L870-872"
+    },
+    {
+     "quote": "\"Shortening the observation window from 24 hours to 18 and then 12 hours led to a gradual, predictable decline in discrimination (mortality AUROC: 0.876 → 0.868 → 0.851)\"",
+     "line": "EHM168 L873-876"
+    }
+   ],
+   "workbook_rows": {
+    "Tasks": {
+     "Task ID": "R169-T03",
+     "Study #": "R169",
+     "Study": "Momenzadeh and Oshaghi 2026",
+     "Task": "var_obs18_win48",
+     "Design": "Single-time-point prognosis",
+     "A. Cohort rules": "A minimum ICU stay; A lower age limit; Required measurements",
+     "B. Databases": "MIMIC-IV",
+     "C. Largest cohort": 50318,
+     "D. Form of the EHR data": "Values on a time grid",
+     "D. Grid width": "one value per hour (1 h grid)",
+     "E. Missing values": "Filled in",
+     "E. Filled by": "Carry the last value forward; Mean or median; Another method",
+     "E. 0/1 missingness flag": null,
+     "F. Scaling or coding": "Normalised or standardised; One-hot coded",
+     "G. Algorithm families": "Deep learning; Regression; Clinical score, as a comparator; Other; Not stated",
+     "H. Models compared": "yes",
+     "I. Validation": "Only on the same data",
+     "I. Validation details": null,
+     "J. Results reported": "AUROC for the task; Calibration; AUPRC with the death rate",
+     "6A. Who is included at the prediction time": "Chosen by what happened after that time",
+     "6A. Detail": "ICU stay longer than the prediction time",
+     "6B. When is the prediction made": "Once, a set time after ICU admission",
+     "6B. Detail": "at 13–47 h (not 24 h)",
+     "6C. Hours of history per record": "A set number of hours up to the prediction time",
+     "6C. Detail": "another length",
+     "6D. What counts as death": "Not stated",
+     "6D. Detail": null,
+     "6E. Records used to compute the AUROC": "The one record of each ICU stay",
+     "Largest AUROC of the task": 0.868,
+     "First prediction (h after ICU admission)": 18,
+     "Repeat interval (h)": null,
+     "History (h)": "18",
+     "Death window (h)": 48,
+     "Place of death counted": "Hospital death"
+    },
+    "Reporting": {
+     "Task ID": "R169-T03",
+     "Study #": "R169",
+     "Design": "Single-time-point prognosis",
+     "A. Who is included at the prediction time": "Stated",
+     "B. When the prediction is made": "Stated",
+     "C. Hours of history each record uses": "Stated",
+     "D. What counts as death": "Not stated",
+     "E. Which records are used to compute the AUROC": "Set by the design",
+     "F. Form of the EHR data": "Stated",
+     "F. Missing-value handling": "Stated",
+     "F. Value transformation": "Stated",
+     "F. Every filling and scaling step fitted on training data only": "Not stated",
+     "F. When each value became available": "Not stated",
+     "G. Where the model was validated": "Stated",
+     "G. AUROC reported (study)": "Stated",
+     "G. Calibration reported (study)": "Stated",
+     "G. AUPRC with the death rate (study)": "Stated",
+     "G. Confidence interval of the AUROC difference between two models": "Not stated",
+     "Preprocessing fit (coded)": "A step fitted beyond the training data",
+     "Value availability (coded)": "Not stated"
+    }
+   }
+  },
+  {
+   "decision": "D21=A",
+   "study": "R169",
+   "study_id": "EHM168",
+   "template_task_id": "P81T:EHM168:mort48",
+   "new_adjudicated_id": "P81T:EHM168:var_obs24_win24",
+   "task_key": "var_obs24_win24",
+   "resulting_task_id": "R169-T04",
+   "task_id_check": "Existing key mort48 = R169-T01; every \"var_...\" key sorts after \"mort48\", so R169-T01 keeps its ID. Among the new keys the order is var_obs12_win48 < var_obs18_win48 < var_obs24_win24 < var_obs24_win72 (T02..T05); the D21 text lists 18 h first, the IDs follow key order instead.",
+   "fields": {
+    "task_key": "var_obs24_win24",
+    "adjudicated_task_id": "P81T:EHM168:var_obs24_win24",
+    "task_id": "P81R:EHM168:task:var_obs24_win24",
+    "source_task_key": "var_obs24_win24",
+    "first_prediction_hours": 24,
+    "history_hours": [
+     24
+    ],
+    "horizon_hours": 24,
+    "current_source_task": {
+     "key": "var_obs24_win24",
+     "history": "First24h",
+     "schedule": "One-time at24h",
+     "label": "Mortality in next24h (sensitivity horizon); named in-hospital elsewhere",
+     "risk_set": "First48h missingness selection reaches beyond24h cutoff"
+    },
+    "label_readjudication": {
+     "rationale": "D21=A sensitivity retraining (death window 24 h); otherwise as mort48: mortality named in-hospital but assessed in the 24 h after the prediction point, so reference and horizon stay Conflict.",
+     "confidence": "medium"
+    }
+   },
+   "fields_unchanged_from_template": "schedule_class single, time_origin ICU admission, history_form fixed, history_geometry Fixed window / snapshot, endpoint hospital death, mortality_event_scope Hospital death, prediction_multiplicity One-time, prediction_time_sampling Admission / forward schedule, label_reference Conflict, fixed_horizon_status Conflict, risk_set_source (inclusion ICU stay > 24 h, missing-vital exclusion over the first 48 h).",
+   "entry": {
+    "entry_display": "Future stay / data required",
+    "state": "post",
+    "entry_rule_v520": "future-stay or future-data conditioning"
+   },
+   "entry_note": "Same cohort as mort48 (\"ICU length of stay exceeding 24 hours\", EHM168 L196; missing vitals over the first 48 hours, L199-200): 6A \"Chosen by what happened after that time\", detail \"ICU stay longer than the prediction time\".",
+   "auroc_rows": [
+    {
+     "model": "Proposed",
+     "family": "Hybrid",
+     "AUROC": 0.884,
+     "context": "Section 3.8 sensitivity analysis, death window 24 h"
+    }
+   ],
+   "auroc_rows_note": "Implemented in the current overlay as a typed_eval_overlay \"cells\" entry (family Hybrid, values [0.884], source D21=A); either route gives one Hybrid cell.",
+   "task_auroc_override": {
+    "P81T:EHM168:var_obs24_win24": {
+     "task_id": "R169-T04",
+     "value": 0.884,
+     "quote": "\"A shorter 24-hour horizon gave slightly higher discrimination (AUROC 0.884)\"",
+     "line": "EHM168 L881-882",
+     "note": "D21=A"
+    }
+   },
+   "evidence": [
+    {
+     "quote": "For each analysis, the rest of the pipeline was held constant, and the model was retrained and re-evaluated on identical patient-level partitions.",
+     "line": "EHM168 L870-872"
+    },
+    {
+     "quote": "\"A shorter 24-hour horizon gave slightly higher discrimination (AUROC 0.884)\"",
+     "line": "EHM168 L881-882"
+    }
+   ],
+   "workbook_rows": {
+    "Tasks": {
+     "Task ID": "R169-T04",
+     "Study #": "R169",
+     "Study": "Momenzadeh and Oshaghi 2026",
+     "Task": "var_obs24_win24",
+     "Design": "Single-time-point prognosis",
+     "A. Cohort rules": "A minimum ICU stay; A lower age limit; Required measurements",
+     "B. Databases": "MIMIC-IV",
+     "C. Largest cohort": 50318,
+     "D. Form of the EHR data": "Values on a time grid",
+     "D. Grid width": "one value per hour (1 h grid)",
+     "E. Missing values": "Filled in",
+     "E. Filled by": "Carry the last value forward; Mean or median; Another method",
+     "E. 0/1 missingness flag": null,
+     "F. Scaling or coding": "Normalised or standardised; One-hot coded",
+     "G. Algorithm families": "Deep learning; Regression; Clinical score, as a comparator; Other; Not stated",
+     "H. Models compared": "yes",
+     "I. Validation": "Only on the same data",
+     "I. Validation details": null,
+     "J. Results reported": "AUROC for the task; Calibration; AUPRC with the death rate",
+     "6A. Who is included at the prediction time": "Chosen by what happened after that time",
+     "6A. Detail": "ICU stay longer than the prediction time",
+     "6B. When is the prediction made": "Once, a set time after ICU admission",
+     "6B. Detail": "at 24 h",
+     "6C. Hours of history per record": "A set number of hours up to the prediction time",
+     "6C. Detail": "24 h",
+     "6D. What counts as death": "Not stated",
+     "6D. Detail": null,
+     "6E. Records used to compute the AUROC": "The one record of each ICU stay",
+     "Largest AUROC of the task": 0.884,
+     "First prediction (h after ICU admission)": 24,
+     "Repeat interval (h)": null,
+     "History (h)": "24",
+     "Death window (h)": 24,
+     "Place of death counted": "Hospital death"
+    },
+    "Reporting": {
+     "Task ID": "R169-T04",
+     "Study #": "R169",
+     "Design": "Single-time-point prognosis",
+     "A. Who is included at the prediction time": "Stated",
+     "B. When the prediction is made": "Stated",
+     "C. Hours of history each record uses": "Stated",
+     "D. What counts as death": "Not stated",
+     "E. Which records are used to compute the AUROC": "Set by the design",
+     "F. Form of the EHR data": "Stated",
+     "F. Missing-value handling": "Stated",
+     "F. Value transformation": "Stated",
+     "F. Every filling and scaling step fitted on training data only": "Not stated",
+     "F. When each value became available": "Not stated",
+     "G. Where the model was validated": "Stated",
+     "G. AUROC reported (study)": "Stated",
+     "G. Calibration reported (study)": "Stated",
+     "G. AUPRC with the death rate (study)": "Stated",
+     "G. Confidence interval of the AUROC difference between two models": "Not stated",
+     "Preprocessing fit (coded)": "A step fitted beyond the training data",
+     "Value availability (coded)": "Not stated"
+    }
+   }
+  },
+  {
+   "decision": "D21=A",
+   "study": "R169",
+   "study_id": "EHM168",
+   "template_task_id": "P81T:EHM168:mort48",
+   "new_adjudicated_id": "P81T:EHM168:var_obs24_win72",
+   "task_key": "var_obs24_win72",
+   "resulting_task_id": "R169-T05",
+   "task_id_check": "Existing key mort48 = R169-T01; every \"var_...\" key sorts after \"mort48\", so R169-T01 keeps its ID. Among the new keys the order is var_obs12_win48 < var_obs18_win48 < var_obs24_win24 < var_obs24_win72 (T02..T05); the D21 text lists 18 h first, the IDs follow key order instead.",
+   "fields": {
+    "task_key": "var_obs24_win72",
+    "adjudicated_task_id": "P81T:EHM168:var_obs24_win72",
+    "task_id": "P81R:EHM168:task:var_obs24_win72",
+    "source_task_key": "var_obs24_win72",
+    "first_prediction_hours": 24,
+    "history_hours": [
+     24
+    ],
+    "horizon_hours": 72,
+    "current_source_task": {
+     "key": "var_obs24_win72",
+     "history": "First24h",
+     "schedule": "One-time at24h",
+     "label": "Mortality in next72h (sensitivity horizon); named in-hospital elsewhere",
+     "risk_set": "First48h missingness selection reaches beyond24h cutoff"
+    },
+    "label_readjudication": {
+     "rationale": "D21=A sensitivity retraining (death window 72 h); otherwise as mort48: mortality named in-hospital but assessed in the 72 h after the prediction point, so reference and horizon stay Conflict.",
+     "confidence": "medium"
+    }
+   },
+   "fields_unchanged_from_template": "schedule_class single, time_origin ICU admission, history_form fixed, history_geometry Fixed window / snapshot, endpoint hospital death, mortality_event_scope Hospital death, prediction_multiplicity One-time, prediction_time_sampling Admission / forward schedule, label_reference Conflict, fixed_horizon_status Conflict, risk_set_source (inclusion ICU stay > 24 h, missing-vital exclusion over the first 48 h).",
+   "entry": {
+    "entry_display": "Future stay / data required",
+    "state": "post",
+    "entry_rule_v520": "future-stay or future-data conditioning"
+   },
+   "entry_note": "Same cohort as mort48 (\"ICU length of stay exceeding 24 hours\", EHM168 L196; missing vitals over the first 48 hours, L199-200): 6A \"Chosen by what happened after that time\", detail \"ICU stay longer than the prediction time\".",
+   "auroc_rows": [
+    {
+     "model": "Proposed",
+     "family": "Hybrid",
+     "AUROC": 0.861,
+     "context": "Section 3.8 sensitivity analysis, death window 72 h"
+    }
+   ],
+   "auroc_rows_note": "Implemented in the current overlay as a typed_eval_overlay \"cells\" entry (family Hybrid, values [0.861], source D21=A); either route gives one Hybrid cell.",
+   "task_auroc_override": {
+    "P81T:EHM168:var_obs24_win72": {
+     "task_id": "R169-T05",
+     "value": 0.861,
+     "quote": "\"whereas extending it to 72 hours modestly reduced performance (0.861)\"",
+     "line": "EHM168 L882-883",
+     "note": "D21=A"
+    }
+   },
+   "evidence": [
+    {
+     "quote": "For each analysis, the rest of the pipeline was held constant, and the model was retrained and re-evaluated on identical patient-level partitions.",
+     "line": "EHM168 L870-872"
+    },
+    {
+     "quote": "\"whereas extending it to 72 hours modestly reduced performance (0.861)\"",
+     "line": "EHM168 L882-883"
+    }
+   ],
+   "workbook_rows": {
+    "Tasks": {
+     "Task ID": "R169-T05",
+     "Study #": "R169",
+     "Study": "Momenzadeh and Oshaghi 2026",
+     "Task": "var_obs24_win72",
+     "Design": "Single-time-point prognosis",
+     "A. Cohort rules": "A minimum ICU stay; A lower age limit; Required measurements",
+     "B. Databases": "MIMIC-IV",
+     "C. Largest cohort": 50318,
+     "D. Form of the EHR data": "Values on a time grid",
+     "D. Grid width": "one value per hour (1 h grid)",
+     "E. Missing values": "Filled in",
+     "E. Filled by": "Carry the last value forward; Mean or median; Another method",
+     "E. 0/1 missingness flag": null,
+     "F. Scaling or coding": "Normalised or standardised; One-hot coded",
+     "G. Algorithm families": "Deep learning; Regression; Clinical score, as a comparator; Other; Not stated",
+     "H. Models compared": "yes",
+     "I. Validation": "Only on the same data",
+     "I. Validation details": null,
+     "J. Results reported": "AUROC for the task; Calibration; AUPRC with the death rate",
+     "6A. Who is included at the prediction time": "Chosen by what happened after that time",
+     "6A. Detail": "ICU stay longer than the prediction time",
+     "6B. When is the prediction made": "Once, a set time after ICU admission",
+     "6B. Detail": "at 24 h",
+     "6C. Hours of history per record": "A set number of hours up to the prediction time",
+     "6C. Detail": "24 h",
+     "6D. What counts as death": "Not stated",
+     "6D. Detail": null,
+     "6E. Records used to compute the AUROC": "The one record of each ICU stay",
+     "Largest AUROC of the task": 0.861,
+     "First prediction (h after ICU admission)": 24,
+     "Repeat interval (h)": null,
+     "History (h)": "24",
+     "Death window (h)": 72,
+     "Place of death counted": "Hospital death"
+    },
+    "Reporting": {
+     "Task ID": "R169-T05",
+     "Study #": "R169",
+     "Design": "Single-time-point prognosis",
+     "A. Who is included at the prediction time": "Stated",
+     "B. When the prediction is made": "Stated",
+     "C. Hours of history each record uses": "Stated",
+     "D. What counts as death": "Not stated",
+     "E. Which records are used to compute the AUROC": "Set by the design",
+     "F. Form of the EHR data": "Stated",
+     "F. Missing-value handling": "Stated",
+     "F. Value transformation": "Stated",
+     "F. Every filling and scaling step fitted on training data only": "Not stated",
+     "F. When each value became available": "Not stated",
+     "G. Where the model was validated": "Stated",
+     "G. AUROC reported (study)": "Stated",
+     "G. Calibration reported (study)": "Stated",
+     "G. AUPRC with the death rate (study)": "Stated",
+     "G. Confidence interval of the AUROC difference between two models": "Not stated",
+     "Preprocessing fit (coded)": "A step fitted beyond the training data",
+     "Value availability (coded)": "Not stated"
+    }
+   }
+  }
+ ],
+ "task_design_changes": [],
+ "task_design_changes_note": "No existing task changes design under D18-D31. D18 changes 6A answers/details only (R15 is untouched: placement is not end-anchored).",
+ "rule_changes": [
+  {
+   "decision": "D18=A",
+   "rule": "Lift the hold on entry overlays \"Outcome / death-anchored\" for tasks whose prediction_time_sampling is not \"Outcome / record end\" (tools/apply_audit_overrides_131.py L118 and L131; results/derived/prompt132_review/held_entry_changes.json listed P81T:EHM197:h3/h6/h12). The 6A value is then written whatever the design.",
+   "affected_tasks": [
+    {
+     "task_id": "R21-T01",
+     "adjudicated_task_id": "P81T:EHM202:ICUdeath",
+     "design": "Single-time-point prognosis",
+     "rev30": {
+      "6A": "Chosen by what happened after that time",
+      "6A. Detail": "ICU stay longer than the prediction time"
+     },
+     "new": {
+      "6A": "Chosen by what happened after that time",
+      "6A. Detail": "time counted back from the end"
+     },
+     "entry_overlay": {
+      "entry_display": "Outcome / death-anchored"
+     },
+     "figure_6": "Figure 6A single-time-point bar: ICU stay longer than the prediction time -1, new detail row \"time counted back from the end\" 1"
+    },
+    {
+     "task_id": "R59-T01",
+     "adjudicated_task_id": "P81T:EHM197:h12",
+     "design": "Unclassified",
+     "rev30": {
+      "6A": "Another rule",
+      "6A. Detail": "required measurements present"
+     },
+     "new": {
+      "6A": "Chosen by what happened after that time",
+      "6A. Detail": "time counted back from the end"
+     },
+     "entry_overlay": {
+      "entry_display": "Outcome / death-anchored"
+     },
+     "figure_6": "Unclassified: not in Figure 6 (workbook only)"
+    },
+    {
+     "task_id": "R59-T02",
+     "adjudicated_task_id": "P81T:EHM197:h3",
+     "design": "Unclassified",
+     "rev30": {
+      "6A": "Another rule",
+      "6A. Detail": "required measurements present"
+     },
+     "new": {
+      "6A": "Chosen by what happened after that time",
+      "6A. Detail": "time counted back from the end"
+     },
+     "entry_overlay": {
+      "entry_display": "Outcome / death-anchored"
+     },
+     "figure_6": "Unclassified: not in Figure 6 (workbook only)"
+    },
+    {
+     "task_id": "R59-T03",
+     "adjudicated_task_id": "P81T:EHM197:h6",
+     "design": "Unclassified",
+     "rev30": {
+      "6A": "Another rule",
+      "6A. Detail": "required measurements present"
+     },
+     "new": {
+      "6A": "Chosen by what happened after that time",
+      "6A. Detail": "time counted back from the end"
+     },
+     "entry_overlay": {
+      "entry_display": "Outcome / death-anchored"
+     },
+     "figure_6": "Unclassified: not in Figure 6 (workbook only)"
+    }
+   ],
+   "state_seen": "In the current tools/apply_audit_overrides_131.py both conditions are already disabled (\"if False and ...\", comment \"D18=A: hold lifted\") and task_field_overlay.json already carries the four entry overlays; rev30 was built before that edit (held_entry_changes.json 12:37)."
+  },
+  {
+   "decision": "D20=C",
+   "rule": "Cohort-rule classifier: \"adult\" with no printed age counts as A lower age limit. Applies to the 19 studies of D20 (R4, R6, R8, R9, R11, R14, R15, R31, R34, R36, R43, R45, R58, R76, R92, R104, R111, R149, R171; 30 tasks). Where the only coded value was \"Another rule only\" (R6, R14, R31, R45, R58, R111, R149), it is replaced, not kept. The detail value (printed number or \"adult (age not reported)\") is D32 and not part of this list.",
+   "not_changed": "Studies whose only \"adult\" wording describes the database (e.g. R10 \"covers 26,870 adult hospital admissions\", R152 \"MIMIC-IV v3.1 contains adult ICU admissions\") were not in the D20 list and are not changed here; see summary.md."
+  },
+  {
+   "decision": "D21=A",
+   "rule": "G17 unchanged (\"all numeric AUROCs, no hidden exclusion\"); add the re-run values (auroc_cells.json) as whole-cell replacements in typed_eval_overlay \"cells\" (values in source order). R169 variants become tasks through new_tasks above; their AUROC cells and task maxima as given. R180 appendix period experiments stay excluded (evaluation data not stated, OI-708-711). Existing R164 k-sensitivity and R169 imputation values stay."
+  },
+  {
+   "decision": "D22=A",
+   "rule": "Input classifier: a masking layer for missing values counts as the S2 \"mask\" = 0/1 flag only (Studies \"0/1 flag only\", Tasks E \"Marked with a 0/1 flag only\", flag yes, Reporting F Stated). Complete-case removal of records stays a cohort rule (R1 unchanged, OI-646)."
+  },
+  {
+   "decision": "D23=A",
+   "rule": "\"Specification: who is included\": Partly when the cohort is taken from a cited pipeline/cohort without printed criteria; Fully stays when the report states that the whole public dataset or the whole cohort was kept. \"Specification: evaluation\" Fully needs split method and unit stated (R49 stays Partly)."
+  },
+  {
+   "decision": "D24=B",
+   "rule": "Model family follows the structure the report describes; a component named only in the model name or a cited title is not used (R183 XLNetCNN -> Convolutional network)."
+  },
+  {
+   "decision": "D26=A",
+   "rule": "Study/task families (Figure 5G) include Deep learning when a learned neural representation is part of the model (G7/G11); AUROC_records cells use the family of the classifier that outputs the mortality prediction (R23 TimeNet-48 -> Linear or logistic regression; R81 already so; R31 stays LR)."
+  },
+  {
+   "decision": "D27=C",
+   "rule": "Rename the 6C value \"Everything since ICU admission\" to \"Everything since admission (ICU or hospital)\" in the builder (f6C), the Figure 6 label map (FIG6/lab6) and the Figure 6C legend; add 6C Detail \"since hospital admission\" for R31-T01 and R31-T02 (needs an overlay/rule: the builder returns an empty detail for this value).",
+   "state_seen": "tools/build_prompt125_s8_xlsx.py f6C already returns the new label (comment \"D27=C\"), but rev31 still prints the old label in Tasks (33 cells), so rev31 was built before that edit; the R31 detail is not produced by the builder."
+  },
+  {
+   "decision": "D28=A",
+   "rule": "No workbook change. Rule: a split method stated only in the abstract and not confirmed in the methods is not coded (R65 stays \"Only on the same data\"; OI-233/465/573 kept)."
+  },
+  {
+   "decision": "D29=A",
+   "rule": "Study \"Largest AUROC\" is blank when a G2-conflicting value could be the study maximum (R83, R12; R114 already blank; R35 keeps 0.933 because its conflicting values 0.917/0.919 are below 0.933). The other G2-blank tasks in rev30 (R7-T01, R34-T01, R93-T01, R128-T01) belong to studies whose Largest AUROC is already blank. Implement as a study_blank list (task_auroc_override.json) and the Columns text in changes.json."
+  },
+  {
+   "decision": "D30=A",
+   "rule": "\"Specification: task\" Fully needs 6A of the selected experiment's task; \"Specification: input processing\" Fully needs missing-value handling unless the input cannot be missing (0/1 presence, text) - R27, R31, R90 stay Fully; R69 stays Partly; R164 stays Fully (None (stated)).",
+   "not_changed": "R106 (listed in D30) and R101: their tasks have 6A stated since rev27 (R106-T01 \"Chosen by what happened after that time\"; R101-T01/T02 likewise), so they stay Fully. R172: selected task R172-T01 has 6A Not stated -> Partly."
+  },
+  {
+   "decision": "D31=B",
+   "rule": "Figure-legend AUROCs printed as numbers count (R23 rule); R45 CNN 0.8207 and LSTM 0.84 added; supersedes D17=A for R45 only (R43 unchanged)."
+  },
+  {
+   "decision": "D19=A",
+   "rule": "R99 Tables 5-7 = third unclassified task; not in AUROC_records (G17); study joins model comparison (step 1)."
+  }
+ ]
+}

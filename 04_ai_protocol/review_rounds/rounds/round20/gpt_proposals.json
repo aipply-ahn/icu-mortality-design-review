@@ -1,0 +1,90 @@
+[
+ {
+  "sheet": "Studies",
+  "key": "R31",
+  "column": "Algorithm families",
+  "current": "Regression",
+  "proposed": "Deep learning; Regression; Other",
+  "type": "ambiguous",
+  "quote": "As a regularization, the RNN model is jointly learned with the CNTF model.",
+  "line": "460–461",
+  "note": "OI-352/OI-423/OI-529/OI-765 통합 제안. G7/G11에 따라 학습되는 표현층도 모델 단계에 포함하는 해석을 권고한다. 두 층 LSTM은 457–459줄, 최종 lasso logistic regression은 798–803줄, CNTF와 Rubik/CP-APR 비교는 812–827줄에 명시되어 있다. 이 해석이면 Deep learning과 Other를 추가한다. 다만 두 단계 모델의 계열을 최종 분류기로만 정할지에 관한 미확정 규칙의 결정이 선행되어야 한다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R31-T01",
+  "column": "6C. Hours of history per record",
+  "current": "Everything since ICU admission",
+  "proposed": "Not stated",
+  "type": "ambiguous",
+  "quote": "We measure the AUROC on different days in an accumulated manner, e.g., the AUROC value for the second day is obtained by considering the patient representations within the first two days.",
+  "line": "804–807",
+  "note": "OI-426/OI-531 통합 제안. 누적 이력은 명시하지만 ICU 입실을 시작점으로 명시하지 않는다. 기존 범주만 사용해야 한다면 ICU 시작점을 추론하는 현재 값 대신 Not stated를 권고한다. 이는 이력 자체가 미보고라는 뜻이 아니라 범주 불일치에 따른 대체 코딩이다. Reporting C의 Stated는 유지한다."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R31-T02",
+  "column": "6C. Hours of history per record",
+  "current": "Everything since ICU admission",
+  "proposed": "Not stated",
+  "type": "ambiguous",
+  "quote": "Finally at discharge, all models achieve AUROC of 0.85, which is not surprising since the patients can be well represented by the baseline phenotype given the data accumulated over the whole hospital stay.",
+  "line": "837–841",
+  "note": "OI-427/OI-532 통합 제안. 명시된 이력은 전체 병원 체류이며 ICU 입실 기준 이력이 아니다. 기존 범주만 사용해야 한다면 Not stated를 권고한다. 병원 입원 이후 누적 이력을 수용하는 범주 또는 매핑 규칙이 필요하다. Reporting C의 Stated는 유지한다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R123",
+  "column": "Calibration reported",
+  "current": "yes",
+  "proposed": "no",
+  "type": "error",
+  "quote": "Model evaluations employed metrics such as AUROC, AUPRC, accuracy, recall, precision, and F1 score.",
+  "line": "659–660",
+  "note": "제공된 원문 전체에 예측 사망위험과 관측 사망빈도의 일치를 평가한 보정 분석이 없다. Tables A2–A5와 A7도 판별·분류 성능만 보고한다. G10에 따라 no로 변경한다. 이에 종속되는 Tasks와 Reporting 셀은 별도로 제안하지 않았다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R178",
+  "column": "Algorithm families",
+  "current": "Tree ensemble",
+  "proposed": "Tree ensemble; Clinical score, as a comparator",
+  "type": "error",
+  "quote": "The area under the ROC curve (AUC) for SOFA 1 was 0.88,",
+  "line": "228–233",
+  "note": "同じ28日死亡課題でSOFA 1、APACHE II、ΔSOFAのAUROCを報告しているため、G4に従い臨床スコア比較群を含める。臨床スコアのAUROC_records行は追加しない（G17）。"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R178",
+  "column": "Largest AUROC",
+  "current": 0.863,
+  "proposed": 0.88,
+  "type": "error",
+  "quote": "The area under the ROC curve (AUC) for SOFA 1 was 0.88,",
+  "line": "228–230",
+  "note": "전체 코호트의 임상 점수 AUROC도 최대값 후보에 포함한다(R25). 논의의 0.8753은 0.88로 반올림되므로 수치 충돌이 아니다(R16)."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R178-T01",
+  "column": "Largest AUROC of the task",
+  "current": 0.863,
+  "proposed": 0.88,
+  "type": "error",
+  "quote": "The area under the ROC curve (AUC) for SOFA 1 was 0.88,",
+  "line": "228–230",
+  "note": "하위군이나 학습 자료의 값이 아닌 전체 코호트의 28일 사망 AUROC이다. 임상 점수를 포함한 과제 최대값에 R25를 적용한다."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R178",
+  "column": "Calibration reported",
+  "current": "no",
+  "proposed": "yes",
+  "type": "error",
+  "quote": "Calibration of the nomogram for mortality. The x-axis shows the\npredicted probability of mortality, and the y-axis shows the observed\nprobability of mortality.",
+  "line": "607–609",
+  "note": "과제에서 평가한 노모그램의 예측 사망확률과 관측 사망확률을 직접 비교하므로 G10의 보정 정의를 충족한다. 하위군별 평가라는 이유로 보정을 제외하는 규칙은 없다."
+ }
+]

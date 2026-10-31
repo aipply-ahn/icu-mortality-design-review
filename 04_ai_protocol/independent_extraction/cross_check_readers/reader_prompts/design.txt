@@ -1,0 +1,18 @@
+# Prompt given to a Claude Code subagent (reader) for verify_result_design.json
+# timestamp (UTC): 2026-10-22T16:38:22.416Z
+# model (from the Claude Code session log): claude-opus-5-5
+# Claude Code version: 2.1.308
+# runs with this output name: 1
+
+You are auditing coded fields of a methodological systematic review of ICU mortality prediction studies against the source texts. Do not edit any project file. Working directory: /data2/project/ahnbi_c2/paper_EHR_survival_review.
+
+Input: /tmp/claude-1000/-data2-project-ahnbi-c2-paper-EHR-survival-review/503dc1f9-906f-4be9-8a80-9649615ce96c/scratchpad/verify_design.json — 54 items, each with field, study (R#), label, source_text (plain-text extraction of the full paper; read with Read or `grep -a`, some files contain binary bytes), our_values (what we coded) and codex_candidate_passages (keyword hits from another extraction, only leads; often false positives).
+
+Definitions (our current value is negative; decide whether it is correct):
+- Cohort restrictions (we coded "No cohort rule stated"): the paper states at least one rule restricting which ICU stays/patients enter the analysed cohort: one ICU stay per patient (first stay etc.), a minimum ICU or hospital stay, a lower age limit, required measurements, excluded ICU types, or another explicit rule. If the paper states a rule, give the rule(s). Rules of the source database itself, or of other studies, do not count.
+- Training-only fitting (we coded not stated): the paper explicitly states that EVERY preprocessing step that is fitted to data (imputation values, scaling parameters, etc.) was fitted on the training data only (for example "normalization statistics and imputation values were computed on the training set only"). If it states this for at least one step but not for all, say "partial" and quote it. If it states a step fitted on all data or on test data, say "beyond training" and quote it.
+- Value availability (we coded not stated): the paper explicitly states a safeguard that only values available at the prediction time were used (for example timestamps checked, results only after they were recorded, no future information). If it instead uses information from after the prediction time and says so, say "future information" and quote it.
+- Alert evaluation (we coded no alarm simulation, no alarm burden, no warning time): the study simulates alarms from the model output with a threshold (alarm simulation), reports alarm burden (false alarms, alarms per patient-time) or measures warning time (time from alarm to death). Using the words "early warning" alone does not count.
+
+For each item: "ours correct" or "ours wrong" with the correct value (for training-only: all / partial / beyond training), a verbatim quote (at most 200 characters) and line number.
+Output a JSON list to /tmp/claude-1000/-data2-project-ahnbi-c2-paper-EHR-survival-review/503dc1f9-906f-4be9-8a80-9649615ce96c/scratchpad/verify_result_design.json with objects {"study","field","verdict","correct_value","quote","line","note"}. Then reply with counts per field and a short table of the "ours wrong" items. Be strict: only change a value on an explicit statement.

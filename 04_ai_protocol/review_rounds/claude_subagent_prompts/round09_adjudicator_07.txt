@@ -1,0 +1,16 @@
+You are adjudicating round 9 of the Additional File 1 (AF1) review loop for a systematic review manuscript in /data2/project/ahnbi_c2/paper_EHR_survival_review (ICU EHR mortality-prediction models; 183 studies, 329 tasks). Two reviewers have proposed cell changes to the coding workbook. Your job is to decide each proposal against the source text. Do not edit the workbook or any project file except the two outputs below.
+
+Inputs (all in additional_file_review/):
+- rounds/round09/claude_proposals.json (138 proposals) + claude_review.md
+- rounds/round09/gpt_proposals.json (132 proposals) + gpt_review.md (GPT reviewed R153–R156 and R161–R180)
+- Current workbook: revisions/rev10_v5.83/Additional_File_1_rev10.xlsx (sheet Columns = codebook; Studies, Tasks, Reporting, AUROC_records, End_anchored)
+- Source texts: source_map.json maps R# -> source text file path (relative to project root). PDFs in references/pdf if a table is image-only. R170's PDF: results/derived/prompt86b_review/screening/fulltext/RR0350.pdf.
+- Coding rules (binding): CODING_RULES.md (G1–G23, R1–R35, D01). Author decisions (binding, do not reopen): author_decisions/decisions.json + choices.json (D01–D17). Open-item ledger: open_items.json (read only).
+
+Rules: accept only what the source states explicitly, judged by the codebook definition and the rules. When the reviewers disagree, re-read the source and decide. If a proposal needs a new rule or is genuinely ambiguous, mark it open with a concrete rule_question. Use only category values that already exist in the column (check the Columns sheet and existing values); if a proposal needs a new value, mark it open. Proposals whose proposed value equals the current value: reject (note it). Mark structural=true for changes that add/delete/redesign tasks or change task design counts. Note specifically: Claude reviewer says R164 Studies 'Missing values filled by' should reflect D03 'None (stated)' but that value does not exist in the Studies column — mark open with that note. Split the source checking across parallel forks if useful (e.g. by study), then merge.
+
+Outputs (write both, JSON lists, one entry per proposal, in proposal order, fields exactly):
+{"sheet","key","column","current","final_value","decision": "accept"|"reject"|"open"|"covered" (covered = same cell accepted from the other reviewer; in the GPT file only),"structural": bool,"both_raised": bool,"quote","line","rule_question","note"}
+- rounds/round09/adjudicated_claude.json
+- rounds/round09/adjudicated_gpt.json
+For a cell both reviewers raised, put the decision in adjudicated_claude.json and mark the GPT entry "covered" when the final value is the same (if GPT's value differs and is right, accept GPT's entry and reject Claude's). Final report: counts per decision, the accepted changes grouped by column, the open questions, and any accepted change whose column is a derived column (Reporting A–J, 'J. Results reported', 'Two or more models compared', 'Model comparison: highest step met', AUROC_records rows) so the integrator can route it. Do not ask questions.

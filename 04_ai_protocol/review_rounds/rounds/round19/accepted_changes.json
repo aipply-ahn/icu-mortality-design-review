@@ -1,0 +1,44 @@
+[
+ {
+  "sheet": "Studies",
+  "key": "R19",
+  "column": "Missing values filled by",
+  "current": "Carry the last value forward; Mean or median",
+  "new": "Carry the last value forward; Mean or median; Another method",
+  "why": "Backward imputation is stated; by G8 / OI-118 decision (rev04) backward filling is 'Another method'. Round01 removed the wrong 'Interpolation' mapping but 'Another method' was never added. Tasks R19-T01..T09 'E. Filled by' follow the study value.",
+  "quote": "To fill-in missing values, we performed forward and backward imputation. For some patients, certain features might be completely missing. We performed mean imputation for these cases during the training and validation stage of the experiments.",
+  "line": "EHM009 L807-810",
+  "source": "additional_file_review/rounds/round19/"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R118-T01",
+  "column": "6D. Detail",
+  "current": "which stay not clear",
+  "new": "hospital stay",
+  "why": "Label name 'In-Hospital Mortality' states the place of death, so by rule R30 (round 8) 6D is death in hospital. The round06 accepted change (rounds/round06/accepted_changes.json, R118-T01 6D) already said '6D Detail hospital stay, Place of death Hospital death, Reporting D Stated follow', but rev08 applied 6D with 'which stay not clear' and Place 'Not stated'. Accepted change not fully applied, not a re-raise.",
+  "quote": "focusing on predicting Length of Stay (LoS) and In-Hospital Mortality (IHM)",
+  "line": "ji2025ehr.pdf p.1 (Abstract; image-only PDF, EHM115.txt has no text)",
+  "source": "additional_file_review/rounds/round19/"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R118-T01",
+  "column": "Place of death counted",
+  "current": "Not stated",
+  "new": "Hospital death",
+  "why": "Pairs with 6D. Detail (R30; round06 accepted change).",
+  "quote": "focusing on predicting Length of Stay (LoS) and In-Hospital Mortality (IHM)",
+  "line": "ji2025ehr.pdf p.1 (Abstract)",
+  "source": "additional_file_review/rounds/round19/"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R31-T02",
+  "column": "6A. Detail",
+  "current": "EHR data to the end of the ICU stay required",
+  "new": "time counted back from the end",
+  "why": "round 7 accepted (end-anchored task), never applied; found by the round-19 audit of all adjudicated accepts",
+  "source": "rounds/round07/adjudicated_gpt.json"
+ }
+]

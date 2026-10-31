@@ -1,0 +1,63 @@
+{
+  "cases": 37,
+  "case_decisions": {
+    "CORRECT_CODEX": 3,
+    "DESIGN_PRIORITY_RULE_UNRESOLVED": 1,
+    "CORRECT_CODEX_KEEP_CLAUDE_UNCERTAINTY": 1,
+    "CORRECT_CLAUDE_MAIN_INPUT": 2,
+    "CORRECT_CLAUDE": 9,
+    "KEEP_UNRESOLVED_NO_FORCED_CHANGE": 1,
+    "CORRECT_CLAUDE_AND_ENRICH_CODEX": 1,
+    "CORRECT_CLAUDE_REPORTING": 1,
+    "ALIGN_UNIT_NOT_VALUE_ERROR": 1,
+    "WITHDRAW_CODEX_PROPOSAL_KEEP_CLAUDE_COMPOSITE": 1,
+    "CORRECT_CLAUDE_REPORTING_KEEP_MAXIMUM_UNRESOLVED": 1,
+    "ENRICH_CODEX_KEEP_CLAUDE_CONTEXT": 1,
+    "DIFFERENT_INPUT_CONTEXT_NOT_AUTOMATIC_ERROR": 1,
+    "CORRECT_CLAUDE_DISPLAY_PRECISION": 1,
+    "SEMANTIC_AGREEMENT": 2,
+    "TAXONOMY_SCOPE_NOT_RESOLVED": 1,
+    "KEEP_UNRESOLVED_UNIT_AND_INPUT_CONTEXT": 1,
+    "ALIGN_CODEX_TAXONOMY_KEEP_RETROSPECTIVE_NOTE": 1,
+    "ENRICH_CODEX": 1,
+    "NOT_COMPARABLE_TABLE_CONTEXT_ONLY": 1,
+    "KEEP_UNRESOLVED_COHORT_UNIT": 1,
+    "ENRICH_CODEX_KEEP_CLAUDE": 2,
+    "COMPATIBLE_GEOMETRY_ADD_EVALUATION_EXTENT": 1,
+    "SOURCE_CONFIRMED_OMISSION_COHORT_UNIT_REQUIRED": 1
+  },
+  "claude_cell_proposals": 84,
+  "claude_proposal_status": {
+    "REQUIRES_DESIGN_PRIORITY_DECISION": 6,
+    "REQUIRES_RISK_SET_ADJUDICATION": 1,
+    "SUPPORTED_IF_PROPOSED_MODEL_IS_MAIN": 22,
+    "SUPPORTED": 52,
+    "CATEGORY_DECISION_REQUIRED": 1,
+    "REQUIRES_COHORT_AGGREGATION_RULE": 2
+  },
+  "claude_proposals_applied": 0,
+  "codex_change_events": 58,
+  "original_selected_findings_compared": 51,
+  "selected_contexts_rechecked": 24,
+  "mapped_claude_tasks": 23,
+  "source_evidence_rows": 46,
+  "studies_with_selected_recheck": 11,
+  "other_studies_not_adjudicated": 172,
+  "additional_report_review_study": "R17 pooled cohort only",
+  "original_inputs_unchanged": true,
+  "inputs_sha256": {
+    "paper/Additional_File_1_studies_and_tasks.xlsx": "40d12951d0aa5acf19e713570070a70517925c49a26951531772c38d3b32a142",
+    "paper/Additional_File_1_Codex_independent_DRAFT.xlsx": "0ee83cedabec8d40e50b7abe79ccc2e76523b3d167518d16c58dbe012ec9fa69"
+  },
+  "outputs": {
+    "paper/Additional_File_1_Codex_Claude_correction_evidence.xlsx": {
+      "sha256": "4c56e9b5295ef163be03f1b8647b5ae3595ff903cebb6374102510a19fa9cc49",
+      "size_bytes": 81242
+    },
+    "paper/Additional_File_1_Codex_independent_RECHECKED.xlsx": {
+      "sha256": "d99edf9876c868ece721e84430747ef5effcf2c2cf4960bf3b517697a8390ced",
+      "size_bytes": 4931171
+    }
+  },
+  "validation": "PASS"
+}

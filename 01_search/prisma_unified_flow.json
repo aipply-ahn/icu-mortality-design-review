@@ -1,0 +1,307 @@
+{
+ "prisma_one_column": {
+  "identified": 36085,
+  "duplicates": 14729,
+  "screened": 21356,
+  "excluded_ta": 21123,
+  "sought": 233,
+  "not_retrieved": 14,
+  "assessed": 219,
+  "excluded_ft": 34,
+  "included": 185,
+  "citation_new": 3,
+  "checks": {
+   "identified_minus_duplicates": true,
+   "screened_minus_excluded": true,
+   "sought_minus_not_retrieved": true,
+   "assessed_minus_excluded": true
+  }
+ },
+ "fulltext_exclusions_reader": [
+  {
+   "key": "population",
+   "label": "Cohort not a general or mixed adult ICU cohort",
+   "n": 16,
+   "sub": {
+    "selected disease or procedure cohort": 13,
+    "other ineligible population": 3
+   },
+   "sub_detail": {
+    "selected disease or procedure cohort": 13,
+    "neonatal cohort": 1,
+    "hospital admissions, not ICU stays": 1,
+    "sample includes neonatal ICU records": 1
+   },
+   "records": [
+    "ETM008",
+    "ETM040",
+    "ETM063",
+    "ETM075",
+    "ETM077",
+    "ETM080",
+    "ETM081",
+    "ETM111",
+    "ETM119",
+    "ETM125",
+    "ETM137",
+    "ETM145",
+    "ETM163",
+    "ETM173",
+    "RR0037",
+    "RR0204"
+   ]
+  },
+  {
+   "key": "data",
+   "label": "No within-stay longitudinal data used by the model",
+   "n": 8,
+   "sub": {},
+   "sub_detail": {},
+   "records": [
+    "ETM089",
+    "ETM091",
+    "ETM092",
+    "ETM093",
+    "ETM107",
+    "ETM114",
+    "RR0157",
+    "RR0200"
+   ]
+  },
+  {
+   "key": "outcome",
+   "label": "No eligible mortality outcome",
+   "n": 7,
+   "sub": {},
+   "sub_detail": {},
+   "records": [
+    "ETM078",
+    "ETM135",
+    "ETM155",
+    "ETM193",
+    "ETM195",
+    "RR0199",
+    "ETM018"
+   ]
+  },
+  {
+   "key": "publication",
+   "label": "Not peer-reviewed original research",
+   "n": 3,
+   "sub": {},
+   "sub_detail": {},
+   "records": [
+    "ETM171",
+    "RR0074",
+    "RR0087"
+   ]
+  }
+ ],
+ "not_retrieved_records": [
+  {
+   "id": "ETM019",
+   "note": "PDF missing but complete MD text available; detailed extraction limited until page images obtained"
+  },
+  {
+   "id": "ETM052",
+   "note": "Publisher and repository confirm a full SDM proceedings paper but the PDF is closed access"
+  },
+  {
+   "id": "ETM170",
+   "note": "Official proceedings abstract inspected; publisher PDF download returned HTTP 403"
+  },
+  {
+   "id": "ETM184",
+   "note": "Search-completeness extension EXT003; source not obtained"
+  },
+  {
+   "id": "ETM185",
+   "note": "Search-completeness extension EXT004; source not obtained"
+  },
+  {
+   "id": "ETM186",
+   "note": "Search-completeness extension EXT005; source not obtained"
+  },
+  {
+   "id": "ETM203",
+   "note": "Search-completeness extension EXT022; source not obtained"
+  },
+  {
+   "id": "ETM215",
+   "note": "Search-completeness extension EXT034; source not obtained"
+  },
+  {
+   "id": "RR0008",
+   "note": "https://doi.org/10.1016/j.ijmedinf.2026.106727 (closed access; Unpaywall is_oa=false; OpenAlex closed, no repository copy; Europe PMC no PMCID; Semantic Scholar not found; no arXiv version; sciencedirect blocked)"
+  },
+  {
+   "id": "RR0043",
+   "note": "https://doi.org/10.1109/jbhi.2026.3733584 (closed; Unpaywall/OpenAlex/Semantic Scholar closed; no Europe PMC PMCID; no arXiv version found; ieeexplore blocked)"
+  },
+  {
+   "id": "RR0209",
+   "note": "tried: Unpaywall (publisher landing only), Elsevier API (metadata only, openaccess=false), sciencedirect (403), arXiv/OpenAIRE/CORE (no copy)"
+  },
+  {
+   "id": "RR0217",
+   "note": "tried: Unpaywall (closed), Springer link (bot challenge), Crossref/S2/EPMC (no abstract)"
+  },
+  {
+   "id": "RR0280",
+   "note": "tried: Unpaywall (closed), Springer link (bot challenge), Crossref/S2/EPMC/arXiv (no abstract/copy)"
+  },
+  {
+   "id": "RR0351",
+   "note": "tried: Unpaywall (closed), Springer link (bot challenge), S2 (abstract elided by publisher)"
+  }
+ ],
+ "ta_exclusion_basis": "not a mortality-prediction study from longitudinal records in a general or mixed adult ICU cohort",
+ "prisma_columns": {
+  "database_column": {
+   "identified": 36077,
+   "duplicates": 14724,
+   "screened": 21353,
+   "excluded_ta": 21123,
+   "sought": 230,
+   "not_retrieved": 14,
+   "assessed": 216,
+   "excluded_ft": 34,
+   "included": 182
+  },
+  "other_methods_column": {
+   "identified": 8,
+   "already_in_database_records": 5,
+   "sought": 3,
+   "not_retrieved": 0,
+   "assessed": 3,
+   "excluded": 0,
+   "included": 3,
+   "records": [
+    "PMID 20351861",
+    "10.1109/EMBC.2013.6611187",
+    "10.1016/j.artmed.2014.12.009"
+   ]
+  },
+  "checks": {
+   "db_identified_minus_duplicates": true,
+   "db_screened_minus_excluded": true,
+   "db_sought_minus_not_retrieved": true,
+   "db_assessed_minus_excluded": true,
+   "cit_sought": true,
+   "cit_assessed": true,
+   "cit_included": true,
+   "total_included": true
+  }
+ },
+ "last_search_date": "25 September 2026",
+ "last_search_utc": "2026-09-25T11:50:16+00:00",
+ "databases": {
+  "Europe PMC": 14288,
+  "PubMed": 6920,
+  "OpenAlex": 14279,
+  "PubMed supplementary": 590
+ },
+ "database_total": 36077,
+ "citation": 8,
+ "citation_dup": 5,
+ "duplicates": 14729,
+ "screened": 21356,
+ "excluded_ta": 21123,
+ "sought": 233,
+ "not_retrieved": 14,
+ "assessed": 219,
+ "fulltext_exclusions": {
+  "Selected clinical subcohort": 13,
+  "No eligible mortality experiment": 9,
+  "Ineligible mortality outcome or task": 7,
+  "Ineligible publication type": 3,
+  "No primary prognostic model": 1,
+  "Insufficient information to confirm eligibility": 1
+ },
+ "excluded_ft": 34,
+ "included": 185,
+ "with_task": 184,
+ "readjudication_v5_32": {
+  "newly_excluded": {
+   "ETM018": "COMPOSITE_OUTCOME_NOT_SEPARABLE"
+  },
+  "reason_changed": {
+   "ETM092": "outcome -> longitudinal data",
+   "RR0204": "wording: sample includes neonatal ICU records"
+  }
+ },
+ "checks": {
+  "screened": true,
+  "identified_minus_duplicates": true,
+  "screened_minus_excluded": true,
+  "sought_minus_not_retrieved": true,
+  "assessed_minus_excluded": true,
+  "included_185": true
+ },
+ "provenance": {
+  "runs": {
+   "12-14 September 2026": {
+    "databases": {
+     "Europe PMC": 14128,
+     "PubMed": 6860,
+     "OpenAlex": 13986,
+     "PubMed supplementary": 587
+    },
+    "duplicates_full_dedup": 14610,
+    "screened": 20959,
+    "excluded_ta": 20742,
+    "sought": 217,
+    "not_retrieved": 8,
+    "assessed": 209,
+    "fulltext_exclusions": {
+     "Selected clinical subcohort": 13,
+     "No eligible mortality experiment": 5,
+     "Ineligible mortality outcome or task": 6,
+     "No primary prognostic model": 1,
+     "Ineligible publication type": 1
+    },
+    "included": 183
+   },
+   "25 September 2026": {
+    "new_records_per_database_unique_within_database": {
+     "Europe PMC": 160,
+     "PubMed": 60,
+     "OpenAlex": 293,
+     "PubMed supplementary": 3
+    },
+    "cross_database_duplicates": 119,
+    "new_records": 397,
+    "screening": {
+     "ta_excluded": 381,
+     "ft_sought": 16,
+     "ft_not_retrieved": 6,
+     "ft_assessed": 10,
+     "ft_excluded": 7,
+     "ft_excluded_by_reason": {
+      "E1": 1,
+      "E7": 2,
+      "E6": 2,
+      "E4": 1,
+      "EI": 1
+     },
+     "included": 3
+    }
+   }
+  },
+  "reason_map": {
+   "E1": "No eligible mortality experiment",
+   "E6": "No eligible mortality experiment",
+   "E4": "Ineligible mortality outcome or task",
+   "E7": "Ineligible publication type",
+   "E5": "No primary prognostic model",
+   "E2": "Selected clinical subcohort",
+   "EI": "Insufficient information to confirm eligibility"
+  },
+  "note_9_records": 9,
+  "sources": [
+   "results/derived/prompt84_review/search_reconciliation_counts.json",
+   "results/derived/prompt85_review/search_rerun/summary.json",
+   "results/derived/prompt86b_review/screening/screening_summary.json"
+  ]
+ }
+}

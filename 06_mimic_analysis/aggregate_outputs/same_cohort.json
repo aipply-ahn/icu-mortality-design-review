@@ -1,0 +1,56 @@
+{
+ "stays": 4717,
+ "held_out_patients": true,
+ "end6h": {
+  "n": 4717,
+  "deaths": 279,
+  "clock_hour": [
+   0.651,
+   [
+    0.586,
+    0.687
+   ]
+  ],
+  "inferred_daytime": [
+   0.674,
+   [
+    0.646,
+    0.701
+   ]
+  ],
+  "gap_to_end_h": null
+ },
+ "midnight": {
+  "n": 4717,
+  "deaths": 279,
+  "clock_hour": [
+   0.5,
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "inferred_daytime": [
+   0.545,
+   [
+    0.511,
+    0.58
+   ]
+  ],
+  "gap_to_end_h": {
+   "min": 6.1,
+   "median": 17.6,
+   "max": 29.9
+  }
+ },
+ "clock_hour_6h_all_stays": {
+  "n": 66828,
+  "auroc": [
+   0.667,
+   [
+    0.658,
+    0.676
+   ]
+  ]
+ }
+}

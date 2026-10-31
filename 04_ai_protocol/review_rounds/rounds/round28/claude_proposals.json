@@ -1,0 +1,24 @@
+[
+ {
+  "sheet": "Studies",
+  "key": "R172",
+  "column": "Also 0/1 missingness flag",
+  "current": null,
+  "proposed": "yes",
+  "type": "ambiguous",
+  "quote": "we extract features that represent 7 summary functions (was ever measured, time since last measurement, mean, variance, min, median, max, slope) over 3 windows (0-48 hours, 24-48 hours, 32-48 hours). Missing values in extracted features are filled with the population mean",
+  "line": "UPD001 L716-719",
+  "note": "MIMIC-IV task (R172-T02): a 0/1 'was ever measured' summary per channel and window sits beside the population-mean fill, i.e. a presence/missingness indicator (codebook S2 lists 'mask' under values and missingness). For eICU (R172-T01) the authors removed it: 'We removed the \"was ever measured\" and \"time since last measurement\" summary functions used with MIMIC-IV' (L2021-2022). No earlier ruling or precedent in the workbook (no other study prints a 'was ever measured' feature); needs a rule: does a per-window 'ever measured' summary feature count as the 0/1 missingness flag? If yes, the Studies cell and R172-T02 change; R172-T01 stays blank. Blank (None) is the workbook's 'no' value in this column."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R172-T02",
+  "column": "E. 0/1 missingness flag",
+  "current": null,
+  "proposed": "yes",
+  "type": "ambiguous",
+  "quote": "7 summary functions (was ever measured, time since last measurement, ...) ... Missing values in extracted features are filled with the population mean",
+  "line": "UPD001 L716-719",
+  "note": "Goes with the Studies proposal (MIMIC-IV task only). R172-T01 (eICU) stays blank: 'We removed the \"was ever measured\" and \"time since last measurement\" summary functions used with MIMIC-IV' (L2021-2022)."
+ }
+]

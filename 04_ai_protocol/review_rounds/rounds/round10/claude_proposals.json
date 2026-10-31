@@ -1,0 +1,134 @@
+[
+ {
+  "sheet": "Studies",
+  "key": "R181",
+  "column": "Form of the EHR data (first input)",
+  "current": "Not stated",
+  "proposed": "Summary values (no time order)",
+  "type": "error",
+  "quote": "\"s ∈Rds represents vital signs\" ... \"These vital signs were collected within the first 24 hours of ICU admission\" ... SHAP features \"Respiratory_rate_max\", \"Heart_rate_variance\", \"Temperature_max\", \"GCS_motor_response_min\", \"Glucose_max\", \"Mean_blood_pressure_min\", \"Ph_min\"; \"diagnoses and procedures codes in MIMIC datasets lack explicit time stamps\"",
+  "line": "EHM179.txt L406-416, L1924-1925, L1470-1485 (Fig. 6), L1935-1937",
+  "note": "The main model (DOCD) receives one visit vector v={i,s,d,p}: vital signs as one vector of first-24-h summaries (max/min/variance named in Fig. 6) and diagnosis/procedure codes as 0/1 presence vectors without time order (positional encoding omitted, L531-533, L613-614). No time grid or event sequence is used. Tasks R181-T01 D and Reporting F Form follow the study value."
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R181-T01",
+  "column": "History (h)",
+  "current": "24",
+  "proposed": null,
+  "type": "ambiguous",
+  "quote": "\"These vital signs were collected within the first 24 hours of ICU admission\" ; demographics include \"discharge location\"; codes cover the whole admission",
+  "line": "EHM179.txt L1908-1911, L1924-1925, L1935-1948",
+  "note": "R181-T01 is the only task with 6C Not stated but History (h) filled (24). The 24 h applies to the vital signs only; diagnosis/procedure codes and discharge location come from the whole admission, and the prediction time is not stated (6B Not stated). Either blank History (keep 6C Not stated; recommended) or code 6C \"Several lengths combined\" and keep 24. Integrator rule needed for inputs with one stated window plus whole-admission codes."
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R181 | mort | Attention or transformer",
+  "column": "Model AUROC records",
+  "current": "0.9528; 0.9817",
+  "proposed": "0.8322; 0.8969; 0.9528; 0.9817; 0.9421; 0.9738; 0.9445; 0.9746; 0.9483; 0.9774; 0.9467; 0.9765",
+  "type": "error",
+  "quote": "Table II \"Transformer [51] 0.8322 ... 0.8969\"; \"DOCD (ours) 0.9528 ... 0.9817\"; Table III \"w/o dx ontology 0.9421 ... 0.9738\", \"w/o pr ontology 0.9445 ... 0.9746\", \"w/o priori-guided attention 0.9483 ... 0.9774\", \"w/o ontology classification 0.9467 ... 0.9765\"; \"All models were implemented under the same experimental conditions\"",
+  "line": "EHM179.txt L1052-1073, L1137-1145, L1368-1401, L1018-1019",
+  "note": "Transformer baseline (self-attention, L999-1002) and the four DOCD ablations (Transformer-based DOCD, L590-596) are numeric AUROCs of the same task re-run in this study (G17, R27/R32). Order: Table II (MIMIC-III, MIMIC-IV per row), then Table III. Largest stays 0.9817; first-listed becomes 0.8322. Not added (pending the OI-694/OI-707 rule on sensitivity variants): data-sufficiency runs at 20% training data, DOCD 0.9276 and Transformer 0.7573 (L1343-1350)."
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R181 | mort | Recurrent network",
+  "column": "Model AUROC records",
+  "current": null,
+  "proposed": "0.8513; 0.8695; 0.9247; 0.8907; 0.9443; 0.9021; 0.9475",
+  "type": "error",
+  "quote": "Table II \"LSTM [50] 0.8513 ... 0.9126\", \"GRU [49] 0.8695 ... 0.9247\", \"Dipole [42] 0.8907 ... 0.9443\", \"RETAIN [41] 0.9021 ... 0.9475\"; \"Dipole uses the bidirectional GRU as the backbone and assigns attention weights\"; \"RETAIN ... performs predictions via reversed RNN with an attention mechanism\"; text: \"LSTM by 14.5% (from 0.9226 to 0.7889)\"",
+  "line": "EHM179.txt L1074-1109, L991-1006, L1348-1350",
+  "note": "New cell (rev11 has no R181 Recurrent row). LSTM and GRU are plain RNNs; Dipole (Bi-GRU backbone + attention) and RETAIN (reversed RNN + attention) follow the attention-RNN precedent (R71, R159, R168 HiRMD) -> Recurrent, although the report lists them under \"Attention-based Models\". LSTM MIMIC-IV is left out: Table II and Fig. 4 print 0.9126 but the text gives 0.9226 as the full-data LSTM AUROC (G2/R16 conflict, no tie-break). Ablation-like data-sufficiency value LSTM 0.7889 (20% data) not added pending OI-707."
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R181 | mort | Graph network",
+  "column": "Model AUROC records",
+  "current": null,
+  "proposed": "0.9118; 0.9534; 0.9272; 0.9618; 0.9335; 0.9662",
+  "type": "error",
+  "quote": "\"Graph-based Models include GRAM [33], ConCare [43], and GRASP [47]. They incorporate medical ontology with attention mechanisms and neural networks\"; Table II \"Gram [33] 0.9118 ... 0.9534\", \"ConCare [43] 0.9272 ... 0.9618\", \"GRASP [47] 0.9335 ... 0.9662\"",
+  "line": "EHM179.txt L1007-1017, L1110-1136",
+  "note": "New cell. Family follows the report's own grouping (R33: \"Graph-based Models\"); GRAM is a graph-based attention model (L359-360). ConCare is described elsewhere as feature-level attention over per-feature time series (L223-224); if the integrator prefers that description, move 0.9272; 0.9618 to Attention or transformer. Studies Algorithm families stays Deep learning."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R182",
+  "column": "Databases",
+  "current": "MIMIC, version not stated; eICU",
+  "proposed": "MIMIC-III; MIMIC-IV; eICU",
+  "type": "error",
+  "quote": "\"The data of this study came from three public ICU databases: the Medical Information Mart for Intensive Care III (MIMIC-III) [17], MIMIC-IV [18], and the eICU Collaborative Research Database (eICU-CRD)\"",
+  "line": "EHM180.txt L76-79 (also L22-23, L292-293, Table 3 L319-323)",
+  "note": "Both MIMIC versions are named and counted separately (19,372 MIMIC-III and 11,008 MIMIC-IV patients). \"MIMIC, version not stated\" is wrong; R182 is the only study with that value. Tasks R182-T01 B follows."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R182",
+  "column": "Two or more models compared",
+  "current": "yes",
+  "proposed": "no",
+  "type": "error",
+  "quote": "\"Fig. 3 showed the trajectory of test AUROCs on each task ... Each subplot in Fig. 3 showed the mean and 95 % CI of the test AUROCs\"; \"Fig. 6 showed the final test AUROCs\"; Table 4 reports BWT (AUROC differences across learning steps), not AUROC",
+  "line": "EHM180.txt L303-309, L357-358, L416-418, L444-460 (PDF p.8, p.10, p.12: no numbers printed on Fig. 3, 6, 7)",
+  "note": "Model AUROCs for Hospmort are given only as unlabelled points in Figures 3, 6 and 7; the PDF figures print no AUROC values (checked p.8 and p.10). G4 and R23: figure-only AUROCs without printed values are not a basis for model comparison (precedents R57, R69, R130, R172 changed to no). Consistent with Largest AUROC blank. Tasks H and Reporting G CI follow."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R182",
+  "column": "Model comparison: highest step met",
+  "current": "3. ... and tuning kept apart from the evaluation data",
+  "proposed": "No model comparison",
+  "type": "error",
+  "quote": "same as Two or more models compared: AUROCs only in Fig. 3, 6, 7 without printed values",
+  "line": "EHM180.txt L303-309, L357-358, L416-418",
+  "note": "Follows the change of Two or more models compared to no (G4, R23). The current step 3 rests on the 90/10 validation split (L254-255, L269-270) but needs a step-1 comparison first."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R183",
+  "column": "Cohort rules",
+  "current": "Another rule only",
+  "proposed": "No cohort rule stated",
+  "type": "ambiguous",
+  "quote": "\"Each ICU stay corresponds to one ICU admission record icustay with unique hospital admission identifier hadm_id and patient identifier subject_id. Each ICU stay collects its structured multivariate time series data during the first 48 hours after ICU admission ... with corresponding radiology report text\"",
+  "line": "EHM181.txt L779-798 (also L752-756, L764-771)",
+  "note": "No restriction on age, ICU stay length, stay number or ICU type is stated; linking icustay to hadm_id/subject_id is a record description, not a restriction, and the 48-h window and the 48-h radiology-report limit restrict inputs, not patients. \"Another rule only\" has no stated rule behind it (\"exactage/minstay unresolved\"). Ambiguous only because \"with corresponding radiology report text\" could be read as a required-data rule (G18 -> Required measurements); the report does not say stays without reports were excluded. Tasks A follows."
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R183 | IHM48 | Attention or transformer",
+  "column": "Model AUROC records",
+  "current": "0.85; 0.531; 0.871; 0.691; 0.62; 0.738; 0.891",
+  "proposed": "0.85; 0.531; 0.871; 0.691; 0.62; 0.738; 0.891; 0.863; 0.866; 0.85; 0.883; 0.888",
+  "type": "error",
+  "quote": "Table 7 \"UniRiskP (without UTDE) 0.863\", \"UniRiskP (without OT) 0.866\", \"UniRiskP (without Time-aware) 0.850\"; Table 9 \"MMD-only 0.883\", \"Attention-only 0.888\", \"MMD and Attention combination 0.891\"",
+  "line": "EHM181.txt L1021-1033, L1088-1096",
+  "note": "Adds the IHM ablations of UniRiskP (time-aware Transformer encoder, L393-399) that are not already in the cell; Table 7 full model 0.891 and \"without DeAF\" 0.871 repeat Table 3 / Table 1 values already listed. \"without Time-aware\" (0.850) reprints the Transformer-Based row of Table 1 exactly but is a separately named variant. Largest (0.891) and first-listed (0.85) unchanged. Not added (pending OI-694/OI-707): Table 10 alignment-weight values 0.889, 0.890, 0.882 and Table 11 OT values 0.882, 0.890, 0.887 (L1139-1149). Keeps XLNetCNN 0.62 here; see the separate Hybrid proposal."
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R183 | IHM48 | Graph network",
+  "column": "Model AUROC records",
+  "current": null,
+  "proposed": "0.865",
+  "type": "error",
+  "quote": "Table 3 \"PGF-MMGCRL 0.865\"; \"PGF-MMGCRL demonstrated comparatively high Recall ... Its graph-based personalized fusion propagated information across patient representations\"",
+  "line": "EHM181.txt L881-888, L906-909, L944-948",
+  "note": "New cell. The comparator was run by this study on the same multimodal IHM data (R32) and the report describes its structure as graph-based fusion (R33). MultiPred (Doc2Vec + unspecified model) and Multimodal-Integration (concatenation) stay excluded (unclear family, G17). Creates new level-1 pairs with Attention, Recurrent and Convolutional cells."
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R183 | IHM48 | Hybrid network",
+  "column": "Model AUROC records",
+  "current": null,
+  "proposed": "0.62",
+  "type": "ambiguous",
+  "quote": "Table 2 \"XLNetCNN 0.620\"; \"XLNetCNN achieved relatively higher F1 but lower AUROC, AUPRC among existing methods. This illustrates that convolution-based local feature extraction can capture surface-level lexical patterns\"",
+  "line": "EHM181.txt L867-875, L900-904",
+  "note": "XLNetCNN is currently counted in Attention or transformer. The report describes it by its convolutional feature extraction on top of XLNet (a transformer language model), i.e. transformer + CNN, which G6 codes as Hybrid (like CNN+LSTM). If accepted, remove 0.62 from the R183 Attention cell. Ambiguous because the report gives no further architecture detail."
+ }
+]

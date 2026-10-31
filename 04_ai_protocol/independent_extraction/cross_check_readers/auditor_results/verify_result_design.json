@@ -1,0 +1,488 @@
+[
+ {
+  "study": "R32",
+  "field": "Cohort restrictions",
+  "verdict": "ours wrong",
+  "correct_value": "Only MetaVision-system admissions (MIMIC-III 2008-2012) included",
+  "quote": "To avoid mapping of the two disjoint coding systems, in this work, we chose only admissions recorded in the MetaVision system.",
+  "line": 162,
+  "note": "Study-specific era/source restriction; explicit rule set by authors."
+ },
+ {
+  "study": "R87",
+  "field": "Cohort restrictions",
+  "verdict": "ours correct",
+  "correct_value": "No cohort rule stated",
+  "quote": "",
+  "line": null,
+  "note": "Only dataset stats table; 'removed patients with low uncertainty' (l.644) is a post-hoc analysis, not cohort selection."
+ },
+ {
+  "study": "R94",
+  "field": "Cohort restrictions",
+  "verdict": "ours correct",
+  "correct_value": "No cohort rule stated",
+  "quote": "Following [15], we used the total 42,276 hospitals-admission and ICU stays cases.",
+  "line": 560,
+  "note": "Inherits Harutyunyan benchmark; no rule restated."
+ },
+ {
+  "study": "R100",
+  "field": "Cohort restrictions",
+  "verdict": "ours correct",
+  "correct_value": "No cohort rule stated",
+  "quote": "",
+  "line": null,
+  "note": "Preprocessing 'follows from previously published work' (l.206-208); no explicit inclusion/exclusion rule."
+ },
+ {
+  "study": "R108",
+  "field": "Cohort restrictions",
+  "verdict": "ours correct",
+  "correct_value": "No cohort rule stated",
+  "quote": "To conserve computational resources, we use 22,246 instances",
+  "line": 668,
+  "note": "Subset for compute reasons, no stated selection rule."
+ },
+ {
+  "study": "R122",
+  "field": "Cohort restrictions",
+  "verdict": "ours correct",
+  "correct_value": "No cohort rule stated",
+  "quote": "the dataset is comprised of 21,139 patients (further selected based on age, completeness of records, minimum length of stay, etc.)",
+  "line": 411,
+  "note": "Borderline: vague restatement of Harutyunyan benchmark rules (rules of another study); kept as correct."
+ },
+ {
+  "study": "R134",
+  "field": "Cohort restrictions",
+  "verdict": "ours correct",
+  "correct_value": "No cohort rule stated",
+  "quote": "",
+  "line": null,
+  "note": "Only says MIMIC-III; no selection described."
+ },
+ {
+  "study": "R147",
+  "field": "Cohort restrictions",
+  "verdict": "ours correct",
+  "correct_value": "No cohort rule stated",
+  "quote": "using the same patient cohorts for training and testing as GraphCare",
+  "line": 501,
+  "note": "Cohort inherited from GraphCare; 'last sample excluded from training' is task construction."
+ },
+ {
+  "study": "R150",
+  "field": "Cohort restrictions",
+  "verdict": "ours correct",
+  "correct_value": "No cohort rule stated",
+  "quote": "Nearly 20,000 unique patients were extracted from each of the four subsets",
+  "line": 159,
+  "note": "BlendedICU extraction; no explicit rule."
+ },
+ {
+  "study": "R152",
+  "field": "Cohort restrictions",
+  "verdict": "ours correct",
+  "correct_value": "No cohort rule stated",
+  "quote": "The full cohort of 72,001 patients was retained",
+  "line": 175,
+  "note": "'adult ICU admissions' describes the database."
+ },
+ {
+  "study": "R154",
+  "field": "Cohort restrictions",
+  "verdict": "ours wrong",
+  "correct_value": "ICU-type restriction: analysis on care-unit subsets (MIMIC-IV MICU/CCU/CVICU/SICU; eICU MICU only)",
+  "quote": "Similar to prior works [7], [19], we construct care unit-based subsets.",
+  "line": 741,
+  "note": "Medium confidence: Table I shows eICU(MICU) and MIMIC-IV unit subsets only; also only first 48 h data (l.743)."
+ },
+ {
+  "study": "R160",
+  "field": "Cohort restrictions",
+  "verdict": "ours wrong",
+  "correct_value": "Patients with >=2 hospital visits only (single-visit excluded); patients with >10 visits excluded",
+  "quote": "Single-visit patients are excluded from the cohort; for each retained patient, the final",
+  "line": 376,
+  "note": "Also l.1671 'we retain only patients with at least two hospital visits' and l.1685 'We exclude patients with more than 10 visits'."
+ },
+ {
+  "study": "R176",
+  "field": "Cohort restrictions",
+  "verdict": "ours wrong",
+  "correct_value": "ICU admission, age >=18, first-time hospitalization/ICU admission",
+  "quote": "inclusion criteria include ICU admission, age ≥18 years, and first-time hos­pitalization or ICU admission",
+  "line": 235,
+  "note": "Figure 1 legend."
+ },
+ {
+  "study": "R181",
+  "field": "Cohort restrictions",
+  "verdict": "ours wrong",
+  "correct_value": "One (most recent) admission per patient; patients with null diagnosis/procedure codes excluded",
+  "quote": "For cohort selection, we included only one admission per patient, selecting the most recent record for patients with multiple admissions.",
+  "line": 965,
+  "note": "l.967-968: 'Patients with null diagnosis/procedure codes were excluded'."
+ },
+ {
+  "study": "R24",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "partial",
+  "quote": "The missing values are replaced are with mean values computed on the training set. Then the features are standardized by subtracting the mean and dividing by the standard deviation.",
+  "line": 754,
+  "note": "Training-only stated for LR mean imputation; standardization statistics source not stated (LR, and LSTM l.907-908)."
+ },
+ {
+  "study": "R46",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "partial",
+  "quote": "If the variable is never observed for a patient, its value is set to training set global mean.",
+  "line": 750,
+  "note": "Mean-centering/unit-variance scaling (l.741) source not stated."
+ },
+ {
+  "study": "R53",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "partial",
+  "quote": "z-normalized using the global mean and standard deviation from the entire training set",
+  "line": 928,
+  "note": "Winsorization (l.927) thresholds source not stated."
+ },
+ {
+  "study": "R71",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "partial",
+  "quote": "z-normalized using the global mean and stan-dard deviation from the entire training set",
+  "line": 691,
+  "note": "Winsorization (l.690) source not stated; same text as R53."
+ },
+ {
+  "study": "R89",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "Only LOCF + fixed normal-value imputation (not fitted); no scaling; calibration fitted on validation set (model step)."
+ },
+ {
+  "study": "R100",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "all",
+  "quote": "Quantile transformations have been applied for standardization and fit only on the training dataset.",
+  "line": 143,
+  "note": "Other steps (forward/backward fill, one-hot) are not data-fitted."
+ },
+ {
+  "study": "R129",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "all",
+  "quote": "The MICE imputation process was carried out within the validation phase in each bootstrap iteration on the training data only to prevent data leakage.",
+  "line": 354,
+  "note": "MICE is the only fitted preprocessing step; note our 'Missing values filled by: Not stated' also looks wrong (MICE)."
+ },
+ {
+  "study": "R130",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "partial",
+  "quote": "The missing values were replaced with mean values computed on the training set and numerical variables were standardized.",
+  "line": 171,
+  "note": "Text run-together in extraction (l.171-172); standardization source not stated."
+ },
+ {
+  "study": "R152",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "all",
+  "quote": "Medians computed on training partition only (n=50,400; 70% of N=72,001), then applied to validation and test sets — strict train-only imputation",
+  "line": 228,
+  "note": "Also l.250-258 'ensuring strict data isolation across all pipeline stages'; no scaling stated."
+ },
+ {
+  "study": "R159",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "all",
+  "quote": "where µtrain and σtrain are computed exclusively from the training cohort",
+  "line": 286,
+  "note": "Zero imputation not fitted; elapsed-time normalization factor 'computed globally across the training set' (l.299)."
+ },
+ {
+  "study": "R162",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "all",
+  "quote": "Remaining missing values in measurement variables were replaced with variable-wise means computed from the training data",
+  "line": 735,
+  "note": "Only fitted step found in text; our scaling code 'Normalised or standardised' not supported in main text (if scaling exists, would be partial)."
+ },
+ {
+  "study": "R169",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "beyond training",
+  "quote": "imputed using the cohort median stratified by age group (<50, 50–70, >70 years) and admission diagnosis category. Outliers beyond 5 standard deviations from the cohort mean were winsorized",
+  "line": 222,
+  "note": "z-score uses training statistics (l.224-225) but imputation medians and winsorizing use 'cohort' statistics."
+ },
+ {
+  "study": "R175",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "all",
+  "quote": "where µk and σk are computed using the training data of client k.",
+  "line": 283,
+  "note": "Imputation is a learned SAITS model trained on training data; l.244-245 normalisation statistics 'derived from the training data'."
+ },
+ {
+  "study": "R182",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "all",
+  "quote": "the mean and variance of each variable were derived from the total training set which was the union of the eight training sets",
+  "line": 263,
+  "note": "No imputation (missing-indicator matrix, l.266)."
+ },
+ {
+  "study": "R35",
+  "field": "Value availability",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "leaving 1 hour as a time gap between training and prediction",
+  "line": 760,
+  "note": "Window/gap description only; no explicit availability safeguard."
+ },
+ {
+  "study": "R51",
+  "field": "Value availability",
+  "verdict": "ours wrong",
+  "correct_value": "safeguard stated",
+  "quote": "only the notes that are available from admission up to 72 hours are used. In particular, this mean notes such as discharge summaries will not be included",
+  "line": 540,
+  "note": "Quote spans l.539-541. Second 'discharge' window uses all notes incl. discharge summary, which is at discharge (prediction time for post-discharge outcome)."
+ },
+ {
+  "study": "R77",
+  "field": "Value availability",
+  "verdict": "ours wrong",
+  "correct_value": "safeguard stated",
+  "quote": "including all patient information from the time of admission until the selected inference event (e.g., time of imaging procedure for pathology diagnosis or end-of-day for 48 h mortality",
+  "line": 504,
+  "note": "Borderline: explicit cutoff at inference time; quote spans l.504-507."
+ },
+ {
+  "study": "R84",
+  "field": "Value availability",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "We rely solely on data generated during the first 48 hours of the ICU stay.",
+  "line": 200,
+  "note": "Observation-window statement only, not an availability safeguard."
+ },
+ {
+  "study": "R108",
+  "field": "Value availability",
+  "verdict": "ours wrong",
+  "correct_value": "future information",
+  "quote": "the features are: admit_time, death_time, admission_type, insurance, ethnicity, diagnosis, los, value_num, gender, dob, amount, drug_name_generic, route, icd9_code, hopistal_expire_flag",
+  "line": 681,
+  "note": "Input features include death_time, LOS and hospital_expire_flag (outcome); not framed as future info by authors but listed as model inputs."
+ },
+ {
+  "study": "R129",
+  "field": "Value availability",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No timing safeguard."
+ },
+ {
+  "study": "R145",
+  "field": "Value availability",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit safeguard; note implicit look-ahead via linear interpolation and whole-stay median rule (l.233-236) and [ti-0.5, ti+0.5] binning (l.214), not stated as such."
+ },
+ {
+  "study": "R150",
+  "field": "Value availability",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "By excluding diagnoses, which are often unavailable at the exact time of admission",
+  "line": 907,
+  "note": "Borderline: variable-level choice for real-time utility, not a stated safeguard for all values."
+ },
+ {
+  "study": "R158",
+  "field": "Value availability",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "Discharge-summary exclusion (l.541) applies to phenotype task only; mortality uses first 48 h."
+ },
+ {
+  "study": "R165",
+  "field": "Value availability",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "Only 'test values within the first 48 hours' (l.730)."
+ },
+ {
+  "study": "R171",
+  "field": "Value availability",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "24-h observation then 24-h horizon (l.263-264); no safeguard."
+ },
+ {
+  "study": "R176",
+  "field": "Value availability",
+  "verdict": "ours wrong",
+  "correct_value": "safeguard stated",
+  "quote": "To prevent data leakage, strict temporal limitations were enforced via automated validation checks, guaranteeing that no future information after the 24-h cutoff was incorporated",
+  "line": 1449,
+  "note": ""
+ },
+ {
+  "study": "R24",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "The left part shows that in many cases the model predicts mortality days before the actual time of death.",
+  "line": 462,
+  "note": "Qualitative heatmap of decompensation predictions; no threshold, no measured warning time."
+ },
+ {
+  "study": "R54",
+  "field": "Alert evaluation",
+  "verdict": "ours wrong",
+  "correct_value": "alarm simulation no; alarm burden no; warning time yes (crude, average-curve)",
+  "quote": "The value of more than 50% was noted 8 h and 4 h before death in the eICU and MIMIC-III/IV databases, respectively.",
+  "line": 1302,
+  "note": "Borderline: time before death at which mean risk crossed 0.5; not per-patient alarms."
+ },
+ {
+  "study": "R94",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "",
+  "line": null,
+  "note": ""
+ },
+ {
+  "study": "R101",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "Early prediction of hospital deaths can help identify patients who are at high risk and give medical staff an alert.",
+  "line": 808,
+  "note": "Motivation only."
+ },
+ {
+  "study": "R108",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "",
+  "line": null,
+  "note": "'false alarms' (l.1018) refers to precision only."
+ },
+ {
+  "study": "R134",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "",
+  "line": null,
+  "note": ""
+ },
+ {
+  "study": "R136",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "",
+  "line": null,
+  "note": "F1-based threshold only."
+ },
+ {
+  "study": "R137",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "",
+  "line": null,
+  "note": "Discussion of 'cry wolf'/thresholds (l.377-391) only."
+ },
+ {
+  "study": "R138",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "",
+  "line": null,
+  "note": "'predict mortality in advance of prediction window' is task design."
+ },
+ {
+  "study": "R139",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "",
+  "line": null,
+  "note": "Threshold tuned on F1; confusion matrix."
+ },
+ {
+  "study": "R161",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "",
+  "line": null,
+  "note": "Threshold-sensitivity of classification metrics, not alarm simulation."
+ },
+ {
+  "study": "R167",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "",
+  "line": null,
+  "note": "Threshold at 80% sensitivity for metrics; 'alerts' in discussion only."
+ },
+ {
+  "study": "R179",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "At the clinically motivated operating threshold of 0.40 sensitivity (chosen to balance early-warning sensitivity with alarm burden)",
+  "line": 347,
+  "note": "Mentions alarm burden as rationale but does not report it."
+ },
+ {
+  "study": "R183",
+  "field": "Alert evaluation",
+  "verdict": "ours correct",
+  "correct_value": "no / no / no",
+  "quote": "",
+  "line": null,
+  "note": "'excessive false alarms' generic comment (l.874)."
+ }
+]

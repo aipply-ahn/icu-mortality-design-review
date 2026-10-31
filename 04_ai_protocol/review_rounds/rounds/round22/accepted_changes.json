@@ -1,0 +1,178 @@
+[
+ {
+  "sheet": "Tasks",
+  "key": "R2-T01",
+  "column": "6A. Who is included at the prediction time",
+  "current": "Not stated",
+  "new": "Another rule",
+  "why": "G13: records are excluded at each prediction time by status known at or before that time (not full code, after dialysis start, beyond ICU day 7) -> 'Another rule'. Not adjudicated before. Cascade: Reporting R2-T01 'A. Who is included at the prediction time' Not stated -> Stated. Studies R2 'Specification: task' depends on D30 (pending; R2 is listed there as 'only 6A missing') - leave it to D30.",
+  "quote": "Patient data were also limited to the first 7 ICU days and episodes where the patients received full treatment (i.e., full code). Periods after dialysis was started were also excluded.",
+  "line": "EHM210.txt (fold -s -w 300) wrapped L19",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R2-T01",
+  "column": "6A. Detail",
+  "current": null,
+  "new": "another selection",
+  "why": "Goes with the 6A accept (existing detail value under 'Another rule').",
+  "quote": "Patient data were also limited to the first 7 ICU days and episodes where the patients received full treatment (i.e., full code). Periods after dialysis was started were also excluded.",
+  "line": "EHM210.txt (fold -s -w 300) wrapped L19",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R2-T02",
+  "column": "6A. Who is included at the prediction time",
+  "current": "Not stated",
+  "new": "Another rule",
+  "why": "Same sentence covers all patient data, both tasks (G13). Cascade: Reporting R2-T02 A Not stated -> Stated; Specification: task follows D30 (pending).",
+  "quote": "Patient data were also limited to the first 7 ICU days and episodes where the patients received full treatment (i.e., full code). Periods after dialysis was started were also excluded.",
+  "line": "EHM210.txt (fold -s -w 300) wrapped L19",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R2-T02",
+  "column": "6A. Detail",
+  "current": null,
+  "new": "another selection",
+  "why": "Goes with the 6A accept.",
+  "quote": "Patient data were also limited to the first 7 ICU days and episodes where the patients received full treatment (i.e., full code). Periods after dialysis was started were also excluded.",
+  "line": "EHM210.txt (fold -s -w 300) wrapped L19",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R9",
+  "column": "Grid width",
+  "current": "one value per hour (1 h grid)",
+  "new": "finer than 1 h",
+  "why": "OI-061 (G11) made the first input the minute-by-minute BP series entering the SVAR layer; it was put in '1 h grid' only because no finer category existed (round01/02). D12=A added 'finer than 1 h' and sibling R8 (same data, same wording) already carries it. Cascade: Tasks R9-T01/T02 'D. Grid width' -> 'finer than 1 h'. Figure 5D: 1 h grid -1 study/-2 tasks, finer than 1 h +1/+2.",
+  "quote": "Minute-by-minute BP time series from MIMIC II were modeled as a switching AR(3) process ... at least 8 hours of continuous minute-by-minute heart rate and invasive arterial BP trends during the first 24 hours in the ICU",
+  "line": "EHM213 L108-110, L117-119, L187-189",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R9-T01",
+  "column": "F. Value transformation",
+  "current": "Not stated",
+  "new": "Stated",
+  "why": "Round01 accepted detrending as a stated value transformation for R8-T01 (identical sentence) and noted R9 should match; never applied. Studies/Tasks Scaling or coding stays 'None of these stated'. Figure 8 / Section 3.6 F. Value transformation counts +2 tasks.",
+  "quote": "HR and BP time series were detrended. Gaussian noise was used to fill in the missing or invalid values.",
+  "line": "EHM213 L128-129",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R9-T02",
+  "column": "F. Value transformation",
+  "current": "Not stated",
+  "new": "Stated",
+  "why": "Round01 accepted detrending as a stated value transformation for R8-T01 (identical sentence) and noted R9 should match; never applied. Studies/Tasks Scaling or coding stays 'None of these stated'. Figure 8 / Section 3.6 F. Value transformation counts +2 tasks.",
+  "quote": "HR and BP time series were detrended. Gaussian noise was used to fill in the missing or invalid values.",
+  "line": "EHM213 L128-129",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R25-T01",
+  "column": "6B. When is the prediction made",
+  "current": "Once, a set time after ICU admission",
+  "new": "Once, a set time after another starting point",
+  "why": "G12: 'a set time after ICU admission' needs an explicitly stated ICU-admission anchor; the first-48-h window is never tied to ICU admission and the only stay named is the hospital stay. 6B Detail 'at 48 h' and History 48 stay. Figure 6B: 'set time after ICU admission' -1 task, 'another starting point' +1.",
+  "quote": "We selected a subset of 13,998 patients with at least 48 hours of hospital stay, and sampled the time series every 2 hour in the first 48 hours.",
+  "line": "EHM013 L584-586 (label L189-191)",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R25-T01",
+  "column": "First prediction (h after ICU admission)",
+  "current": "48",
+  "new": "",
+  "why": "Columns: blank when counted from another starting point (follows the 6B accept; G12).",
+  "quote": "sampled the time series every 2 hour in the first 48 hours",
+  "line": "EHM013 L585-586",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R27",
+  "column": "Two or more models compared",
+  "current": "yes",
+  "new": "no",
+  "why": "G4 (and rules R5/R10): comparison needs AUROCs of two or more models on the task; R27 reports test-set accuracy only, no AUROC (J 'None of these'). Cascade: Tasks R27-T01 'H. Models compared' yes -> no; Reporting R27-T01 'G. Confidence interval...' Not stated -> Does not apply (GPT entry). Figure 5H / Section 3.6 comparison counts -1 study.",
+  "quote": "Model performance is measured by accuracy. ... We present test set accuracy of all experiments in Table III.",
+  "line": "EHM014 L791, L905, L928",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Studies",
+  "key": "R27",
+  "column": "Model comparison: highest step met",
+  "current": "1. Compared two or more models",
+  "new": "No model comparison",
+  "why": "Follows the G4 accept above.",
+  "quote": "Model performance is measured by accuracy.",
+  "line": "EHM014 L791",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R27-T01",
+  "column": "Preprocessing fit (coded)",
+  "current": "At least one step training-only, not all stated",
+  "new": "Not stated",
+  "why": "G7 (round 2, after the round-1 accept): embeddings are a model step. The only qualifying step, one-hot coding of note category (L558-559), has no stated fitting data. Same handling as R48-T01 (Doc2Vec) and R31-T01. Section 3.6 'at least one step training-only' -1 task.",
+  "quote": "For all 3 cohorts, we learn local word embeddings using all notes that belong to patients from the training set.",
+  "line": "EHM014 L781-783",
+  "source": "rounds/round22/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R2-T01",
+  "column": "Death window (h)",
+  "current": null,
+  "new": 720,
+  "why": "G1: a stated window length is coded in hours whatever the starting point; Columns 'Death window (h)' gives exactly this example (720 for death within 30 days of discharge). Death in the ICU falls inside the window that closes 30 days after ICU discharge. 6D 'Several starting points combined' and Place 'Several settings combined' stay. Not adjudicated before.",
+  "quote": "Our study outcome was mortality in the ICU or within 30 days of ICU discharge.",
+  "line": "EHM210.txt (fold -s -w 300) wrapped L20",
+  "source": "rounds/round22/adjudicated_gpt.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R2-T02",
+  "column": "Death window (h)",
+  "current": null,
+  "new": 720,
+  "why": "G1: a stated window length is coded in hours whatever the starting point; Columns 'Death window (h)' gives exactly this example (720 for death within 30 days of discharge). Death in the ICU falls inside the window that closes 30 days after ICU discharge. 6D 'Several starting points combined' and Place 'Several settings combined' stay. Not adjudicated before.",
+  "quote": "Our study outcome was mortality in the ICU or within 30 days of ICU discharge.",
+  "line": "EHM210.txt (fold -s -w 300) wrapped L20",
+  "source": "rounds/round22/adjudicated_gpt.json"
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R8-T01",
+  "column": "Preprocessing fit (coded)",
+  "current": "At least one step training-only, not all stated",
+  "new": "Not stated",
+  "why": "G7 (round 2, later than the round-1 accept): only filling, scaling, coding and discretisation count. The training-set step is the ordering of SVAR state-marginal rows (a model/feature-layer step); the fit of the Gaussian-noise fill is not stated. Sibling R9 is 'Not stated' (OI-015). Section 3.6 'at least one step training-only' -1 task.",
+  "quote": "Time series were detrended, and Gaussian noise was used to fill in the missing or invalid values. ... As a pre-processing step, we ordered rows of the state marginal matrix based on the modes' odds ratios for hospital mortality (from logistic regression using the training set)",
+  "line": "EHM001 L88-90, L164-168",
+  "source": "rounds/round22/adjudicated_gpt.json"
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R27-T01",
+  "column": "G. Confidence interval of the AUROC difference between two models",
+  "current": "Not stated",
+  "new": "Does not apply",
+  "why": "Follows the R27 G4 accept (no AUROC comparison): rows with no model comparison carry 'Does not apply' in this column (R13 restricts only Reporting A-D). Claude listed it as a cascade.",
+  "quote": "PERFORMANCE COMPARISON OF BASELINE METHODS AND THE PROPOSED METHOD (TEST-SET ACCURACY).",
+  "line": "EHM014 L928",
+  "source": "rounds/round22/adjudicated_gpt.json"
+ }
+]

@@ -1,0 +1,665 @@
+{
+  "note": "Values preserved; redundant cycle prefixes removed. Original reports are authoritative.",
+  "proposals": [
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC28",
+      "old": null,
+      "new": 0.927,
+      "reason": "R12-T01 과제 최대 AUROC 공란 → 0.927. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "f5543e151a6ad807",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S28",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R12-T01 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "1b79c5f61f419b7b",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC30",
+      "old": null,
+      "new": 0.92,
+      "reason": "R12-T03 과제 최대 AUROC 공란 → 0.92. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "dcc8b16805366231",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S30",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R12-T03 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "b8bb595a999d6e52",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC13",
+      "old": null,
+      "new": 0.927,
+      "reason": "R12 연구 최대 AUROC 공란 → 0.927 (과제 최대 0.927의 소수 셋째 자리). Columns 시트: Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'; 입력 워크북 183개 연구 중 R113을 제외한 전부가 round(과제 최대, 3)과 일치하는 관례를 따름.",
+      "evidence_id": "2996041f107deaaf",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC55",
+      "old": 0.9066,
+      "new": 0.9146,
+      "reason": "R21-T01 과제 최대 AUROC 0.9066 → 0.9146. 원문에 인쇄된 이 과제의 최대 AUROC가 코딩값보다 큼(코딩값은 최대가 아님).",
+      "evidence_id": "650370f771c6db64",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC22",
+      "old": 0.907,
+      "new": 0.915,
+      "reason": "R21 연구 최대 AUROC 0.907 → 0.915 (과제 최대 0.9146의 소수 셋째 자리). Columns 시트: Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'; 입력 워크북 183개 연구 중 R113을 제외한 전부가 round(과제 최대, 3)과 일치하는 관례를 따름.",
+      "evidence_id": "3df306a3db8edc2a",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC117",
+      "old": null,
+      "new": 0.982,
+      "reason": "R59-T01 과제 최대 AUROC 공란 → 0.982. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "a6ecf9e61b3ae729",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S117",
+      "old": "AUPRC with the death rate",
+      "new": "AUROC for the task; AUPRC with the death rate",
+      "reason": "R59-T01 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "0c4fbd0cee438545",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC118",
+      "old": null,
+      "new": 0.99,
+      "reason": "R59-T02 과제 최대 AUROC 공란 → 0.99. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "256b371a3d1703b1",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S118",
+      "old": "AUPRC with the death rate",
+      "new": "AUROC for the task; AUPRC with the death rate",
+      "reason": "R59-T02 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "9e8c6996cac874c7",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC119",
+      "old": null,
+      "new": 0.984,
+      "reason": "R59-T03 과제 최대 AUROC 공란 → 0.984. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "65bbbd7b15100eb7",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S119",
+      "old": "AUPRC with the death rate",
+      "new": "AUROC for the task; AUPRC with the death rate",
+      "reason": "R59-T03 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "3d537fc21038d601",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC60",
+      "old": null,
+      "new": 0.99,
+      "reason": "R59 연구 최대 AUROC 공란 → 0.99 (과제 최대 0.99의 소수 셋째 자리). Columns 시트: Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'; 입력 워크북 183개 연구 중 R113을 제외한 전부가 round(과제 최대, 3)과 일치하는 관례를 따름.",
+      "evidence_id": "aa5404b9da19589f",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC198",
+      "old": null,
+      "new": 0.858,
+      "reason": "R103-T01 과제 최대 AUROC 공란 → 0.858. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "3de8f12652fcdfd1",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S198",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R103-T01 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "26bb88fb7eb7ec9d",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Reporting",
+      "cell": "O198",
+      "old": "Not stated",
+      "new": "Stated",
+      "reason": "R103-T01: Reporting 'G. AUROC reported (study)'는 연구 단위 항목(Columns: study-level items count for every task). 연구가 AUROC를 보고하므로 Stated.",
+      "evidence_id": "671a86c3628a0858",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC104",
+      "old": null,
+      "new": 0.858,
+      "reason": "R103 연구 최대 AUROC 공란 → 0.858 (과제 최대 0.858의 소수 셋째 자리). Columns 시트: Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'; 입력 워크북 183개 연구 중 R113을 제외한 전부가 round(과제 최대, 3)과 일치하는 관례를 따름.",
+      "evidence_id": "3a3f66c7aa16417f",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC243",
+      "old": null,
+      "new": 0.855,
+      "reason": "R135-T01 과제 최대 AUROC 공란 → 0.855. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "a53c0205e47437e5",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S243",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R135-T01 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "9dab7cc7cb1d7d88",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Reporting",
+      "cell": "O243",
+      "old": "Not stated",
+      "new": "Stated",
+      "reason": "R135-T01: Reporting 'G. AUROC reported (study)'는 연구 단위 항목(Columns: study-level items count for every task). 연구가 AUROC를 보고하므로 Stated.",
+      "evidence_id": "e2f034c43c482874",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC136",
+      "old": null,
+      "new": 0.855,
+      "reason": "R135 연구 최대 AUROC 공란 → 0.855 (과제 최대 0.855의 소수 셋째 자리). Columns 시트: Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'; 입력 워크북 183개 연구 중 R113을 제외한 전부가 round(과제 최대, 3)과 일치하는 관례를 따름.",
+      "evidence_id": "448c1cfec809e2e8",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC246",
+      "old": null,
+      "new": 0.89,
+      "reason": "R138-T01 과제 최대 AUROC 공란 → 0.89. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "66c0ac1cbf347e17",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S246",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R138-T01 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "5add762ab2cc6763",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC247",
+      "old": null,
+      "new": 0.95,
+      "reason": "R138-T02 과제 최대 AUROC 공란 → 0.95. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "0f4170223768a581",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S247",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R138-T02 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "0acb460f6b9a9681",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC248",
+      "old": null,
+      "new": 0.92,
+      "reason": "R138-T03 과제 최대 AUROC 공란 → 0.92. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "1c9646356294eb38",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S248",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R138-T03 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "cccc59cd433f808b",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC249",
+      "old": null,
+      "new": 0.97,
+      "reason": "R138-T04 과제 최대 AUROC 공란 → 0.97. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "76e648989925cc5d",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S249",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R138-T04 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "b9fa7d10bb2c3db0",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC250",
+      "old": null,
+      "new": 0.93,
+      "reason": "R138-T05 과제 최대 AUROC 공란 → 0.93. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "b8cf68d270d60f3f",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S250",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R138-T05 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "c11c91842e55faee",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC251",
+      "old": null,
+      "new": 0.93,
+      "reason": "R138-T06 과제 최대 AUROC 공란 → 0.93. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "4a869397630501eb",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S251",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R138-T06 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "228a0d618683714c",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC252",
+      "old": null,
+      "new": 0.97,
+      "reason": "R138-T07 과제 최대 AUROC 공란 → 0.97. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "a354df7f6c85dc99",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S252",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R138-T07 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "9c670a4570fa5b49",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC253",
+      "old": null,
+      "new": 0.95,
+      "reason": "R138-T08 과제 최대 AUROC 공란 → 0.95. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "6bd50d431a68741b",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S253",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R138-T08 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "c599f89863f023cb",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC254",
+      "old": null,
+      "new": 0.94,
+      "reason": "R138-T09 과제 최대 AUROC 공란 → 0.94. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "9a7e1e5251aefde7",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S254",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R138-T09 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "d3a57dea6488a729",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC255",
+      "old": null,
+      "new": 0.94,
+      "reason": "R138-T10 과제 최대 AUROC 공란 → 0.94. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "dda2952ddf5829a9",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S255",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R138-T10 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "0ac78f304029eddf",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC256",
+      "old": null,
+      "new": 0.97,
+      "reason": "R138-T11 과제 최대 AUROC 공란 → 0.97. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "61000ab8ed222968",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S256",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R138-T11 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "b03b710b1b40d553",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC139",
+      "old": null,
+      "new": 0.97,
+      "reason": "R138 연구 최대 AUROC 공란 → 0.97 (과제 최대 0.97의 소수 셋째 자리). Columns 시트: Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'; 입력 워크북 183개 연구 중 R113을 제외한 전부가 round(과제 최대, 3)과 일치하는 관례를 따름.",
+      "evidence_id": "6e4a35749d9a8d87",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC257",
+      "old": null,
+      "new": 1.0,
+      "reason": "R139-T01 과제 최대 AUROC 공란 → 1.0. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "94d028fc3a04cd04",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S257",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R139-T01 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "4b6abdc49e76458a",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Reporting",
+      "cell": "O257",
+      "old": "Not stated",
+      "new": "Stated",
+      "reason": "R139-T01: Reporting 'G. AUROC reported (study)'는 연구 단위 항목(Columns: study-level items count for every task). 연구가 AUROC를 보고하므로 Stated.",
+      "evidence_id": "6f89482541ac47a8",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC140",
+      "old": null,
+      "new": 1.0,
+      "reason": "R139 연구 최대 AUROC 공란 → 1.0 (과제 최대 1.0의 소수 셋째 자리). Columns 시트: Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'; 입력 워크북 183개 연구 중 R113을 제외한 전부가 round(과제 최대, 3)과 일치하는 관례를 따름.",
+      "evidence_id": "5386ba56800a6da5",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC273",
+      "old": null,
+      "new": 0.897,
+      "reason": "R150-T01 과제 최대 AUROC 공란 → 0.897. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "874d7d1fe5ce61ca",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S273",
+      "old": "AUPRC with the death rate",
+      "new": "AUROC for the task; AUPRC with the death rate",
+      "reason": "R150-T01 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "0fa52bfbbb8fc440",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Reporting",
+      "cell": "O273",
+      "old": "Not stated",
+      "new": "Stated",
+      "reason": "R150-T01: Reporting 'G. AUROC reported (study)'는 연구 단위 항목(Columns: study-level items count for every task). 연구가 AUROC를 보고하므로 Stated.",
+      "evidence_id": "34ccfbde5e7ded2d",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC151",
+      "old": null,
+      "new": 0.897,
+      "reason": "R150 연구 최대 AUROC 공란 → 0.897 (과제 최대 0.897의 소수 셋째 자리). Columns 시트: Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'; 입력 워크북 183개 연구 중 R113을 제외한 전부가 round(과제 최대, 3)과 일치하는 관례를 따름.",
+      "evidence_id": "ce39fbc9e60dd798",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC283",
+      "old": null,
+      "new": 0.8252,
+      "reason": "R152-T01 과제 최대 AUROC 공란 → 0.8252. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "02aac5c214bfc6f0",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S283",
+      "old": "Calibration",
+      "new": "AUROC for the task; Calibration",
+      "reason": "R152-T01 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "bf58c68934ec3e6e",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Reporting",
+      "cell": "O283",
+      "old": "Not stated",
+      "new": "Stated",
+      "reason": "R152-T01: Reporting 'G. AUROC reported (study)'는 연구 단위 항목(Columns: study-level items count for every task). 연구가 AUROC를 보고하므로 Stated.",
+      "evidence_id": "d0214bea6a1ed93b",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC153",
+      "old": null,
+      "new": 0.825,
+      "reason": "R152 연구 최대 AUROC 공란 → 0.825 (과제 최대 0.8252의 소수 셋째 자리). Columns 시트: Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'; 입력 워크북 183개 연구 중 R113을 제외한 전부가 round(과제 최대, 3)과 일치하는 관례를 따름.",
+      "evidence_id": "767875421ecfbb8f",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC307",
+      "old": 0.773,
+      "new": 0.8714,
+      "reason": "R168-T01 과제 최대 AUROC 0.773 → 0.8714. 원문에 인쇄된 이 과제의 최대 AUROC가 코딩값보다 큼(코딩값은 최대가 아님).",
+      "evidence_id": "5a4d1b6ea2eb8dee",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC169",
+      "old": 0.773,
+      "new": 0.871,
+      "reason": "R168 연구 최대 AUROC 0.773 → 0.871 (과제 최대 0.8714의 소수 셋째 자리). Columns 시트: Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'; 입력 워크북 183개 연구 중 R113을 제외한 전부가 round(과제 최대, 3)과 일치하는 관례를 따름.",
+      "evidence_id": "92c4c798ee6b8a8f",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC322",
+      "old": null,
+      "new": 0.95,
+      "reason": "R180-T01 과제 최대 AUROC 공란 → 0.95. Columns 시트: 'Largest AUROC of the task | Figure 7A; blank = no AUROC reported for the task'. 원문에 이 과제의 AUROC가 인쇄되어 있으므로 공란은 오류이며 원문 최대값을 기입.",
+      "evidence_id": "b75a5ac8771737b3",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S322",
+      "old": "Calibration",
+      "new": "AUROC for the task; Calibration",
+      "reason": "R180-T01 AC 채움에 따른 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC(과제 최대 AUROC) 숫자 유무와 'AUROC for the task' 포함 여부가 1:1 일치(220/104, 불일치 0). 같은 과제 AC를 채우므로 기존 항목 앞에 'AUROC for the task'를 추가(기존 조합 순서 'AUROC for the task; Calibration; AUPRC with the death rate'를 따름).",
+      "evidence_id": "bb649be546a33712",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Reporting",
+      "cell": "O322",
+      "old": "Not stated",
+      "new": "Stated",
+      "reason": "R180-T01: Reporting 'G. AUROC reported (study)'는 연구 단위 항목(Columns: study-level items count for every task). 연구가 AUROC를 보고하므로 Stated.",
+      "evidence_id": "16dd120b0a8d4fba",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC181",
+      "old": null,
+      "new": 0.95,
+      "reason": "R180 연구 최대 AUROC 공란 → 0.95 (과제 최대 0.95의 소수 셋째 자리). Columns 시트: Studies 'Largest AUROC' = 'Largest reported AUROC of the study's coded tasks'; 입력 워크북 183개 연구 중 R113을 제외한 전부가 round(과제 최대, 3)과 일치하는 관례를 따름.",
+      "evidence_id": "8c7b7ecb0be4bed1",
+      "key": null
+    },
+    {
+      "reviewer": "codex",
+      "sheet": "Studies",
+      "cell": "U3",
+      "old": null,
+      "new": "yes",
+      "reason": "자료 준비 절이 불규칙하게 이용 가능한 측정값의 존재·부재 이진 지시변수를 명시한다. RAS와 일별 모델의 공통 입력 준비에 해당하므로 빈 결측 지시변수 항목을 보완한다.",
+      "evidence_id": "5d55b34259f7a466",
+      "key": null
+    },
+    {
+      "reviewer": "codex",
+      "sheet": "Tasks",
+      "cell": "M3",
+      "old": null,
+      "new": "yes",
+      "reason": "자료 준비 절이 불규칙하게 이용 가능한 측정값의 존재·부재 이진 지시변수를 명시한다. RAS와 일별 모델의 공통 입력 준비에 해당하므로 빈 결측 지시변수 항목을 보완한다.",
+      "evidence_id": "5d55b34259f7a466",
+      "key": null
+    },
+    {
+      "reviewer": "codex",
+      "sheet": "Tasks",
+      "cell": "M4",
+      "old": null,
+      "new": "yes",
+      "reason": "자료 준비 절이 불규칙하게 이용 가능한 측정값의 존재·부재 이진 지시변수를 명시한다. RAS와 일별 모델의 공통 입력 준비에 해당하므로 빈 결측 지시변수 항목을 보완한다.",
+      "evidence_id": "5d55b34259f7a466",
+      "key": null
+    }
+  ]
+}

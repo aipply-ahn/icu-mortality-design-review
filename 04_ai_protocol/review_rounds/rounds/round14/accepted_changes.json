@@ -1,0 +1,68 @@
+[
+ {
+  "sheet": "Tasks",
+  "key": "R157-T01",
+  "column": "6B. When is the prediction made",
+  "current": "Not stated",
+  "new": "Once, with a set gap before the end",
+  "why": "D07=A explicitly sets 6B 'Once, with a set gap before the end' for R157-T01, T02 and T03 (decisions.json D07 cells). The last-available-timepoint protocol and final-timepoint evaluation are stated for all three benchmark tasks (L180-183, L291-294), so T01 (eICU 10-day in-hospital) is an application miss of D07 (the rev08 build set T01 to 'Not stated' while T02/T03 got the D07 value). Derived: Figu",
+  "quote": "Training follows the last-available-timepoint protocol ... each patient contributes the final available observation ... Evaluation includes both final-timepoint prediction and pre-discharge hourly snapshots.",
+  "line": "ETM156.txt L180-183, L291-294",
+  "source": "rounds/round14/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R157-T01",
+  "column": "6B. Detail",
+  "current": null,
+  "new": "0–6 h before",
+  "why": "Companion of the D07 6B value: each patient's final available observation is used (gap 0 h), coded '0–6 h before' as in R157-T02/T03 and the D05/D06 end-anchored precedents (R76, R54). Derived: Figure 6B detail '0–6 h before' +1.",
+  "quote": "each patient contributes the final available observation",
+  "line": "ETM156.txt L180-182",
+  "source": "rounds/round14/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Reporting",
+  "key": "R157-T01",
+  "column": "B. When the prediction is made",
+  "current": "Not stated",
+  "new": "Stated",
+  "why": "Follows 6B (prediction time stated: final available observation, L180-183); same as R157-T02/T03. Derived: Figure 8 row B stated +1 task (share of tasks with a stated prediction time moves slightly).",
+  "quote": "Evaluation includes both final-timepoint prediction and pre-discharge hourly snapshots.",
+  "line": "ETM156.txt L182-183",
+  "source": "rounds/round14/adjudicated_claude.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R12-T01",
+  "column": "J. Results reported",
+  "current": "None of these",
+  "new": "AUROC for the task",
+  "why": "Settled general rule (round 11, R83-T02/R114-T01): a task whose Largest AUROC is blank by G2 still lists 'AUROC for the task' in J, because numeric AUROCs are printed (Table 3 GB 0.927, L2 0.897, LASSO 0.892, LR 0.896; AUROC_records R12-T01 rows exist). G2 blanks only the conflicting maximum (0.927 vs Discussion 0.920). No calibration result and no evaluation-set death rate, so J is 'AUROC for the",
+  "quote": "L2 0.897 [0.892, 0.899] * LASSO 0.892 [0.888, 0.897] * LR 0.896 [0.892, 0.899] * GB 0.927 [0.925, 0.929]",
+  "line": "EHM217.txt L1 (Table 3)",
+  "source": "rounds/round14/adjudicated_gpt.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R65-T01",
+  "column": "6A. Detail",
+  "current": "ICU stay longer than the prediction time",
+  "new": "another selection based on later events",
+  "why": "The only selection rules are MIMIC-Extract's first ICU admission, age >15 and 'length of stay is at least 10 hours and fewer than 10 days' (EHM051 L127-128). The upper bound uses information after the prediction time (6A 'Chosen by what happened after that time', accepted round 7), but nothing requires the ICU stay to outlast the 24 h input window (minimum 10 h < 24 h; 6B is 'Not stated'). Round 7",
+  "quote": "were over 15 years of age, and the length of stay is at least 10 hours and fewer than 10 days",
+  "line": "EHM051.txt L127-128",
+  "source": "rounds/round14/adjudicated_gpt.json"
+ },
+ {
+  "sheet": "Tasks",
+  "key": "R65-T02",
+  "column": "6A. Detail",
+  "current": "ICU stay longer than the prediction time",
+  "new": "another selection based on later events",
+  "why": "The only selection rules are MIMIC-Extract's first ICU admission, age >15 and 'length of stay is at least 10 hours and fewer than 10 days' (EHM051 L127-128). The upper bound uses information after the prediction time (6A 'Chosen by what happened after that time', accepted round 7), but nothing requires the ICU stay to outlast the 24 h input window (minimum 10 h < 24 h; 6B is 'Not stated'). Round 7",
+  "quote": "were over 15 years of age, and the length of stay is at least 10 hours and fewer than 10 days",
+  "line": "EHM051.txt L127-128",
+  "source": "rounds/round14/adjudicated_gpt.json"
+ }
+]

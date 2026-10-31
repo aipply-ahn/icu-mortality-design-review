@@ -1,0 +1,14 @@
+You are adjudicating round 22 of the Additional File 1 (AF1) review loop for a systematic review manuscript in /data2/project/ahnbi_c2/paper_EHR_survival_review (ICU EHR mortality-prediction models; 183 studies, 329 tasks). This round is the first batch of a second full pass: 20 studies (rounds/round22/random_sample.json) checked cell by cell, plus the cells changed in rev23. Decide each reviewer proposal against the source text. Do not edit the workbook or any project file except the outputs below.
+
+Inputs (in additional_file_review/):
+- rounds/round22/claude_proposals.json (19) + claude_review.md; rounds/round22/gpt_proposals.json (21) + gpt_review.md
+- Workbook: revisions/rev23_v5.96/Additional_File_1_rev23.xlsx (sheet Columns = codebook)
+- Sources: source_map.json (R# -> text path from project root); references/pdf for image-only tables/figures (render pages when a value is only in a figure).
+- Binding: CODING_RULES.md, author_decisions/decisions.json D01–D17 + choices.json; rules settled in rounds 1–21 (rounds/*/integration.md and adjudicated_*.json, open_items.json kept/resolved). D18–D30 are pending author decisions: proposals depending on them -> "open" with the D number. Settled precedents to apply: G2 (conflicting printed values -> blank, and drop both from AUROC_records); OI-728 (J keeps 'AUROC for the task' when the maximum is blanked under G2); mode imputation and backward fill = 'Another method'; AUROC_records holds only 0.3–1 values and no clinical-score rows (G17); 'adult' without a number is D20 (pending).
+
+Rules: accept only what the source states explicitly, by codebook definitions and rules. Reviewers disagree -> re-read and decide. Ambiguous/new rule -> open with a concrete rule_question. Existing category values only; proposed == current -> reject. Re-raises of settled items -> reject with a pointer to the round. structural=true for task add/delete/redesign. AUROC_records keys 'R# | task key | family'; final_value = full cell in source order; row deletion column "(row)", final_value "(delete row)". Year changes -> applied later with D10.
+
+Outputs (JSON lists, one entry per proposal, proposal order): {"sheet","key","column","current","final_value","decision": "accept"|"reject"|"open"|"covered","structural","both_raised","quote","line","rule_question","note","oi"}
+- rounds/round22/adjudicated_claude.json
+- rounds/round22/adjudicated_gpt.json
+A cell both raised: decide in the Claude file; GPT entry covered when the final value matches. Final report: counts, accepted changes by column, open questions, accepted derived-column changes (Two or more models compared, step, Reporting columns, AUROC_records). Split the source checking across parallel forks if useful. Do not ask questions.

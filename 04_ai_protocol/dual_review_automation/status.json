@@ -1,0 +1,13 @@
+{
+  "time": "2026-10-23T16:27:09.910166+09:00",
+  "pid": 2751928,
+  "phase": "stopped_by_STOP_file",
+  "last_successful_integration": {
+    "time": "2026-10-23T15:33:19.562325+09:00",
+    "cycle": "additional_file_review/automation/cycle_20261023_150000",
+    "sha256": "453538d6fcb80df83553fd44bc6bcd2abaf8d892adeeb910cd3af6b0a6c1bfce",
+    "changed_cells": 3,
+    "open_items": 794,
+    "exported_revision": "additional_file_review/revisions/auto_cycle_20261023_150000/Additional_File_1_cycle_20261023_150000.xlsx"
+  }
+}

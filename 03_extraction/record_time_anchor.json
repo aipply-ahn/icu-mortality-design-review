@@ -1,0 +1,2513 @@
+[
+ {
+  "task_id": "R2-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "a real-time acuity score, RAS, that uses all observations from all days",
+    "location": "Introduction (AMIA 2009, p. 260)"
+   },
+   {
+    "text": "Real-Time (RT) Data 10066 1044982 438",
+    "location": "Table 2"
+   },
+   {
+    "text": "One important consideration when comparing models was the summary function used to compare multiple RAS predictions against single predictions from daily models. We used the mean prediction over each day.",
+    "location": "Results, Validation on Held-Out Data"
+   }
+  ],
+  "note": "RAS is scored at every charted observation time (1,044,982 observations); AUROC by ICU day uses the mean of each day's predictions. Whether an ICU 'day' is a calendar day or 24 h from admission is not stated."
+ },
+ {
+  "task_id": "R2-T02",
+  "design": "Repeated prediction",
+  "eval_anchor": "Not stated",
+  "train_anchor": "Not stated",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "daily acuity scores, DAS n , that use daily summary data for individual days n ∈ {1, 2, 3, 4, 5}",
+    "location": "Introduction"
+   },
+   {
+    "text": "We compare the models against each other and against a customized SAPS II score for ICU days 1 through 5.",
+    "location": "Introduction"
+   },
+   {
+    "text": "Table 2: Data for SDAS and DAS n (Aggregated 24h)",
+    "location": "Table 2"
+   }
+  ],
+  "note": "Daily 24-h summaries per ICU day 1-5; the paper does not say whether days are calendar days or 24-h blocks from ICU admission (workbook codes first prediction 24 h, which presumes blocks from admission). No end-relative sampling."
+ },
+ {
+  "task_id": "R4-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "To investigate the predictive value of dynamic modes over time during the first 24 hours after ICU admission, hourly risk scores were computed for each patient in the test set.",
+    "location": "Sec. II.C Evaluation Methods, p. 3"
+   },
+   {
+    "text": "based on mode proportions from a six-hour sliding window by stride of one hour over the entire 24 hour period",
+    "location": "Sec. II.C, p. 3"
+   },
+   {
+    "text": "the regression weights were learned based on mode proportions (over the entire 24-hour period) of patients in the training set",
+    "location": "Sec. II.C, p. 3"
+   },
+   {
+    "text": "The x-axis shows the time as the number of hours after ICU admission.",
+    "location": "Sec. III.C, p. 3"
+   }
+  ],
+  "note": "Hourly test-set scores on a grid from ICU admission (hours 1-24); training uses the whole first 24 h after admission."
+ },
+ {
+  "task_id": "R5-T02",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "yes: note-entry peaks around 06:00, 18:00 and 24:00 (nursing shifts) used to choose 12-h windows",
+  "quotes": [
+   {
+    "text": "Time-varying Topic Model 1 includes topic features derived from all notes written during the first 12 hours of a patient's stay in the ICU, while Time-varying Topic Model 20 includes those derived from the first 240 hours.",
+    "location": "Sec. 3.4 Prediction, p. 4"
+   },
+   {
+    "text": "we randomly sub-sampled the negative class in the training set to produce a minimum 70%/30% ratio between the negative and positive classes. Test set distributions were not modified",
+    "location": "Sec. 3.4, p. 4"
+   },
+   {
+    "text": "We examined the distribution of note times, and found three peaks in note entry for any given day in a patient's stay (e.g. day 1, day 2, etc.): around 06:00, 18:00 and 24:00.",
+    "location": "Sec. 3.3, p. 3"
+   },
+   {
+    "text": "The increases in note submission at 06:00 and 18:00 were likely due to the current 12 hour nursing shift cycle. The large number of notes submitted at end-of-day were likely due to a previously common 14:00 - midnight nursing shift.",
+    "location": "Footnote 3, p. 3"
+   },
+   {
+    "text": "Note that patients are removed from a prediction time if they are discharged or die prior to that time.",
+    "location": "Table A.1 caption, Appendix"
+   }
+  ],
+  "note": "1-year post-discharge outcome. Cumulative note windows of 12, 24, ..., 240 h counted from ICU admission. Training negatives randomly subsampled by class, not by time relative to the end. The clock-time pattern of notes is discussed but the windows are not aligned to clock time."
+ },
+ {
+  "task_id": "R5-T05",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "yes: note-entry peaks around 06:00, 18:00 and 24:00 (nursing shifts) used to choose 12-h windows",
+  "quotes": [
+   {
+    "text": "Time-varying Topic Model 1 includes topic features derived from all notes written during the first 12 hours of a patient's stay in the ICU, while Time-varying Topic Model 20 includes those derived from the first 240 hours.",
+    "location": "Sec. 3.4 Prediction, p. 4"
+   },
+   {
+    "text": "we randomly sub-sampled the negative class in the training set to produce a minimum 70%/30% ratio between the negative and positive classes. Test set distributions were not modified",
+    "location": "Sec. 3.4, p. 4"
+   },
+   {
+    "text": "We examined the distribution of note times, and found three peaks in note entry for any given day in a patient's stay (e.g. day 1, day 2, etc.): around 06:00, 18:00 and 24:00.",
+    "location": "Sec. 3.3, p. 3"
+   },
+   {
+    "text": "The increases in note submission at 06:00 and 18:00 were likely due to the current 12 hour nursing shift cycle. The large number of notes submitted at end-of-day were likely due to a previously common 14:00 - midnight nursing shift.",
+    "location": "Footnote 3, p. 3"
+   },
+   {
+    "text": "Note that patients are removed from a prediction time if they are discharged or die prior to that time.",
+    "location": "Table A.1 caption, Appendix"
+   }
+  ],
+  "note": "30-day post-discharge outcome. Cumulative note windows of 12, 24, ..., 240 h counted from ICU admission. Training negatives randomly subsampled by class, not by time relative to the end. The clock-time pattern of notes is discussed but the windows are not aligned to clock time."
+ },
+ {
+  "task_id": "R5-T08",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "yes: note-entry peaks around 06:00, 18:00 and 24:00 (nursing shifts) used to choose 12-h windows",
+  "quotes": [
+   {
+    "text": "Time-varying Topic Model 1 includes topic features derived from all notes written during the first 12 hours of a patient's stay in the ICU, while Time-varying Topic Model 20 includes those derived from the first 240 hours.",
+    "location": "Sec. 3.4 Prediction, p. 4"
+   },
+   {
+    "text": "we randomly sub-sampled the negative class in the training set to produce a minimum 70%/30% ratio between the negative and positive classes. Test set distributions were not modified",
+    "location": "Sec. 3.4, p. 4"
+   },
+   {
+    "text": "We examined the distribution of note times, and found three peaks in note entry for any given day in a patient's stay (e.g. day 1, day 2, etc.): around 06:00, 18:00 and 24:00.",
+    "location": "Sec. 3.3, p. 3"
+   },
+   {
+    "text": "The increases in note submission at 06:00 and 18:00 were likely due to the current 12 hour nursing shift cycle. The large number of notes submitted at end-of-day were likely due to a previously common 14:00 - midnight nursing shift.",
+    "location": "Footnote 3, p. 3"
+   },
+   {
+    "text": "Note that patients are removed from a prediction time if they are discharged or die prior to that time.",
+    "location": "Table A.1 caption, Appendix"
+   }
+  ],
+  "note": "in-hospital outcome. Cumulative note windows of 12, 24, ..., 240 h counted from ICU admission. Training negatives randomly subsampled by class, not by time relative to the end. The clock-time pattern of notes is discussed but the windows are not aligned to clock time."
+ },
+ {
+  "task_id": "R7-T02",
+  "design": "Repeated prediction",
+  "eval_anchor": "Fixed clock time",
+  "train_anchor": "Fixed clock time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "yes: daily SOFA computed at 5:00 AM",
+  "quotes": [
+   {
+    "text": "For each patient a SOFA score is calculated for each organ system function, every day after admission, at 5:00 AM. This score aggregates different data values measured within the 24 hour window, denoted as W, preceding each daily SOFA score calculation. As such, W =](5:00 AM day i −1), . . . , (5:00 AM day i)].",
+    "location": "Sec. 3.2, p. 4"
+   },
+   {
+    "text": "This dataset consists of data from the days {(1 + i), . . . , (5 + i)} with i ∈{0, . . . , (LOS −5)}.",
+    "location": "Sec. 3.4 Moving window, p. 6"
+   },
+   {
+    "text": "This means that for each patient an estimated outcome is given for each day he resides in the ICU.",
+    "location": "Sec. 4.6, p. 15"
+   }
+  ],
+  "note": "Daily records end at 05:00 for every patient (shared clock time); the moving 5-day window covers every ICU day, so neither training nor evaluation is placed relative to death/discharge. Only fixed-clock-time study in G1."
+ },
+ {
+  "task_id": "R10-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Every available time",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "given a patient, we extract the 32 features from their last time window using the same window size as in preprocessing and training",
+    "location": "Methods, p. 4"
+   },
+   {
+    "text": "we follow the same time-slicing mechanism as in TS-Cox and train these models on all time windows to learn the weight of each feature. When making prediction, we apply these learned weights on the last window of each waveform.",
+    "location": "Results and Discussion, p. 5"
+   },
+   {
+    "text": "We then move the window by a fixed step-size and repeat until we reach the end of the patient's time-series",
+    "location": "Methods, p. 4"
+   },
+   {
+    "text": "For all time-slicing algorithms, we use 1024 unit steps as window size and 100 unit steps as step size for moving windows",
+    "location": "Results and Discussion, p. 5"
+   }
+  ],
+  "note": "Evaluation on the last window of each waveform record; the record end is the end of the HR/SpO2 waveform, not explicitly stated to coincide with death or ICU discharge. Training on every sliding window (100-step stride from record start). Gap 0 h to the end of the record confirms existing value 0."
+ },
+ {
+  "task_id": "R12-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Random times",
+  "min_gap_h": "0; 4; 8; 16; 24 (positives); survivors at a random time",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "When evaluating the model, patients who died in the ICU had the end of the window set to 0, 4, 8, 16, and 24 hours before mortality. If the patient did not expire in the ICU, then a random time window during their ICU stay was used as was done during normal model development",
+    "location": "Methods, real-time experiment"
+   },
+   {
+    "text": "t i,w is defined as a random time between ICU admission and ICU discharge or the first instance of a treatment limitation order, whichever is earlier, i.e. t i,w ~ u [t i,dm , min(t i,dis , t i,dnr )]",
+    "location": "Methods, real-time experiment"
+   },
+   {
+    "text": "the models were trained as detailed above using a random time window during the patient's ICU stay",
+    "location": "Methods, real-time experiment"
+   },
+   {
+    "text": "We utilized a window size W := 4 hours.",
+    "location": "Methods, real-time experiment"
+   }
+  ],
+  "note": "Mixed evaluation: deaths placed at fixed lead times before death (clock time follows death time); survivors at a uniformly random time (not tied to discharge). Training on one random time per stay. Existing value SEVERAL confirmed; minimum 0 h, range 0-24 h."
+ },
+ {
+  "task_id": "R24-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "We then assign these labels to each hour, starting at four hours after admission to the ICU (in order to avoid having too short samples) and ending when the patient dies or is discharged. This yields 2,908,414 and 523,208 instances (individual time points with a label) in the training and test sets, respectively.",
+    "location": "Methods, Decompensation prediction, p. 11"
+   },
+   {
+    "text": "overall performance is computed as the micro-average over all predictions, regardless of patient",
+    "location": "Methods, Decompensation prediction, p. 11"
+   }
+  ],
+  "note": "Hourly grid counted from ICU admission (from 4 h) to death/discharge; all instances used in training and test (no subsampling stated). [Merge harmonization: an AUROC pooled over every hourly/charted record = 'Every available time'; an AUROC at or stratified by set hours/days since admission = 'Relative to ICU admission'.] Changed from 'Relative to ICU admission' (fork) because the benchmark AUROC pools every hourly prediction."
+ },
+ {
+  "task_id": "R26-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For each ICU visit, we generated (overlapping) observational units every 6 hours, where a unit is defined as a 24-hour window during the visit. For example, an ICU visit that lasted 39 hours generates the observational units (0, 24] hours, (6, 30] hours, and (12, 36] hours",
+    "location": "Methods, Data"
+   },
+   {
+    "text": "For 12-hour windows, predictions are made every 12 hours based on the trajectory of the measurements over the previous 24 hours. For 24-hour windows, predictions were made every 24 hours.",
+    "location": "Methods, Evaluation"
+   },
+   {
+    "text": "We performed 20 random splits of our set of unique patients into training (70%) and validation (30%) sets.",
+    "location": "Methods, Evaluation"
+   }
+  ],
+  "note": "12-h horizon: 24-h units on a grid counted from ICU admission; all units used for training and evaluation."
+ },
+ {
+  "task_id": "R26-T02",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For each ICU visit, we generated (overlapping) observational units every 6 hours, where a unit is defined as a 24-hour window during the visit. For example, an ICU visit that lasted 39 hours generates the observational units (0, 24] hours, (6, 30] hours, and (12, 36] hours",
+    "location": "Methods, Data"
+   },
+   {
+    "text": "For 12-hour windows, predictions are made every 12 hours based on the trajectory of the measurements over the previous 24 hours. For 24-hour windows, predictions were made every 24 hours.",
+    "location": "Methods, Evaluation"
+   },
+   {
+    "text": "We performed 20 random splits of our set of unique patients into training (70%) and validation (30%) sets.",
+    "location": "Methods, Evaluation"
+   }
+  ],
+  "note": "24-h horizon: 24-h units on a grid counted from ICU admission; all units used for training and evaluation."
+ },
+ {
+  "task_id": "R26-T03",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For each ICU visit, we generated (overlapping) observational units every 6 hours, where a unit is defined as a 24-hour window during the visit. For example, an ICU visit that lasted 39 hours generates the observational units (0, 24] hours, (6, 30] hours, and (12, 36] hours",
+    "location": "Methods, Data"
+   },
+   {
+    "text": "For 12-hour windows, predictions are made every 12 hours based on the trajectory of the measurements over the previous 24 hours. For 24-hour windows, predictions were made every 24 hours.",
+    "location": "Methods, Evaluation"
+   },
+   {
+    "text": "We performed 20 random splits of our set of unique patients into training (70%) and validation (30%) sets.",
+    "location": "Methods, Evaluation"
+   }
+  ],
+  "note": "6-h horizon: 24-h units on a grid counted from ICU admission; all units used for training and evaluation."
+ },
+ {
+  "task_id": "R27-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "24 (positives: 'a day before death'); negatives at half-way of their data",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For all three datasets, we only use data up to a day before diagnosis (CDIF & MRSA) or death to assure no information regarding confirmation or treatment of the condition is included. For negative patient sets, half-way of their data is used as usually done in prior work",
+    "location": "Sec. IV.A Datasets, p. 6"
+   },
+   {
+    "text": "ordinal time ϵi, the number of hours passed since the patient's admission to the hospital",
+    "location": "Sec. III, external attributes"
+   }
+  ],
+  "note": "Positives cut 'a day' before death (exact hours not given; existing 24 confirmed). Negatives cut at the midpoint of their notes, i.e. relative to record length, not a fixed gap before discharge. Same scheme for training and evaluation."
+ },
+ {
+  "task_id": "R28-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "To predict in-hospital mortality, we made predictions every hour starting when a subject first entered the ICU, with the first mortality predictions generated one hour after ICU admission and ending at the time of ICU discharge or death.",
+    "location": "Methods, p. 8"
+   },
+   {
+    "text": "At each hour, all ICU stays were included in reported results; for encounters with duration less than the current hour, the final prediction was used in AUC calculations.",
+    "location": "Methods, Evaluation, p. 9"
+   },
+   {
+    "text": "Probabilities shown both for first 100 hours after ICU admission (A,B) and final 100 hours before hospital discharge or death (C,D).",
+    "location": "Fig. 4 caption"
+   }
+  ],
+  "note": "Hourly predictions counted from ICU admission; AUROC per hour since admission. Stays shorter than the hour carry their final prediction (made at ICU discharge/death) forward."
+ },
+ {
+  "task_id": "R28-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Every available time",
+  "min_gap_h": "0-100 (curve; maximum AUROC at the last hour)",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "We also examined model accuracy as a function of the predictive window being further away from the time of death or hospital discharge. As expected, all models achieved maximum AUC in the last hour of the predictive window when using data available from the entire ICU stay",
+    "location": "Results, p. 4"
+   },
+   {
+    "text": "Model accuracy for prediction windows of increasing time from hospital discharge or death. ... for 100 hours preceding death or hospital discharge.",
+    "location": "Fig. 2 caption, p. 5"
+   },
+   {
+    "text": "To predict in-hospital mortality, we made predictions every hour starting when a subject first entered the ICU, with the first mortality predictions generated one hour after ICU admission and ending at the time of ICU discharge or death.",
+    "location": "Methods, p. 8"
+   }
+  ],
+  "note": "Evaluation records placed 0-100 h before death or hospital discharge; inputs limited to ICU data, so for ICU survivors transferred out the gap to hospital discharge may exceed the nominal value. Training on every hourly prediction time from admission. Existing value SEVERAL confirmed; minimum 0 h. [Merge harmonization: an AUROC pooled over every hourly/charted record = 'Every available time'; an AUROC at or stratified by set hours/days since admission = 'Relative to ICU admission'.] Training anchor changed from 'Relative to ICU admission' to match R44-T02/R56-T02 (trained on every hourly step)."
+ },
+ {
+  "task_id": "R29-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "50 variables of continuous 10 days (denoted as D1, D2, . . ., D10) are recorded for mortality prediction. Te variables are sampled every 24 hours.",
+    "location": "p. 2, Section 2.1"
+   },
+   {
+    "text": "To develop a dynamic procedure providing daily prediction, in this work, the values for coming days are padded by the latest available data to acquire complete sequences.",
+    "location": "p. 3, Section 2.3"
+   },
+   {
+    "text": "dynamic prediction by RF algorithm is realized by training 10 models on data of the first 1, 2, . . ., 10 days, respectively.",
+    "location": "p. 4, Section 2.4"
+   }
+  ],
+  "note": "Daily records D1-D10 counted from ICU admission (cohort LOS >=10 days, so every patient contributes all 10 days; none truncated by the end). Whether the 24-h bins start at the admission time or at calendar-day boundaries is not stated; coded as admission-relative. LSTM/eLSTM trained on the full 10-day sequence; RF trained on first 1..10 days."
+ },
+ {
+  "task_id": "R31-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Not stated",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "not stated",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The time resolution is one day.",
+    "location": "PDF p. 5 (p. 1250), Experiments/Data"
+   },
+   {
+    "text": "We measure the AUROC on different days in an accumulated manner, e.g., the AUROC value for the second day is obtained by considering the patient representations within the first two days.",
+    "location": "PDF p. 7 (p. 1252), Mortality prediction"
+   }
+  ],
+  "note": "Daily AUROC over the first k days of the stay (day index counted from the start of the stay; cohort LOS >7 days). Bins are 'one day'; whether these are calendar dates or 24-h blocks from admission is not stated (uncertain: MIMIC-III prescriptions are date-resolved, so calendar days are possible but not printed). Which records the lasso LR was trained on is not stated."
+ },
+ {
+  "task_id": "R31-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Not stated",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The time resolution is one day.",
+    "location": "PDF p. 5 (p. 1250), Experiments/Data"
+   },
+   {
+    "text": "Finally at discharge, all models achieve AUROC of 0.85, which is not surprising since the patients can be well represented by the baseline phenotype given the data accumulated over the whole hospital stay.",
+    "location": "PDF p. 8 (pp. 1252-1253), Mortality prediction"
+   }
+  ],
+  "note": "AUROC 'at discharge' on data accumulated over the whole hospital stay, so the record ends at the end of stay (death or discharge). min_gap 0 confirms existing hours_by_task = 0. Training records not stated."
+ },
+ {
+  "task_id": "R32-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "we divide each admission record into multiple history windows, each of which can be seen as a single training instance. The label for each instance depends on whether the target event (death) appears in the corresponding prediction window.",
+    "location": "Experimental Design, Sampling Strategy"
+   },
+   {
+    "text": "we keep all positive instances and down-sample an equal number of negative instances while training the final logistic regression models. However, the results on the test set are always based on all instances generated for the testing admissions.",
+    "location": "Experimental Design, Sampling Strategy"
+   },
+   {
+    "text": "the whole record is split by predefined block size (dotted line). At any given time, the most recent events within the history window are used to define features",
+    "location": "Figure 2 legend"
+   },
+   {
+    "text": "We use the block size of 6 hours",
+    "location": "Experimental Settings"
+   }
+  ],
+  "note": "Sliding 48-h history windows on a 6-h block grid over the ICU record (grid from record start); every window of the test admissions is evaluated. Training down-samples negative windows randomly to match positives (not relative to the end). Positives are windows whose 12-h prediction window contains death, which by definition lie in the last 12 h before death, but that is the label, not a sampling rule."
+ },
+ {
+  "task_id": "R34-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "Our baseline model used snap shots that contained all chart, lab, and output events for each hour of a patient’s time-series.",
+    "location": "p. 3, Methods, Model development"
+   },
+   {
+    "text": "A Long Short-Term Memory (LSTM) RNN architecture of depth one, with a single output head per time step, was trained by backpropagation on the training set.",
+    "location": "p. 3, Methods, Model development"
+   },
+   {
+    "text": "we illustrate the performance of our model through time—that is, the predictive strength of our model after each hour of a patient’s stay.",
+    "location": "p. 7, Results, Predictive performance over time"
+   }
+  ],
+  "note": "Hourly LSTM over the first 48 h after ICU admission; loss computed at every hourly time step; AUROC reported per hour since admission (Fig. 6). Clock time varies with admission time, not with outcome."
+ },
+ {
+  "task_id": "R37-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Not stated",
+  "train_anchor": "Not stated",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "not stated",
+  "eval_sampled_rel_end": "not stated",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "We process the raw data according to Harutyunyan et al.",
+    "location": "PDF p. 4, Methods, Source of data"
+   },
+   {
+    "text": "The ground truth of the task is a binary label that indicates whether the patient’s date of death falls within the next 24 hours of the current time point.",
+    "location": "PDF p. 4, Prediction tasks and outcomes"
+   }
+  ],
+  "note": "Decompensation task; the paper does not state the prediction times. It follows the Harutyunyan et al. benchmark pipeline (which predicts every hour from ICU admission), but this is not printed in the paper itself."
+ },
+ {
+  "task_id": "R39-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 10,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For both cases and controls, our model predicts whether the patients suffer from sepsis onset or mortality after a hold-off prediction window (e.g., 10, 8, 6, 4 h). PAVE and baselines take patients’ observed variables during the last 48 h as inputs (the data in the hold-off windows are excluded).",
+    "location": "p. 6, Datasets, Mortality prediction"
+   },
+   {
+    "text": "For each case patient (with sepsis 2 onset or mortality) on both datasets, 3 patients with the same age and gender are chosen as the controls.",
+    "location": "p. 6, Datasets, Mortality prediction"
+   }
+  ],
+  "note": "48-h window ending 10 h before the end (death for cases; for controls the reference is 'the last 48 h', i.e. the end of the record, not explicitly named as discharge). One sample per patient for training and test. min_gap 10 confirms existing hours_by_task = 10."
+ },
+ {
+  "task_id": "R39-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 4,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For both cases and controls, our model predicts whether the patients suffer from sepsis onset or mortality after a hold-off prediction window (e.g., 10, 8, 6, 4 h). PAVE and baselines take patients’ observed variables during the last 48 h as inputs (the data in the hold-off windows are excluded).",
+    "location": "p. 6, Datasets, Mortality prediction"
+   },
+   {
+    "text": "For each case patient (with sepsis 2 onset or mortality) on both datasets, 3 patients with the same age and gender are chosen as the controls.",
+    "location": "p. 6, Datasets, Mortality prediction"
+   }
+  ],
+  "note": "48-h window ending 4 h before the end (death for cases; for controls the reference is 'the last 48 h', i.e. the end of the record, not explicitly named as discharge). One sample per patient for training and test. min_gap 4 confirms existing hours_by_task = 4."
+ },
+ {
+  "task_id": "R39-T03",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 6,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For both cases and controls, our model predicts whether the patients suffer from sepsis onset or mortality after a hold-off prediction window (e.g., 10, 8, 6, 4 h). PAVE and baselines take patients’ observed variables during the last 48 h as inputs (the data in the hold-off windows are excluded).",
+    "location": "p. 6, Datasets, Mortality prediction"
+   },
+   {
+    "text": "For each case patient (with sepsis 2 onset or mortality) on both datasets, 3 patients with the same age and gender are chosen as the controls.",
+    "location": "p. 6, Datasets, Mortality prediction"
+   }
+  ],
+  "note": "48-h window ending 6 h before the end (death for cases; for controls the reference is 'the last 48 h', i.e. the end of the record, not explicitly named as discharge). One sample per patient for training and test. min_gap 6 confirms existing hours_by_task = 6."
+ },
+ {
+  "task_id": "R39-T04",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 8,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For both cases and controls, our model predicts whether the patients suffer from sepsis onset or mortality after a hold-off prediction window (e.g., 10, 8, 6, 4 h). PAVE and baselines take patients’ observed variables during the last 48 h as inputs (the data in the hold-off windows are excluded).",
+    "location": "p. 6, Datasets, Mortality prediction"
+   },
+   {
+    "text": "For each case patient (with sepsis 2 onset or mortality) on both datasets, 3 patients with the same age and gender are chosen as the controls.",
+    "location": "p. 6, Datasets, Mortality prediction"
+   }
+  ],
+  "note": "48-h window ending 8 h before the end (death for cases; for controls the reference is 'the last 48 h', i.e. the end of the record, not explicitly named as discharge). One sample per patient for training and test. min_gap 8 confirms existing hours_by_task = 8."
+ },
+ {
+  "task_id": "R44-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The model is updated every hour and integrates new",
+    "location": "p. e180 (PDF p. 2), Introduction (text split across columns)"
+   },
+   {
+    "text": "When predicting 90-day mortality after ICU admission, the predictive performance of our model increased over time (figure 3). The AUROC upon ICU admission in the holdout test dataset was 0⋅73 (95% CI 0⋅71–0⋅74) and increased to 0⋅85 (0⋅84–0⋅87) at 72 h.",
+    "location": "p. e183, Results"
+   },
+   {
+    "text": "(A) AUROC as a function of time after ICU admission and (B) AUROC as a function of time before ICU discharge.",
+    "location": "p. e185, Figure 3 legend"
+   }
+  ],
+  "note": "Hourly LSTM trained on all hourly steps; AUROC reported at hours after ICU admission (0-72 h, Fig. 3A)."
+ },
+ {
+  "task_id": "R44-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Every available time",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "When evaluating the performance relative to time elapsed since admission, for some patients, the time of prediction will approach the time of death. To deal with this issue, we also evaluated the predictive performance relative to the time of discharge (figure 3).",
+    "location": "p. e183, Results"
+   },
+   {
+    "text": "At time of discharge from the ICU, the model achieved an AUROC of 0⋅88 (0⋅87–0⋅89) in the holdout test dataset, whereas 24 h before discharge the AUROC was 0⋅82 (0⋅80–0⋅84)",
+    "location": "p. e183, Results"
+   },
+   {
+    "text": "(A) AUROC as a function of time after ICU admission and (B) AUROC as a function of time before ICU discharge.",
+    "location": "p. e185, Figure 3 legend"
+   }
+  ],
+  "note": "Same hourly model scored at 72, 60, 48, 36, 24, 12 and 0 h before ICU discharge (Fig. 3B; ICU discharge alive or dead). Minimum gap 0 h (range 0-72 h in 12-h steps). Existing hours_by_task 'SEVERAL' -> printed values 0-72 h, minimum 0. Training on every hourly prediction time, not relative to the end."
+ },
+ {
+  "task_id": "R54-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The time points indicating the mortality event was deﬁned as the last time point at which vital signs or laboratory measurements were taken or the deathtime variable for the positive group in the eICU database. TO hours of vital signs (7 variables) and laboratory observations (16 variables) before this time point were taken as the observation window. The data from this window were extracted and used for training and evaluation of the predictive models.",
+    "location": "p. 7, Section 3.4.1"
+   },
+   {
+    "text": "For the negative group, the observation window was deﬁned as TO hours of vital signs and laboratory observations before patient discharge.",
+    "location": "p. 7, Section 3.4.1"
+   }
+  ],
+  "note": "TO=16 h window ending at the last measurement / death time (deaths) or at discharge (survivors); same sampling for training and evaluation. min_gap 0 confirms existing hours_by_task = 0 (for MIMIC deaths the end is the last measurement time, so the gap to the actual death time is >=0 h, not stated)."
+ },
+ {
+  "task_id": "R54-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The time points indicating the mortality event was deﬁned as the last time point at which vital signs or laboratory measurements were taken or the deathtime variable for the positive group in the eICU database. TO hours of vital signs (7 variables) and laboratory observations (16 variables) before this time point were taken as the observation window. The data from this window were extracted and used for training and evaluation of the predictive models.",
+    "location": "p. 7, Section 3.4.1"
+   },
+   {
+    "text": "For the negative group, the observation window was deﬁned as TO hours of vital signs and laboratory observations before patient discharge.",
+    "location": "p. 7, Section 3.4.1"
+   }
+  ],
+  "note": "TO=24 h window ending at the last measurement / death time (deaths) or at discharge (survivors); same sampling for training and evaluation. min_gap 0 confirms existing hours_by_task = 0 (for MIMIC deaths the end is the last measurement time, so the gap to the actual death time is >=0 h, not stated)."
+ },
+ {
+  "task_id": "R54-T03",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The time points indicating the mortality event was deﬁned as the last time point at which vital signs or laboratory measurements were taken or the deathtime variable for the positive group in the eICU database. TO hours of vital signs (7 variables) and laboratory observations (16 variables) before this time point were taken as the observation window. The data from this window were extracted and used for training and evaluation of the predictive models.",
+    "location": "p. 7, Section 3.4.1"
+   },
+   {
+    "text": "For the negative group, the observation window was deﬁned as TO hours of vital signs and laboratory observations before patient discharge.",
+    "location": "p. 7, Section 3.4.1"
+   }
+  ],
+  "note": "TO=48 h window ending at the last measurement / death time (deaths) or at discharge (survivors); same sampling for training and evaluation. min_gap 0 confirms existing hours_by_task = 0 (for MIMIC deaths the end is the last measurement time, so the gap to the actual death time is >=0 h, not stated)."
+ },
+ {
+  "task_id": "R54-T04",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The time points indicating the mortality event was deﬁned as the last time point at which vital signs or laboratory measurements were taken or the deathtime variable for the positive group in the eICU database. TO hours of vital signs (7 variables) and laboratory observations (16 variables) before this time point were taken as the observation window. The data from this window were extracted and used for training and evaluation of the predictive models.",
+    "location": "p. 7, Section 3.4.1"
+   },
+   {
+    "text": "For the negative group, the observation window was deﬁned as TO hours of vital signs and laboratory observations before patient discharge.",
+    "location": "p. 7, Section 3.4.1"
+   }
+  ],
+  "note": "TO=8 h window ending at the last measurement / death time (deaths) or at discharge (survivors); same sampling for training and evaluation. min_gap 0 confirms existing hours_by_task = 0 (for MIMIC deaths the end is the last measurement time, so the gap to the actual death time is >=0 h, not stated)."
+ },
+ {
+  "task_id": "R55-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "the thresholding criterion used to ﬂag in-ICU mortality for stays in the testing set is continuously assessed as new data stream in. If the ﬂag is raised during the ﬁrst 120 hours of the stay, a positive prediction is made for the stay.",
+    "location": "PDF p. 3, Section III.C"
+   },
+   {
+    "text": "we discretize continuous time into hourly bins",
+    "location": "PDF p. 2, Section II.B"
+   }
+  ],
+  "note": "First-crossing criterion: risk assessed continuously over the first 120 h; one result per stay (ever flagged). Hazard models fit on the full time-varying covariate history."
+ },
+ {
+  "task_id": "R55-T02",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For a given risk threshold ρ, we look at whether the patient’s risk measure is above ρ for the past 8 hours. A patient is then ﬂagged as predicted to eventually die in the ICU if this is true",
+    "location": "PDF p. 2, Section III"
+   },
+   {
+    "text": "the thresholding criterion used to ﬂag in-ICU mortality for stays in the testing set is continuously assessed as new data stream in. If the ﬂag is raised during the ﬁrst 120 hours of the stay, a positive prediction is made for the stay.",
+    "location": "PDF p. 3, Section III.C"
+   }
+  ],
+  "note": "Sustained-8-h criterion; same continuous assessment over the first 120 h, one result per stay."
+ },
+ {
+  "task_id": "R56-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Every available time",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For each ICU stay, we extracted features that were sampled regularly (i. e., every 2 hours)",
+    "location": "PDF p. 5, Section 4.1"
+   },
+   {
+    "text": "Formally, we now use the complete time-series of the ICU data during both training and evaluation. We then report the prediction performance in intervals of 2 hours. In this case, we label time with respect to hours to discharge/death. We report the prediction performance for all lead times between −120 hours and 0 hours. Longer lead times were discarded, as there was not sufficient data.",
+    "location": "PDF p. 6, Section 4.2.2"
+   }
+  ],
+  "note": "2-h grid over the whole stay; AUROC reported per lead time 0 to -120 h before discharge/death, so evaluation records are aligned to the end. Minimum gap 0 h (range 0-120 h, 2-h steps). Existing hours_by_task 'SEVERAL' -> minimum 0. Training on the complete time series (all 2-h steps)."
+ },
+ {
+  "task_id": "R58-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "Features were aggregated into hourly time buckets using the median for repeated values.",
+    "location": "p. 1936-1937, Data preprocessing"
+   },
+   {
+    "text": "All tasks were formulated as continuous predictions, triggered every hour during eligible admissions as in previous benchmark studies.",
+    "location": "p. 1937, Benchmark tasks"
+   },
+   {
+    "text": "Inference was only triggered during ICU admission.",
+    "location": "p. 1937, Benchmark tasks"
+   },
+   {
+    "text": "the test set (timestep-level prevalence)",
+    "location": "p. 1940, Results"
+   }
+  ],
+  "note": "Hourly predictions over the whole ICU stay for training and test; no subsampling relative to death/discharge described. Whether hourly buckets are aligned to clock hours or to admission is not stated."
+ },
+ {
+  "task_id": "R61-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For a given patient, we use the first admission to predict the clinical condition of the second admission. Then, given the first and second admissions, we predict the condition of the third one, and so on; so, for n admissions, we perform n −1 experimental predictions",
+    "location": "p. 484, Sec. 4.5"
+   },
+   {
+    "text": "predicting mortality corresponds to computing the likelihood of the patient dying in one of three circumstances: (i) during the hospital stay; (ii) within up to 30 days after discharge; and (iii) within 1 year after discharge.",
+    "location": "p. 479, Sec. 4.1"
+   },
+   {
+    "text": "Because of privacy, the data is anonymized — dates are fictitious",
+    "location": "p. 482, Sec. 4.2"
+   }
+  ],
+  "note": "Outcome: death in-hospital. Each record is the bag of UMLS concepts from all notes of a whole earlier hospital admission, so the record ends at that admission's discharge (not at the predicted outcome); no within-admission timing is used. Coded 'Relative to death or discharge' because each input record spans to the discharge of an admission; the outcome refers to the next admission, so the record end is not placed relative to the outcome time and its clock time does not vary with the outcome. Uncertain fit to the category list. One record per admission pair; no subsampling relative to the end."
+ },
+ {
+  "task_id": "R61-T02",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For a given patient, we use the first admission to predict the clinical condition of the second admission. Then, given the first and second admissions, we predict the condition of the third one, and so on; so, for n admissions, we perform n −1 experimental predictions",
+    "location": "p. 484, Sec. 4.5"
+   },
+   {
+    "text": "predicting mortality corresponds to computing the likelihood of the patient dying in one of three circumstances: (i) during the hospital stay; (ii) within up to 30 days after discharge; and (iii) within 1 year after discharge.",
+    "location": "p. 479, Sec. 4.1"
+   },
+   {
+    "text": "Because of privacy, the data is anonymized — dates are fictitious",
+    "location": "p. 482, Sec. 4.2"
+   }
+  ],
+  "note": "Outcome: death 30 d after discharge. Each record is the bag of UMLS concepts from all notes of a whole earlier hospital admission, so the record ends at that admission's discharge (not at the predicted outcome); no within-admission timing is used. Coded 'Relative to death or discharge' because each input record spans to the discharge of an admission; the outcome refers to the next admission, so the record end is not placed relative to the outcome time and its clock time does not vary with the outcome. Uncertain fit to the category list. One record per admission pair; no subsampling relative to the end."
+ },
+ {
+  "task_id": "R61-T03",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For a given patient, we use the first admission to predict the clinical condition of the second admission. Then, given the first and second admissions, we predict the condition of the third one, and so on; so, for n admissions, we perform n −1 experimental predictions",
+    "location": "p. 484, Sec. 4.5"
+   },
+   {
+    "text": "predicting mortality corresponds to computing the likelihood of the patient dying in one of three circumstances: (i) during the hospital stay; (ii) within up to 30 days after discharge; and (iii) within 1 year after discharge.",
+    "location": "p. 479, Sec. 4.1"
+   },
+   {
+    "text": "Because of privacy, the data is anonymized — dates are fictitious",
+    "location": "p. 482, Sec. 4.2"
+   }
+  ],
+  "note": "Outcome: death 1 y after discharge. Each record is the bag of UMLS concepts from all notes of a whole earlier hospital admission, so the record ends at that admission's discharge (not at the predicted outcome); no within-admission timing is used. Coded 'Relative to death or discharge' because each input record spans to the discharge of an admission; the outcome refers to the next admission, so the record end is not placed relative to the outcome time and its clock time does not vary with the outcome. Uncertain fit to the category list. One record per admission pair; no subsampling relative to the end."
+ },
+ {
+  "task_id": "R70-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "yes",
+  "eval_sampled_rel_end": "yes",
+  "time_of_day_mentioned": "no (day-level dates only: \"date information in the datasets was available in day format\")",
+  "quotes": [
+   {
+    "text": "the probability that a competing event e(e ∈E) occurs within the time window [ti Ti, ti Ti + Tw], by utilizing the past observational data δi of subject i.",
+    "location": "p. 4250, Sec. III (problem formulation)"
+   },
+   {
+    "text": "Note that we discretized the time with a resolution of one day since the date information in the datasets was available in day format for in-hospitalization patients.",
+    "location": "p. 4252, Sec. IV-A Datasets"
+   },
+   {
+    "text": "conditioned on the observed treatment measurements recorded until the last visit in the subject‘s disease progression",
+    "location": "p. 4252, Sec. III (loss)"
+   },
+   {
+    "text": "For evaluation, we used area under the concordance-index (c-Index) to evaluate both the proposed model and baselines.",
+    "location": "p. 4255, Sec. IV-C"
+   }
+  ],
+  "note": "Each subject's record is the sequence of daily 'visits' up to the last visit t_Ti, and the event window starts at the last visit, so the record is placed at the end of the stay (death or discharge/censoring). Time is discretized to calendar days ('date information ... in day format'), so within-day clock time is not used; the last daily record covers the day of death/discharge. Evaluation is by c-index, no AUROC per time point; Fig. 4 shows updated predictions for illustration only. Uncertain: the paper does not say exactly which visits are scored."
+ },
+ {
+  "task_id": "R70-T02",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "yes",
+  "eval_sampled_rel_end": "yes",
+  "time_of_day_mentioned": "no (day-level dates only: \"date information in the datasets was available in day format\")",
+  "quotes": [
+   {
+    "text": "the probability that a competing event e(e ∈E) occurs within the time window [ti Ti, ti Ti + Tw], by utilizing the past observational data δi of subject i.",
+    "location": "p. 4250, Sec. III (problem formulation)"
+   },
+   {
+    "text": "Note that we discretized the time with a resolution of one day since the date information in the datasets was available in day format for in-hospitalization patients.",
+    "location": "p. 4252, Sec. IV-A Datasets"
+   },
+   {
+    "text": "conditioned on the observed treatment measurements recorded until the last visit in the subject‘s disease progression",
+    "location": "p. 4252, Sec. III (loss)"
+   },
+   {
+    "text": "For evaluation, we used area under the concordance-index (c-Index) to evaluate both the proposed model and baselines.",
+    "location": "p. 4255, Sec. IV-C"
+   }
+  ],
+  "note": "Each subject's record is the sequence of daily 'visits' up to the last visit t_Ti, and the event window starts at the last visit, so the record is placed at the end of the stay (death or discharge/censoring). Time is discretized to calendar days ('date information ... in day format'), so within-day clock time is not used; the last daily record covers the day of death/discharge. Evaluation is by c-index, no AUROC per time point; Fig. 4 shows updated predictions for illustration only. Uncertain: the paper does not say exactly which visits are scored."
+ },
+ {
+  "task_id": "R70-T03",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "yes",
+  "eval_sampled_rel_end": "yes",
+  "time_of_day_mentioned": "no (day-level dates only: \"date information in the datasets was available in day format\")",
+  "quotes": [
+   {
+    "text": "the probability that a competing event e(e ∈E) occurs within the time window [ti Ti, ti Ti + Tw], by utilizing the past observational data δi of subject i.",
+    "location": "p. 4250, Sec. III (problem formulation)"
+   },
+   {
+    "text": "Note that we discretized the time with a resolution of one day since the date information in the datasets was available in day format for in-hospitalization patients.",
+    "location": "p. 4252, Sec. IV-A Datasets"
+   },
+   {
+    "text": "conditioned on the observed treatment measurements recorded until the last visit in the subject‘s disease progression",
+    "location": "p. 4252, Sec. III (loss)"
+   },
+   {
+    "text": "For evaluation, we used area under the concordance-index (c-Index) to evaluate both the proposed model and baselines.",
+    "location": "p. 4255, Sec. IV-C"
+   }
+  ],
+  "note": "Each subject's record is the sequence of daily 'visits' up to the last visit t_Ti, and the event window starts at the last visit, so the record is placed at the end of the stay (death or discharge/censoring). Time is discretized to calendar days ('date information ... in day format'), so within-day clock time is not used; the last daily record covers the day of death/discharge. Evaluation is by c-index, no AUROC per time point; Fig. 4 shows updated predictions for illustration only. Uncertain: the paper does not say exactly which visits are scored."
+ },
+ {
+  "task_id": "R70-T04",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "yes",
+  "eval_sampled_rel_end": "yes",
+  "time_of_day_mentioned": "no (day-level dates only: \"date information in the datasets was available in day format\")",
+  "quotes": [
+   {
+    "text": "the probability that a competing event e(e ∈E) occurs within the time window [ti Ti, ti Ti + Tw], by utilizing the past observational data δi of subject i.",
+    "location": "p. 4250, Sec. III (problem formulation)"
+   },
+   {
+    "text": "Note that we discretized the time with a resolution of one day since the date information in the datasets was available in day format for in-hospitalization patients.",
+    "location": "p. 4252, Sec. IV-A Datasets"
+   },
+   {
+    "text": "conditioned on the observed treatment measurements recorded until the last visit in the subject‘s disease progression",
+    "location": "p. 4252, Sec. III (loss)"
+   },
+   {
+    "text": "For evaluation, we used area under the concordance-index (c-Index) to evaluate both the proposed model and baselines.",
+    "location": "p. 4255, Sec. IV-C"
+   }
+  ],
+  "note": "Each subject's record is the sequence of daily 'visits' up to the last visit t_Ti, and the event window starts at the last visit, so the record is placed at the end of the stay (death or discharge/censoring). Time is discretized to calendar days ('date information ... in day format'), so within-day clock time is not used; the last daily record covers the day of death/discharge. Evaluation is by c-index, no AUROC per time point; Fig. 4 shows updated predictions for illustration only. Uncertain: the paper does not say exactly which visits are scored."
+ },
+ {
+  "task_id": "R70-T05",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "yes",
+  "eval_sampled_rel_end": "yes",
+  "time_of_day_mentioned": "no (day-level dates only: \"date information in the datasets was available in day format\")",
+  "quotes": [
+   {
+    "text": "the probability that a competing event e(e ∈E) occurs within the time window [ti Ti, ti Ti + Tw], by utilizing the past observational data δi of subject i.",
+    "location": "p. 4250, Sec. III (problem formulation)"
+   },
+   {
+    "text": "Note that we discretized the time with a resolution of one day since the date information in the datasets was available in day format for in-hospitalization patients.",
+    "location": "p. 4252, Sec. IV-A Datasets"
+   },
+   {
+    "text": "conditioned on the observed treatment measurements recorded until the last visit in the subject‘s disease progression",
+    "location": "p. 4252, Sec. III (loss)"
+   },
+   {
+    "text": "For evaluation, we used area under the concordance-index (c-Index) to evaluate both the proposed model and baselines.",
+    "location": "p. 4255, Sec. IV-C"
+   }
+  ],
+  "note": "Each subject's record is the sequence of daily 'visits' up to the last visit t_Ti, and the event window starts at the last visit, so the record is placed at the end of the stay (death or discharge/censoring). Time is discretized to calendar days ('date information ... in day format'), so within-day clock time is not used; the last daily record covers the day of death/discharge. Evaluation is by c-index, no AUROC per time point; Fig. 4 shows updated predictions for illustration only. Uncertain: the paper does not say exactly which visits are scored."
+ },
+ {
+  "task_id": "R70-T06",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "yes",
+  "eval_sampled_rel_end": "yes",
+  "time_of_day_mentioned": "no (day-level dates only: \"date information in the datasets was available in day format\")",
+  "quotes": [
+   {
+    "text": "the probability that a competing event e(e ∈E) occurs within the time window [ti Ti, ti Ti + Tw], by utilizing the past observational data δi of subject i.",
+    "location": "p. 4250, Sec. III (problem formulation)"
+   },
+   {
+    "text": "Note that we discretized the time with a resolution of one day since the date information in the datasets was available in day format for in-hospitalization patients.",
+    "location": "p. 4252, Sec. IV-A Datasets"
+   },
+   {
+    "text": "conditioned on the observed treatment measurements recorded until the last visit in the subject‘s disease progression",
+    "location": "p. 4252, Sec. III (loss)"
+   },
+   {
+    "text": "For evaluation, we used area under the concordance-index (c-Index) to evaluate both the proposed model and baselines.",
+    "location": "p. 4255, Sec. IV-C"
+   }
+  ],
+  "note": "Each subject's record is the sequence of daily 'visits' up to the last visit t_Ti, and the event window starts at the last visit, so the record is placed at the end of the stay (death or discharge/censoring). Time is discretized to calendar days ('date information ... in day format'), so within-day clock time is not used; the last daily record covers the day of death/discharge. Evaluation is by c-index, no AUROC per time point; Fig. 4 shows updated predictions for illustration only. Uncertain: the paper does not say exactly which visits are scored."
+ },
+ {
+  "task_id": "R70-T07",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "yes",
+  "eval_sampled_rel_end": "yes",
+  "time_of_day_mentioned": "no (day-level dates only: \"date information in the datasets was available in day format\")",
+  "quotes": [
+   {
+    "text": "the probability that a competing event e(e ∈E) occurs within the time window [ti Ti, ti Ti + Tw], by utilizing the past observational data δi of subject i.",
+    "location": "p. 4250, Sec. III (problem formulation)"
+   },
+   {
+    "text": "Note that we discretized the time with a resolution of one day since the date information in the datasets was available in day format for in-hospitalization patients.",
+    "location": "p. 4252, Sec. IV-A Datasets"
+   },
+   {
+    "text": "conditioned on the observed treatment measurements recorded until the last visit in the subject‘s disease progression",
+    "location": "p. 4252, Sec. III (loss)"
+   },
+   {
+    "text": "For evaluation, we used area under the concordance-index (c-Index) to evaluate both the proposed model and baselines.",
+    "location": "p. 4255, Sec. IV-C"
+   }
+  ],
+  "note": "Each subject's record is the sequence of daily 'visits' up to the last visit t_Ti, and the event window starts at the last visit, so the record is placed at the end of the stay (death or discharge/censoring). Time is discretized to calendar days ('date information ... in day format'), so within-day clock time is not used; the last daily record covers the day of death/discharge. Evaluation is by c-index, no AUROC per time point; Fig. 4 shows updated predictions for illustration only. Uncertain: the paper does not say exactly which visits are scored."
+ },
+ {
+  "task_id": "R70-T08",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "yes",
+  "eval_sampled_rel_end": "yes",
+  "time_of_day_mentioned": "no (day-level dates only: \"date information in the datasets was available in day format\")",
+  "quotes": [
+   {
+    "text": "the probability that a competing event e(e ∈E) occurs within the time window [ti Ti, ti Ti + Tw], by utilizing the past observational data δi of subject i.",
+    "location": "p. 4250, Sec. III (problem formulation)"
+   },
+   {
+    "text": "Note that we discretized the time with a resolution of one day since the date information in the datasets was available in day format for in-hospitalization patients.",
+    "location": "p. 4252, Sec. IV-A Datasets"
+   },
+   {
+    "text": "conditioned on the observed treatment measurements recorded until the last visit in the subject‘s disease progression",
+    "location": "p. 4252, Sec. III (loss)"
+   },
+   {
+    "text": "For evaluation, we used area under the concordance-index (c-Index) to evaluate both the proposed model and baselines.",
+    "location": "p. 4255, Sec. IV-C"
+   }
+  ],
+  "note": "Each subject's record is the sequence of daily 'visits' up to the last visit t_Ti, and the event window starts at the last visit, so the record is placed at the end of the stay (death or discharge/censoring). Time is discretized to calendar days ('date information ... in day format'), so within-day clock time is not used; the last daily record covers the day of death/discharge. Evaluation is by c-index, no AUROC per time point; Fig. 4 shows updated predictions for illustration only. Uncertain: the paper does not say exactly which visits are scored."
+ },
+ {
+  "task_id": "R75-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For each ICU patient i, we identify one of two critical time points, i.e., the time of death in the ICU (positive class) or the time of discharge from the ICU (negative class).",
+    "location": "p. 33, Sec. III-A"
+   },
+   {
+    "text": "we only consider the medical events that occurred within W hours before the last recorded vital sign or lab value.",
+    "location": "p. 33, Sec. III-A"
+   },
+   {
+    "text": "the data used is from the end of the ICU stay, knowing the time of death/discharge, and does not allow for early prediction.",
+    "location": "p. 36, Limitations"
+   }
+  ],
+  "note": "Window of 16 h ending at the last recorded vital sign or lab value before ICU death/discharge; gap 0. Confirms existing hours_by_task = 0. Training and test records built the same way."
+ },
+ {
+  "task_id": "R75-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For each ICU patient i, we identify one of two critical time points, i.e., the time of death in the ICU (positive class) or the time of discharge from the ICU (negative class).",
+    "location": "p. 33, Sec. III-A"
+   },
+   {
+    "text": "we only consider the medical events that occurred within W hours before the last recorded vital sign or lab value.",
+    "location": "p. 33, Sec. III-A"
+   },
+   {
+    "text": "the data used is from the end of the ICU stay, knowing the time of death/discharge, and does not allow for early prediction.",
+    "location": "p. 36, Limitations"
+   }
+  ],
+  "note": "Window of 24 h ending at the last recorded vital sign or lab value before ICU death/discharge; gap 0. Confirms existing hours_by_task = 0. Training and test records built the same way."
+ },
+ {
+  "task_id": "R75-T03",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For each ICU patient i, we identify one of two critical time points, i.e., the time of death in the ICU (positive class) or the time of discharge from the ICU (negative class).",
+    "location": "p. 33, Sec. III-A"
+   },
+   {
+    "text": "we only consider the medical events that occurred within W hours before the last recorded vital sign or lab value.",
+    "location": "p. 33, Sec. III-A"
+   },
+   {
+    "text": "the data used is from the end of the ICU stay, knowing the time of death/discharge, and does not allow for early prediction.",
+    "location": "p. 36, Limitations"
+   }
+  ],
+  "note": "Window of 48 h ending at the last recorded vital sign or lab value before ICU death/discharge; gap 0. Confirms existing hours_by_task = 0. Training and test records built the same way."
+ },
+ {
+  "task_id": "R75-T04",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For each ICU patient i, we identify one of two critical time points, i.e., the time of death in the ICU (positive class) or the time of discharge from the ICU (negative class).",
+    "location": "p. 33, Sec. III-A"
+   },
+   {
+    "text": "we only consider the medical events that occurred within W hours before the last recorded vital sign or lab value.",
+    "location": "p. 33, Sec. III-A"
+   },
+   {
+    "text": "the data used is from the end of the ICU stay, knowing the time of death/discharge, and does not allow for early prediction.",
+    "location": "p. 36, Limitations"
+   }
+  ],
+  "note": "Window of 8 h ending at the last recorded vital sign or lab value before ICU death/discharge; gap 0. Confirms existing hours_by_task = 0. Training and test records built the same way."
+ },
+ {
+  "task_id": "R76-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "ICU measurement timestamps were converted to number of elapsed hours from ICU admission",
+    "location": "p. 5, Methods (temporal data)"
+   },
+   {
+    "text": "we set time of each [CLS] token equal to the total ICU length of stay and all values equal to zero.",
+    "location": "p. 7, Methods (multi-task global tokens)"
+   }
+  ],
+  "note": "One sequence per ICU stay containing all ICU events to the end of the stay; prediction tokens timed at total ICU length of stay, so the record ends at ICU discharge/death; gap 0. Confirms existing hours_by_task = 0. Timestamps are elapsed hours from admission (no clock time as input)."
+ },
+ {
+  "task_id": "R76-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "ICU measurement timestamps were converted to number of elapsed hours from ICU admission",
+    "location": "p. 5, Methods (temporal data)"
+   },
+   {
+    "text": "we set time of each [CLS] token equal to the total ICU length of stay and all values equal to zero.",
+    "location": "p. 7, Methods (multi-task global tokens)"
+   }
+  ],
+  "note": "One sequence per ICU stay containing all ICU events to the end of the stay; prediction tokens timed at total ICU length of stay, so the record ends at ICU discharge/death; gap 0. Confirms existing hours_by_task = 0. Timestamps are elapsed hours from admission (no clock time as input)."
+ },
+ {
+  "task_id": "R76-T03",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "ICU measurement timestamps were converted to number of elapsed hours from ICU admission",
+    "location": "p. 5, Methods (temporal data)"
+   },
+   {
+    "text": "we set time of each [CLS] token equal to the total ICU length of stay and all values equal to zero.",
+    "location": "p. 7, Methods (multi-task global tokens)"
+   }
+  ],
+  "note": "One sequence per ICU stay containing all ICU events to the end of the stay; prediction tokens timed at total ICU length of stay, so the record ends at ICU discharge/death; gap 0. Confirms existing hours_by_task = 0. Timestamps are elapsed hours from admission (no clock time as input)."
+ },
+ {
+  "task_id": "R76-T04",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "ICU measurement timestamps were converted to number of elapsed hours from ICU admission",
+    "location": "p. 5, Methods (temporal data)"
+   },
+   {
+    "text": "we set time of each [CLS] token equal to the total ICU length of stay and all values equal to zero.",
+    "location": "p. 7, Methods (multi-task global tokens)"
+   }
+  ],
+  "note": "One sequence per ICU stay containing all ICU events to the end of the stay; prediction tokens timed at total ICU length of stay, so the record ends at ICU discharge/death; gap 0. Confirms existing hours_by_task = 0. Timestamps are elapsed hours from admission (no clock time as input)."
+ },
+ {
+  "task_id": "R76-T05",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "ICU measurement timestamps were converted to number of elapsed hours from ICU admission",
+    "location": "p. 5, Methods (temporal data)"
+   },
+   {
+    "text": "we set time of each [CLS] token equal to the total ICU length of stay and all values equal to zero.",
+    "location": "p. 7, Methods (multi-task global tokens)"
+   }
+  ],
+  "note": "One sequence per ICU stay containing all ICU events to the end of the stay; prediction tokens timed at total ICU length of stay, so the record ends at ICU discharge/death; gap 0. Confirms existing hours_by_task = 0. Timestamps are elapsed hours from admission (no clock time as input)."
+ },
+ {
+  "task_id": "R77-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Fixed clock time",
+  "train_anchor": "Fixed clock time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "yes: \"end-of-day for 48 h mortality predictions\"",
+  "quotes": [
+   {
+    "text": "including all patient information from the time of admission until the selected inference event (e.g., time of imaging procedure for pathology diagnosis or end-of-day for 48 h mortality predictions).",
+    "location": "p. 6, Patient data processing and multimodal feature extraction"
+   },
+   {
+    "text": "Similar to the length-of-stay modeling, each sample in this predictive task corresponds to a single patient-admission EHR time point where an X-ray image was obtained (N = 45,050).",
+    "location": "p. 8, 48 h mortality prediction"
+   },
+   {
+    "text": "It should be noted that a patient can acquire different target class labels at different time points during their stay due to changes in status and proximity to the discharge or time of death.",
+    "location": "p. 8, 48 h mortality prediction"
+   },
+   {
+    "text": "The samples, therefore, include all available patient data collected within a speciﬁc admission and stay with all prior information occurring before the discharge or death time stamp.",
+    "location": "p. 6, HAIM-MIMIC-MM"
+   }
+  ],
+  "note": "Uncertain/conflicting: the methods say the cut-off for 48 h mortality is 'end-of-day' (a calendar clock time shared across patients), while the task section says each sample is a time point at which an X-ray was obtained (times not tied to the end). Coded 'Fixed clock time' following the explicit end-of-day statement; if the X-ray time is the cut-off the anchor would be 'Random times' (event-driven). No subsampling relative to death/discharge."
+ },
+ {
+  "task_id": "R83-T02",
+  "design": "Repeated prediction",
+  "eval_anchor": "Not stated",
+  "train_anchor": "Not stated",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "not stated",
+  "eval_sampled_rel_end": "not stated",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For instance, using 12-hour time slots following time t0, information collected over the 3 time slots between t0 and t0 + 36 h was used to predict mortality between t0 + 48 h and t0 + 60 h.",
+    "location": "p. 2-3, Data collection and preparation"
+   },
+   {
+    "text": "Patients with missing information on vital status at hospital discharge and those with an ICU length of stay lower than 48 h were also excluded, as the method requires the collection of data over 36 h to predict mortality after a 12-hour gap following the end of this observation period.",
+    "location": "p. 2, Data collection and preparation"
+   },
+   {
+    "text": "Here, the mortality risk is continuously updated during patients’ stays, using newly collected data. We nevertheless considered a minimal 12-hour gap between the end of data collection and death",
+    "location": "p. 7, Discussion"
+   }
+  ],
+  "note": "12-h slots (36 h history). How t0 is chosen (from admission, sliding along the stay, or placed relative to death/discharge) is not stated; Fig. 1 shows only the slot layout. The 'minimal 12-hour gap between the end of data collection and death' could hint at placement relative to death but is not explicit. Slot boundaries are counted from t0, not clock time."
+ },
+ {
+  "task_id": "R83-T03",
+  "design": "Repeated prediction",
+  "eval_anchor": "Not stated",
+  "train_anchor": "Not stated",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "not stated",
+  "eval_sampled_rel_end": "not stated",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For instance, using 12-hour time slots following time t0, information collected over the 3 time slots between t0 and t0 + 36 h was used to predict mortality between t0 + 48 h and t0 + 60 h.",
+    "location": "p. 2-3, Data collection and preparation"
+   },
+   {
+    "text": "Patients with missing information on vital status at hospital discharge and those with an ICU length of stay lower than 48 h were also excluded, as the method requires the collection of data over 36 h to predict mortality after a 12-hour gap following the end of this observation period.",
+    "location": "p. 2, Data collection and preparation"
+   },
+   {
+    "text": "Here, the mortality risk is continuously updated during patients’ stays, using newly collected data. We nevertheless considered a minimal 12-hour gap between the end of data collection and death",
+    "location": "p. 7, Discussion"
+   }
+  ],
+  "note": "6-h slots (18 h history). How t0 is chosen (from admission, sliding along the stay, or placed relative to death/discharge) is not stated; Fig. 1 shows only the slot layout. The 'minimal 12-hour gap between the end of data collection and death' could hint at placement relative to death but is not explicit. Slot boundaries are counted from t0, not clock time."
+ },
+ {
+  "task_id": "R85-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "To evaluate our approach, we focused on the 24-hour death prediction task described in Harutyunyan et al. [6]. Only patient journeys that last at least 4 hours are selected. For each of them, we seek to predict for each one hour span whether a patient dies within the next 24 hours, based on data prior to the observation.",
+    "location": "Sec. 3 Experiments and Results"
+   },
+   {
+    "text": "To obtain a fair comparison with our own experiments, we will rely exactly on these transformed data, which are publicly available.",
+    "location": "Sec. 3 Experiments and Results"
+   }
+  ],
+  "note": "Hourly predictions over the ICU stay (Harutyunyan decompensation benchmark; hourly grid counted from ICU admission in that benchmark). No subsampling relative to the end stated."
+ },
+ {
+  "task_id": "R88-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "These two clinical risks are defined by Harutyunyan et al. in [10].",
+    "location": "p. 85, Introduction"
+   },
+   {
+    "text": "In the decompensation prediction task, predictions are made at each time step, and only 2.07% of the observed values are positive.",
+    "location": "p. 86, Sec. 2.1 Data source"
+   },
+   {
+    "text": "Decompensation over times 0 - 2328507 (97.93%) 1 - 49261 (2.07%)",
+    "location": "p. 86, Table 1"
+   }
+  ],
+  "note": "Every hourly time step of the Harutyunyan decompensation benchmark (grid counted from ICU admission); ~2.38 million time steps listed, no subsampling relative to the end stated."
+ },
+ {
+  "task_id": "R94-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Not stated",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "not stated",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "we predict whether patient is in danger in the next 24 hour based on the current time step. Therefore, we make a prediction at every time step.",
+    "location": "p. 4 (Section III, decompensation attention)"
+   },
+   {
+    "text": "For decompensation task, like Harutyunyan [15], we select some data to train the model, but test on the whole data.",
+    "location": "p. 7 (Experimental setup, implementation details)"
+   }
+  ],
+  "note": "Evaluation on every hourly time step (Harutyunyan benchmark decompensation, hourly grid counted from ICU admission). Training uses 'some data' selected without stating how (in the cited benchmark, time steps are drawn at random); no sampling relative to death/discharge is described."
+ },
+ {
+  "task_id": "R100-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Not stated",
+  "train_anchor": "Not stated",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "not stated",
+  "eval_sampled_rel_end": "not stated",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "the maximum time horizon for the event times defined as 10 days and time-series features taken in 72-h timesteps after resampling to 1-h intervals.",
+    "location": "p. 3 (Methods, MIMIC-IV and eICU datasets)"
+   },
+   {
+    "text": "We do not rely on landmarking methods or a specific pre-defined time for risk prediction as the scores are simultaneously issued across the entire time interval. For data pre-processing purposes, a time horizon is selected corresponding to 24 hours with a 72-hour timespan for the LSTM in the case of MIMIC-IV and eICU",
+    "location": "p. 7 (Results)"
+   }
+  ],
+  "note": "Survival model on 72-h input spans; the paper does not say where the 72-h span sits (from ICU admission or before the end) or at which times records are scored. Censoring at discharge."
+ },
+ {
+  "task_id": "R101-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For decompensation prediction, n = 4, we select a prediction time point every hour, 4h after the beginning of the ICU stay, and t = 320h.",
+    "location": "p. 7 (Section IV.B Results)"
+   },
+   {
+    "text": "For each hour as a prediction time point, the data is matched to a target label that says whether the patient died within 24 hours of that hour.",
+    "location": "p. 10 (Section F, Discussion on decompensation prediction)"
+   }
+  ],
+  "note": "Hourly grid counted from ICU admission (from hour 4); every hour is a sample; no end-relative subsampling described."
+ },
+ {
+  "task_id": "R102-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "0–1",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "based on the time of death of the dead patient in the ICU, a certain 48-h data is intercepted forward as a positive sample, where the 48-h data start time = death time − random time period − 48 h, data end time = death time − random time period, the random time period corresponds to the time window, and is a random number in the time window interval",
+    "location": "p. 6 (Methods, sample generation rules)"
+   },
+   {
+    "text": "For patients who did not die in the ICU, extract the data within 48 h after admission to the ICU is used as a negative sample",
+    "location": "p. 6 (Methods, sample generation rules)"
+   },
+   {
+    "text": "for negative samples corresponding to a certain time window, in addition to the aforementioned negative samples generated by patients who did not die in the ICU, samples that died in other time windows were generated by deceased patients in the ICU",
+    "location": "p. 6 (Methods)"
+   },
+   {
+    "text": "this study selected 0–1 h, 1–3 h, 3–6 h, and 6–12 h as the preliminary research time window.",
+    "location": "p. 6 (Methods)"
+   }
+  ],
+  "note": "Mixed anchor: ICU deaths end a random 0–1 h before death (gap drawn at random within the window), but ICU survivors are the first 48 h after ICU admission (relative to ICU admission, not to discharge). Coded by the death-side anchor. Same rule for train/test split (samples split 23,556/5070/5172). Gap 0–1 h confirms existing hours_by_task '0-1'."
+ },
+ {
+  "task_id": "R102-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "1–3",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "based on the time of death of the dead patient in the ICU, a certain 48-h data is intercepted forward as a positive sample, where the 48-h data start time = death time − random time period − 48 h, data end time = death time − random time period, the random time period corresponds to the time window, and is a random number in the time window interval",
+    "location": "p. 6 (Methods, sample generation rules)"
+   },
+   {
+    "text": "For patients who did not die in the ICU, extract the data within 48 h after admission to the ICU is used as a negative sample",
+    "location": "p. 6 (Methods, sample generation rules)"
+   },
+   {
+    "text": "for negative samples corresponding to a certain time window, in addition to the aforementioned negative samples generated by patients who did not die in the ICU, samples that died in other time windows were generated by deceased patients in the ICU",
+    "location": "p. 6 (Methods)"
+   },
+   {
+    "text": "this study selected 0–1 h, 1–3 h, 3–6 h, and 6–12 h as the preliminary research time window.",
+    "location": "p. 6 (Methods)"
+   }
+  ],
+  "note": "Mixed anchor: ICU deaths end a random 1–3 h before death (gap drawn at random within the window), but ICU survivors are the first 48 h after ICU admission (relative to ICU admission, not to discharge). Coded by the death-side anchor. Same rule for train/test split (samples split 23,556/5070/5172). Gap 1–3 h confirms existing hours_by_task '1-3'."
+ },
+ {
+  "task_id": "R102-T03",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "3–6",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "based on the time of death of the dead patient in the ICU, a certain 48-h data is intercepted forward as a positive sample, where the 48-h data start time = death time − random time period − 48 h, data end time = death time − random time period, the random time period corresponds to the time window, and is a random number in the time window interval",
+    "location": "p. 6 (Methods, sample generation rules)"
+   },
+   {
+    "text": "For patients who did not die in the ICU, extract the data within 48 h after admission to the ICU is used as a negative sample",
+    "location": "p. 6 (Methods, sample generation rules)"
+   },
+   {
+    "text": "for negative samples corresponding to a certain time window, in addition to the aforementioned negative samples generated by patients who did not die in the ICU, samples that died in other time windows were generated by deceased patients in the ICU",
+    "location": "p. 6 (Methods)"
+   },
+   {
+    "text": "this study selected 0–1 h, 1–3 h, 3–6 h, and 6–12 h as the preliminary research time window.",
+    "location": "p. 6 (Methods)"
+   }
+  ],
+  "note": "Mixed anchor: ICU deaths end a random 3–6 h before death (gap drawn at random within the window), but ICU survivors are the first 48 h after ICU admission (relative to ICU admission, not to discharge). Coded by the death-side anchor. Same rule for train/test split (samples split 23,556/5070/5172). Gap 3–6 h confirms existing hours_by_task '3-6'."
+ },
+ {
+  "task_id": "R102-T04",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "6–12",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "based on the time of death of the dead patient in the ICU, a certain 48-h data is intercepted forward as a positive sample, where the 48-h data start time = death time − random time period − 48 h, data end time = death time − random time period, the random time period corresponds to the time window, and is a random number in the time window interval",
+    "location": "p. 6 (Methods, sample generation rules)"
+   },
+   {
+    "text": "For patients who did not die in the ICU, extract the data within 48 h after admission to the ICU is used as a negative sample",
+    "location": "p. 6 (Methods, sample generation rules)"
+   },
+   {
+    "text": "for negative samples corresponding to a certain time window, in addition to the aforementioned negative samples generated by patients who did not die in the ICU, samples that died in other time windows were generated by deceased patients in the ICU",
+    "location": "p. 6 (Methods)"
+   },
+   {
+    "text": "this study selected 0–1 h, 1–3 h, 3–6 h, and 6–12 h as the preliminary research time window.",
+    "location": "p. 6 (Methods)"
+   }
+  ],
+  "note": "Mixed anchor: ICU deaths end a random 6–12 h before death (gap drawn at random within the window), but ICU survivors are the first 48 h after ICU admission (relative to ICU admission, not to discharge). Coded by the death-side anchor. Same rule for train/test split (samples split 23,556/5070/5172). Gap 6–12 h confirms existing hours_by_task '6-12'."
+ },
+ {
+  "task_id": "R113-T03",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "we divided each ICU stay (referred to as patient stay) into blocks of 24 h (referred to as stay day) starting on the time of ICU admission",
+    "location": "p. 2 (Methods, data processing)"
+   },
+   {
+    "text": "The model was designed to generate predictions once every 24 h, with a 48 h mortality [page break] prediction horizon.",
+    "location": "pp. 2–3 (Methods)"
+   },
+   {
+    "text": "For each patient stay, a stay day was labeled “deceased” if the ICU stay ended within 48 h after that day and resulted in the patient’s death.",
+    "location": "p. 3 (Outcome definitions)"
+   },
+   {
+    "text": "Additional sensitivity analyses were conducted using a 24 and 72 h mortality end point that followed the same deﬁnition as the 48 h mortality.",
+    "location": "p. 3 (Methods)"
+   }
+  ],
+  "note": "24 h horizon. Records at the end of each 24-h stay day counted from ICU admission; all stay days used (stays <24 h excluded). Clock time varies with admission time, not with the outcome."
+ },
+ {
+  "task_id": "R113-T04",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "we divided each ICU stay (referred to as patient stay) into blocks of 24 h (referred to as stay day) starting on the time of ICU admission",
+    "location": "p. 2 (Methods, data processing)"
+   },
+   {
+    "text": "The model was designed to generate predictions once every 24 h, with a 48 h mortality [page break] prediction horizon.",
+    "location": "pp. 2–3 (Methods)"
+   },
+   {
+    "text": "For each patient stay, a stay day was labeled “deceased” if the ICU stay ended within 48 h after that day and resulted in the patient’s death.",
+    "location": "p. 3 (Outcome definitions)"
+   },
+   {
+    "text": "Additional sensitivity analyses were conducted using a 24 and 72 h mortality end point that followed the same deﬁnition as the 48 h mortality.",
+    "location": "p. 3 (Methods)"
+   }
+  ],
+  "note": "48 h horizon. Records at the end of each 24-h stay day counted from ICU admission; all stay days used (stays <24 h excluded). Clock time varies with admission time, not with the outcome."
+ },
+ {
+  "task_id": "R113-T05",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "we divided each ICU stay (referred to as patient stay) into blocks of 24 h (referred to as stay day) starting on the time of ICU admission",
+    "location": "p. 2 (Methods, data processing)"
+   },
+   {
+    "text": "The model was designed to generate predictions once every 24 h, with a 48 h mortality [page break] prediction horizon.",
+    "location": "pp. 2–3 (Methods)"
+   },
+   {
+    "text": "For each patient stay, a stay day was labeled “deceased” if the ICU stay ended within 48 h after that day and resulted in the patient’s death.",
+    "location": "p. 3 (Outcome definitions)"
+   },
+   {
+    "text": "Additional sensitivity analyses were conducted using a 24 and 72 h mortality end point that followed the same deﬁnition as the 48 h mortality.",
+    "location": "p. 3 (Methods)"
+   }
+  ],
+  "note": "72 h horizon. Records at the end of each 24-h stay day counted from ICU admission; all stay days used (stays <24 h excluded). Clock time varies with admission time, not with the outcome."
+ },
+ {
+  "task_id": "R115-T03",
+  "design": "Repeated prediction",
+  "eval_anchor": "Relative to ICU admission",
+  "train_anchor": "Relative to ICU admission",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The acuity status was determined every 4 h in the ICU",
+    "location": "p. 3 (Fig. 1 legend)"
+   },
+   {
+    "text": "In order to predict the outcome for the next four hours, static patient information and clinical events from the previous four hours were used as predictive features. Clinical events consisted of the timestamp converted to hours since admission",
+    "location": "p. 12 (Methods, Features and outcomes)"
+   },
+   {
+    "text": "step (i.e., 4-h window) level: discharge, stable, unstable, and deceased.",
+    "location": "p. 5 (Results)"
+   }
+  ],
+  "note": "Consecutive 4-h windows over the ICU stay, timed in hours since admission; step-level AUROC over all 4-h windows. Grid origin (admission) is implied rather than stated outright; no end-relative subsampling described."
+ },
+ {
+  "task_id": "R127-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For each patient, we extracted vital signs and lab values within a 48-hour window prior to ICU discharge or death, re-sampled hourly",
+    "location": "p. 4 (Section IV.A Data)"
+   },
+   {
+    "text": "both approaches show a pronounced peak approximately 10 hours before the end of the ICU stay (corresponding to 37–38 hours from the start of the window).",
+    "location": "p. 5 (Results, Explainability)"
+   }
+  ],
+  "note": "Window ends at ICU discharge or death; gap 0 confirms existing hours_by_task 0."
+ },
+ {
+  "task_id": "R128-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 0,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "In the case of the mortality model, only the last 48 h of data have been used to train the model",
+    "location": "p. 5 (Methods)"
+   },
+   {
+    "text": "For the evaluation of the models, however, all the available data has been considered.",
+    "location": "p. 5 (Methods)"
+   },
+   {
+    "text": "the LSTM mortality model is evaluated using the last 48 h of every stay (the same data used for training).",
+    "location": "p. 7 (Results)"
+   }
+  ],
+  "note": "Sources conflict on evaluation records (p. 5 all data vs p. 7 last 48 h); the reported AUROC is stated as computed on the last 48 h, so coded relative to the end with gap 0, confirming existing hours_by_task 0."
+ },
+ {
+  "task_id": "R131-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "not stated",
+  "eval_sampled_rel_end": "not stated",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "trained to continuously output mortality risk scores at predefined intervals (e.g., hourly) during the ICU stay",
+    "location": "p. 13588, Proposed system architecture"
+   },
+   {
+    "text": "The LSTM model achieved an AUC-ROC of 0.89",
+    "location": "p. 13588, VII. Results"
+   },
+   {
+    "text": "the model's ability to update risk predictions hourly",
+    "location": "p. 13588, VII. Results"
+   }
+  ],
+  "note": "Coded at merge (missing from fork output). Hourly predictions throughout the ICU stay; which records enter the single AUROC is not described, so whether evaluation or training records are sampled relative to the end is not stated. Uncertain: 'e.g., hourly' is the only grid statement."
+ },
+ {
+  "task_id": "R138-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 1,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).",
+    "location": "p. 4 (Section 2.1 Data extraction)"
+   },
+   {
+    "text": "The explored observation window and prediction window durations ranged from 1 hour to 5 hours and 1 hour to 4 hours respectively.",
+    "location": "p. 4 (Section 2.2)"
+   },
+   {
+    "text": "the models would predict mortality in advance of prediction window duration",
+    "location": "p. 4 (Section 2.1)"
+   }
+  ],
+  "note": "Observation window ends 1 h (the prediction window, G1) before death or discharge; 80:20 split of the same records. Gap 1 confirms existing hours_by_task 1."
+ },
+ {
+  "task_id": "R138-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 1,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).",
+    "location": "p. 4 (Section 2.1 Data extraction)"
+   },
+   {
+    "text": "The explored observation window and prediction window durations ranged from 1 hour to 5 hours and 1 hour to 4 hours respectively.",
+    "location": "p. 4 (Section 2.2)"
+   },
+   {
+    "text": "the models would predict mortality in advance of prediction window duration",
+    "location": "p. 4 (Section 2.1)"
+   }
+  ],
+  "note": "Observation window ends 1 h (the prediction window, G1) before death or discharge; 80:20 split of the same records. Gap 1 confirms existing hours_by_task 1."
+ },
+ {
+  "task_id": "R138-T03",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 2,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).",
+    "location": "p. 4 (Section 2.1 Data extraction)"
+   },
+   {
+    "text": "The explored observation window and prediction window durations ranged from 1 hour to 5 hours and 1 hour to 4 hours respectively.",
+    "location": "p. 4 (Section 2.2)"
+   },
+   {
+    "text": "the models would predict mortality in advance of prediction window duration",
+    "location": "p. 4 (Section 2.1)"
+   }
+  ],
+  "note": "Observation window ends 2 h (the prediction window, G2) before death or discharge; 80:20 split of the same records. Gap 2 confirms existing hours_by_task 2."
+ },
+ {
+  "task_id": "R138-T04",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 1,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).",
+    "location": "p. 4 (Section 2.1 Data extraction)"
+   },
+   {
+    "text": "The explored observation window and prediction window durations ranged from 1 hour to 5 hours and 1 hour to 4 hours respectively.",
+    "location": "p. 4 (Section 2.2)"
+   },
+   {
+    "text": "the models would predict mortality in advance of prediction window duration",
+    "location": "p. 4 (Section 2.1)"
+   }
+  ],
+  "note": "Observation window ends 1 h (the prediction window, G1) before death or discharge; 80:20 split of the same records. Gap 1 confirms existing hours_by_task 1."
+ },
+ {
+  "task_id": "R138-T05",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 2,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).",
+    "location": "p. 4 (Section 2.1 Data extraction)"
+   },
+   {
+    "text": "The explored observation window and prediction window durations ranged from 1 hour to 5 hours and 1 hour to 4 hours respectively.",
+    "location": "p. 4 (Section 2.2)"
+   },
+   {
+    "text": "the models would predict mortality in advance of prediction window duration",
+    "location": "p. 4 (Section 2.1)"
+   }
+  ],
+  "note": "Observation window ends 2 h (the prediction window, G2) before death or discharge; 80:20 split of the same records. Gap 2 confirms existing hours_by_task 2."
+ },
+ {
+  "task_id": "R138-T06",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 3,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).",
+    "location": "p. 4 (Section 2.1 Data extraction)"
+   },
+   {
+    "text": "The explored observation window and prediction window durations ranged from 1 hour to 5 hours and 1 hour to 4 hours respectively.",
+    "location": "p. 4 (Section 2.2)"
+   },
+   {
+    "text": "the models would predict mortality in advance of prediction window duration",
+    "location": "p. 4 (Section 2.1)"
+   }
+  ],
+  "note": "Observation window ends 3 h (the prediction window, G3) before death or discharge; 80:20 split of the same records. Gap 3 confirms existing hours_by_task 3."
+ },
+ {
+  "task_id": "R138-T07",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 1,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).",
+    "location": "p. 4 (Section 2.1 Data extraction)"
+   },
+   {
+    "text": "The explored observation window and prediction window durations ranged from 1 hour to 5 hours and 1 hour to 4 hours respectively.",
+    "location": "p. 4 (Section 2.2)"
+   },
+   {
+    "text": "the models would predict mortality in advance of prediction window duration",
+    "location": "p. 4 (Section 2.1)"
+   }
+  ],
+  "note": "Observation window ends 1 h (the prediction window, G1) before death or discharge; 80:20 split of the same records. Gap 1 confirms existing hours_by_task 1."
+ },
+ {
+  "task_id": "R138-T08",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 2,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).",
+    "location": "p. 4 (Section 2.1 Data extraction)"
+   },
+   {
+    "text": "The explored observation window and prediction window durations ranged from 1 hour to 5 hours and 1 hour to 4 hours respectively.",
+    "location": "p. 4 (Section 2.2)"
+   },
+   {
+    "text": "the models would predict mortality in advance of prediction window duration",
+    "location": "p. 4 (Section 2.1)"
+   }
+  ],
+  "note": "Observation window ends 2 h (the prediction window, G2) before death or discharge; 80:20 split of the same records. Gap 2 confirms existing hours_by_task 2."
+ },
+ {
+  "task_id": "R138-T09",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 3,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).",
+    "location": "p. 4 (Section 2.1 Data extraction)"
+   },
+   {
+    "text": "The explored observation window and prediction window durations ranged from 1 hour to 5 hours and 1 hour to 4 hours respectively.",
+    "location": "p. 4 (Section 2.2)"
+   },
+   {
+    "text": "the models would predict mortality in advance of prediction window duration",
+    "location": "p. 4 (Section 2.1)"
+   }
+  ],
+  "note": "Observation window ends 3 h (the prediction window, G3) before death or discharge; 80:20 split of the same records. Gap 3 confirms existing hours_by_task 3."
+ },
+ {
+  "task_id": "R138-T10",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 4,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).",
+    "location": "p. 4 (Section 2.1 Data extraction)"
+   },
+   {
+    "text": "The explored observation window and prediction window durations ranged from 1 hour to 5 hours and 1 hour to 4 hours respectively.",
+    "location": "p. 4 (Section 2.2)"
+   },
+   {
+    "text": "the models would predict mortality in advance of prediction window duration",
+    "location": "p. 4 (Section 2.1)"
+   }
+  ],
+  "note": "Observation window ends 4 h (the prediction window, G4) before death or discharge; 80:20 split of the same records. Gap 4 confirms existing hours_by_task 4."
+ },
+ {
+  "task_id": "R138-T11",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": 1,
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).",
+    "location": "p. 4 (Section 2.1 Data extraction)"
+   },
+   {
+    "text": "The explored observation window and prediction window durations ranged from 1 hour to 5 hours and 1 hour to 4 hours respectively.",
+    "location": "p. 4 (Section 2.2)"
+   },
+   {
+    "text": "the models would predict mortality in advance of prediction window duration",
+    "location": "p. 4 (Section 2.1)"
+   }
+  ],
+  "note": "Observation window ends 1 h (the prediction window, G1) before death or discharge; 80:20 split of the same records. Gap 1 confirms existing hours_by_task 1."
+ },
+ {
+  "task_id": "R143-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "0 (24 if the last 24-h window has no data and the penultimate 24 h is used)",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "(2) for features at the time of discharge, we extract the mean if the data within the last 24-hour before patient’s discharge exists, otherwise we backtrack to penultimate 24-hour and calculate the mean.",
+    "location": "Yang et al. 2025 (JBI 168:104868), p. 7, Section 4.1 eICU-CRD Dataset"
+   },
+   {
+    "text": "(1) for features upon admission, the mean of each continuous physiological parameter within the first 24-hour monitoring period after patient’s admission is extracted",
+    "location": "p. 7, Section 4.1"
+   },
+   {
+    "text": "For each dataset, we randomly split it into training and test sets in a 0.8:0.2 ratio with 5 independent runs.",
+    "location": "p. 7, Section 4.2.2"
+   }
+  ],
+  "note": "One record per stay: first-24-h admission summary plus mean of the last 24 h before (ICU) discharge, which for non-survivors is the end of the stay. Same construction for training and test (random split). Confirms existing_min_gap_h = 0; adds the 24-h backtrack fallback."
+ },
+ {
+  "task_id": "R145-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "To align the dynamic variables over time, we discretized the timeline into 1-hour intervals, starting from ICU admission until discharge.",
+    "location": "Zheng et al. 2025 (JMIR 27:e69293), p. 3, Methods, Data Preprocessing"
+   },
+   {
+    "text": "For dynamic tasks, we evaluated mortality within the next 24 hours at each hourly interval.",
+    "location": "p. 4, Model Development"
+   },
+   {
+    "text": "For dynamic tasks, balanced sampling was not applicable due to continuous prediction. Instead, we introduced a balance factor in the Cross-Entropy Loss function",
+    "location": "p. 4, Model Development"
+   },
+   {
+    "text": "Across the entire ICU stay, the AUROC reached 93.6 (95% CI 93.2-93.9) in the MIMIC-IV database",
+    "location": "p. 7-8, Results"
+   }
+  ],
+  "note": "Hourly grid counted from ICU admission (so also 'Relative to ICU admission'); all hourly points used for training (class-weighted loss, no subsampling) and the headline AUROC pools the entire ICU stay. Time points with no observed variable are removed. Separate 4-hourly-from-admission and before-discharge breakdowns exist (the latter is R145-T07)."
+ },
+ {
+  "task_id": "R145-T07",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Every available time",
+  "min_gap_h": "0 (0, 4, 8, 12, 16 h before ICU discharge)",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "By the time of ICU discharge, the AUROC and AUPRC of the TBAL model reached 98.9 (95% CI 98.6-99.2) and 92.1 (95% CI 90.6-93.7) in the MIMIC-IV database",
+    "location": "Zheng et al. 2025, p. 8, Results"
+   },
+   {
+    "text": "Table S2. Performance of different models on the task of predicting death within the next 24 hours triggered every 4 hours, tested on the MIMIC-IV database. ... Time, End (hours) ... -16 ... -12 ... -8 ... -4 ... 0",
+    "location": "Multimedia Appendix 1 (zheng2025development_supplement.docx), Table S2 (Table S3 same for eICU-CRD)"
+   },
+   {
+    "text": "For dynamic tasks, we evaluated mortality within the next 24 hours at each hourly interval.",
+    "location": "p. 4, Model Development"
+   }
+  ],
+  "note": "Same hourly dynamic model as R145-T01 (trained on every hourly point from admission); evaluated at fixed offsets 0/4/8/12/16 h before ICU discharge (Fig. 2 right panels; Tables S2, S3). Existing_min_gap_h 'SEVERAL' is refined to minimum 0 h, range 0–16 h."
+ },
+ {
+  "task_id": "R147-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Not stated",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "not stated",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "Consider a set of samples {(x1), (x1, x2), ..., (x1, x2, ..., xt)} for each patient with t visits, where each tuple represents consecutive visit sequences.",
+    "location": "Zhu et al. 2025 (IEEE BIBM), p. 5594, Section IV.A Dataset and Task"
+   },
+   {
+    "text": "We predict the mortality outcome for the subsequent visit. Formally, f : (x1, x2, ..., xt−1) →y[xt] where y[xt] ∈{0, 1} indicates the patient’s survival status recorded in visit xt, with the last sample excluded from training.",
+    "location": "p. 5594, Section IV.A"
+   }
+  ],
+  "note": "Records are visit-sequence prefixes (each prefix ends at the end of an earlier hospital visit and predicts survival in the next visit); every prefix is a sample, the last one excluded from training. Not hour-level; no statement of which test prefixes enter the AUROC. Uses GraphCare cohorts."
+ },
+ {
+  "task_id": "R150-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Every available time",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "no",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "Two outcomes were predicted jointly at hourly intervals throughout each ICU stay: in-ICU mortality (defined as death before ICU discharge) and remaining length of stay (RLoS), defined as time to discharge conditional on survival. Outcomes were predicted from 5 h after admission onward.",
+    "location": "Allyn et al. 2026, p. 3, Methods, Outcome definition"
+   },
+   {
+    "text": "Input variables included hourly-sampled vital signs, laboratory values, drug exposures, and clinical scores",
+    "location": "p. 3, Methods, Data source"
+   },
+   {
+    "text": "The model is trained on all patients regardless of outcome - including those who ultimately die - preserving the full range of illness trajectories.",
+    "location": "p. 10, Discussion (limitations)"
+   }
+  ],
+  "note": "Hourly grid from 5 h after ICU admission (BlendedICU/TPC), i.e. counted from admission. AUROC record set is not stated explicitly; coded from 'predicted jointly at hourly intervals throughout each ICU stay'. No subsampling relative to the end described; class imbalance handled by alpha-weighting."
+ },
+ {
+  "task_id": "R157-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "0 (headline Table 2 at final timepoint; Fig. 2 1-h bins up to 24 h before discharge)",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no (only 'wall-clock training cost', p. 7, unrelated)",
+  "quotes": [
+   {
+    "text": "Training follows the last-available-timepoint protocol used in MUSE [3]: each patient contributes the final available observation to the unimodal and fusion training stages. Evaluation includes both final-timepoint prediction and pre-discharge hourly snapshots.",
+    "location": "Hong et al. 2026 (Information Fusion 138:104725), p. 3, Section 4"
+   },
+   {
+    "text": "We report final-timepoint results and pre-discharge hourly snapshot evaluation. The latter uses non-accumulated 1-hour bins before discharge",
+    "location": "p. 4, Section 5.4 Evaluation protocol"
+   },
+   {
+    "text": "For MIMIC-IV, discharge notes are treated as absent at pre-discharge timepoints.",
+    "location": "p. 3, Section 4"
+   },
+   {
+    "text": "Fig. 2. Pre-discharge performance over observation timepoints on the test set. Each curve reports the average of AUROC and AUPRC for disjoint 1-hour bins before discharge.",
+    "location": "p. 6, Fig. 2 (x-axis: 0 to about -24 h for MIMIC-IV, 0 to about -11 h for eICU)"
+   }
+  ],
+  "note": "eICU 10-day in-hospital mortality: the end is death or discharge. Fig. 2 eICU bins span about 0–11 h before discharge. Training uses only the last available timepoint per patient. Confirms existing_min_gap_h = 0."
+ },
+ {
+  "task_id": "R157-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "0 (headline Table 2 at final timepoint; Fig. 2 1-h bins up to 24 h before discharge)",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no (only 'wall-clock training cost', p. 7, unrelated)",
+  "quotes": [
+   {
+    "text": "Training follows the last-available-timepoint protocol used in MUSE [3]: each patient contributes the final available observation to the unimodal and fusion training stages. Evaluation includes both final-timepoint prediction and pre-discharge hourly snapshots.",
+    "location": "Hong et al. 2026 (Information Fusion 138:104725), p. 3, Section 4"
+   },
+   {
+    "text": "We report final-timepoint results and pre-discharge hourly snapshot evaluation. The latter uses non-accumulated 1-hour bins before discharge",
+    "location": "p. 4, Section 5.4 Evaluation protocol"
+   },
+   {
+    "text": "For MIMIC-IV, discharge notes are treated as absent at pre-discharge timepoints.",
+    "location": "p. 3, Section 4"
+   },
+   {
+    "text": "Fig. 2. Pre-discharge performance over observation timepoints on the test set. Each curve reports the average of AUROC and AUPRC for disjoint 1-hour bins before discharge.",
+    "location": "p. 6, Fig. 2 (x-axis: 0 to about -24 h for MIMIC-IV, 0 to about -11 h for eICU)"
+   }
+  ],
+  "note": "MIMIC-IV 30-day post-discharge mortality: every record is placed at hospital discharge (alive for both classes), so the anchor is discharge, not death. Discharge note is part of the final record. Fig. 2 bins span 0–24 h. Training uses only the last available timepoint per patient. Confirms existing_min_gap_h = 0."
+ },
+ {
+  "task_id": "R157-T03",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "0 (headline Table 2 at final timepoint; Fig. 2 1-h bins up to 24 h before discharge)",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no (only 'wall-clock training cost', p. 7, unrelated)",
+  "quotes": [
+   {
+    "text": "Training follows the last-available-timepoint protocol used in MUSE [3]: each patient contributes the final available observation to the unimodal and fusion training stages. Evaluation includes both final-timepoint prediction and pre-discharge hourly snapshots.",
+    "location": "Hong et al. 2026 (Information Fusion 138:104725), p. 3, Section 4"
+   },
+   {
+    "text": "We report final-timepoint results and pre-discharge hourly snapshot evaluation. The latter uses non-accumulated 1-hour bins before discharge",
+    "location": "p. 4, Section 5.4 Evaluation protocol"
+   },
+   {
+    "text": "For MIMIC-IV, discharge notes are treated as absent at pre-discharge timepoints.",
+    "location": "p. 3, Section 4"
+   },
+   {
+    "text": "Fig. 2. Pre-discharge performance over observation timepoints on the test set. Each curve reports the average of AUROC and AUPRC for disjoint 1-hour bins before discharge.",
+    "location": "p. 6, Fig. 2 (x-axis: 0 to about -24 h for MIMIC-IV, 0 to about -11 h for eICU)"
+   }
+  ],
+  "note": "MIMIC-IV 90-day post-discharge mortality: as R157-T02 (anchor = hospital discharge for all patients). Fig. 2 bins span 0–24 h. Training uses only the last available timepoint per patient. Confirms existing_min_gap_h = 0."
+ },
+ {
+  "task_id": "R159-T01",
+  "design": "Repeated prediction",
+  "eval_anchor": "Not stated",
+  "train_anchor": "Every available time",
+  "min_gap_h": null,
+  "train_subsampled_rel_end": "no",
+  "eval_sampled_rel_end": "not stated",
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "To generate supervised learning samples, a sliding window strategy is employed. For each patient sequence, a fixed-length history window of ts visits is used to predict mortality outcomes over a future horizon of fts visits.",
+    "location": "Jafari et al. 2026, p. 4, Data Source"
+   },
+   {
+    "text": "where k indexes the starting visit of the window. This approach increases the effective number of samples while strictly preserving temporal causality.",
+    "location": "p. 4, Data Source"
+   },
+   {
+    "text": "The dataset is split at the patient level into training and testing subsets to prevent information leakage across individuals.",
+    "location": "p. 4, Data Source"
+   }
+  ],
+  "note": "Visit-level sliding windows over every start visit k (not hour-level; visit indices put on a 6-month reference grid). Which test windows enter the AUROC is not stated."
+ },
+ {
+  "task_id": "R162-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "0 (sensitivity: 6, 12; Supplementary Table S7)",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For non-survivors, the reference point was the recorded in-hospital death time, and each lookback window ended immediately before this point. For survivors, because no death time exists, we used a matched pseudo-reference point rather than the discharge time. Specifically, survivor window end points were sampled from the empirical death-aligned end-point distribution of non-survivors within each predefined split, subject to sufficient observed ICU time.",
+    "location": "Kim et al. 2026 (accepted manuscript), p. 15, Methods, Cohort alignment"
+   },
+   {
+    "text": "This matching was intended to reduce differences in time since ICU admission between survivors and non-survivors while avoiding discharge-aligned survivor windows.",
+    "location": "p. 15-16, Cohort alignment"
+   },
+   {
+    "text": "we additionally performed 6 h and 12 h prediction-gap analyses, in which the same reference-aligned windows were shifted earlier so that observations ended 6 h or 12 h before the reference point.",
+    "location": "p. 16, Cohort alignment"
+   },
+   {
+    "text": "In the 6 h and 12 h prediction-gap analyses, the observation window was truncated to end 6 or 12 hours before the death or discharge reference time, respectively.",
+    "location": "p. 5, Results"
+   },
+   {
+    "text": "W24, W48, and W72 denote observation windows of 24, 48, and 72 hours before the reference time, respectively.",
+    "location": "p. 4, Results"
+   }
+  ],
+  "note": "Mixed anchor: positives end immediately before death (relative to death); negatives end at a pseudo-reference time sampled from the non-survivors' death-aligned end-point distribution (time since ICU admission), explicitly NOT at discharge. So negative clock time follows admission time + sampled offset, not discharge time. Results text (p. 5) says 'death or discharge reference time', inconsistent with Methods. Hourly grid referenced to ICU admission. Same construction for training and evaluation. Confirms existing_min_gap_h = 0."
+ },
+ {
+  "task_id": "R162-T02",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "0 (sensitivity: 6, 12; Supplementary Table S7)",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For non-survivors, the reference point was the recorded in-hospital death time, and each lookback window ended immediately before this point. For survivors, because no death time exists, we used a matched pseudo-reference point rather than the discharge time. Specifically, survivor window end points were sampled from the empirical death-aligned end-point distribution of non-survivors within each predefined split, subject to sufficient observed ICU time.",
+    "location": "Kim et al. 2026 (accepted manuscript), p. 15, Methods, Cohort alignment"
+   },
+   {
+    "text": "This matching was intended to reduce differences in time since ICU admission between survivors and non-survivors while avoiding discharge-aligned survivor windows.",
+    "location": "p. 15-16, Cohort alignment"
+   },
+   {
+    "text": "we additionally performed 6 h and 12 h prediction-gap analyses, in which the same reference-aligned windows were shifted earlier so that observations ended 6 h or 12 h before the reference point.",
+    "location": "p. 16, Cohort alignment"
+   },
+   {
+    "text": "In the 6 h and 12 h prediction-gap analyses, the observation window was truncated to end 6 or 12 hours before the death or discharge reference time, respectively.",
+    "location": "p. 5, Results"
+   },
+   {
+    "text": "W24, W48, and W72 denote observation windows of 24, 48, and 72 hours before the reference time, respectively.",
+    "location": "p. 4, Results"
+   }
+  ],
+  "note": "Mixed anchor: positives end immediately before death (relative to death); negatives end at a pseudo-reference time sampled from the non-survivors' death-aligned end-point distribution (time since ICU admission), explicitly NOT at discharge. So negative clock time follows admission time + sampled offset, not discharge time. Results text (p. 5) says 'death or discharge reference time', inconsistent with Methods. Hourly grid referenced to ICU admission. Same construction for training and evaluation. Confirms existing_min_gap_h = 0."
+ },
+ {
+  "task_id": "R162-T03",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "0 (sensitivity: 6, 12; Supplementary Table S7)",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "For non-survivors, the reference point was the recorded in-hospital death time, and each lookback window ended immediately before this point. For survivors, because no death time exists, we used a matched pseudo-reference point rather than the discharge time. Specifically, survivor window end points were sampled from the empirical death-aligned end-point distribution of non-survivors within each predefined split, subject to sufficient observed ICU time.",
+    "location": "Kim et al. 2026 (accepted manuscript), p. 15, Methods, Cohort alignment"
+   },
+   {
+    "text": "This matching was intended to reduce differences in time since ICU admission between survivors and non-survivors while avoiding discharge-aligned survivor windows.",
+    "location": "p. 15-16, Cohort alignment"
+   },
+   {
+    "text": "we additionally performed 6 h and 12 h prediction-gap analyses, in which the same reference-aligned windows were shifted earlier so that observations ended 6 h or 12 h before the reference point.",
+    "location": "p. 16, Cohort alignment"
+   },
+   {
+    "text": "In the 6 h and 12 h prediction-gap analyses, the observation window was truncated to end 6 or 12 hours before the death or discharge reference time, respectively.",
+    "location": "p. 5, Results"
+   },
+   {
+    "text": "W24, W48, and W72 denote observation windows of 24, 48, and 72 hours before the reference time, respectively.",
+    "location": "p. 4, Results"
+   }
+  ],
+  "note": "Mixed anchor: positives end immediately before death (relative to death); negatives end at a pseudo-reference time sampled from the non-survivors' death-aligned end-point distribution (time since ICU admission), explicitly NOT at discharge. So negative clock time follows admission time + sampled offset, not discharge time. Results text (p. 5) says 'death or discharge reference time', inconsistent with Methods. Hourly grid referenced to ICU admission. Same construction for training and evaluation. Confirms existing_min_gap_h = 0."
+ },
+ {
+  "task_id": "R168-T01",
+  "design": "End-anchored prediction",
+  "eval_anchor": "Relative to death or discharge",
+  "train_anchor": "Relative to death or discharge",
+  "min_gap_h": "Not stated (positives end before the terminal admission; negatives use the available sequence; no hours given)",
+  "train_subsampled_rel_end": null,
+  "eval_sampled_rel_end": null,
+  "time_of_day_mentioned": "no",
+  "quotes": [
+   {
+    "text": "To strictly prevent information leakage, for positive samples, we explicitly exclude the terminal admission and only utilize the preceding historical visits; for negative samples, we utilize the available historical sequence.",
+    "location": "Meng et al. 2026 (HiRMD), p. 4, Section III.A.1 Data Refinement & Recombination"
+   },
+   {
+    "text": "For the MIMIC-IV dataset, which has a higher number of visits, we select patient’s visits with record counts between 10 and 48, and for records exceeding 48, we take the first 48 entries.",
+    "location": "p. 4, Section III.A.1"
+   }
+  ],
+  "note": "Visit-level sequences: the positive record is cut at the admission preceding the terminal (death) admission, so it is anchored to the end with an unstated, variable gap; negatives use the available history (MIMIC-IV capped at the first 48 entries, which is anchored to the start for long sequences). Same for training and test. Confirms existing_min_gap_h = NOT_STATED."
+ }
+]

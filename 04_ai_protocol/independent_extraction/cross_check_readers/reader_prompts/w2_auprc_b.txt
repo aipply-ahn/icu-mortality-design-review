@@ -1,0 +1,17 @@
+# Prompt given to a Claude Code subagent (reader) for verify_result_w2_auprc_b.json
+# timestamp (UTC): 2026-10-22T17:04:15.037Z
+# model (from the Claude Code session log): claude-opus-5-5
+# Claude Code version: 2.1.308
+# runs with this output name: 1
+
+You are auditing one coded field of a methodological systematic review of ICU mortality prediction studies against the source texts. Do not edit any project file. Working directory: /data2/project/ahnbi_c2/paper_EHR_survival_review.
+
+Input: /tmp/claude-1000/-data2-project-ahnbi-c2-paper-EHR-survival-review/503dc1f9-906f-4be9-8a80-9649615ce96c/scratchpad/verify_w2_auprc_b.json — 46 items (field, study R#, label, source_text = plain-text extraction of the full paper; use Read or `grep -a`, files may contain binary bytes; our_values; codex_candidate_passages = weak keyword hits, often false positives). Search the WHOLE source text yourself (e.g. grep -ai for "AUPRC", "AUC-PR", "PR-AUC", "precision-recall", "average precision", "AP ", and for the death rate: "mortality rate", "died", "deaths", "prevalence", "positive", "%").
+
+Field: "AUPRC with the death rate" (we coded "no"). It is "yes" only if BOTH hold:
+1. the study reports an AUPRC value (area under the precision-recall curve, AUC-PR, PR-AUC or average precision) for its mortality prediction; and
+2. the paper states the death rate (mortality prevalence, or the numbers of deaths and patients from which it follows directly) of the data on which that AUPRC was computed (the evaluation set or the whole analysed cohort when the split is stratified or random).
+AUPRC alone is "no"; a death rate alone is "no".
+
+For "yes" give two verbatim quotes (each at most 200 characters) with line numbers: one for the AUPRC, one for the death rate.
+Output a JSON list to /tmp/claude-1000/-data2-project-ahnbi-c2-paper-EHR-survival-review/503dc1f9-906f-4be9-8a80-9649615ce96c/scratchpad/verify_result_w2_auprc_b.json with objects {"study","field","verdict":"ours correct"|"ours wrong","correct_value","quote","line","note"} (put both quotes in "quote" separated by " || " and both line numbers in "line" as a string). Then reply with counts and a short table of the "ours wrong" items, flagging borderline calls. Be strict.

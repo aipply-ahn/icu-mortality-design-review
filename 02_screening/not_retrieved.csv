@@ -1,0 +1,15 @@
+Record,Why not retrieved
+ETM019,PDF missing but complete MD text available; detailed extraction limited until page images obtained
+ETM052,Publisher and repository confirm a full SDM proceedings paper but the PDF is closed access
+ETM170,Official proceedings abstract inspected; publisher PDF download returned HTTP 403
+ETM184,Search-completeness extension EXT003; source not obtained
+ETM185,Search-completeness extension EXT004; source not obtained
+ETM186,Search-completeness extension EXT005; source not obtained
+ETM203,Search-completeness extension EXT022; source not obtained
+ETM215,Search-completeness extension EXT034; source not obtained
+RR0008,"https://doi.org/10.1016/j.ijmedinf.2026.106727 (closed access; Unpaywall is_oa=false; OpenAlex closed, no repository copy; Europe PMC no PMCID; Semantic Scholar not found; no arXiv version; sciencedirect blocked)"
+RR0043,https://doi.org/10.1109/jbhi.2026.3733584 (closed; Unpaywall/OpenAlex/Semantic Scholar closed; no Europe PMC PMCID; no arXiv version found; ieeexplore blocked)
+RR0209,"tried: Unpaywall (publisher landing only), Elsevier API (metadata only, openaccess=false), sciencedirect (403), arXiv/OpenAIRE/CORE (no copy)"
+RR0217,"tried: Unpaywall (closed), Springer link (bot challenge), Crossref/S2/EPMC (no abstract)"
+RR0280,"tried: Unpaywall (closed), Springer link (bot challenge), Crossref/S2/EPMC/arXiv (no abstract/copy)"
+RR0351,"tried: Unpaywall (closed), Springer link (bot challenge), S2 (abstract elided by publisher)"

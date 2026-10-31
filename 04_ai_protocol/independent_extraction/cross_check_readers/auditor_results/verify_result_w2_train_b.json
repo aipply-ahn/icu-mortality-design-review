@@ -1,0 +1,380 @@
+[
+ {
+  "study": "R5",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R10",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R19",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "partial",
+  "quote": "stan-dardization is done to the whole dataset with the mean and standard error of the training set",
+  "line": 1342,
+  "note": "Standardisation explicitly uses training-set mean/SE; mean imputation for fully-missing features (l.809, 'during the training and validation stage') does not state the source of the means."
+ },
+ {
+  "study": "R25",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R30",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R34",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R39",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R43",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R45",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R49",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R54",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "Random oversampling inside training batches (l.733) - part of model training."
+ },
+ {
+  "study": "R59",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R73",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R75",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "'normalize the training and validation datasets' (l.476) - source of statistics not stated."
+ },
+ {
+  "study": "R77",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R81",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R83",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R93",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R97",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R99",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R103",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R109",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R111",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "beyond training",
+  "quote": "1: Preprocess D: normalize, impute missing values, select features 2: Split D into Dtrain, Dval, Dtest",
+  "line": 273,
+  "note": "BORDERLINE: Algorithm 1 applies normalisation, (mean) imputation and feature selection to full dataset D before the split (l.273-275); inference from explicit algorithm ordering."
+ },
+ {
+  "study": "R113",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R119",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "Preprocessing list (l.567-571) mentions normalisation, mean imputation and train-test split without order/source."
+ },
+ {
+  "study": "R121",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R125",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "'The training dataset includes examples extracted from all patients' (l.1230) concerns sample construction, not fitting; z-score source not stated."
+ },
+ {
+  "study": "R127",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "'Each training and validation set is normalized using min-max scaling' (l.467) - source of min/max not stated."
+ },
+ {
+  "study": "R133",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "'population-based median imputation' (l.304) - population not defined."
+ },
+ {
+  "study": "R137",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R143",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R145",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "partial",
+  "quote": "we used the median (for numerical variables) or mode (for categorical variables) from the training set",
+  "line": 234,
+  "note": "Fallback median/mode imputation from training set (l.234-236); z-score normalisation of continuous variables (l.371) has no stated source of statistics."
+ },
+ {
+  "study": "R147",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R150",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "beyond training",
+  "quote": "and normalisation. Step 3: data were split at the patient level (training 70% / validation 15% / test 15%)",
+  "line": 267,
+  "note": "BORDERLINE: Fig.1 caption describes 'seven sequential steps'; Step 2 normalisation precedes Step 3 split. Ordering only; does not explicitly say statistics computed on full data."
+ },
+ {
+  "study": "R153",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R155",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R157",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R164",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R166",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "No explicit statement on which data preprocessing parameters were fitted."
+ },
+ {
+  "study": "R170",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "partial",
+  "quote": "all A(t) parameters (weights, population means, and standard deviations) were derived from the training partition only",
+  "line": 299,
+  "note": "BORDERLINE partial vs all: A(t) z-score stats/weights train-only (also l.285); other inputs 'imputed with a constant before standardization' (l.260) - generic feature standardisation not stated as train-only. Constant imputation not fitted."
+ },
+ {
+  "study": "R173",
+  "field": "Training-only fitting",
+  "verdict": "ours wrong",
+  "correct_value": "beyond training",
+  "quote": "Afterwards all cumulative amounts are normalized between 0 and 1 with the maximum amount across all patients",
+  "line": 480,
+  "note": "BORDERLINE: medication cumulative amounts scaled by max 'across all patients' (whole cohort, l.480-481); clinical variable standardisation (l.402) source not stated."
+ },
+ {
+  "study": "R179",
+  "field": "Training-only fitting",
+  "verdict": "ours correct",
+  "correct_value": "not stated",
+  "quote": "",
+  "line": null,
+  "note": "'Site-specific z-score normalisation' (l.143) - training-only not stated."
+ }
+]

@@ -1,0 +1,460 @@
+[
+ {
+  "study": "R3",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "For each numerical data item, x i , we normalize the value to something like a z-score, z ′, in which all values within the normal range of the variable are normalized to zero.",
+  "line": "1",
+  "note": "Layer 0 of the proposed radial-domain-folding model; HTML extraction is a single line."
+ },
+ {
+  "study": "R9",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "No scaling or coding of the inputs is stated."
+ },
+ {
+  "study": "R11",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "One-hot coded"
+  ],
+  "quote": "Each of these is mapped to binary or ordinal values, as in [4, pp. 34-35]. We use 15 such categorical values, mapped to 28 binary variables and 7 ordinal ones.",
+  "line": "111-114",
+  "note": "Categorical measurements mapped to binary indicator variables for both compared approaches. The [0,1] scaling (line 222-223) applies only to the kNN patient-similarity arm, so Normalised is added only if that arm is treated as the main model."
+ },
+ {
+  "study": "R19",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "All the data is divided to 5 folds with stratified cross validation, and standardization is done to the whole dataset with the mean and standard error of the training set.",
+  "line": "1341-1342",
+  "note": "Applies to the deep models (FFN/RNN/MMDL). The 'categorized variables' variant (line 1128) is Super Learner I only, a baseline."
+ },
+ {
+  "study": "R22",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "Min-max scalar normalization is used before we use LSTM architecture to encode clinical time-variant features into memory vectors",
+  "line": "656-658",
+  "note": "Applies to DCMN inputs. The one-hot encoding at line 641 is stated for the baseline models' summary features, so it is not counted."
+ },
+ {
+  "study": "R27",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "One-hot coded"
+  ],
+  "quote": "The next meta-information is the category of the note, (e.g., nursing report or ECG). This is encoded as a one-hot vector.",
+  "line": "557-559",
+  "note": "Note-category attribute fed to the proposed HAC-RNN."
+ },
+ {
+  "study": "R31",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "One-hot coded"
+  ],
+  "quote": "a binary diagnosis vector d indicating the diagnoses assigned to the patient",
+  "line": "396-397",
+  "note": "Borderline: a multi-hot presence vector of diagnosis codes used as input to the proposed CNTF model (the diagnosis-integration extension)."
+ },
+ {
+  "study": "R36",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "Only text preprocessing and MIMIC-Extract time-binning are stated."
+ },
+ {
+  "study": "R38",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "One-hot coded",
+   "Binned into categories"
+  ],
+  "quote": "we apply one-hot encoding of these 17 vital signs into a 76 length vector {xi} (xi ∈{0, 1}) (for non-categorical vital signs, we will first define degree levels",
+  "line": "265-267",
+  "note": "The continuous vitals are first mapped to degree levels and then one-hot coded as input to the proposed CNN."
+ },
+ {
+  "study": "R40",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised",
+   "One-hot coded"
+  ],
+  "quote": "Categorical variables such as gender and ethnicity are encoded using a one-hot vector at each timestep. ... the inputs are normalized by subtracting the mean and divided by standard deviation.",
+  "line": "122-124",
+  "note": "Also states [0,1] scaling on line 111. Applies to the proposed pipeline."
+ },
+ {
+  "study": "R42",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "One-hot coded"
+  ],
+  "quote": "We have one-hot coding for these ICU wards abnormal indicators. One-hot encoding is currently the most widely used method",
+  "line": "300-301",
+  "note": "Dataset section of the proposed model. The zero-mean normalisation on line 387 applies only to the RF/SVM baselines."
+ },
+ {
+  "study": "R47",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "For deep learning models, input variables were normalized using the mean and standard deviation of the training set.",
+  "line": "464-466",
+  "note": ""
+ },
+ {
+  "study": "R50",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "ECFP binary fingerprints are a drug-structure representation; MIMIC-Extract is cited without stating scaling."
+ },
+ {
+  "study": "R52",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "One-hot coded"
+  ],
+  "quote": "each admission At can be represented by a one-hot encoded vector x1…xi…xp with xi ∈{0, 1}p with 0 when the code is not present in an admission and 1 when a code is observed.",
+  "line": "315-317",
+  "note": "Presence (multi-hot) coding of medical codes as input to the proposed hierarchical attention model."
+ },
+ {
+  "study": "R54",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "Only batch normalisation is stated."
+ },
+ {
+  "study": "R59",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "No scaling is stated; the Gaussian noise relates to robustness tests."
+ },
+ {
+  "study": "R61",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "One-hot coded"
+  ],
+  "quote": "Each admission is represented as a one-hot encoding vector of size n = |C|.",
+  "line": "166-167",
+  "note": "Binary presence vector of UMLS concepts extracted from notes, plus one-hot CCS codes (line 593). Borderline because the concepts come from text, but this is concept-level indicator coding, not tokenisation."
+ },
+ {
+  "study": "R63",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised",
+   "One-hot coded"
+  ],
+  "quote": "A value feature is obtained by normalizing the numerical value of corresponding feature in the original dynamic data. And a one-hot code feature is obtained by position coding",
+  "line": "281-284",
+  "note": ""
+ },
+ {
+  "study": "R65",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "Normalisation is mentioned only inside the TCN layers."
+ },
+ {
+  "study": "R71",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "all the inputs were first winsorized to remove outliers and then z-normalized using the global mean and standard deviation from the entire training set",
+  "line": "690-692",
+  "note": ""
+ },
+ {
+  "study": "R75",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "In all three approaches, CML, LML, and FL, firstly, we normalize the training and validation datasets.",
+  "line": "475-476",
+  "note": ""
+ },
+ {
+  "study": "R77",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "Once all single-modality embeddings are generated, we flatten, normalize, and concatenate them into a single one-dimensional multimodal fusion embedding",
+  "line": "661-663",
+  "note": "The fusion vector is the input to all downstream models. Line 537 also says tabular demographics come from 'normalized numerical values'."
+ },
+ {
+  "study": "R81",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "To address this issue, we normalized all the features between the ranges 1 and 2. We also converted the binary values into 1 or 2.",
+  "line": "361-363",
+  "note": "The 6 h and 2 h binning (lines 297, 347) is time binning, not value binning."
+ },
+ {
+  "study": "R90",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "The one-hot client ID is the input to the propensity-score model, not to the main model."
+ },
+ {
+  "study": "R94",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "Only softmax-normalised attention weights are mentioned."
+ },
+ {
+  "study": "R99",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised",
+   "One-hot coded"
+  ],
+  "quote": "the category data is processed as one hot vector",
+  "line": "508-509",
+  "note": "Also line 605: 'the input data is normalized and discretized to 2074 dimensions'. The 'discretize' (lines 605, 1860) follows benchmark preprocessing and is not explicit value binning, so Binned is not added."
+ },
+ {
+  "study": "R105",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "Only graph and embedding normalisation are mentioned."
+ },
+ {
+  "study": "R108",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "it is preprocessed by handling missing values, and data normalization, dividing the data into training and testing data.",
+  "line": "670-672",
+  "note": "Categorical variables are label-encoded (integer codes), not one-hot."
+ },
+ {
+  "study": "R110",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "'Resampled hourly to standardize the temporal resolution' refers to time, not values; LayerNorm is excluded."
+ },
+ {
+  "study": "R112",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "Data are 'extracted, sanitized, and standardized' (line 398-399), which is ambiguous (it could mean harmonisation). Not changed."
+ },
+ {
+  "study": "R122",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "One-hot coded"
+  ],
+  "quote": "We employ a standard 1-hot encoding technique for the concept part of both token types.",
+  "line": "478",
+  "note": "The value part uses a '1-value' encoding (1-hot multiplied by the value)."
+ },
+ {
+  "study": "R126",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "Race categories and the ±20% subgroups belong to the descriptive and propensity analyses."
+ },
+ {
+  "study": "R131",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "handles tasks such as data cleaning, normalization, missing value imputation, and time alignment to ensure consistency and quality for model training.",
+  "line": "104",
+  "note": "Preprocessing module of the proposed system architecture. The statement is generic."
+ },
+ {
+  "study": "R137",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "'Continuous time is bucketed' is time discretisation; the one-hot mention is the loss target."
+ },
+ {
+  "study": "R143",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "Tabular data are serialised to text summaries (excluded)."
+ },
+ {
+  "study": "R145",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised",
+   "One-hot coded"
+  ],
+  "quote": "Continuous variables were z score normalized, and categorical variables were 1-hot encoded",
+  "line": "370-371",
+  "note": "Stated in the IG explainability section, but it describes the model inputs."
+ },
+ {
+  "study": "R148",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "Only layer normalisation and calibration binning are mentioned."
+ },
+ {
+  "study": "R151",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "'Standardized unit' is unit conversion; the one-hot mention is the loss label."
+ },
+ {
+  "study": "R153",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "MIMIC-Extract is cited; only batch normalisation is stated."
+ },
+ {
+  "study": "R155",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "'Standardized' refers to SMD and the explainability method only."
+ },
+ {
+  "study": "R157",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "Borderline: acquisition metadata (event count, elapsed time) are 'normalized by the maximum values' (lines 199-200) as input to the fusion scorer. These are not clinical input variables, so not changed."
+ },
+ {
+  "study": "R160",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "The normalised severity score is used for retrieval ranking and analysis, not for input scaling."
+ },
+ {
+  "study": "R167",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "Subsequently, the continuous variables are normalized to have a zero mean and unit variance.",
+  "line": "1590",
+  "note": "Also on main-text line 197. Race is label-encoded (line 1520)."
+ },
+ {
+  "study": "R176",
+  "field": "Scaling / coding",
+  "verdict": "ours correct",
+  "correct_value": [],
+  "quote": "",
+  "line": "",
+  "note": "Structured data are converted to text (excluded); the normalised embeddings are internal."
+ },
+ {
+  "study": "R180",
+  "field": "Scaling / coding",
+  "verdict": "ours wrong",
+  "correct_value": [
+   "Normalised or standardised"
+  ],
+  "quote": "the extracted temporal information was standardized using the Z-score normalization method",
+  "line": "316-317",
+  "note": "Applies to the inter-admission interval features fed to the models."
+ }
+]

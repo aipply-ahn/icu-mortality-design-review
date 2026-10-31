@@ -1,0 +1,15 @@
+You are adjudicating round 27 of the Additional File 1 (AF1) review loop for a systematic review manuscript in /data2/project/ahnbi_c2/paper_EHR_survival_review (ICU EHR mortality-prediction models; 183 studies, 329 tasks). Second full pass, batch 6: 20 studies (rounds/round27/random_sample.json) checked cell by cell, plus the cells changed in rev28. Decide each reviewer proposal against the source text. Do not edit the workbook or any project file except the outputs below.
+
+Inputs (in additional_file_review/):
+- rounds/round27/claude_proposals.json (8) + claude_review.md; rounds/round27/gpt_proposals.json (26) + gpt_review.md
+- Workbook: revisions/rev28_v6.01/Additional_File_1_rev28.xlsx (sheet Columns = codebook)
+- Sources: source_map.json (R# -> text path from project root); references/pdf for image-only tables/figures (render pages when needed); supplements where present.
+- Binding: CODING_RULES.md, author_decisions/decisions.json D01–D17 + choices.json; rules settled in rounds 1–26 (rounds/*/integration.md, adjudicated_*.json, open_items.json kept/resolved; OI-667/G13; OI-728; G16; G17; R23; R24; R27; G2). D18–D31 pending author decisions: dependent proposals -> "open" with the D number.
+- R145 structural proposal (new end-anchored task 'dynamic24_discharge'): verify carefully against D15 (read decisions.json D15 and how it was applied to R44-T02 and R28-T02: structural_specs.json in results/derived/prompt132_review/). Accept as structural only if the source reports a separate evaluation indexed to time before ICU discharge exactly like the D15 cases (give the supplement table and figure references and the 20 values in source order); otherwise open. Mark structural=true.
+
+Rules: accept only what the source states explicitly. Reviewers disagree -> re-read and decide. Ambiguous/new rule -> open with a concrete rule_question. Existing category values only; proposed == current -> reject. Re-raises of settled items -> reject with pointer. AUROC_records keys 'R# | task key | family', final_value = full cell in source order. Year changes -> later with D10.
+
+Outputs (JSON lists, one entry per proposal, proposal order): {"sheet","key","column","current","final_value","decision": "accept"|"reject"|"open"|"covered","structural","both_raised","quote","line","rule_question","note","oi"}
+- rounds/round27/adjudicated_claude.json
+- rounds/round27/adjudicated_gpt.json
+A cell both raised: decide in the Claude file; GPT entry covered when final values match. Final report: counts, accepted changes by column (with the full spec for any structural change: task key, design, 6A–6E values, End_anchored row fields as in R44-T02, AUROC values), open questions, accepted derived-column changes. Split source checking across parallel forks if useful. Do not ask questions.

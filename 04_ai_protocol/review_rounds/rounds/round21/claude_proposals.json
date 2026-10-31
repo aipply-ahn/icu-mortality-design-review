@@ -1,0 +1,35 @@
+[
+ {
+  "sheet": "Tasks",
+  "key": "R34-T01",
+  "column": "Largest AUROC of the task",
+  "current": 0.8463,
+  "proposed": "",
+  "type": "ambiguous",
+  "quote": "For predicting inpatient mortality, the AUROC curve at 48 h after admission was 0.8463 (95% CI 0.8411–0.8513, bootstrapped from 10,000 samples of a 10-fold cross-validation). || Fig. 5a legend (PDF p.7, image only): 'Our LSTM model: 0.8472' || Figure 5a depicts the performance of the LSTM model, with confidence intervals bootstrapped from a 10-fold cross-validation (CV) || 95% Confidence intervals are bootstrapped from a 10-fold cross-validation using 10,000 resamples.",
+  "line": "EHM021 L411-412 (text) vs Fig. 5a legend (references/pdf/deasy2020dynamic.pdf p.7, rendered and read) with L330-333 and caption L612-616",
+  "note": "The default 10-bin LSTM (the only model; 10 bins used in all other results, L615) is reported with two AUROCs: 0.8463 in the text and 0.8472 in the Fig. 5a ROC legend, both described with CIs bootstrapped from the 10-fold CV. Not a rounding match (0.846 vs 0.847). 0.8472 was noted in round02 (adjudicated_gpt.json, G4 note on model comparison) but never assessed as an AUROC value for R34-T01; it is in neither the record nor any adjudication. Ambiguous only because Fig. 5a does not print its time point (the task is the 48 h prediction, L688-689). Reading A (same quantity, R7/R35 precedent): G2 conflict -> drop both, proposed value here. Reading B (different statistic, e.g. pooled ROC vs. bootstrap): add 0.8472 -> record '0.8463; 0.72; 0.77; 0.8472' (or ordered as printed), largest 0.8472. Current 0.8463 as the maximum is wrong under either reading. Reading B would give 0.8472. Studies 'Largest AUROC' (0.8463) follows; under reading A it becomes the pending D29 case (study maximum is a G2 conflict), not proposed."
+ },
+ {
+  "sheet": "AUROC_records",
+  "key": "R34 | IHM | Recurrent network",
+  "column": "Model AUROC records",
+  "current": "0.8463; 0.72; 0.77",
+  "proposed": "0.72; 0.77",
+  "type": "ambiguous",
+  "quote": "For predicting inpatient mortality, the AUROC curve at 48 h after admission was 0.8463 (95% CI 0.8411–0.8513, bootstrapped from 10,000 samples of a 10-fold cross-validation). || Fig. 5a legend (PDF p.7, image only): 'Our LSTM model: 0.8472' || Figure 5a depicts the performance of the LSTM model, with confidence intervals bootstrapped from a 10-fold cross-validation (CV) || 95% Confidence intervals are bootstrapped from a 10-fold cross-validation using 10,000 resamples.",
+  "line": "EHM021 L411-412 (text) vs Fig. 5a legend (references/pdf/deasy2020dynamic.pdf p.7, rendered and read) with L330-333 and caption L612-616",
+  "note": "The default 10-bin LSTM (the only model; 10 bins used in all other results, L615) is reported with two AUROCs: 0.8463 in the text and 0.8472 in the Fig. 5a ROC legend, both described with CIs bootstrapped from the 10-fold CV. Not a rounding match (0.846 vs 0.847). 0.8472 was noted in round02 (adjudicated_gpt.json, G4 note on model comparison) but never assessed as an AUROC value for R34-T01; it is in neither the record nor any adjudication. Ambiguous only because Fig. 5a does not print its time point (the task is the 48 h prediction, L688-689). Reading A (same quantity, R7/R35 precedent): G2 conflict -> drop both, proposed value here. Reading B (different statistic, e.g. pooled ROC vs. bootstrap): add 0.8472 -> record '0.8463; 0.72; 0.77; 0.8472' (or ordered as printed), largest 0.8472. Current 0.8463 as the maximum is wrong under either reading. 'AUROC used (largest)' would become 0.77 and 'First-listed AUROC' 0.72 under reading A (0.8472/0.8463 under B)."
+ },
+ {
+  "sheet": "Studies",
+  "key": "R143",
+  "column": "Missing values filled by",
+  "current": "Mean or median; A fixed value",
+  "proposed": "Mean or median; A fixed value; Another method",
+  "type": "ambiguous",
+  "quote": "In general, missing values were imputed using the corresponding mean, mode, or zero for structured features, and filled with the string \"missing\" for texts. ... We conducted preprocessing for missing values in eICU-CRD in the same way as CECMed.",
+  "line": "ETM140 L371-373, L421-422",
+  "note": "Mode (most frequent value) imputation for structured features is coded inconsistently in the workbook: R161 (most frequent category for sex; Studies 'Mean or median; Another method', round12), R176 and R72 carry 'Another method', but R145 (training-set median or mode, JMIR L234-236) is 'Carry the last value forward; Mean or median; A fixed value; Interpolation' with no 'Another method'. Round08 listed R143 'mean, mode, zero' as correct without ruling on the mode part. Rule needed: is mode imputation 'Mean or median' (as in R145) or 'Another method' (as in R161)? If 'Another method', R143 gets the proposed value (eICU uses the same preprocessing, L421-422) and R145 should be checked the same way; Tasks R143-T01 'E. Filled by' follows."
+ }
+]

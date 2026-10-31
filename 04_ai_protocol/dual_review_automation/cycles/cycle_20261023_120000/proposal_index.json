@@ -1,0 +1,155 @@
+{
+  "note": "Values preserved; redundant cycle prefixes removed. Original reports are authoritative.",
+  "proposals": [
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC28",
+      "old": null,
+      "new": 0.927,
+      "reason": "R12-T01(benchmark, 첫 24시간 자료→병원 내 사망) 과제 최대 AUROC 공란 → 0.927. Columns: 'blank = no AUROC reported for the task'인데 원문에 이 과제의 수치 AUROC가 인쇄됨. 적격성: 5겹 교차검증 held-out 평균(학습 성능 아님), 코호트 50,488(Tasks H28과 동일), 과제 정의(첫 24h, 병원 내 사망)가 Table 3 캡션과 일치. 괄호 안 [0.925, 0.929]는 폴드 최소·최대라 모델 AUROC가 아니므로 평균 0.927 사용. 임상 점수(SAPS II 0.809 등)는 더 작아 최대값에 영향 없음.",
+      "evidence_id": "26c96cfbd985a466",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S28",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R12-T01 AC28 기입에 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC 숫자 유무와 'AUROC for the task' 포함이 1:1 일치(consistency.py 불일치 0). 같은 과제 AC 기입에 연동, 기존 조합 순서('AUROC for the task; …')를 따름.",
+      "evidence_id": "26c96cfbd985a466",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC30",
+      "old": null,
+      "new": 0.92,
+      "reason": "R12-T03(random, 재원 중 무작위 시점 4시간 창) 과제 최대 AUROC 공란 → 0.92. 원문 Table 4가 이 과제(무작위 시점 실험)의 held-out 5겹 교차검증 평균 AUROC를 인쇄. 학습 성능 아님, 폴드 최대(0.924) 아닌 모델 평균값 사용. R12-T02(deathanchored)는 Figure 2 그림만 있어 공란 유지(C-05).",
+      "evidence_id": "691495a59f57ec44",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S30",
+      "old": "None of these",
+      "new": "AUROC for the task",
+      "reason": "R12-T03 AC30 기입에 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC 숫자 유무와 'AUROC for the task' 포함이 1:1 일치(consistency.py 불일치 0). 같은 과제 AC 기입에 연동, 기존 조합 순서('AUROC for the task; …')를 따름.",
+      "evidence_id": "691495a59f57ec44",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC13",
+      "old": null,
+      "new": 0.927,
+      "reason": "R12 연구 최대 AUROC 공란 → 0.927(Tasks AC28 0.927, AC30 0.92 중 최대). Columns: Studies 'Largest AUROC' = \"Largest reported AUROC of the study's coded tasks\"; 입력 워크북 183개 연구 중 R113 외 전부 round(과제 최대,3)과 일치(claude/work/consistency.py).",
+      "evidence_id": "26c96cfbd985a466",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC55",
+      "old": 0.9066,
+      "new": 0.9146,
+      "reason": "R21-T01(ICU 사망, 유일 과제) 과제 최대 AUROC 0.9066 → 0.9146. 0.9066은 GI 미포함 Poly SVM 값으로 같은 Table 5 안에서도 최대가 아님(Ensemble 2 0.9113). 직전 보류 사유(최대값 적격성·평가 범위)에 대한 새 근거: Table 6의 'SOFA' 열이 Table 5 값과 모든 모델에서 정확히 같음(ANN 0.8875, Poly SVM 0.9066, Linear 0.9070, Logistic 0.9070, Ens 0.9101/0.9113/0.9072/0.9081)→ Table 6은 같은 평가 자료·같은 과제에서 입력(SOFA+GI+Zb)만 바꾼 결과. 0.9146은 같은 Poly SVM 모델의 값이고 저자가 초록·결과에서 최종 최고 성능으로 보고. 학습 성능 표기 없음. (AUROC_records에는 R21 행이 없음: 과제 설계 Unclassified라 그림 7B 대상 아님.)",
+      "evidence_id": "42a8690479ea762e",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC22",
+      "old": 0.907,
+      "new": 0.915,
+      "reason": "R21 연구 최대 AUROC 0.907 → 0.915(과제 최대 0.9146의 소수 셋째 자리). Columns: Studies 'Largest AUROC' = \"Largest reported AUROC of the study's coded tasks\"; 입력 워크북 183개 연구 중 R113 외 전부 round(과제 최대,3)과 일치(claude/work/consistency.py).",
+      "evidence_id": "ef88e1e8786e1d58",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC117",
+      "old": null,
+      "new": 0.982,
+      "reason": "R59-T01(과제 키 h12, 사망 12시간 전 예측) 과제 최대 AUROC 공란 → 0.982. 원문이 이 과제의 수치 AUROC를 인쇄. 적격성: 개발 코호트 값은 5겹 교차검증(held-out) 결과이며 학습 성능이 아님; 외부 검증값(0.960/0.964/0.938)보다 커서 최대값으로 사용(과제 최대가 외부값보다 큰 것은 규칙상 정상). Reporting O117-O119는 이미 'Stated'라 이번 기입으로 Reporting과 Tasks가 일치하게 됨.",
+      "evidence_id": "958c5e39a0804fd3",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S117",
+      "old": "AUPRC with the death rate",
+      "new": "AUROC for the task; AUPRC with the death rate",
+      "reason": "R59-T01 AC117 기입에 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC 숫자 유무와 'AUROC for the task' 포함이 1:1 일치(consistency.py 불일치 0). 같은 과제 AC 기입에 연동, 기존 조합 순서('AUROC for the task; …')를 따름.",
+      "evidence_id": "958c5e39a0804fd3",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC118",
+      "old": null,
+      "new": 0.99,
+      "reason": "R59-T02(과제 키 h3, 사망 3시간 전 예측) 과제 최대 AUROC 공란 → 0.99. 원문이 이 과제의 수치 AUROC를 인쇄. 적격성: 개발 코호트 값은 5겹 교차검증(held-out) 결과이며 학습 성능이 아님; 외부 검증값(0.960/0.964/0.938)보다 커서 최대값으로 사용(과제 최대가 외부값보다 큰 것은 규칙상 정상). Reporting O117-O119는 이미 'Stated'라 이번 기입으로 Reporting과 Tasks가 일치하게 됨.",
+      "evidence_id": "958c5e39a0804fd3",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S118",
+      "old": "AUPRC with the death rate",
+      "new": "AUROC for the task; AUPRC with the death rate",
+      "reason": "R59-T02 AC118 기입에 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC 숫자 유무와 'AUROC for the task' 포함이 1:1 일치(consistency.py 불일치 0). 같은 과제 AC 기입에 연동, 기존 조합 순서('AUROC for the task; …')를 따름.",
+      "evidence_id": "958c5e39a0804fd3",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "AC119",
+      "old": null,
+      "new": 0.984,
+      "reason": "R59-T03(과제 키 h6, 사망 6시간 전 예측) 과제 최대 AUROC 공란 → 0.984. 원문이 이 과제의 수치 AUROC를 인쇄. 적격성: 개발 코호트 값은 5겹 교차검증(held-out) 결과이며 학습 성능이 아님; 외부 검증값(0.960/0.964/0.938)보다 커서 최대값으로 사용(과제 최대가 외부값보다 큰 것은 규칙상 정상). Reporting O117-O119는 이미 'Stated'라 이번 기입으로 Reporting과 Tasks가 일치하게 됨.",
+      "evidence_id": "958c5e39a0804fd3",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Tasks",
+      "cell": "S119",
+      "old": "AUPRC with the death rate",
+      "new": "AUROC for the task; AUPRC with the death rate",
+      "reason": "R59-T03 AC119 기입에 연동. Tasks 'J. Results reported'는 입력 워크북 324과제 전부에서 AC 숫자 유무와 'AUROC for the task' 포함이 1:1 일치(consistency.py 불일치 0). 같은 과제 AC 기입에 연동, 기존 조합 순서('AUROC for the task; …')를 따름.",
+      "evidence_id": "958c5e39a0804fd3",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Studies",
+      "cell": "AC60",
+      "old": null,
+      "new": 0.99,
+      "reason": "R59 연구 최대 AUROC 공란 → 0.99(과제 최대 0.990). Columns: Studies 'Largest AUROC' = \"Largest reported AUROC of the study's coded tasks\"; 입력 워크북 183개 연구 중 R113 외 전부 round(과제 최대,3)과 일치(claude/work/consistency.py).",
+      "evidence_id": "958c5e39a0804fd3",
+      "key": null
+    },
+    {
+      "reviewer": "claude",
+      "sheet": "Reporting",
+      "cell": "O66",
+      "old": "Not stated",
+      "new": "Stated",
+      "reason": "R28-T01 'G. AUROC reported (study)' Not stated → Stated. 같은 과제 Tasks AC66=0.94, Studies AC29=0.94가 이미 원문 수치로 코딩되어 있고 원문이 AUROC를 수치로 다수 보고. 입력 워크북에서 AUROC 수치가 있는 과제 중 O='Not stated'는 이 1건뿐(consistency.py).",
+      "evidence_id": "0ddd0a8a30cadbb2",
+      "key": null
+    }
+  ]
+}

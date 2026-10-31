@@ -1,0 +1,1033 @@
+{
+ "source": "paper/Additional_File_1_studies_and_tasks.xlsx only",
+ "checks": [
+  {
+   "where": "Figure 3",
+   "what": "records identified",
+   "reported": 36085,
+   "computed": 36085,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 3",
+   "what": "records screened = identified - duplicates",
+   "reported": 21356,
+   "computed": 21356,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 3",
+   "what": "reports assessed = sought - not retrieved",
+   "reported": 219,
+   "computed": 219,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 3",
+   "what": "reports included = assessed - excluded",
+   "reported": 185,
+   "computed": 185,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 3",
+   "what": "full-text exclusions listed",
+   "reported": 34,
+   "computed": 34,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 3",
+   "what": "studies",
+   "reported": 183,
+   "computed": 183,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 3",
+   "what": "prediction tasks",
+   "reported": 335,
+   "computed": 335,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.1",
+   "what": "studies with a coded task",
+   "reported": 182,
+   "computed": 182,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.1",
+   "what": "studies published 2021 or later",
+   "reported": 135,
+   "computed": 135,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.1",
+   "what": "journal articles",
+   "reported": 122,
+   "computed": 122,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.1/3.3",
+   "what": "studies using a MIMIC database",
+   "reported": 163,
+   "computed": 163,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.1",
+   "what": "studies validated only internally",
+   "reported": 140,
+   "computed": 140,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.1",
+   "what": "studies validated beyond the development data",
+   "reported": 31,
+   "computed": 31,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.1",
+   "what": "studies validated only after retraining",
+   "reported": 0,
+   "computed": 0,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.1",
+   "what": "studies not stating the route",
+   "reported": 12,
+   "computed": 12,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.2",
+   "what": "tasks: Single-time-point prognosis",
+   "reported": 211,
+   "computed": 211,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.2",
+   "what": "tasks: Repeated prediction",
+   "reported": 49,
+   "computed": 49,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.2",
+   "what": "tasks: End-anchored prediction",
+   "reported": 50,
+   "computed": 50,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.2",
+   "what": "tasks: Unclassified",
+   "reported": 25,
+   "computed": 25,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 4A",
+   "what": "tasks up to 2015 / 2024-2026",
+   "reported": [
+    22,
+    144
+   ],
+   "computed": [
+    22,
+    144
+   ],
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 4B",
+   "what": "monitoring-oriented share by period (%)",
+   "reported": [
+    36,
+    25,
+    38,
+    26
+   ],
+   "computed": [
+    36,
+    25,
+    38,
+    26
+   ],
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.2",
+   "what": "test for trend, tasks (p)",
+   "reported": 0.54,
+   "computed": 0.54,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.2",
+   "what": "studies with a monitoring-oriented task, first and last period",
+   "reported": [
+    5,
+    10,
+    17,
+    86
+   ],
+   "computed": [
+    5,
+    10,
+    17,
+    86
+   ],
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.2",
+   "what": "test for trend, studies (p)",
+   "reported": 0.027,
+   "computed": 0.027,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5A",
+   "what": "One ICU stay per patient",
+   "reported": 84,
+   "computed": 84,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5A",
+   "what": "A minimum ICU stay",
+   "reported": 133,
+   "computed": 133,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5A",
+   "what": "A lower age limit",
+   "reported": 202,
+   "computed": 202,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5A",
+   "what": "Required measurements",
+   "reported": 139,
+   "computed": 139,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5A",
+   "what": "Some ICU types excluded",
+   "reported": 13,
+   "computed": 13,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5A",
+   "what": "No cohort rule stated",
+   "reported": 48,
+   "computed": 48,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5B",
+   "what": "MIMIC, any version",
+   "reported": 295,
+   "computed": 295,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5B",
+   "what": "MIMIC-III",
+   "reported": 184,
+   "computed": 184,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5B",
+   "what": "MIMIC-IV",
+   "reported": 108,
+   "computed": 108,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5B",
+   "what": "MIMIC-II",
+   "reported": 23,
+   "computed": 23,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5B",
+   "what": "eICU",
+   "reported": 72,
+   "computed": 72,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5B",
+   "what": "A hospital's own data",
+   "reported": 55,
+   "computed": 55,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5D",
+   "what": "Summary values (no time order)",
+   "reported": 83,
+   "computed": 83,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5D",
+   "what": "Values on a time grid",
+   "reported": 163,
+   "computed": 163,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5D",
+   "what": "Events in the order recorded",
+   "reported": 66,
+   "computed": 66,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5D",
+   "what": "Not stated",
+   "reported": 23,
+   "computed": 23,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5C",
+   "what": "cohort size stated / not stated (tasks)",
+   "reported": [
+    282,
+    53
+   ],
+   "computed": [
+    282,
+    53
+   ],
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5D",
+   "what": "one-hour grid",
+   "reported": 111,
+   "computed": 111,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5E",
+   "what": "Filled in",
+   "reported": 223,
+   "computed": 223,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5E",
+   "what": "Marked with a 0/1 flag only",
+   "reported": 6,
+   "computed": 6,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5E",
+   "what": "Not stated",
+   "reported": 97,
+   "computed": 97,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5F",
+   "what": "Normalised or standardised",
+   "reported": 156,
+   "computed": 156,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5F",
+   "what": "One-hot coded",
+   "reported": 103,
+   "computed": 103,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5F",
+   "what": "Binned into categories",
+   "reported": 25,
+   "computed": 25,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5F",
+   "what": "None of these stated",
+   "reported": 126,
+   "computed": 126,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5G",
+   "what": "Deep learning",
+   "reported": 280,
+   "computed": 280,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5G",
+   "what": "Regression",
+   "reported": 141,
+   "computed": 141,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5G",
+   "what": "Tree ensemble",
+   "reported": 123,
+   "computed": 123,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5G",
+   "what": "Support vector machine",
+   "reported": 58,
+   "computed": 58,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5G",
+   "what": "Survival model",
+   "reported": 23,
+   "computed": 23,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5G",
+   "what": "Clinical score, as a comparator",
+   "reported": 53,
+   "computed": 53,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5H",
+   "what": "tasks from studies comparing models",
+   "reported": 273,
+   "computed": 273,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.3",
+   "what": "studies comparing models",
+   "reported": 144,
+   "computed": 144,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5I",
+   "what": "Only on the same data",
+   "reported": 247,
+   "computed": 247,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5I",
+   "what": "Beyond the development data",
+   "reported": 66,
+   "computed": 66,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5I",
+   "what": "Not stated",
+   "reported": 22,
+   "computed": 22,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5J",
+   "what": "AUROC for the task",
+   "reported": 260,
+   "computed": 260,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5J",
+   "what": "Calibration",
+   "reported": 53,
+   "computed": 53,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5J",
+   "what": "AUPRC with the death rate",
+   "reported": 84,
+   "computed": 84,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 5J",
+   "what": "None of these",
+   "reported": 60,
+   "computed": 60,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.3",
+   "what": "studies reporting calibration / AUPRC",
+   "reported": [
+    29,
+    41
+   ],
+   "computed": [
+    29,
+    41
+   ],
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 6A",
+   "what": "end-anchored chosen by what happened later",
+   "reported": 45,
+   "computed": 45,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 6A",
+   "what": "rule not stated (single-time-point, repeated)",
+   "reported": [
+    76,
+    17
+   ],
+   "computed": [
+    76,
+    17
+   ],
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 6B",
+   "what": "single-time-point at 24 or 48 h",
+   "reported": 109,
+   "computed": 109,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 6B",
+   "what": "end-anchored 0-6 h before the end",
+   "reported": 40,
+   "computed": 40,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 6E",
+   "what": "repeated tasks using every prediction time",
+   "reported": 11,
+   "computed": 11,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 6E",
+   "what": "end-anchored evaluated only on the record before the end",
+   "reported": 48,
+   "computed": 48,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.4",
+   "what": "end-anchored rows in End_anchored",
+   "reported": 50,
+   "computed": 50,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7A",
+   "what": "tasks with an AUROC: Single-time-point prognosis",
+   "reported": 156,
+   "computed": 156,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7A",
+   "what": "median largest AUROC: Single-time-point prognosis",
+   "reported": 0.871,
+   "computed": 0.871,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7A",
+   "what": "tasks with an AUROC: Repeated prediction",
+   "reported": 32,
+   "computed": 32,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7A",
+   "what": "median largest AUROC: Repeated prediction",
+   "reported": 0.889,
+   "computed": 0.889,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7A",
+   "what": "tasks with an AUROC: End-anchored prediction",
+   "reported": 43,
+   "computed": 43,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7A",
+   "what": "median largest AUROC: End-anchored prediction",
+   "reported": 0.92,
+   "computed": 0.92,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Main (pre-specified): Level 1 median",
+   "reported": 0.03,
+   "computed": 0.03,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Level 1 pairs",
+   "reported": 91,
+   "computed": 91,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Main (pre-specified): Level 2 median",
+   "reported": 0.051,
+   "computed": 0.051,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Level 2 pairs",
+   "reported": 4050,
+   "computed": 4050,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Main (pre-specified): Level 3 median",
+   "reported": 0.064,
+   "computed": 0.064,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Level 3 pairs",
+   "reported": 2524,
+   "computed": 2524,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Table S4",
+   "what": "b. Internal validation only: Level 1 median",
+   "reported": 0.03,
+   "computed": 0.03,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Table S4",
+   "what": "b. Internal validation only: Level 2 median",
+   "reported": 0.05,
+   "computed": 0.05,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Table S4",
+   "what": "b. Internal validation only: Level 3 median",
+   "reported": 0.056,
+   "computed": 0.056,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Table S4",
+   "what": "c. Same database: Level 1 median",
+   "reported": 0.03,
+   "computed": 0.03,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Table S4",
+   "what": "c. Same database: Level 2 median",
+   "reported": 0.042,
+   "computed": 0.042,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Table S4",
+   "what": "c. Same database: Level 3 median",
+   "reported": 0.057,
+   "computed": 0.057,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Table S4",
+   "what": "d. First-listed AUROC: Level 1 median",
+   "reported": 0.028,
+   "computed": 0.028,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Table S4",
+   "what": "d. First-listed AUROC: Level 2 median",
+   "reported": 0.058,
+   "computed": 0.058,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Table S4",
+   "what": "d. First-listed AUROC: Level 3 median",
+   "reported": 0.08,
+   "computed": 0.08,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Level 1 median 95% CI lower",
+   "reported": 0.025,
+   "computed": 0.025,
+   "match": true,
+   "approximate": true
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Level 1 median 95% CI upper",
+   "reported": 0.036,
+   "computed": 0.036,
+   "match": true,
+   "approximate": true
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Level 2 median 95% CI lower",
+   "reported": 0.041,
+   "computed": 0.041,
+   "match": true,
+   "approximate": true
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Level 2 median 95% CI upper",
+   "reported": 0.062,
+   "computed": 0.062,
+   "match": true,
+   "approximate": true
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Level 3 median 95% CI lower",
+   "reported": 0.049,
+   "computed": 0.049,
+   "match": true,
+   "approximate": true
+  },
+  {
+   "where": "Figure 7B",
+   "what": "Level 3 median 95% CI upper",
+   "reported": 0.079,
+   "computed": 0.079,
+   "match": true,
+   "approximate": true
+  },
+  {
+   "where": "Figure 7B",
+   "what": "pairs above 0.2 (levels 2, 3)",
+   "reported": [
+    203,
+    177
+   ],
+   "computed": [
+    203,
+    177
+   ],
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Table S4",
+   "what": "a. study-balanced: Level 2 median",
+   "reported": 0.049,
+   "computed": 0.049,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Table S4",
+   "what": "a. study-balanced: Level 3 median",
+   "reported": 0.053,
+   "computed": 0.053,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.5",
+   "what": "deep learning vs another family: pairs, deep learning higher",
+   "reported": [
+    43,
+    34
+   ],
+   "computed": [
+    43,
+    34
+   ],
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 8",
+   "what": "A. Who is included at the prediction time",
+   "reported": 218,
+   "computed": 218,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 8",
+   "what": "B. When the prediction is made",
+   "reported": 235,
+   "computed": 235,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 8",
+   "what": "C. Hours of history each record uses",
+   "reported": 281,
+   "computed": 281,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 8",
+   "what": "D. What counts as death",
+   "reported": 253,
+   "computed": 253,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 8",
+   "what": "F. Form of the EHR data",
+   "reported": 312,
+   "computed": 312,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 8",
+   "what": "F. Every filling and scaling step fitted on training data only",
+   "reported": 17,
+   "computed": 17,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 8",
+   "what": "F. When each value became available",
+   "reported": 53,
+   "computed": 53,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 8",
+   "what": "G. Where the model was validated",
+   "reported": 313,
+   "computed": 313,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 8",
+   "what": "G. Confidence interval of the AUROC difference between two models",
+   "reported": 4,
+   "computed": 4,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Figure 8",
+   "what": "E. records for the AUROC stated or set by design",
+   "reported": 284,
+   "computed": 284,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.6",
+   "what": "monitoring-oriented tasks stating the AUROC records",
+   "reported": 73,
+   "computed": 73,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.6",
+   "what": "at least one step training-only / a step fitted beyond training",
+   "reported": [
+    42,
+    43
+   ],
+   "computed": [
+    42,
+    43
+   ],
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.6",
+   "what": "studies comparing models / step 2 / 3 / 4 / 5 (all conditions)",
+   "reported": [
+    144,
+    23,
+    17,
+    10,
+    2
+   ],
+   "computed": [
+    144,
+    23,
+    17,
+    10,
+    2
+   ],
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.6",
+   "what": "studies with the selected experiment fully specified",
+   "reported": 1,
+   "computed": 1,
+   "match": true,
+   "approximate": false
+  },
+  {
+   "where": "Section 3.6",
+   "what": "alarm use simulated / alarm burden / warning time (studies)",
+   "reported": [
+    6,
+    5,
+    3
+   ],
+   "computed": [
+    6,
+    5,
+    3
+   ],
+   "match": true,
+   "approximate": false
+  }
+ ],
+ "matched": 118,
+ "total": 118
+}
