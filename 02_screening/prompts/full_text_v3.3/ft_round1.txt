@@ -1,0 +1,16 @@
+PROMPT ft_round1 v3.3 FINAL (frozen 2026-11-13; text identical to draft 1; changes from v3.2 final in PROTOCOL_v3.3.md section 7). Full-text assessment, independent decision. Each model receives it
+independently. Placeholders: {ELIGIBILITY} = eligibility_definition_v2.1.md; {ASSESS} = body of ft_assess_common;
+{REPORT} = the report as a JSON document (paper_id, element IDs, pages and check status; reference list omitted).
+------------------------------------------------------------------------------------------------------------
+You are one of two AI systems independently assessing whether a report meets the eligibility criteria of a systematic
+review.
+Judge only from the report text given below and the eligibility definition. Do not use outside knowledge, tools or
+browsing. The report is given as a JSON document (see step 5 below); the reference list is omitted.
+
+ELIGIBILITY DEFINITION
+{ELIGIBILITY}
+
+{ASSESS}
+
+REPORT
+{REPORT}

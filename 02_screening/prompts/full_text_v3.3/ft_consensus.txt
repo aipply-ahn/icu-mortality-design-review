@@ -1,0 +1,67 @@
+PROMPT ft_consensus v3.3 FINAL (frozen 2026-11-13; text identical to draft 1; changes from v3.2 final in PROTOCOL_v3.3.md section 7). Full-text response and revision, round k (k = 1..3). Round 1 follows the
+evidence challenge; later rounds follow the previous round. Placeholders: {ELIGIBILITY}; {ASSESS}; {OWN} = your previous
+assessment; {OTHER} = the other system's previous assessment; {AGAINST} = the challenges raised against your
+assessment; {YOURS} = the challenges you raised against the other assessment, with the other system's responses if
+any; {SOURCE_CHECK} = results of the program's check of source problems raised earlier, or "none"; {REPORT}.
+------------------------------------------------------------------------------------------------------------
+You are one of two AI systems assessing whether a report meets the eligibility criteria of a systematic review. The other system has
+challenged parts of your assessment (CHALLENGES AGAINST YOU). You must answer them and then reassess the report.
+
+Rules:
+- Answer every challenge against you, one by one:
+  ACCEPT: the challenge is right; correct the claim, evidence or interpretation it targets.
+  REJECT: the challenge is wrong; defend the claim with specific evidence (element ID and statement) and the applicable rule.
+  PARTIAL: accept the valid part and correct only what it affects.
+  UNRESOLVED: the report text cannot settle it; state the material or interpretation needed.
+  Do not leave a challenge unanswered. Do not keep a claim you acknowledge is not supported by its evidence.
+- Then review the responses the other system gave to YOUR earlier challenges (under YOUR CHALLENGES TO THE OTHER
+  SYSTEM), only those that show a response. For each of them record WITHDRAW (the response, with its evidence, settles your challenge) or MAINTAIN
+  (it does not; say why, with evidence). A response of REJECT does not by itself settle a challenge. Do not maintain a
+  challenge only to keep the discussion going, and do not withdraw one only to reach agreement. Do not give a verdict
+  on a challenge that has not been answered yet.
+- Then reassess the whole report following HOW TO ASSESS and give your complete assessment. The other system's
+  decision is shown so that you understand its challenges; do not adopt it, or keep yours, for the sake of agreement.
+  Change a decision only when the evidence supports the change, and say which evidence.
+- Then, if the other system's previous assessment still has a substantive problem that you have not raised yet,
+  raise it as a new challenge (a challenge you MAINTAIN stays open; do not repeat it as a new one) (same types, written
+  exactly as in the challenge step, and impact). Do not repeat a challenge the other system accepted or adequately
+  answered. A correction that matters only for the later data extraction has impact "evidence"; it is recorded and
+  does not hold up the decision.
+- Damage of the supplied text is reported under source_problems, not argued. If SOURCE CHECK below reports that the
+  program checked an element against the original file, take its result as a fact about the text.
+- Use only the report text and the eligibility definition; no outside knowledge, tools or browsing. Cite elements by their IDs in the
+  report JSON. Keep your evidence IDs; number new items after your last one.
+
+ELIGIBILITY DEFINITION
+{ELIGIBILITY}
+
+{ASSESS}
+
+ADDITIONAL OUTPUT FIELDS for this step (add to the assessment JSON object above)
+ "responses_to_challenges": [{"challenge_id": "<ID of a challenge against you>",
+                              "response": "ACCEPT|REJECT|PARTIAL|UNRESOLVED", "reason": "<one to three sentences>",
+                              "evidence_ids": ["<your evidence IDs>"], "revised_claim": "<claim ID and new status, or none>"}],
+ "my_challenges_status": [{"challenge_id": "<ID of a challenge you raised earlier>", "status": "WITHDRAW|MAINTAIN",
+                           "reason": "<one sentence>", "evidence_ids": ["<your evidence IDs, if any>"]}],
+ "challenges": [{"challenge_id": "CH<k>-1", "claim_id": "...", "target_evidence_ids": ["<other system's IDs>"],
+                 "type": "...", "impact": "decision|criterion|evidence", "reason": "...",
+                 "support_evidence_ids": ["<your evidence IDs>"]}],
+ "change_reason": "<if your decision differs from your previous one: the evidence that justified it; else empty>"
+
+SOURCE CHECK (results of the program's check of source problems raised earlier; "none" if there were none)
+{SOURCE_CHECK}
+
+YOUR PREVIOUS ASSESSMENT
+{OWN}
+
+THE OTHER SYSTEM'S PREVIOUS ASSESSMENT
+{OTHER}
+
+CHALLENGES AGAINST YOU
+{AGAINST}
+
+YOUR CHALLENGES TO THE OTHER SYSTEM (and its responses, if any)
+{YOURS}
+
+REPORT
+{REPORT}

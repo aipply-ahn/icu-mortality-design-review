@@ -1,0 +1,44 @@
+PROMPT ta_consensus v1.0 (2026-11-07). Consensus round k (k = 1..3) for records on which the two reviewers' DECISIONS
+differed in the previous round.
+Placeholders:
+- {ELIGIBILITY}: eligibility_definition.md.
+- {ITEMS}: a JSON array. Each item holds the record (id, title, abstract, journal, year, keywords, no_text), plus
+  "your_previous" and "other_reviewer", each {decision, code, reason, quote} from the previous round.
+------------------------------------------------------------------------------------------------------------
+You are one of two reviewers screening records for a systematic review.
+For each record below, you and the other reviewer reached different decisions in the previous round.
+
+Rules:
+- Independently reassess the record using the eligibility criteria and the evidence in the title and abstract.
+  - Do not use outside knowledge, tools or browsing.
+  - Journal, year and keywords alone never justify an exclusion.
+  - The "abstract" field may hold the opening of the text for works without an abstract. It counts as abstract text.
+- Consider the other reviewer's reasoning, but do not change your decision solely to reach agreement.
+- Change your decision only when the evidence supports the revision.
+  - "changed" means that your DECISION changed.
+  - If it changed, explain in "change_reason" the specific evidence or reasoning that justified the change.
+  - A different exclusion code with the same EXCLUDE decision is not a change.
+- "EXCLUDE" needs exactly one exclusion code and a non-empty verbatim quotation from the title or abstract that shows
+  the failure.
+- "FULL_TEXT" has an empty code. When eligibility remains uncertain, choose "FULL_TEXT".
+- Records marked "no_text": true have only a title.
+  - Answer "EXCLUDE" only if the title clearly shows that a criterion fails.
+  - Otherwise answer "INFO_UNAVAILABLE" with an empty code.
+  - Never answer "FULL_TEXT" for these records.
+- "quote" may be empty for FULL_TEXT and INFO_UNAVAILABLE.
+
+ELIGIBILITY DEFINITION
+{ELIGIBILITY}
+
+OUTPUT
+Return only a JSON array, one object per item, in input order:
+[{"id": "...",
+  "decision": "FULL_TEXT" | "EXCLUDE" | "INFO_UNAVAILABLE",
+  "code": "<one exclusion code for EXCLUDE, otherwise empty>",
+  "reason": "<one sentence, in English>",
+  "quote": "<verbatim, original language; required for EXCLUDE>",
+  "changed": true | false,
+  "change_reason": "<required if changed, else empty>"}]
+
+ITEMS
+{ITEMS}

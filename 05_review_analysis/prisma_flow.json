@@ -1,0 +1,41 @@
+{
+ "_note": "Search v3 flow (reconciled 2026-11-26 from record IDs). identified/duplicates/type rule from raw_v6/stage_counts.json; TA decisions from screening_ta/screening_results.jsonl (EXCLUDE 27,269; FULL_TEXT 1,379; NO_ABSTRACT 19 = records without any abstract set aside before screening, amendment 2026-11-09). The earlier '1,399' was 1,379 + 20 NO_ABSTRACT from an older summary (one record later moved to EXCLUDE); NO_ABSTRACT records were never sent to full text. report_checks_removed.csv has 43 rows: 37 concern the 1,379 full-text records (non-English 23, no page found 13, duplicate 1) and 6 concern records that are now excluded at title/abstract, so they do not enter the flow. 1,379 - 37 = 1,342 = fulltext/retrieval_results.csv rows (ok 1,272; not retrieved 70). Two of the 1,272 (FT0993, FT1109) were later judged not obtainable at assessment (selection_record NOT_RETRIEVED) and are counted as not retrieved: 72; assessed 1,270; excluded 649; included 621.",
+ "identified": 80660,
+ "pubmed": 20370,
+ "europepmc": 22210,
+ "openalex": 38080,
+ "duplicates": 42191,
+ "after_dedup": 38469,
+ "type_rule": 9439,
+ "type_update": 363,
+ "screened": 28667,
+ "ta_excluded": 27269,
+ "sought": 1342,
+ "not_retrieved": 72,
+ "assessed": 1270,
+ "ft_excluded": 649,
+ "ft_excluded_codes": {
+  "Not an ICU cohort": 171,
+  "Single disease or condition": 128,
+  "No machine-learning model": 116,
+  "Not patient-level EHR data": 87,
+  "Not original research": 68,
+  "No death outcome": 43,
+  "Not a prediction": 17,
+  "Not peer reviewed": 11,
+  "Paediatric only": 8
+ },
+ "included": 621,
+ "no_abstract_set_aside": 19,
+ "to_fulltext": 1379,
+ "removed_before_retrieval": 37,
+ "removed_before_retrieval_reasons": {
+  "Non-English report": 23,
+  "Report could not be located": 13,
+  "Duplicate report": 1
+ },
+ "not_retrieved_detail": {
+  "not obtained at retrieval": 70,
+  "not obtainable at full-text assessment": 2
+ }
+}

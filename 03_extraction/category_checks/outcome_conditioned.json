@@ -1,0 +1,103 @@
+{
+ "n_end_anchored": 34,
+ "candidates": [
+  "FT0116",
+  "FT0151",
+  "FT0154",
+  "FT0180",
+  "FT0242",
+  "FT0365",
+  "FT0379",
+  "FT0398",
+  "FT0513",
+  "FT0636",
+  "FT0667",
+  "FT1151",
+  "FT1266"
+ ],
+ "n_candidates": 13,
+ "studies": {
+  "FT0151": {
+   "evaluation": true,
+   "training": true,
+   "decedents": "12 h window ending 1, 2, 4 or 8 h before death",
+   "survivors": "12 h window at a random time in the admission",
+   "passages": [
+    "at random for each patient",
+    "TP hours before the onset",
+    "Mortality is defined as the patient",
+    "Death during ICU stay"
+   ],
+   "note": "v14 review: the report predicts nine conditions; mortality (death in the ICU, 213 of 1,137 admissions, own AUROC in Tables 3-4) is one of them, and the same sampling rule (positive: window TP h before onset = death; negative: random window) applies to it (P0015, P0026, T02, T03)",
+   "passages_found": true
+  },
+  "FT0180": {
+   "evaluation": true,
+   "training": true,
+   "decedents": "late deaths: 24 h window starting 3, 7 or 14 days before death",
+   "survivors": "first 24 h after admission (also early deaths)",
+   "passages": [
+    "always the first 24 h after admission",
+    "their time of death was set as the end time"
+   ],
+   "passages_found": true
+  },
+  "FT0242": {
+   "evaluation": true,
+   "training": true,
+   "note": "survivors' reference times matched to the decedents' distribution of time since admission (a design that reduces, but does not remove, outcome-dependent placement)",
+   "decedents": "window ending immediately before death",
+   "survivors": "pseudo-reference point sampled from the decedents’ end-point distribution, not discharge",
+   "passages": [
+    "pseudo-reference point rather than the discharge time",
+    "ended immediately before this point"
+   ],
+   "passages_found": true
+  },
+  "FT0513": {
+   "evaluation": true,
+   "training": true,
+   "decedents": "48 h window ending a random offset before death",
+   "survivors": "first 48 h after ICU admission",
+   "passages": [
+    "within 48 h after admission to the ICU is used as a negative sample",
+    "death time"
+   ],
+   "passages_found": true
+  },
+  "FT1266": {
+   "evaluation": true,
+   "training": false,
+   "decedents": "window ending 0, 4, 8, 16 or 24 h before death (evaluation only)",
+   "survivors": "random window in the stay; training used a random window for every patient",
+   "passages": [
+    "random time window during their ICU stay was used",
+    "before mortality"
+   ],
+   "passages_found": true
+  }
+ },
+ "not_counted": {
+  "FT0116": "decedents and survivors both placed within the hour before death or discharge (evaluation); training random for all",
+  "FT0154": "both placed before death or discharge",
+  "FT0365": "both placed before discharge or death",
+  "FT0379": "both placed before the end",
+  "FT0398": "both placed before the end",
+  "FT0636": "both placed before death or discharge",
+  "FT0667": "both placed before death or discharge",
+  "FT1151": "evaluation at the last step for all; training every step for all"
+ },
+ "evaluation": [
+  "FT0151",
+  "FT0180",
+  "FT0242",
+  "FT0513",
+  "FT1266"
+ ],
+ "training": [
+  "FT0151",
+  "FT0180",
+  "FT0242",
+  "FT0513"
+ ]
+}

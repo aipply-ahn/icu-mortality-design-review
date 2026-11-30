@@ -1,0 +1,589 @@
+"""Additional File 1 (Excel workbook) rebuilt from the 621-study analysis (2026-11-29).
+
+Every value is taken from the data and rules of numbers621.py / ladder621.py / perf_pair_summary.json (imported, not
+re-implemented; the two Table 1 classifiers grid() and filling() are nested inside numbers621.main() and are copied verbatim).
+Nothing from the obsolete 183-study workbook is reused. No abstracts, no full-text passages beyond the coded value quotes,
+no MIMIC data.
+
+Run:  CODING_ITEMS=v2 python -I tools/paper621/af1_build621.py            (build + verify)
+      CODING_ITEMS=v2 python -I tools/paper621/af1_build621.py --verify   (verify the saved workbook only)
+Output: paper/Additional_File_1_studies_and_tasks.xlsx"""
+import collections, csv, json, os, re, statistics as st, sys
+os.environ.setdefault('CODING_ITEMS', 'v2')
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+ROOT = '/data2/project/ahnbi_c2/paper_EHR_survival_review'
+OUT = os.path.join(ROOT, 'paper/Additional_File_1_studies_and_tasks.xlsx')
+S3 = os.path.join(ROOT, 'results/derived/search_v3')
+GEN = os.path.join(ROOT, 'paper/src/generated621')
+DES = ('single_time_point', 'repeated', 'end_anchored')
+GN = {'single_time_point': 'Single-time-point prognosis', 'repeated': 'Repeated prediction', 'end_anchored': 'End-anchored prediction'}
+NG = {v: k for k, v in GN.items()}
+NONE = 'No value (not counted)'   # numbers621 '__none'
+
+
+# ------------------------------------------------------------------ copied verbatim from numbers621.main() (nested there)
+def grid(v, d=None):
+    t = v.lower()
+    m = re.search(r'(\d+(?:\.\d+)?)\s*-?\s*(min(?:ute)?s?|h(?:ours?|r)?|days?)\b', t)
+    if not m or 'not_reported' in t[:m.start()]: return []
+    n = float(m.group(1)); u = m.group(2); h = n / 60 if u.startswith('min') else n * 24 if u.startswith('d') else n
+    return [f'{h:g} h grid']
+
+
+def filling(v, d=None):
+    t = v.lower(); out = []
+    if re.search(r'carry|forward.?fill|last observ|most recent', t): out.append('carry forward')
+    if re.search(r'\b(mean|median|average)', t) and not re.search(r'model-based|multiple imput|chained', t): out.append('mean or median')
+    if re.search(r'model-based|multiple imput|chained|mice|nearest neighbo|knn|regression imput|missforest|autoencoder', t): out.append('model-based imputation')
+    if re.search(r'normal.value|reference value|normal range', t): out.append('normal value')
+    if re.search(r'interpolat', t): out.append('interpolation')
+    if re.search(r'complete.case', t): out.append('complete-case exclusion')
+    return out
+
+
+def build():
+    import numbers621 as M
+    import ladder621 as LD
+    N = json.load(open(os.path.join(GEN, 'numbers621.json')))
+    FLOW = json.load(open(os.path.join(GEN, 'flow621.json')))
+    STUDIES, BY, G, TASKS, est = M.STUDIES, M.BY, M.G, M.TASKS, M.est
+    IDS = M.IDS; meta = M.meta
+    j = lambda xs: '; '.join(x for x in xs if x)
+
+    def schedule_cls(v, d): return M.ptime(v, d) if d == 'repeated' else []
+    def endgap_cls(v, d): return M.ptime(v, d) if d == 'end_anchored' else []
+    schedule_cls.__name__ = endgap_cls.__name__ = '<lambda>'   # numbers621 passes lambdas; only the name is read
+
+    # component, panel, item, classifier, not-stated label, short heading
+    COMP = [('A_risk', 'Fig 3A', 'task.risk_set', M.risk, 'Not stated'),
+            ('A_later', 'Fig 3A', 'task.later_event_selection', M.later, '__none'),
+            ('A_minstay', 'Table 1 (A)', 'task.later_event_selection', M.min_stay, '__none'),
+            ('A_maxstay', 'Table 1 (A)', 'task.later_event_selection', M.max_stay, '__none'),
+            ('B_time', 'Fig 3B', 'task.prediction_time', M.ptime_item, 'Not stated'),
+            ('B_schedule', 'Fig 3B', 'task.schedule', schedule_cls, 'Not stated'),
+            ('B_endgap', 'Fig 3B', 'task.end_gap', endgap_cls, 'Not stated'),
+            ('C_history', 'Fig 3C', 'task.history', M.hist, 'Not stated'),
+            ('D_scope', 'Fig 3D', 'outcome.event_scope', M.death, 'Not stated'),
+            ('D_horizon', 'Fig 3D', 'outcome.horizon', M.horizon, '__none'),
+            ('E_eval', 'Fig 3E', 'task.evaluation_records', M.evalrec, 'Not stated'),
+            ('E_train', 'Table 1 (training records)', 'task.training_records', M.train_end, '__none'),
+            ('F_clock', 'Fig 3F', 'task.record_clock_time', M.clock, 'Not stated'),
+            ('T1_grid', 'Table 1 (EHR data)', 'predictors.grid_width', grid, 'Not stated'),
+            ('T1_fill', 'Table 1 (EHR data)', 'processing.missing_values', filling, 'Not stated')]
+
+    # ---------------------------------------------------------- tasks (task.design entries) and task IDs
+    task_rows = []; TID = {}   # (f, index in TASKS[f]) -> task id
+    for f in STUDIES:
+        o = BY[f].get('task.design') or {}; k = 0; n = 0
+        for t in o.get('task_values') or []:
+            n += 1; tid = f'{f}-T{n:02d}'
+            c = M.first_cat(t['value'], DES + ('unclassified',))
+            classified = t['task_class'] == 'established' and o.get('class') in ('usable', 'unclear') and c in DES and (f, c) not in M.GROUP_DROP
+            if classified:
+                assert TASKS[f][k][0] == c, (f, k); TID[(f, k)] = tid; k += 1
+            task_rows.append(dict(f=f, tid=tid, unit=t.get('unit') or '', value=t['value'], tclass=t['task_class'],
+                                  design=GN[c] if classified else 'Unclassified' if c == 'unclassified' else 'Not counted',
+                                  counted='yes' if classified else 'no', uncl='yes' if c == 'unclassified' else 'no', ev=j(o.get('evidence_ids') or [])))
+        assert k == len(TASKS[f]), f
+
+    def matched_tasks(f, unit, d):
+        """Task IDs of design d whose label best matches the value label (the Jaccard rule of numbers621.groups_of)."""
+        u = M.toks(unit); best = [(len(u & M.toks(tu)) / (len(u | M.toks(tu)) or 1), i) for i, (dd, tu) in enumerate(TASKS[f])]
+        m = max(best)[0] if best else 0
+        ids = [TID[(f, i)] for jj, i in best if (jj == m and jj > 0) and TASKS[f][i][0] == d]
+        return ids or [TID[(f, i)] for i, (dd, tu) in enumerate(TASKS[f]) if dd == d]
+
+    # ---------------------------------------------------------- per-value and per-study categories (mirrors numbers621.per_group)
+    val_rows = []; stud = {}   # (comp, f, d) -> (cats list, {cat: sources})
+    task_cat = collections.defaultdict(lambda: collections.defaultdict(list))   # (tid, item) -> lists
+    for comp, panel, item, cls, ns in COMP:
+        for f in STUDIES:
+            if not G[f]: continue
+            seen = collections.defaultdict(list); src = collections.defaultdict(set)
+            o = BY[f].get(item)
+            for t in est(o):
+                for d in M.groups_of(f, t.get('unit')):
+                    if M.er_override(item, f, d) is not None: continue
+                    r = M.vc(item, t['value'], d, f, cls.__name__)
+                    if r == 'differ': cs, how = [M.DIFFER], 'coders differ'
+                    elif r: cs, how = M.ai_labels(item, cls.__name__, r, d) or [], 'classified with the report' if r.get('round') == 3 else 'classified'
+                    else: cs, how = cls(t['value'], d) or [], 'keyword rule'
+                    for c in cs:
+                        if c not in seen[d]: seen[d].append(c)
+                        src[d, c].add(how)
+                    mt = matched_tasks(f, t.get('unit') or '', d)
+                    val_rows.append(dict(f=f, comp=comp, panel=panel, item=item, unit=t.get('unit') or '', value=t['value'], d=GN[d],
+                                         cats=j(cs) if cs else '(no category)', how=how, tasks=j(mt), ev=j(o.get('evidence_ids') or [])))
+                    for tid in mt:
+                        task_cat[(tid, item)]['value'].append(t['value']); task_cat[(tid, item)]['cat'] += cs; task_cat[(tid, item)]['how'].append(how)
+            for d in G[f]:
+                eo = M.er_override(item, f, d)
+                if eo is not None:   # end-anchored record check (end_record_check.py, v12 review)
+                    for c in eo:
+                        if c == 'Not stated': continue
+                        if c not in seen[d]: seen[d].append(c)
+                        src[d, c].add('coders differ (end-anchored record check)' if c == M.DIFFER else 'outcome-conditioned selection (outcome_conditioned.json, source check of both coders\' quotes)' if c == M.OC_LAB else 'end-anchored record check')
+                    val_rows.append(dict(f=f, comp=comp, panel=panel, item=item, unit='(study, end-anchored tasks)', value='end_record_check.json: ' + json.dumps({w: M.ER[f][M.ER_LAB[item][0]][w]['cats'] for w in ('claude', 'codex')}),
+                                         d=GN[d], cats=j(eo) if eo else '(no category)', how='end-anchored record check', tasks=j(matched_tasks(f, '', d)), ev=''))
+                if seen[d]: stud[(comp, f, d)] = (seen[d], {c: j(sorted(src[d, c])) for c in seen[d]})
+                else:
+                    c = 'Pending' if (o or {}).get('class') == 'pending' else ns
+                    stud[(comp, f, d)] = ([c], {c: 'pending' if c == 'Pending' else 'not stated' if c == 'Not stated' else ''})
+
+    # ---------------------------------------------------------- study-level values (rules of numbers621.main)
+    yrs = {f: int(meta.get(IDS[f]['record_id'], {}).get('year') or 0) for f in STUDIES}
+    per = lambda y: 'to 2015' if y <= 2015 else '2016-2020' if y <= 2020 else '2021-2023' if y <= 2023 else '2024-2026'
+    conf = lambda f: bool(re.search(r'conference|proceedings|symposium|workshop|congress|lecture notes|ieee international|acm', (meta.get(IDS[f]['record_id'], {}).get('journal') or ''), re.I))
+    db = lambda f: ' '.join(t['value'] for t in est(BY[f].get('data_source.databases'))).lower()
+    own = lambda f: bool(re.search(r'hospital|institution|private|local|university|medical center|centre', db(f)))
+    pub = lambda f: bool(re.search(r'mimic|eicu|hirid|amsterdam|sicdb|pic\b|physionet|zigong', db(f)))
+    route = lambda f: ' '.join(t['value'] for t in est(BY[f].get('validation.route'))).lower()
+
+    def strongest(f):
+        r = route(f)
+        if re.search(r'other_database|geographic_or_other_site', r): return 'another site or database'
+        if 'temporal' in r: return 'later period'
+        if re.search(r'random_split|cross_validation|bootstrap', r): return 'internal only'
+        if 'apparent' in r: return 'apparent only'
+        return 'not stated'
+    jv = lambda f, it: ' '.join(t['value'] for t in est(BY[f].get(it))).lower()
+
+    def status(f, item, test=None):
+        o = BY[f].get(item, {}); vs = ' '.join(t['value'] for t in est(o)).lower()
+        if o.get('class') == 'pending': return 'pending'
+        if test and vs: return test(vs)
+        return 'stated' if vs else 'not stated'
+    REP = [('risk_set', 'task.risk_set', None), ('prediction_time', 'task.prediction_time', None), ('history', 'task.history', None), ('death', 'outcome.event_scope', None),
+           ('representation', 'predictors.representation', None), ('route', 'validation.route', None), ('evaluation_records', 'task.evaluation_records', None),
+           ('availability', 'processing.availability_at_prediction', None), ('fit_scope', 'processing.fit_scope', M.fit_all_train),
+           ('comparison_test', 'performance.comparison_test', lambda vs: 'yes' if vs.startswith('yes') else 'no'),
+           ('calibration', 'performance.calibration', lambda vs: 'no' if vs.strip().startswith('no') else 'yes'),
+           ('auprc_prev', 'performance.auprc_prevalence', lambda vs: 'AUPRC with prevalence' if re.search(r'auprc: yes.*prevalence[^;]*: printed', vs) else 'AUPRC without prevalence' if 'auprc: yes' in vs else 'no AUPRC'),
+           ('auroc', 'performance.auroc', lambda vs: 'yes' if vs.startswith('yes') else 'no')]
+    REPLAB = {'risk_set': 'Who is included at the prediction time', 'prediction_time': 'When the prediction is made', 'history': 'Hours of history each record uses',
+              'death': 'What counts as death', 'evaluation_records': 'Records used to compute the AUROC', 'representation': 'Form of the EHR data',
+              'fit_scope': 'Every preprocessing step fitted on training data only', 'availability': 'When each value became available', 'route': 'Where the model was validated',
+              'calibration': 'Calibration', 'auprc_prev': 'AUPRC with the death rate', 'comparison_test': 'Test or CI of the difference between two models', 'auroc': 'AUROC reported'}
+
+    # ---------------------------------------------------------- AUROC rows (ladder621)
+    rs = LD.rows_ok(); C = LD.cells(rs)
+    IX = {i: (x, fam, v) for i, x, fam, v in rs}
+    RC = {o['idx']: o for o in map(json.loads, open(os.path.join(M.R2, 'perf_row_check.jsonl')))}
+    LV = {o['idx']: o for o in map(json.loads, open(os.path.join(M.R2, 'ladder_verify.jsonl')))}
+    used_file = [json.loads(l)['idx'] for l in open(os.path.join(M.R2, 'ladder_rows.jsonl'))]
+    au_rows = []; cell_id = {}
+    for (f, t, sp), fm in sorted(C.items()):
+        cid = cell_id.setdefault((f, t, sp), f'C{len(cell_id) + 1:04d}')
+        d = M.task_design(f, t); s = LD.setting(f, t)
+        for fam, (v, i) in sorted(fm.items()):
+            x = IX[i][0]; rc = RC.get(i); lv = LV.get(i)
+            au_rows.append(dict(idx=i, f=f, task=x['task'], split=x['dataset_or_split'], cell=cid, model=x['model'], fam=fam, deep='yes' if fam in M.DEEP else 'no',
+                                metric=x['metric'], printed=x['estimate'] or x['value'], ci=x.get('ci') or '', v=round(v, 6), ev=x.get('evidence_id') or '', src=x.get('source') or '',
+                                rc=('verified' if rc['verified'] else 'failed') + f" ({rc['source']})" if rc else 'not checked',
+                                lv=('verified' if lv['verified'] else 'failed') if lv else 'not in this check',
+                                d=GN[d] if d else 'No single classified design', s={'single': 'single-time-point', 'monitoring': 'monitoring-oriented'}.get(s, 'not assigned'),
+                                ncell=len(fm), o=LD.outcome_of(t) or '', et=LD.evaltype_of(sp) or '', db=LD.db_of(sp, t) or ''))
+    assert sorted(r['idx'] for r in au_rows) == sorted(used_file), 'AUROC rows differ from ladder_rows.jsonl'
+
+    PP = json.load(open(os.path.join(M.R2, 'perf_pair_summary.json')))
+
+    # ---------------------------------------------------------- sheets
+    sheets = []   # (name, title line, [(col, definition)], rows)
+    fam_txt = lambda f: j(sorted({M.NORM.get(v, v) for v in M.families(f).values()}))
+    cnt = lambda f, d: sum(x == d for x, _ in TASKS[f])
+    all_tasks = collections.Counter(r['f'] for r in task_rows)
+    uncl = collections.Counter(r['f'] for r in task_rows if r['uncl'] == 'yes')
+    in_lad = {r['f'] for r in au_rows}; in_pair = set(PP['studies'])
+    rid = lambda f: IDS[f]['record_id']
+    doi = lambda f: (meta.get(rid(f), {}).get('doi') or (rid(f) if rid(f).startswith('10.') else ''))
+    title = lambda f: IDS[f]['title']
+    metric = {
+        'auroc': lambda f: 'yes' in jv(f, 'performance.auroc')[:4],
+        'auprc_prev': lambda f: bool(re.search(r'auprc: yes.*prevalence[^;]*: printed', jv(f, 'performance.auprc_prevalence'))),
+        'calibration': lambda f: not jv(f, 'performance.calibration').strip().startswith('no') and bool(est(BY[f].get('performance.calibration')))}
+    yn = lambda b: 'yes' if b else 'no'
+    tod = lambda f: bool(est(BY[f].get('task.time_of_day_discussed'))) and 'yes' in jv(f, 'task.time_of_day_discussed')[:5]
+
+    cols = [('Study ID', 'Identifier of the included study (paper_id, FT####) used throughout this workbook'),
+            ('Record ID', 'Identifier of the search record (DOI, PMID or OpenAlex work ID)'), ('DOI', 'DOI where available'),
+            ('Title', 'Title of the report'), ('Year', 'Publication year (search record)'), ('Venue', 'Journal or proceedings (search record)'),
+            ('Publication type', "'Conference or proceedings' when the venue matches conference|proceedings|symposium|workshop|congress|lecture notes|ieee international|acm, otherwise 'Journal article' (numbers621 rule)"),
+            ('Period', 'Publication period: to 2015, 2016-2020, 2021-2023, 2024-2026'),
+            ('Databases (coded)', 'Coded values of data_source.databases (field values, unit label omitted), joined by ;'),
+            ('MIMIC', "yes if 'mimic' appears in the coded databases"), ('eICU', "yes if 'eicu' appears in the coded databases"),
+            ("Hospital's own data", 'yes if the coded databases mention a hospital, institution, private, local, university, medical center or centre source'),
+            ("Own data only", "Hospital's own data and no public database (MIMIC, eICU, HiRID, AmsterdamUMCdb, SICdb, PIC, PhysioNet, Zigong)"),
+            ('Design groups', 'Designs of the study\'s classified tasks (a study is in every group it has a task of)'),
+            ('Design combination', "Exclusive combination of design groups (Figure 1 bar); 'none classified' when no task has a classified design"),
+            ('Single-time-point tasks', 'Number of classified single-time-point prognosis tasks'), ('Repeated tasks', 'Number of classified repeated-prediction tasks'),
+            ('End-anchored tasks', 'Number of classified end-anchored tasks'), ('Classified tasks', 'Sum of the three columns before'),
+            ('Unclassified tasks', "Coded tasks whose design value is 'unclassified'"), ('Coded tasks', 'All coded task entries of the study (sheet Tasks)'),
+            ('Design pending', 'yes if the task.design field is unresolved (pending author adjudication)'),
+            ('Algorithm families', 'Algorithm families mapped from model.algorithms (numbers621.families, normalised)'),
+            ('Deep learning', 'yes if any family is feedforward, recurrent, convolutional, transformer/attention or graph network'),
+            ('Validation route (coded)', 'Coded values of validation.route'),
+            ('Strongest validation route', 'another site or database > later period > internal only (random split, cross-validation, bootstrap) > apparent only > not stated'),
+            ('Internal hold-out method', 'How the internal held-out set was made (validation.route holdout_method), blank if not applicable'),
+            ('AUROC reported (Table 1)', "yes if the coded performance.auroc value starts with 'yes' (Table 1 Metrics row)"),
+            ('AUPRC with the death rate (Table 1)', 'yes if AUPRC is reported and the death rate (prevalence) is printed'),
+            ('Calibration reported (Table 1)', "yes if performance.calibration is coded and does not start with 'no'"),
+            ('Time of day discussed', "yes if task.time_of_day_discussed starts with 'yes'"),
+            ('In AUROC comparison (Fig 4A/B)', 'yes if the study has at least one row in AUROC_records'),
+            ('In external pair (Fig 4C)', 'yes if the study is in AUROC_pairs')]
+    rows = []
+    for f in STUDIES:
+        rows.append([f, rid(f), doi(f), title(f), yrs[f] or None, meta.get(rid(f), {}).get('journal') or '', 'Conference or proceedings' if conf(f) else 'Journal article', per(yrs[f]),
+                     j(t['value'] for t in est(BY[f].get('data_source.databases'))), yn('mimic' in db(f)), yn('eicu' in db(f)), yn(own(f)), yn(own(f) and not pub(f)),
+                     j(GN[d] for d in G[f]), ' + '.join(G[f]) if G[f] else 'none classified', cnt(f, 'single_time_point'), cnt(f, 'repeated'), cnt(f, 'end_anchored'),
+                     len(TASKS[f]), uncl[f], all_tasks[f], yn(f in M.pending_design), fam_txt(f), yn(bool({M.NORM.get(v, v) for v in M.families(f).values()} & M.DEEP)),
+                     j(t['value'] for t in est(BY[f].get('validation.route'))), strongest(f), BY[f].get('validation.route', {}).get('holdout_method') or '',
+                     yn(metric['auroc'](f)), yn(metric['auprc_prev'](f)), yn(metric['calibration'](f)), yn(tod(f)), yn(f in in_lad), yn(f in in_pair)])
+    sheets.append(('Studies', 'One row per included study (621).', cols, rows))
+
+    IT13 = [('task.risk_set', 'Risk set'), ('task.later_event_selection', 'Later-event selection (incl. min/max stay)'), ('task.prediction_time', 'Prediction time'),
+            ('task.schedule', 'Schedule'), ('task.end_gap', 'End gap'), ('task.history', 'History'), ('outcome.event_scope', 'Event scope'), ('outcome.horizon', 'Horizon'),
+            ('task.evaluation_records', 'Evaluation records'), ('task.training_records', 'Training records'), ('task.record_clock_time', 'Record clock time'),
+            ('predictors.grid_width', 'Grid width'), ('processing.missing_values', 'Missing values')]
+    cols = [('Study ID', 'Study (sheet Studies)'), ('Task ID', 'Study ID + T## in the order the coded task.design entries are listed'),
+            ('Task label', 'Task label (unit) given by the coders'), ('Design (coded value)', 'Coded task.design value with the quoted text'),
+            ('Task class', "established = task taken as coded; unclear = task entry kept but not established (not counted)"),
+            ('Design group', "Design category read from the coded value (first of single_time_point / repeated / end_anchored); 'Unclassified' or 'Not counted' otherwise"),
+            ('Counted in Figure 1', 'yes for established tasks with a design category (task counts in numbers621.json tasks_by_design)'),
+            ('Unclassified task', "yes if the coded design is 'unclassified' (counted in the 1,053 coded tasks)"),
+            ('Evidence IDs (task.design)', 'IDs of the numbered pieces of the transcribed report cited for task.design')]
+    for it, lab in IT13:
+        cols += [(f'{lab}: coded value', f'Coded {it} value(s) attached to this task (label match, see Task_values); display only'),
+                 (f'{lab}: category', f'Figure 3 / Table 1 category assigned to those value(s) for the task\'s design (numbers621 rules)'),
+                 (f'{lab}: category source', 'classified (both AIs, from the coded text) / classified with the report (round 3) / coders differ / keyword rule; blank = no value attached')]
+    rows = []
+    for r in task_rows:
+        row = [r['f'], r['tid'], r['unit'], r['value'], r['tclass'], r['design'], r['counted'], r['uncl'], r['ev']]
+        for it, lab in IT13:
+            tc = task_cat.get((r['tid'], it), {})
+            row += [j(dict.fromkeys(tc.get('value', []))), j(dict.fromkeys(tc.get('cat', []))), j(dict.fromkeys(tc.get('how', [])))]
+        rows.append(row)
+    sheets.append(('Tasks', 'One row per coded prediction task. Figure counts are per study and are recomputed from Figure3_studies or Task_values, not from this sheet: coded values are recorded per item with their own labels and are attached to tasks here by label similarity.', cols, rows))
+
+    cols = [('Study ID', 'Study'), ('Component', 'Analysis component (see Reproduce): A_risk, A_later, A_minstay, A_maxstay, B_time, B_schedule, B_endgap, C_history, D_scope, D_horizon, E_eval, E_train, F_clock, T1_grid, T1_fill'),
+            ('Panel', 'Figure 3 panel or Table 1 row fed by the component'), ('Item', 'Coded field'), ('Unit label', 'Label of the coded value (task, model or dataset as written by the coders)'),
+            ('Coded value', 'Coded value (contains the quoted report text)'), ('Design group', 'Design group the value is assigned to (the group whose task label matches best; all groups of the study when none matches)'),
+            ('Categories', "Categories assigned (several possible); '(no category)' = value gives no category in this component"),
+            ('Category source', 'classified (both AIs, from the coded text) / classified with the report (round 3, both AIs after reading the report) / end-anchored record check (evaluation and training records of end-anchored tasks, both AIs after reading the report, count and placement judged separately; end_record_check.py) / outcome-conditioned selection (end-anchored studies whose decedents\' evaluation records are placed before death and survivors\' by another rule; candidates from the record check, quotes confirmed in the report; outcome_conditioned.py) / coders differ (shown as not classified) / keyword rule (regular expressions of numbers621, used when the AIs gave no category)'),
+            ('Matched task IDs', 'Tasks of that design whose label best matches the value label (display only)'), ('Evidence IDs', 'IDs of the report pieces cited for the field')]
+    rows = [[r['f'], r['comp'], r['panel'], r['item'], r['unit'], r['value'], r['d'], r['cats'], r['how'], r['tasks'], r['ev']] for r in val_rows]
+    sheets.append(('Task_values', 'Every coded value that enters Figure 3 and the Table 1 rows, for the 420 studies with a classified design.', cols, rows))
+
+    cols = [('Study ID', 'Study'), ('Design group', 'Design group (a study with tasks of two designs has rows for both)'), ('Component', 'As in Task_values'), ('Panel', 'As in Task_values'),
+            ('Categories', f"Categories of the study in this design and component (union over its values). 'Not stated' = no categorised value; 'Pending' = field unresolved; '{NONE}' = component counts only stated categories"),
+            ('Category source', 'Source(s) of each category, in the order of Categories, separated by |')]
+    rows = []
+    for comp, panel, item, cls, ns in COMP:
+        for f in STUDIES:
+            for d in G[f]:
+                cs, src = stud[(comp, f, d)]
+                rows.append([f, GN[d], comp, panel, j(NONE if c == '__none' else c for c in cs), ' | '.join(src[c] for c in cs)])
+    sheets.append(('Figure3_studies', 'One row per study, design group and component: the counted unit of Figure 3 and Table 1.', cols, rows))
+
+    cols = [('Study ID', 'Study'), ('Design groups', 'As in Studies')] + [(REPLAB[k], f"Coded state of {it}: " + ('stated / not stated / pending' if t is None else
+             {'fit_scope': 'every step on training data only / at least one step on training data only / a step fitted on data outside the training set / not stated / pending',
+              'comparison_test': 'yes / no / not stated', 'calibration': 'yes / no / not stated', 'auroc': 'yes / no / not stated',
+              'auprc_prev': 'AUPRC with prevalence / AUPRC without prevalence / no AUPRC / not stated'}[k])) for k, it, t in REP]
+    rows = [[f, j(GN[d] for d in G[f])] + [status(f, it, t) for k, it, t in REP] for f in STUDIES]
+    sheets.append(('Reporting', 'Figure 5: whether each item is stated, one row per study (621).', cols, rows))
+
+    # full-text exclusions / not retrieved / set aside
+    SEL = [json.loads(l) for l in open(os.path.join(S3, 'screening_ft/final_run/selection_record.jsonl'))]
+    CODE = {'NOT_ICU': 'Not an ICU cohort', 'SINGLE_CONDITION': 'Single disease or condition', 'NOT_ML': 'No machine-learning model', 'NOT_PATIENT_EHR': 'Not patient-level EHR data',
+            'NOT_ORIGINAL': 'Not original research', 'NO_DEATH_OUTCOME': 'No death outcome', 'NOT_PREDICTION': 'Not a prediction', 'NOT_PEER_REVIEWED': 'Not peer reviewed', 'PAEDIATRIC': 'Paediatric only'}
+    cols = [('Report ID', 'Full-text report identifier (FT####)'), ('Record ID', 'Search record identifier'), ('Title', 'Title of the report'), ('Year', 'Publication year'),
+            ('Venue', 'Journal or proceedings'), ('Reason (Figure 1)', 'Exclusion reason as shown in Figure 1'), ('Reason code', 'Exclusion code of the eligibility criteria'),
+            ('Decided at', 'Selection step that settled the decision (stage 1 = two-AI decision; later stages = obtained material, author direction or author judgement)')]
+    rows = []
+    for x in sorted(SEL, key=lambda x: x['paper_id']):
+        if x['final']['decision'] != 'EXCLUDE': continue
+        m = meta.get(x['id'], {})
+        rows.append([x['paper_id'], x['id'], x['title'], int(m['year']) if str(m.get('year') or '').isdigit() else None, m.get('journal') or '', CODE[x['final']['code']], x['final']['code'], x['final']['decided_at']])
+    sheets.append(('Fulltext_exclusions', 'Reports excluded at full-text assessment (649).', cols, rows))
+
+    RR = list(csv.DictReader(open(os.path.join(S3, 'fulltext/retrieval_results.csv'))))
+    NR = {r['id']: r for r in csv.DictReader(open(os.path.join(S3, 'fulltext/not_retrieved.csv')))}
+    cols = [('Record ID', 'Search record identifier'), ('Report ID', 'FT#### for the two reports judged not obtainable at assessment, blank otherwise'), ('Title', 'Title'),
+            ('Year', 'Publication year'), ('Venue', 'Journal or proceedings'), ('Stage', 'not obtained at retrieval / not obtainable at full-text assessment'), ('Why not retrieved', 'Retrieval note')]
+    rows = []
+    for r in RR:
+        if r['status'] == 'ok': continue
+        n = NR.get(r['id'], {})
+        rows.append([r['id'], '', n.get('title') or '', int(n['year']) if str(n.get('year') or '').isdigit() else None, n.get('journal') or '', 'not obtained at retrieval', r['note']])
+    for x in SEL:
+        if x['final']['decision'] == 'NOT_RETRIEVED':
+            m = meta.get(x['id'], {})
+            rows.append([x['id'], x['paper_id'], x['title'], int(m['year']) if str(m.get('year') or '').isdigit() else None, m.get('journal') or '', 'not obtainable at full-text assessment', x['final']['decided_at']])
+    sheets.append(('Not_retrieved', 'Reports sought but not retrieved (72).', cols, rows))
+
+    TA = [json.loads(l) for l in open(os.path.join(S3, 'screening_ta/screening_results.jsonl'))]
+    ftset = {x['id'] for x in TA if x['final_decision'] == 'FULL_TEXT'}; rrset = {r['id'] for r in RR}
+    cols = [('Record ID', 'Search record identifier'), ('Title', 'Title'), ('Stage', "'No abstract, set aside' (title/abstract screening) or 'Removed before retrieval'"),
+            ('Reason', 'Reason (removal check)'), ('Basis', 'How the removal was established')]
+    rows = [[x['id'], x['title'], 'No abstract, set aside', 'no abstract or text available for screening', ''] for x in TA if x['final_decision'] == 'NO_ABSTRACT']
+    for r in csv.DictReader(open(os.path.join(S3, 'report_checks_removed.csv'))):
+        if r['id'] in ftset and r['id'] not in rrset:
+            rows.append([r['id'], r['title'], 'Removed before retrieval', r['check'] + (f" ({r['language']})" if r.get('language') else ''), r['basis']])
+    sheets.append(('Set_aside_records', 'Records without an abstract (19) and records removed before retrieval (37).', cols, rows))
+
+    cols = [('Row index', 'Index of the row in the extracted performance rows (perf_rows_analysis.jsonl)'), ('Study ID', 'Study'), ('Task (as extracted)', 'Task label of the performance row'),
+            ('Dataset or split', 'Internal evaluation dataset or split'), ('Cell ID', 'Cell = study x task x dataset/split'), ('Model', 'Model name as reported'),
+            ('Algorithm family', 'Family mapped from the model name (numbers621.fam_of)'), ('Deep learning family', 'yes for feedforward, recurrent, convolutional, transformer/attention, graph'),
+            ('Metric', 'Metric as reported'), ('Value printed', 'Point estimate as printed'), ('CI printed', 'Confidence interval as printed'),
+            ('AUROC used', 'Value on the 0-1 scale; the largest value of the family in the cell (the row used)'), ('Evidence ID', 'Report piece holding the value'),
+            ('Extracted by', 'both / claude_only / codex_only'), ('Row check', 'Two-AI check of every used row against the report (perf_row_check): verified (extraction source)'),
+            ('Earlier ladder check', 'Earlier two-AI check (ladder_verify) where done'), ('Task design', 'Design of the task (numbers621.task_design; blank design = no single classified design)'),
+            ('Setting', 'single-time-point vs monitoring-oriented (repeated or end-anchored); not assigned when the task has no single design'),
+            ('Families in cell', 'Number of families in the cell'),
+            ('Death definition (S5)', 'Death definition read from the task for the restricted analyses of Supplementary Table S5 (ladder621.outcome_of); blank = not assigned, cell left out of restricted analyses'),
+            ('Internal evaluation type (S5)', 'held-out split, cross-validation or bootstrap, read from the split (ladder621.evaltype_of); blank = not assigned'),
+            ('Database (S5)', 'MIMIC-IV, MIMIC-III, eICU, PhysioNet 2012 or another MIMIC version, read from the split and task (ladder621.db_of); blank = not assigned')]
+    rows = [[r['idx'], r['f'], r['task'], r['split'], r['cell'], r['model'], r['fam'], r['deep'], r['metric'], r['printed'], r['ci'], r['v'], r['ev'], r['src'], r['rc'], r['lv'], r['d'], r['s'], r['ncell'], r['o'], r['et'], r['db']] for r in au_rows]
+    sheets.append(('AUROC_records', 'Every internal AUROC row used in Figure 4A/B (one row per family and cell).', cols, rows))
+
+    cols = [('Study ID', 'Study'), ('Pair keys', 'Number of usable model-task pairs with internal and external AUROC'), ('Internal AUROC', 'Median over the pair keys of the internal AUROC'),
+            ('External AUROC', 'Median over the pair keys of the external AUROC'), ('External minus internal', 'Study value of Figure 4C: median over the pair keys of (external - internal)'),
+            ('Model change before external evaluation', 'not done (stated) / refit or recalibrated (printed) / model change not reported (validation.recalibration)'),
+            ('Proposed model available', 'yes if a pair key matches the proposed model'), ('External minus internal (proposed model)', 'Secondary analysis: median over the proposed-model keys')]
+    rows = [[f, o['n_keys'], o['internal'], o['external'], o['diff'], o['model_update'], yn(o['proposed_available']), o['diff_proposed']] for f, o in sorted(PP['studies'].items())]
+    sheets.append(('AUROC_pairs', 'Figure 4C: one value per study (41).', cols, rows))
+    cols = [('Study ID', 'Study'), ('Task', 'Task label'), ('Model', 'Model'), ('Internal AUROC', 'Median of the verified internal rows'),
+            ('External AUROC', 'Median of the verified external rows'), ('External minus internal', 'Difference')]
+    rows = [[f, p['task'], p['model'], p['internal'], p['external'], p['diff']] for f, o in sorted(PP['studies'].items()) for p in o['pairs']]
+    sheets.append(('AUROC_pair_keys', 'Figure 4C: every usable internal-external pair (125).', cols, rows))
+
+    F = FLOW; fl = [('Records identified', F['identified'], 'all databases'), ('  PubMed', F['pubmed'], ''), ('  Europe PMC', F['europepmc'], ''), ('  OpenAlex', F['openalex'], ''),
+                    ('Duplicates removed', F['duplicates'], ''), ('Records after de-duplication', F['after_dedup'], ''),
+                    ('Removed by publication-type rules', F['type_rule'] + F['type_update'], f"{F['type_rule']} by the rules + {F['type_update']} after record update"),
+                    ('Records screened (title and abstract)', F['screened'], ''), ('Excluded at title and abstract', F['ta_excluded'], ''),
+                    ('No abstract, set aside', F['no_abstract_set_aside'], 'listed in Set_aside_records'), ('Records for full-text retrieval', F['to_fulltext'], ''),
+                    ('Removed before retrieval', F['removed_before_retrieval'], 'listed in Set_aside_records')] + \
+                   [('  ' + k, v, '') for k, v in F['removed_before_retrieval_reasons'].items()] + \
+                   [('Reports sought', F['sought'], ''), ('Reports not retrieved', F['not_retrieved'], 'listed in Not_retrieved')] + \
+                   [('  ' + k, v, '') for k, v in F['not_retrieved_detail'].items()] + \
+                   [('Reports assessed in full text', F['assessed'], ''), ('Reports excluded', F['ft_excluded'], 'listed in Fulltext_exclusions')] + \
+                   [('  ' + k, v, '') for k, v in F['ft_excluded_codes'].items()] + [('Studies included', F['included'], 'listed in Studies')]
+    sheets.append(('PRISMA_flow', 'Counts of the selection flow (Figure 1).', [('Stage', 'Stage of the selection flow (indented = breakdown)'), ('Count', 'Number of records or reports'), ('Note', 'Where the records are listed')], [list(x) for x in fl]))
+
+    # field-level coding
+    cols = [('Study ID', 'Study'), ('Field', 'Coded field (codebook, Supplementary Table)'), ('State', 'usable / unclear / not_reported / not_applicable / pending (unresolved, excluded from analysis)'),
+            ('Evidence IDs', 'IDs of the numbered pieces of the transcribed report (P = paragraph, T = table cell, F = figure, SUP = supplement) cited for the field'),
+            ('Coded values', 'Established and unclear coded values as "unit label: value" (blank for pending fields); 8 very long cells (mostly performance.estimate) are cut at the Excel cell limit and marked')]
+    rows = []
+    for f in STUDIES:
+        for it in sorted(BY[f]):
+            o = BY[f][it]
+            vals = '' if o['class'] == 'pending' else ' || '.join(f"{t.get('unit') or ''}: {t['value']}" for t in o.get('task_values') or [])
+            rows.append([f, it, o['class'], j(o.get('evidence_ids') or []), vals])
+    sheets.append(('Fields', 'Every extraction field of every study with its evidence locations.', cols, rows))
+
+    L = N['ladder']; ab = N['auroc_by_design']; pp = N['perf_pairs']; sd = N['studies_by_design']; tb = N['tasks_by_design']; P = N['panels']; R = N['reporting']
+    fmt = lambda d: '; '.join(f'{k}: {v}' for k, v in d.items())
+    repro = [
+        ('Figure 1 (flow)', 'PRISMA_flow; Fulltext_exclusions (Reason); Not_retrieved; Set_aside_records', 'Counts as listed; exclusion reasons = rows of Fulltext_exclusions by Reason.',
+         f"identified {FLOW['identified']}; screened {FLOW['screened']}; assessed {FLOW['assessed']}; excluded {FLOW['ft_excluded']} ({fmt(FLOW['ft_excluded_codes'])}); not retrieved {FLOW['not_retrieved']}; included {FLOW['included']}"),
+        ('Figure 1 (designs)', 'Studies: Design combination, Design groups; Tasks: Design group, Counted in Figure 1, Unclassified task',
+         'Studies per design = rows of Studies whose Design groups contain the design. Exclusive combinations = Design combination. Tasks = rows of Tasks with Counted in Figure 1 = yes by Design group; unclassified = Unclassified task = yes.',
+         f"studies {fmt(sd)}; combinations {fmt(N['studies_design_combo'])}; tasks {fmt(tb)}; unclassified tasks {N['tasks_unclassified']}"),
+        ('Results text (studies)', 'Studies', 'Count rows by Period, Publication type, MIMIC, eICU, Own data only, Strongest validation route, Internal hold-out method, Deep learning.',
+         f"periods {fmt(N['period_studies'])}; conference {N['conference']}, journal {N['journal']}; MIMIC {N['mimic']}; eICU {N['eicu']}; own data only {N['own_data_only']}; routes {fmt(N['route_strongest'])}; hold-out {fmt(N['holdout_method'])}; deep learning {N['deep_learning_studies']}"),
+        ('Figure 3 A-F', 'Figure3_studies (counted unit); Task_values (values behind each study)',
+         "For each component and design, count the rows of Figure3_studies whose Categories contain the category (a study counts once per category). Denominator = studies in the design. Figure shows 'Not stated' + 'Pending'. "
+         "Panel A = A_risk, with 'Selected by information after the prediction time' = max(A_risk count, A_later count). Panel B: single-time-point = B_time; repeated = B_schedule; end-anchored = B_endgap plus the B_time categories that never occur in B_endgap (except Not stated). "
+         "Panel C = C_history; D = D_scope, plus for repeated the 'Within ... h of the prediction' categories of D_horizon; E = E_eval; F = F_clock. "
+         "Categories come from the two-AI classification of each coded value; values the AIs classified differently even after reading the report are 'Coders differ (not classified)'; values the AIs did not classify use the keyword rules of numbers621.py.",
+         f"E end-anchored: Only the record before the end of the stay {P['E']['end_anchored'].get('Only the record before the end of the stay')}; E repeated: Every prediction time {P['E']['repeated'].get('Every prediction time')}; E single: One record per ICU stay {P['E']['single_time_point'].get('One record per ICU stay')}; "
+         f"A end-anchored: Selected relative to the end of the stay {P['A']['end_anchored'].get('Selected relative to the end of the stay')}; B repeated: every 1 h {P['B']['repeated'].get('every 1 h')}; F repeated: A fixed clock time {P['F']['repeated'].get('A fixed clock time', 0)}"),
+        ('Table 1 (most common values)', 'Figure3_studies (components A_minstay, E_train, T1_grid, T1_fill and the Figure 3 components); Studies (Table 1 metric columns)',
+         'Most common categories per design as in Figure 3; minimum stay = A_minstay; training records = E_train; grid and filling = T1_grid, T1_fill; metrics = Studies rows of the design with AUROC reported / AUPRC with the death rate / Calibration reported (Table 1) = yes.',
+         f"single: 24 h after ICU admission {P['B']['single_time_point'].get('24 h after ICU admission')}, history 24 h {P['C']['single_time_point'].get('24 h')}, before hospital discharge {P['D']['single_time_point'].get('Before hospital discharge')}; "
+         f"end-anchored training relative to end {P['E_train']['end_anchored'].get('Records selected relative to the end of the ICU stay')}; metrics {json.dumps(N['metrics_by_design'])}"),
+        ('Figure 4A', 'AUROC_records: Study ID, Task (as extracted), AUROC used, Task design',
+         'Per study x task, the largest AUROC used over all its cells and families; median per Task design (tasks without a single classified design are left out).',
+         '; '.join(f"{GN[d]} median {ab[d]['median']} ({ab[d]['n']} tasks)" for d in DES)),
+        ('Figure 4B (ladder)', 'AUROC_records: Study ID, Cell ID, Algorithm family, AUROC used, Setting',
+         'Level 1: in each cell with >=2 families, |difference| of every family pair; one value per study = median; reported value = median over studies. Levels 2/3: per study x family x setting, median of the family value over the study\'s cells; every pair of different studies with the same family; same setting = level 2, different = level 3; median of |difference|. CIs: study-cluster bootstrap (ladder621.py).',
+         f"level 1 {L['1']['median']} ({L['1']['n']} studies); level 2 {L['2']['median']} ({L['2']['n']} pairs); level 3 {L['3']['median']} ({L['3']['n']} pairs); rows {N['ladder_rows_used']}; studies {N['auroc_comparison_studies']}; tasks {N['auroc_comparison_tasks']}"),
+        ('Supplementary Table S5 (sensitivity analyses)', 'AUROC_records: as Figure 4B, plus Death definition (S5), Internal evaluation type (S5), Database (S5)',
+         'Part A: level 2/3 pairs only between study-family-setting values built from cells with the same death definition (then also evaluation type, then also database); cells with a blank attribute are left out; level 1 as in Figure 4B. '
+         'Part B (matched study set): level 1 from the cells meeting the restriction; S = studies with a level-1 value and at least one level-2 pair; keep level-2/3 pairs whose two studies are in S; level 1 from the studies left in level-2 pairs; level 2 minus level 1 = difference of the medians. CIs: study-cluster bootstrap (ladder621.py, paired=True).',
+         '; '.join(f"part B {k}: level 2 minus level 1 {v['diff12']['est']} ({v['1']['n']} studies)" for k, v in N['ladder_sensitivity_paired'].items())),
+        ('Figure 3E end-anchored; outcome-conditioned record selection', 'Figure3_studies (component E_eval, E_train, design End-anchored prediction)',
+         'One evaluation-record category and at most one training-record category per end-anchored study, in the order: outcome-conditioned selection (outcome_conditioned.json), coders differ, number and placement of records (end_record_check.json).',
+         'E_eval: ' + fmt({k: v for k, v in P['E']['end_anchored'].items() if v}) + '; E_train: ' + fmt({k: v for k, v in P['E_train']['end_anchored'].items() if v})),
+        ('Trend in monitoring-oriented studies (Results)', 'Studies: Period, Design groups', 'Share of studies with a repeated or end-anchored design group per period (to 2015, 2016-2020, 2021-2023, 2024-2026); Cochran-Armitage test with scores 1-4.',
+         f"shares {N['period_trend']['shares']}; z {N['period_trend']['z']}; p {N['period_trend']['p']}"),
+        ('Deep learning vs other', 'AUROC_records: Deep learning family', 'Per cell with a deep and a non-deep family: best deep minus best other; per study median; count studies with median > 0.',
+         f"{N['deep_vs_other']['deep_higher']} of {N['deep_vs_other']['pairs']} studies"),
+        ('Figure 4C', 'AUROC_pairs: External minus internal, Model change before external evaluation; AUROC_pair_keys', 'Median of the study values; by model-change category.',
+         f"{pp['studies']} studies, median {pp['median_diff']}, IQR {pp['iqr'][0]} to {pp['iqr'][2]}, external lower in {pp['external_lower']}; " + '; '.join(f"{k}: n {v['n']}, median {v['median']}" for k, v in pp['by_update'].items())),
+        ('Figure 5', 'Reporting', "Count rows with 'stated' (fit scope: 'every step on training data only', light bar 'at least one step on training data only'; calibration and comparison test: 'yes'; AUPRC: 'AUPRC with prevalence'). Denominator 621.",
+         '; '.join(f"{REPLAB[k]}: {R[k].get('stated', R[k].get('yes', R[k].get('AUPRC with prevalence', R[k].get('every step on training data only'))))}" for k, _, _ in REP))]
+    sheets.append(('Reproduce', 'How each figure and table is recomputed from this workbook; expected values are those of the manuscript analysis (numbers621.json).',
+                   [('Result', 'Figure or table'), ('Sheets and columns', 'Where the data are'), ('Rule', 'How to recompute'), ('Expected values', 'Numbers the rule reproduces')], [list(x) for x in repro]))
+    return sheets, N
+
+
+def write(sheets):
+    import openpyxl
+    from openpyxl.styles import Font, Alignment
+    from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
+    def clean(v):   # Excel holds at most 32,767 characters per cell; longer cells are cut and marked
+        if not isinstance(v, str): return v
+        v = ILLEGAL_CHARACTERS_RE.sub('', v)
+        return v if len(v) <= 32000 else v[:31900] + ' ... [cut at the Excel cell limit; full value in the coding data]'
+    wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'Columns'
+    ws.append(['Additional File 1. Coded data of the review (621 included studies)']); ws['A1'].font = Font(bold=True)
+    ws.append(['Every value follows the coding rules of the codebook (Supplementary Table) and the analysis rules given in the sheet Reproduce. Study ID = full-text report ID (FT####).'])
+    ws.append([]); ws.append(['Sheet', 'Column', 'Definition'])
+    for c in ws[4]: c.font = Font(bold=True)
+    for name, desc, cols, rows in sheets:
+        ws.append([name, '(sheet)', desc + f' Rows: {len(rows)}.'])
+        for c, dfn in cols: ws.append([name, c, dfn])
+    ws.column_dimensions['A'].width = 20; ws.column_dimensions['B'].width = 40; ws.column_dimensions['C'].width = 120
+    for name, desc, cols, rows in sheets:
+        w = wb.create_sheet(name); w.append([c for c, _ in cols])
+        for c in w[1]: c.font = Font(bold=True); c.alignment = Alignment(wrap_text=True, vertical='top')
+        for r in rows:
+            assert len(r) == len(cols), (name, len(r), len(cols)); w.append([clean(v) for v in r])
+        w.freeze_panes = 'B2' if name not in ('Reproduce', 'PRISMA_flow') else 'A2'
+        if rows: w.auto_filter.ref = w.dimensions
+        for i, (c, _) in enumerate(cols, 1):
+            L = max([len(str(c))] + [len(str(r[i - 1])) for r in rows[:300] if r[i - 1] is not None])
+            w.column_dimensions[openpyxl.utils.get_column_letter(i)].width = max(10, min(60, L + 2))
+        if name == 'Reproduce':
+            for col in 'BCD': w.column_dimensions[col].width = 70
+            for row in w.iter_rows(min_row=2):
+                for c in row: c.alignment = Alignment(wrap_text=True, vertical='top')
+    wb.save(OUT)
+
+
+def verify():
+    """Recompute key numbers from the saved workbook alone and compare with numbers621.json."""
+    import openpyxl
+    wb = openpyxl.load_workbook(OUT, read_only=True)
+    sh = lambda n: (lambda rs: [dict(zip(rs[0], r)) for r in rs[1:]])(list(wb[n].iter_rows(values_only=True)))
+    N = json.load(open(os.path.join(GEN, 'numbers621.json'))); out = []
+    chk = lambda name, got, exp: out.append((name, got, exp, got == exp))
+    S = sh('Studies'); T = sh('Tasks'); F3 = sh('Figure3_studies'); RP = sh('Reporting'); AR = sh('AUROC_records'); AP = sh('AUROC_pairs')
+    chk('studies', len(S), N['studies'])
+    for d in DES: chk(f'studies {d}', sum(GN[d] in (s['Design groups'] or '') for s in S), N['studies_by_design'][d])
+    chk('tasks by design', dict(collections.Counter(NG[t['Design group']] for t in T if t['Counted in Figure 1'] == 'yes')), N['tasks_by_design'])
+    chk('tasks unclassified', sum(t['Unclassified task'] == 'yes' for t in T), N['tasks_unclassified'])
+    chk('design combinations', dict(collections.Counter(s['Design combination'] for s in S)), N['studies_design_combo'])
+    chk('conference', sum(s['Publication type'] != 'Journal article' for s in S), N['conference'])
+    chk('mimic', sum(s['MIMIC'] == 'yes' for s in S), N['mimic']); chk('own data only', sum(s["Own data only"] == 'yes' for s in S), N['own_data_only'])
+    chk('route strongest', dict(collections.Counter(s['Strongest validation route'] for s in S)), N['route_strongest'])
+    chk('holdout', dict(collections.Counter(s['Internal hold-out method'] for s in S if s['Internal hold-out method'])), N['holdout_method'])
+    chk('deep learning studies', sum(s['Deep learning'] == 'yes' for s in S), N['deep_learning_studies'])
+    chk('period', dict(collections.Counter(s['Period'] for s in S)), N['period_studies'])
+    chk('metrics by design', {d: dict(n=sum(GN[d] in (s['Design groups'] or '') for s in S), auroc=sum(GN[d] in (s['Design groups'] or '') and s['AUROC reported (Table 1)'] == 'yes' for s in S),
+                                      auprc_prev=sum(GN[d] in (s['Design groups'] or '') and s['AUPRC with the death rate (Table 1)'] == 'yes' for s in S),
+                                      calibration=sum(GN[d] in (s['Design groups'] or '') and s['Calibration reported (Table 1)'] == 'yes' for s in S)) for d in DES}, N['metrics_by_design'])
+    # Figure 3 and Table 1 panels from Figure3_studies
+    cnt = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    for r in F3:
+        for c in (r['Categories'] or '').split('; '):
+            cnt[r['Component']][NG[r['Design group']]]['__none' if c == NONE else c] += 1
+    P = {}
+    for d in DES:
+        a = collections.Counter(cnt['A_risk'][d]); k = 'Selected by information after the prediction time'
+        a[k] = max(a.get(k, 0), cnt['A_later'][d].get(k, 0)); P.setdefault('A', {})[d] = a
+        P.setdefault('A_minstay', {})[d] = cnt['A_minstay'][d]; P.setdefault('A_maxstay', {})[d] = cnt['A_maxstay'][d]
+        if d == 'single_time_point': b = cnt['B_time'][d]
+        elif d == 'repeated': b = cnt['B_schedule'][d]
+        else:
+            eg = cnt['B_endgap'][d]; b = eg + collections.Counter({c: v for c, v in cnt['B_time'][d].items() if c not in eg and c != 'Not stated'}) if eg else cnt['B_time'][d]
+        P.setdefault('B', {})[d] = b
+        dd = collections.Counter(cnt['D_scope'][d])
+        if d == 'repeated':
+            for c, v in cnt['D_horizon'][d].items():
+                if c.startswith('Within'): dd[c] = v
+        P.setdefault('D', {})[d] = dd
+        for key, comp in (('C', 'C_history'), ('E', 'E_eval'), ('E_train', 'E_train'), ('F', 'F_clock'), ('repr_grid', 'T1_grid'), ('repr_fill', 'T1_fill')): P.setdefault(key, {})[d] = cnt[comp][d]
+    for key in N['panels']:
+        got = {d: {c: v for c, v in P[key][d].items() if v} for d in DES}; exp = {d: {c: v for c, v in N['panels'][key][d].items() if v} for d in DES}
+        chk(f'panel {key}', got == exp, True)
+    chk("Fig 3E end-anchored 'Only the record before the end of the stay'", P['E']['end_anchored']['Only the record before the end of the stay'], N['panels']['E']['end_anchored']['Only the record before the end of the stay'])
+    # Figure 5
+    for col, key in (('Who is included at the prediction time', 'risk_set'), ('Records used to compute the AUROC', 'evaluation_records'), ('Every preprocessing step fitted on training data only', 'fit_scope'),
+                     ('Calibration', 'calibration'), ('AUPRC with the death rate', 'auprc_prev'), ('Test or CI of the difference between two models', 'comparison_test'), ('When each value became available', 'availability')):
+        chk(f'Fig 5 {key}', dict(collections.Counter(r[col] for r in RP)), N['reporting'][key])
+    # Figure 4A
+    bt = collections.defaultdict(float); des = {}
+    for r in AR: k = (r['Study ID'], r['Task (as extracted)']); bt[k] = max(bt[k], r['AUROC used']); des[k] = r['Task design']
+    for d in DES:
+        v = [x for k, x in bt.items() if des[k] == GN[d]]
+        chk(f'Fig 4A median {d}', (len(v), round(st.median(v), 3)), (N['auroc_by_design'][d]['n'], N['auroc_by_design'][d]['median']))
+    # Figure 4B point estimates
+    cell = collections.defaultdict(dict); cs = {}
+    for r in AR: cell[r['Cell ID']][r['Algorithm family']] = r['AUROC used']; cs[r['Cell ID']] = (r['Study ID'], r['Setting'])
+    s1 = collections.defaultdict(list); per = collections.defaultdict(list)
+    for c, fm in cell.items():
+        f, s = cs[c]; v = sorted(fm.items())
+        for a in range(len(v)):
+            for b in range(a + 1, len(v)): s1[f].append(abs(v[a][1] - v[b][1]))
+        if s != 'not assigned':
+            for fam, x in fm.items(): per[(f, fam, s)].append(x)
+    l1 = round(st.median([st.median(v) for v in s1.values()]), 3)
+    byf = collections.defaultdict(list)
+    for (f, fam, s), v in per.items(): byf[fam].append((f, s, st.median(v)))
+    l2, l3 = [], []
+    for fam, xs in byf.items():
+        for a in range(len(xs)):
+            for b in range(a + 1, len(xs)):
+                if xs[a][0] == xs[b][0]: continue   # same study in two settings: not a between-study pair (ladder621)
+                (l2 if xs[a][1] == xs[b][1] else l3).append(abs(xs[a][2] - xs[b][2]))
+    chk('Fig 4B ladder medians', (l1, round(st.median(l2), 3), round(st.median(l3), 3), len(s1), len(l2), len(l3)),
+        (N['ladder']['1']['median'], N['ladder']['2']['median'], N['ladder']['3']['median'], N['ladder']['1']['n'], N['ladder']['2']['n'], N['ladder']['3']['n']))
+    # Supplementary Table S5 part B (matched study set), point estimates
+    def paired(restrict):
+        att = lambda r: tuple(r[c] for c in restrict)
+        s1p = collections.defaultdict(list); perp = collections.defaultdict(list); cr = {}
+        for r in AR: cr[r['Cell ID']] = r
+        for c, fm in cell.items():
+            r = cr[c]; f, s = cs[c]; a = att(r)
+            if restrict and any(x in (None, '') for x in a): continue
+            v = sorted(fm.items())
+            for i1 in range(len(v)):
+                for i2 in range(i1 + 1, len(v)): s1p[f].append(abs(v[i1][1] - v[i2][1]))
+            if s != 'not assigned':
+                for fam, x in fm.items(): perp[(f, fam, s, a)].append(x)
+        L1p = {f: st.median(v) for f, v in s1p.items()}
+        bf = collections.defaultdict(list)
+        for (f, fam, s, a), v in perp.items(): bf[(fam, a)].append((f, s, st.median(v)))
+        pr = []
+        for xs in bf.values():
+            for i1 in range(len(xs)):
+                for i2 in range(i1 + 1, len(xs)):
+                    if xs[i1][0] != xs[i2][0]: pr.append((xs[i1][0], xs[i2][0], abs(xs[i1][2] - xs[i2][2]), xs[i1][1] == xs[i2][1]))
+        S_ = set(L1p) & {f for a, b, d, same in pr if same for f in (a, b)}
+        pr = [x for x in pr if x[0] in S_ and x[1] in S_]
+        S2 = {f for a, b, d, same in pr if same for f in (a, b)}
+        l1v = [v for f, v in L1p.items() if f in S2]
+        return round(round(st.median([d for a, b, d, same in pr if same]), 6) - st.median(l1v), 3), len(l1v)
+    for k, rs_ in (('main', ()), ('same_outcome_evaltype_db', ('Death definition (S5)', 'Internal evaluation type (S5)', 'Database (S5)'))):
+        e = N['ladder_sensitivity_paired'][k]
+        chk(f'S5 part B {k}', paired(rs_), (e['diff12']['est'], e['1']['n']))
+    chk('AUROC rows / studies / tasks', (len(AR), len({r['Study ID'] for r in AR}), len({(r['Study ID'], r['Task (as extracted)']) for r in AR})), (N['ladder_rows_used'], N['auroc_comparison_studies'], N['auroc_comparison_tasks']))
+    # Figure 4C
+    dv = [r['External minus internal'] for r in AP]
+    chk('Fig 4C studies / median', (len(dv), round(st.median(dv), 3), sum(x < 0 for x in dv)), (N['perf_pairs']['studies'], N['perf_pairs']['median_diff'], N['perf_pairs']['external_lower']))
+    # flow
+    chk('Fulltext_exclusions rows', len(sh('Fulltext_exclusions')), json.load(open(os.path.join(GEN, 'flow621.json')))['ft_excluded'])
+    chk('Exclusion reasons', dict(collections.Counter(r['Reason (Figure 1)'] for r in sh('Fulltext_exclusions'))), json.load(open(os.path.join(GEN, 'flow621.json')))['ft_excluded_codes'])
+    chk('Not_retrieved rows', len(sh('Not_retrieved')), 72)
+    chk('Set_aside rows', dict(collections.Counter(r['Stage'] for r in sh('Set_aside_records'))), {'No abstract, set aside': 19, 'Removed before retrieval': 37})
+    for name, got, exp, ok in out: print('OK  ' if ok else 'FAIL', name, '|', str(got)[:160], '|', '' if ok else str(exp)[:160])
+    print('rows:', {w.title: w.max_row - 1 for w in wb.worksheets})
+    return all(o[3] for o in out)
+
+
+if __name__ == '__main__':
+    if '--verify' not in sys.argv:
+        sheets, N = build(); write(sheets); print('written', OUT)
+    print('ALL MATCH' if verify() else 'MISMATCH')

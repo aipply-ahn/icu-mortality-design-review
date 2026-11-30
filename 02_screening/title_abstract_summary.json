@@ -1,0 +1,32 @@
+{
+ "records": 28667,
+ "prompt_sha256": {
+  "ta_round1": "6069a63b8bb09a4a80c2748d1db5c2dc16adf34844abda6b8532f4aaf8f4d756",
+  "ta_consensus": "132e7224142d075d75082b62d0fb37e956c99654d94ef59520389312b19e1a92",
+  "eligibility": "4e511352022ed64cff2f168662efadc7880110e0931209c752a6ee2383e2cd82"
+ },
+ "models": {
+  "A": [
+   "claude-opus-5",
+   "claude-opus-5-5"
+  ],
+  "B": [
+   "gpt-6.1-sol"
+  ]
+ },
+ "claude_code": "2.1.319 (Claude Code)",
+ "codex_cli": "codex-cli 0.164.0",
+ "round1_agreement": 0.9851642405836563,
+ "round1_kappa": 0.8298503595475423,
+ "consensus_records_per_round": [
+  425,
+  265,
+  238
+ ],
+ "final_counts": {
+  "EXCLUDE": 27268,
+  "FULL_TEXT": 1379,
+  "NO_ABSTRACT": 20
+ },
+ "type_stage_update": "records excluded by a later publication-type rule were removed (type_update_removed.csv)"
+}

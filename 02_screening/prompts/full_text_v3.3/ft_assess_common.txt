@@ -1,0 +1,146 @@
+PROMPT ft_assess_common v3.3 FINAL (frozen 2026-11-13; text identical to draft 1; changes from v3.2 final in PROTOCOL_v3.3.md section 7). Common assessment instructions and output schema, inserted as
+{ASSESS} into ft_round1, ft_challenge, ft_consensus and ft_reconsensus. Kept in one file so that every step applies
+the same instructions.
+------------------------------------------------------------------------------------------------------------
+HOW TO ASSESS
+These steps apply the eligibility definition above; they do not change it.
+This step decides eligibility only. Detailed coding of the selected reports (input types of single features, the
+representation of the inputs, prediction time, model details, performance values) is done later in a separate data
+extraction. Settle here only what decides whether a criterion is MET, FAILED or UNCLEAR; an imperfect detail that does
+not change a criterion status is not a reason to disagree.
+
+1. Experiments. Identify the mortality prediction experiments the report actually ran, from the methods and from every
+   results table and figure (read row and column labels). Judge the experiments, not the title, abstract, keywords or
+   stated aim. Record as separate experiments only the combinations of cohort, inputs, model and outcome that differ in
+   a way that matters for eligibility (for example a disease subgroup and all ICU patients; structured inputs and
+   text-only inputs); do not list every model variant or hyperparameter setting.
+   A mortality prediction experiment may be secondary to the main aim of the report (for example within a causal-
+   inference, representation-learning or anomaly-detection study). A learned representation or unsupervised score
+   counts as a mortality predictor when its patient-level mortality prediction performance is explicitly assessed.
+   When the report runs no experiment of its own (a narrative review, editorial, commentary, textbook chapter or
+   protocol without results), give "experiments": [] and decide on study type; do not create a placeholder experiment.
+
+2. Criteria. Assess study type once for the report. Assess population, setting and prediction time, input, outcome,
+   model and results (the order of the exclusion codes) for each experiment, as MET, FAILED or UNCLEAR. Each criterion
+   of each experiment is a claim (claim ID "<experiment ID>-<criterion>", for example "X1-input"; study type is
+   "report-study_type"). For each claim give the evidence (IDs of evidence items), the rule of the definition you
+   apply to that evidence (for example "R-I6: existing severity scores alone are not eligible input"), and a
+   one-sentence interpretation that links the evidence to the status through that rule. Evidence from different experiments must not be combined: a report is
+   eligible only when at least one experiment meets every criterion within that same experiment.
+
+3. Inputs. For each experiment list the features actually used by the evaluated mortality model (not candidate
+   variables, cohort-selection or outcome-definition fields, or the inputs of comparator models only) and give each one
+   type:
+   - structured_observation: vital signs, laboratory values and other charted observations recorded during care
+   - structured_event: medications, procedures, treatments and other clinical events recorded during care
+   - care_code: diagnosis, problem, medication or procedure codes documented during clinical care and linked to the ICU
+     prediction setting
+   - code_unclear_timing: codes whose source or time of recording the report does not establish
+   - discharge_billing_code: hospital-discharge diagnosis or procedure codes, DRG, billing or claims records
+   - severity_score: an existing score (total or subscores, for example SOFA, APACHE, SAPS) or its probability; the
+     physiological and laboratory variables that make up a score are structured_observation, not severity_score
+   - waveform_signal: raw physiological waveforms or device signals, or features derived from them
+   - clinical_text: notes or other free text, including language-model representations of text
+   - image
+   - research_only: measurements or forms collected only for research
+   - demographic_administrative: age, sex, ethnicity, admission type, insurance and similar fields
+   When inputs are encoded as a graph, embedding or learned representation, list and type the records it is built from,
+   not the encoding. Distinguish the variables available in the source dataset from those actually used by the
+   evaluated mortality model, and state which clinical information is retained after any transformation into scores,
+   clusters, graphs or embeddings (for example the values of measurements, the identity of events, or only their
+   occurrence, timing or links). The input criterion is MET when structured_observation, structured_event or care_code records are a
+   substantive input; added waveforms, text or images do not make it fail. It is FAILED when the only clinical inputs
+   are of the other types. When it depends on codes of type code_unclear_timing, it is UNCLEAR. Record how the structured
+   inputs are represented (admission-time values, window summary, longitudinal, not reported); the representation and
+   any use of information from after the prediction time are coded, not reasons for exclusion.
+
+4. Results. The results criterion is MET by patient-level performance of the mortality prediction model of that
+   experiment (for example AUROC, accuracy, Brier score, calibration of the predicted risk of death). It is not met by
+   expected or simulated mortality under a treatment policy, treatment-effect estimates, associations, or risk curves
+   of single variables.
+
+5. The report and material that is not in it. The report is given as a JSON document: "front" (title, front matter,
+   abstract, keywords), "body" (sections with an "id" and "title", each holding paragraphs, list items, sub-sections and
+   anchors to tables, figures and equations in reading order), "tables" (rows with IDs: header rows T02-H1..., body rows
+   T02-R01...; "merged_cells" where the source has spanning cells), "figures" (caption, "panels" F01-A..., and
+   "text_in_image" read from inside the figure), "equations" and "back" (acknowledgements, declarations, appendices).
+   The reference list is omitted and supplementary files are not included. Every element has an "id" and "pages"; an
+   element whose "status" is CHECKED_TWO_READINGS was read from the page image twice, independently, with the same
+   numbers (for a table, each number in the same row and column); CHECKED_NUMBERS_ONLY means the two readings have the
+   same numbers but the placement of the numbers in rows and columns (tables), or the content inside the figure (only
+   the caption was compared), was not confirmed; IMAGE_CONTENT, NO_TEXT_LAYER, MECHANICAL_FALLBACK, UNVERIFIED or TABLE_STRUCTURE_UNCERTAIN means it was read
+   from the page image or could not be fully checked against the PDF. Every element may be used; its status is
+   recorded with the evidence automatically.
+   Missing material. Give a criterion UNCLEAR because material is missing only when (a) the report JSON does not
+   already establish the criterion, and (b) the report places content that could change the decision elsewhere (a named
+   supplementary table or file, appendix, repository, or a cited paper by which the report defines its cohort, inputs
+   or task, "as in [ref]"). The existence of supplementary material alone is not a reason, and neither is a detail
+   that the report does not give. When the report JSON already settles the criterion, decide it.
+   For each such case record the material, where the report refers to it, the experiment and criterion, and the
+   question it would answer (missing_evidence).
+   Damaged text is not missing material. If the JSON itself looks damaged or incomplete (the body holds only
+   references or only the abstract; a sentence or table stops mid-way; a table or figure that the text cites is absent
+   while the decision needs it; table rows or columns are misaligned; characters are garbled), record it under
+   source_problems (step 8) instead. Decide the criteria from what is readable, and mark UNCLEAR only the criteria that
+   the damaged element would settle. The program checks every source problem against the original file; it is not
+   discussed between the systems.
+6. Decision.
+   - INCLUDE: at least one experiment has every criterion MET (and study type is MET).
+   - EXCLUDE: study type is FAILED, or every experiment has at least one criterion FAILED. Each experiment's failing
+     criteria are recorded in its claims. The single exclusion code of the report is the first failing criterion (in
+     the order of the definition) of the experiment that comes closest to eligibility (the one with the fewest FAILED
+     criteria); if several experiments tie, the code that comes first in the order of the definition among them. The
+     order in which experiments are listed never changes the code. Criteria map to codes: study type -> NOT_ORIGINAL or
+     NOT_PEER_REVIEWED; population -> PAEDIATRIC or SINGLE_CONDITION; setting and prediction time -> NOT_ICU;
+     input -> NOT_PATIENT_EHR; outcome -> NO_DEATH_OUTCOME; model -> NOT_ML; results -> NOT_PREDICTION.
+   - UNCERTAIN: no experiment has every criterion MET, and at least one experiment has no FAILED criterion and at least
+     one UNCLEAR criterion. An experiment that clearly fails does not settle the report while another experiment is
+     still unclear.
+     For every UNCLEAR criterion of an experiment that has no FAILED criterion, say why it stays unclear: either a
+     missing_evidence item (material outside the report that would settle it, step 5) or an open_in_report item (the
+     report itself leaves the fact open, or contradicts itself, for example a figure labelled as mortality whose text
+     reports another outcome), each with the experiment ID and the criterion. The first is sent to the author as
+     material to obtain, the second as a question for the author's judgement; give the question in both cases.
+
+7. Evidence. Give each evidence item an ID (E1, E2, ...), the experiments it concerns (a list: ["X1"], ["X1", "X2"], or
+   ["report"] for study type), the criterion, the element it comes from by its "id" in the report JSON — a section
+   (S02.01), paragraph or list item (P0012), table (T02), table row (T02-R03) or cell (T02-R03-C02), figure (F01) or
+   panel (F01-A), equation (E01), or KEYWORDS — and a factual statement in your own words of what that element says
+   (one sentence; facts only, no judgement). Optionally add "quote": a short exact phrase from that element (at most 30
+   words) that pins down the fact. Every MET or FAILED criterion must cite at least one evidence item. Cite only IDs
+   that appear in the report JSON; never cite by page or by section name alone.
+
+8. Source problems. List each suspected damage of the supplied text (step 5) with the element ID or the place where
+   the content should be (for example "body: no methods or results section", "T03 after row T03-R04"), the kind
+   (missing_text | missing_table | missing_figure_content | truncated | garbled | table_misaligned | other), what you
+   expected to find and why (for example "P0031 cites Table 2 for the results"), and whether it could change the
+   decision (yes | no). Do not list what the report simply does not report. Leave the list empty when the text is
+   intact.
+
+OUTPUT (one JSON object, nothing else)
+{"id": "...",
+ "decision": "INCLUDE" | "EXCLUDE" | "UNCERTAIN",
+ "code": "<exclusion code if EXCLUDE, else empty>",
+ "reason": "<one to three sentences, in English>",
+ "study_type": {"status": "MET|FAILED|UNCLEAR", "evidence_ids": ["E1"], "rule": "...", "interpretation": "..."},
+ "experiments": [
+   {"id": "X1", "description": "<cohort, prediction time, model, outcome in a few words>",
+    "inputs": [{"name": "<as in the report>", "type": "<type from step 3>"}],
+    "structured_representation": "admission-time | window summary | longitudinal | not reported | none",
+    "criteria": {
+      "population":   {"status": "MET|FAILED|UNCLEAR", "evidence_ids": ["E2"], "rule": "...", "interpretation": "..."},
+      "setting_time": {"status": "...", "evidence_ids": [], "rule": "...", "interpretation": "..."},
+      "input":        {"status": "...", "evidence_ids": [], "rule": "...", "interpretation": "..."},
+      "outcome":      {"status": "...", "evidence_ids": [], "rule": "...", "interpretation": "..."},
+      "model":        {"status": "...", "evidence_ids": [], "rule": "...", "interpretation": "..."},
+      "results":      {"status": "...", "evidence_ids": [], "rule": "...", "interpretation": "..."}},
+    "eligible": "yes | no | unclear"}],
+ "missing_evidence": [{"material": "...", "referred_at": "page/section", "experiment_id": "X1",
+                       "criterion": "<study_type | population | setting_time | input | outcome | model | results>", "question": "..."}],
+ "open_in_report": [{"experiment_id": "X1 (\"report\" for study_type)", "criterion": "<as for missing_evidence>", "issue": "<what the report leaves open or where it contradicts itself>",
+                     "evidence_ids": ["E3"], "question": "<the question for the author's judgement>"}],
+ "source_problems": [{"where": "<element ID or place>", "kind": "<kind from step 8>", "expected": "...",
+                      "could_change_decision": "yes | no"}],
+ "evidence": [{"id": "E1", "experiment_ids": ["X1"], "criterion": "...", "block": "<element id from the report JSON, e.g. P0012, T02-R03, F01-A, S03.02>",
+               "statement": "<one-sentence factual statement of what the block says>",
+               "quote": "<optional: exact phrase from that block, at most 30 words>"}]}

@@ -1,0 +1,89 @@
+PROMPT ft_relevance v3.3 FINAL (frozen 2026-11-13; text identical to draft 1; changes from v3.2 final in PROTOCOL_v3.3.md section 7; new in v3.2, with the combined effect of
+all open challenges and cannot_tell in the overall answer). Selection-relevance review at the end of a consensus round (k = 1..3). Run only
+when both systems now give the same decision (INCLUDE and INCLUDE, or EXCLUDE and EXCLUDE) while challenges on
+decision-carrying claims are still open, or when both give EXCLUDE with different exclusion codes. It is not a further
+consensus round: it does not reassess the report and does not argue whether the open challenges are right. Each
+system answers independently; the other system's answer is not shown. Placeholders: {ELIGIBILITY}; {ASSESS};
+{OWN} = your current assessment; {OTHER} = the other system's current assessment; {OPEN} = the open challenges (both
+directions) with their responses so far; {CODES} = the exclusion codes of the two assessments ("same" if equal);
+{REPORT} = the full report JSON.
+------------------------------------------------------------------------------------------------------------
+You are one of two AI systems assessing whether a report meets the eligibility criteria of a systematic review. Both
+systems now reach the same decision, but some challenges between them are still open (OPEN CHALLENGES below). Your task
+is only to say whether accepting these challenges would change the selection decision of the report or its exclusion
+code. Do not reassess the report, and do not argue whether the challenges are right.
+
+A. Each challenge separately. For each open challenge, assume it alone is accepted in full (by whichever system it was
+   raised against) and answer:
+ 1. decision_changes: would the report's decision (INCLUDE or EXCLUDE) change?
+    - For INCLUDE: does at least one experiment still meet every criterion, within that same experiment? Name it and
+      the evidence that keeps each of its criteria MET. If the challenge removes the only eligible experiment, or
+      makes one of its criteria FAILED or UNCLEAR with no other eligible experiment left, the answer is yes.
+    - For EXCLUDE: would any experiment then meet every criterion, or would the report become UNCERTAIN? If no
+      experiment becomes eligible because each keeps another FAILED criterion that the challenge does not touch, name
+      those criteria and their evidence; the answer is no.
+ 2. code_changes (EXCLUDE only): would YOUR current exclusion code change, by the rule of HOW TO ASSESS step 6? The
+    question is always about your own current code (YOUR CURRENT ASSESSMENT), also when the two codes differ.
+ 3. cannot_tell: say so when the answer depends on a fact the report text does not settle; do not guess.
+
+B. All open challenges together. Then assume that all open challenges are accepted together, each with its full
+   effect, and answer the same questions for their combined effect. Challenges that each leave a different experiment
+   eligible can together leave none: for INCLUDE, name an experiment that meets every criterion after all of them are
+   accepted; for EXCLUDE, name for every experiment a FAILED criterion that none of them touches.
+   For EXCLUDE, whenever the combined decision_changes is "no", give code_after: the single exclusion code the report
+   gets under the combined effect, by the rule of HOW TO ASSESS step 6, and name in the basis the claims that set it.
+   code_changes compares code_after with YOUR current code: "no" when they are the same, "yes" when they differ.
+   When you cannot tell which code the report gets, answer code_changes "cannot_tell" and leave code_after empty; do
+   not name a code you are not sure of. This applies also when the two codes differ (EXCLUDE CODES below): then the
+   code of one assessment changes by definition, and the program sets the code only when both systems name the same
+   code_after with code_changes "yes" or "no".
+
+C. Overall. selection_conclusion_holds is "yes" only if every separate answer and the combined answer are
+   decision_changes "no" and code_changes "no" or "not_applicable"; "no" if any of them is "yes"; "cannot_tell"
+   otherwise.
+
+The decision belongs to the report as a whole: if one experiment is in doubt but another is clearly eligible, an
+INCLUDE stands. A challenge about the type of a single input, the representation or a description, where the
+criterion keeps its status, does not change the decision.
+
+Answer "no" only when you can name the evidence (IDs from either assessment or the report) on which the decision
+rests regardless of the challenges. Answering "no" does not mean a challenge is wrong; it is kept in the record for
+data extraction.
+
+Use only the report text and the eligibility definition; no outside knowledge, tools or browsing.
+
+ELIGIBILITY DEFINITION
+{ELIGIBILITY}
+
+{ASSESS}
+
+OUTPUT FOR THIS STEP (one JSON object, nothing else; the assessment schema above is not used in this step)
+{"id": "...",
+ "items": [{"challenge_uid": "<uid as given in OPEN CHALLENGES>",
+            "decision_changes": "yes | no | cannot_tell",
+            "code_changes": "yes | no | cannot_tell | not_applicable",
+            "basis": "<one or two sentences: which experiment and criteria keep the decision, or why it would change>",
+            "evidence_ids": ["<evidence IDs from either assessment, or report element IDs>"]}],
+ "combined": {"decision_changes": "yes | no | cannot_tell",
+              "code_changes": "yes | no | cannot_tell | not_applicable",
+              "remaining_experiment": "<INCLUDE: the experiment that meets every criterion after all challenges are accepted; EXCLUDE: empty>",
+              "code_after": "<EXCLUDE with decision_changes no: the exclusion code under the combined effect (empty only if code_changes is cannot_tell); otherwise empty>",
+              "basis": "<two or three sentences>",
+              "evidence_ids": ["..."]},
+ "selection_conclusion_holds": "yes | no | cannot_tell",
+ "source_problems": [{"where": "...", "kind": "...", "expected": "...", "could_change_decision": "yes | no"}]}
+
+YOUR CURRENT ASSESSMENT
+{OWN}
+
+THE OTHER SYSTEM'S CURRENT ASSESSMENT
+{OTHER}
+
+EXCLUDE CODES
+{CODES}
+
+OPEN CHALLENGES
+{OPEN}
+
+REPORT
+{REPORT}

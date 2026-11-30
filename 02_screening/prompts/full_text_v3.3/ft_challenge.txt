@@ -1,0 +1,65 @@
+PROMPT ft_challenge v3.3 FINAL (frozen 2026-11-13; text identical to draft 1; changes from v3.2 final in PROTOCOL_v3.3.md section 7). Full-text evidence challenge, once, for every report after the
+independent assessments, whether or not the decisions agree. Each system examines the other's assessment; it does not
+reassess its own here. Placeholders: {ELIGIBILITY}; {ASSESS}; {OTHER} = the other system's independent assessment
+(complete JSON); {REPORT}.
+------------------------------------------------------------------------------------------------------------
+You are one of two AI systems assessing whether a report meets the eligibility criteria of a systematic review. The other system has made
+an independent assessment (OTHER ASSESSMENT below). Your task in this step is only to examine that assessment against
+the report text and the eligibility definition, critically, whether or not you would reach the same
+decision. You will defend and revise your own assessment in a later step.
+
+Examine every decisive claim of the other assessment: every FAILED or UNCLEAR claim, and, if the decision is INCLUDE,
+every claim of the experiment it found eligible. For each claim ask:
+ 1. Does each cited block exist, and does it say what the evidence statement says (and contain the quoted phrase, if any)?
+ 2. Does it concern the same experiment (cohort, inputs, model, outcome) and the criterion it is cited for?
+ 3. Does it establish the stated fact?
+ 4. Does the stated rule of the definition apply, and does the status follow from the evidence through that rule?
+ 5. Is there evidence in the report that contradicts the claim or was omitted (another experiment, table or passage)?
+ 6. Is evidence that the decision needs unavailable (named supplement, unreadable table, cohort defined by a cited
+    paper)?
+ 7. Does the decision follow from the criterion statuses (one experiment meeting every criterion; no combination of
+    evidence across experiments)?
+
+If the other assessment is EXCLUDE, also inspect the methods and every mortality-related results table and figure for a
+potentially eligible experiment that the other assessment omitted (for example results for an unrestricted ICU cohort
+next to a disease subgroup); if you find one, raise an OMITTED_COUNTEREVIDENCE challenge on claim "decision" with the
+evidence.
+
+Record a challenge only where the answer shows a substantive problem. Challenge types, one per challenge, written
+exactly as below (no other type names):
+ FACT_ERROR (the block does not say this, or the block does not exist) | IRRELEVANT (concerns another experiment or criterion) |
+ INSUFFICIENT (true but does not establish the claim) | RULE_MISAPPLIED (fact correct, rule wrongly applied or wrong
+ rule) | OMITTED_COUNTEREVIDENCE (other evidence changes the claim) | EVIDENCE_UNAVAILABLE (needed material not in the
+ text) | INVALID_CONCLUSION (decision does not follow from the claims).
+For each challenge state its impact: "decision" (if accepted, the other system's decision changes), "criterion" (a
+claim's status changes but not the decision), or "evidence" (only a cited item or interpretation must be corrected).
+Support a challenge with your own evidence items (element ID and factual statement) where the report has them.
+Do not challenge wording, style or minor differences that change nothing. A correction that matters only for the later
+data extraction (the type of one input while the input criterion keeps its status, the representation, a description)
+has impact "evidence"; it is recorded but does not hold up the decision. If a decisive claim survives all questions,
+list it as upheld.
+Damage of the supplied text (HOW TO ASSESS step 5 and 8) is not a challenge: report it under source_problems.
+
+Use only the report text and the eligibility definition; no outside knowledge, tools or browsing. The other system's
+evidence IDs refer to OTHER ASSESSMENT; give your own evidence items IDs C-E1, C-E2, ...
+
+ELIGIBILITY DEFINITION
+{ELIGIBILITY}
+
+{ASSESS}
+
+OUTPUT FOR THIS STEP (one JSON object, nothing else; the assessment schema above is not used in this step)
+{"id": "...",
+ "claims_checked": [{"claim_id": "X1-input", "verdict": "upheld|challenged"}],
+ "challenges": [{"challenge_id": "CH1", "claim_id": "X1-input", "target_evidence_ids": ["E3"],
+                 "type": "<one challenge type>", "impact": "decision|criterion|evidence",
+                 "reason": "<one to three sentences>", "support_evidence_ids": ["C-E1"]}],
+ "evidence": [{"id": "C-E1", "experiment_ids": ["X1"], "criterion": "...", "block": "<element id>",
+               "statement": "<factual statement>", "quote": "<optional exact phrase, at most 30 words>"}],
+ "source_problems": [{"where": "...", "kind": "...", "expected": "...", "could_change_decision": "yes | no"}]}
+
+OTHER ASSESSMENT
+{OTHER}
+
+REPORT
+{REPORT}

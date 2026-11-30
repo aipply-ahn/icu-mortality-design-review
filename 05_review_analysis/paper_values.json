@@ -1,156 +1,1455 @@
 {
- "note": "Values printed in the manuscript (EN/KO) and checked by tools/reproduce_from_additional_file_1.py; overrides the literals in that script. Updated with the text in each round of the AF1 review loop.",
- "round": "authorD18-31",
- "date": "2026-10-23",
- "values": {
-  "Section 3.1|studies validated only internally": 140,
-  "Section 3.1|studies validated only after retraining": 0,
-  "Section 3.1|studies not stating the route": 12,
-  "Section 3.2|tasks: Repeated prediction": 49,
-  "Section 3.2|tasks: Unclassified": 25,
-  "Figure 4B|monitoring-oriented share by period (%)": [
-   36,
-   25,
-   38,
-   26
-  ],
-  "Section 3.2|test for trend, tasks (p)": 0.54,
-  "Figure 5A|A minimum ICU stay": 133,
-  "Figure 5A|Required measurements": 139,
-  "Figure 5A|Some ICU types excluded": 13,
-  "Figure 5A|No cohort rule stated": 48,
-  "Figure 5B|MIMIC-III": 184,
-  "Figure 5B|A hospital's own data": 55,
-  "Figure 5D|Summary values (no time order)": 83,
-  "Figure 5D|Values on a time grid": 163,
-  "Figure 5D|Events in the order recorded": 66,
-  "Figure 5D|Not stated": 23,
-  "Figure 5D|one-hour grid": 111,
-  "Figure 5F|Normalised or standardised": 156,
-  "Figure 5F|Binned into categories": 25,
-  "Figure 5F|None of these stated": 126,
-  "Figure 5G|Deep learning": 280,
-  "Figure 5G|Regression": 141,
-  "Figure 5G|Tree ensemble": 123,
-  "Figure 5G|Support vector machine": 58,
-  "Figure 5G|Clinical score, as a comparator": 53,
-  "Figure 5H|tasks from studies comparing models": 273,
-  "Section 3.3|studies comparing models": 144,
-  "Figure 5I|Only on the same data": 247,
-  "Figure 5I|Not stated": 22,
-  "Figure 5J|AUROC for the task": 260,
-  "Figure 5J|AUPRC with the death rate": 84,
-  "Section 3.3|studies reporting calibration / AUPRC": [
-   29,
-   41
-  ],
-  "Figure 6A|end-anchored chosen by what happened later": 45,
-  "Figure 6A|rule not stated (single-time-point, repeated)": [
-   76,
-   17
-  ],
-  "Figure 6B|single-time-point at 24 or 48 h": 109,
-  "Figure 6E|repeated tasks using every prediction time": 11,
-  "Figure 7A|tasks with an AUROC: Single-time-point prognosis": 156,
-  "Figure 7A|median largest AUROC: Repeated prediction": 0.889,
-  "Figure 7B|Main (pre-specified): Level 1 median": 0.03,
-  "Figure 7B|Level 1 pairs": 91,
-  "Figure 7B|Main (pre-specified): Level 2 median": 0.051,
-  "Figure 7B|Level 2 pairs": 4050,
-  "Figure 7B|Main (pre-specified): Level 3 median": 0.064,
-  "Figure 7B|Level 3 pairs": 2524,
-  "Table S4|b. Internal validation only: Level 3 median": 0.056,
-  "Table S4|c. Same database: Level 1 median": 0.03,
-  "Table S4|d. First-listed AUROC: Level 2 median": 0.058,
-  "Figure 7B|pairs above 0.2 (levels 2, 3)": [
-   203,
-   177
-  ],
-  "Table S4|a. study-balanced: Level 3 median": 0.053,
-  "Figure 8|A. Who is included at the prediction time": 218,
-  "Figure 8|B. When the prediction is made": 235,
-  "Figure 8|C. Hours of history each record uses": 281,
-  "Figure 8|D. What counts as death": 253,
-  "Figure 8|F. Form of the EHR data": 312,
-  "Figure 8|F. When each value became available": 53,
-  "Figure 8|G. Where the model was validated": 313,
-  "Figure 8|E. records for the AUROC stated or set by design": 284,
-  "Section 3.6|monitoring-oriented tasks stating the AUROC records": 73,
-  "Section 3.6|at least one step training-only / a step fitted beyond training": [
-   42,
-   43
-  ],
-  "Section 3.6|studies comparing models / step 2 / 3 / 4 / 5 (all conditions)": [
-   144,
-   23,
-   17,
-   10,
-   2
-  ],
-  "Figure 7B|Level 1 median 95% CI lower": 0.025,
-  "Figure 7B|Level 1 median 95% CI upper": 0.036,
-  "Figure 7B|Level 2 median 95% CI lower": 0.041,
-  "Figure 7B|Level 2 median 95% CI upper": 0.062,
-  "Figure 7B|Level 3 median 95% CI lower": 0.049,
-  "Figure 7B|Level 3 median 95% CI upper": 0.079,
-  "Section 3.1|journal articles": 122,
-  "Section 3.2|test for trend, studies (p)": 0.027,
-  "Figure 5C|cohort size stated / not stated (tasks)": [
-   282,
-   53
-  ],
-  "Figure 5F|One-hot coded": 103,
-  "Figure 5J|None of these": 60,
-  "Figure 7A|tasks with an AUROC: Repeated prediction": 32,
-  "Table S4|b. Internal validation only: Level 2 median": 0.05,
-  "Table S4|c. Same database: Level 2 median": 0.042,
-  "Table S4|c. Same database: Level 3 median": 0.057,
-  "Table S4|d. First-listed AUROC: Level 3 median": 0.08,
-  "Table S4|a. study-balanced: Level 2 median": 0.049,
-  "Section 3.5|deep learning vs another family: pairs, deep learning higher": [
-   43,
-   34
-  ],
-  "Section 3.6|studies with the selected experiment fully specified": 1,
-  "Figure 5A|One ICU stay per patient": 84,
-  "Figure 5E|Filled in": 223,
-  "Figure 5E|Marked with a 0/1 flag only": 6,
-  "Figure 5B|MIMIC-IV": 108,
-  "Figure 5B|eICU": 72,
-  "Figure 5E|Not stated": 97,
-  "Section 3.1|studies validated beyond the development data": 31,
-  "Figure 5I|Beyond the development data": 66,
-  "Figure 7A|median largest AUROC: Single-time-point prognosis": 0.871,
-  "Table S4|d. First-listed AUROC: Level 1 median": 0.028,
-  "Figure 5A|A lower age limit": 202,
-  "Figure 5G|Survival model": 23,
-  "Figure 7A|tasks with an AUROC: End-anchored prediction": 43,
-  "Figure 7A|median largest AUROC: End-anchored prediction": 0.92,
-  "Section 3.2|studies with a monitoring-oriented task, first and last period": [
-   5,
-   10,
-   17,
-   86
-  ],
-  "Figure 5J|Calibration": 53,
-  "Figure 3|prediction tasks": 335,
-  "Section 3.2|tasks: Single-time-point prognosis": 211,
-  "Section 3.2|tasks: End-anchored prediction": 50,
-  "Figure 4A|tasks up to 2015 / 2024-2026": [
-   22,
-   144
-  ],
-  "Figure 5B|MIMIC, any version": 295,
-  "Figure 5B|MIMIC-II": 23,
-  "Figure 6B|end-anchored 0-6 h before the end": 40,
-  "Figure 6E|end-anchored evaluated only on the record before the end": 48,
-  "Section 3.4|end-anchored rows in End_anchored": 50,
-  "Figure 8|G. Confidence interval of the AUROC difference between two models": 4,
-  "Figure 8|F. Every filling and scaling step fitted on training data only": 17,
-  "Section 3.6|alarm use simulated / alarm burden / warning time (studies)": [
-   6,
-   5,
-   3
+ "studies": 621,
+ "tasks_classified": 726,
+ "tasks_by_design": {
+  "single_time_point": 567,
+  "repeated": 71,
+  "end_anchored": 88
+ },
+ "studies_by_design": {
+  "single_time_point": 364,
+  "repeated": 50,
+  "end_anchored": 34
+ },
+ "studies_design_combo": {
+  "single_time_point": 341,
+  "none classified": 201,
+  "repeated": 29,
+  "repeated + single_time_point": 16,
+  "end_anchored": 24,
+  "end_anchored + repeated": 3,
+  "end_anchored + single_time_point": 5,
+  "end_anchored + repeated + single_time_point": 2
+ },
+ "tasks_per_study_by_design": {
+  "single_time_point": {
+   "median": 1.0,
+   "max": 16
+  },
+  "repeated": {
+   "median": 1.0,
+   "max": 4
+  },
+  "end_anchored": {
+   "median": 2.0,
+   "max": 8
+  }
+ },
+ "studies_no_classified_design": 201,
+ "design_pending_studies": 11,
+ "studies_multi_design": 26,
+ "tasks_unclassified": 326,
+ "studies_only_unclassified": 190,
+ "tasks_per_study": {
+  "1": 301,
+  "2": 55,
+  "3": 64
+ },
+ "period_studies": {
+  "2021-2023": 164,
+  "2024-2026": 285,
+  "2016-2020": 117,
+  "to 2015": 55
+ },
+ "since2021": 449,
+ "period_monitoring": {
+  "to 2015": {
+   "studies": 55,
+   "monitoring": 5
+  },
+  "2016-2020": {
+   "studies": 117,
+   "monitoring": 21
+  },
+  "2021-2023": {
+   "studies": 164,
+   "monitoring": 26
+  },
+  "2024-2026": {
+   "studies": 285,
+   "monitoring": 27
+  }
+ },
+ "period_trend": {
+  "z": -1.375,
+  "p": 0.169,
+  "shares": [
+   0.091,
+   0.179,
+   0.159,
+   0.095
   ]
- }
+ },
+ "conference": 159,
+ "journal": 462,
+ "mimic": 392,
+ "eicu": 134,
+ "own_data": 137,
+ "own_data_only": 89,
+ "route_strongest": {
+  "another site or database": 82,
+  "not stated": 97,
+  "internal only": 408,
+  "later period": 30,
+  "apparent only": 4
+ },
+ "holdout_method": {
+  "random_stated": 146,
+  "method_not_stated": 203,
+  "grouped_nonrandom": 5
+ },
+ "panels": {
+  "A": {
+   "single_time_point": {
+    "Not stated": 164,
+    "Alive and in the ICU at the prediction time": 138,
+    "Selected by information after the prediction time": 127,
+    "Another rule": 54,
+    "Coders differ (not classified)": 14,
+    "Selected relative to the end of the stay": 4
+   },
+   "repeated": {
+    "Alive and in the ICU at the prediction time": 33,
+    "Selected by information after the prediction time": 32,
+    "Selected relative to the end of the stay": 9,
+    "Another rule": 9,
+    "Not stated": 5,
+    "Coders differ (not classified)": 3
+   },
+   "end_anchored": {
+    "Selected relative to the end of the stay": 31,
+    "Selected by information after the prediction time": 29,
+    "Another rule": 19,
+    "Alive and in the ICU at the prediction time": 4,
+    "Coders differ (not classified)": 2,
+    "Not stated": 1
+   }
+  },
+  "A_minstay": {
+   "single_time_point": {
+    "__none": 323,
+    "minimum ICU stay >=24 h": 17,
+    "minimum ICU stay >=48 h": 12,
+    "minimum ICU stay >=30 h": 5,
+    "minimum ICU stay >=12 h": 3,
+    "Coders differ (not classified)": 3,
+    "minimum ICU stay >=72 h": 2,
+    "minimum ICU stay >=168 h": 1,
+    "minimum ICU stay >=1 h": 1,
+    "minimum ICU stay >=17 h": 1
+   },
+   "repeated": {
+    "__none": 35,
+    "minimum ICU stay >=48 h": 4,
+    "minimum ICU stay >=12 h": 3,
+    "minimum ICU stay >=4 h": 3,
+    "minimum ICU stay >=24 h": 1,
+    "Coders differ (not classified)": 1,
+    "minimum ICU stay >=1 h": 1,
+    "minimum ICU stay >=240 h": 1,
+    "minimum ICU stay >=8 h": 1,
+    "minimum ICU stay >=3 h": 1
+   },
+   "end_anchored": {
+    "__none": 23,
+    "Coders differ (not classified)": 3,
+    "minimum ICU stay >=17 h": 2,
+    "minimum ICU stay >=15 h": 1,
+    "minimum ICU stay >=48 h": 1,
+    "minimum ICU stay >=240 h": 1,
+    "minimum ICU stay >=192 h": 1,
+    "minimum ICU stay >=8 h": 1,
+    "minimum ICU stay >=24 h": 1,
+    "minimum ICU stay >=12 h": 1
+   }
+  },
+  "A_maxstay": {
+   "single_time_point": {
+    "__none": 342,
+    "maximum ICU stay <=240 h": 4,
+    "maximum ICU stay <=72 h": 4,
+    "Coders differ (not classified)": 3,
+    "maximum ICU stay <=720 h": 3,
+    "maximum ICU stay <=8760 h": 2,
+    "maximum ICU stay <=2400 h": 2,
+    "maximum ICU stay <=336 h": 2,
+    "maximum ICU stay <=96 h": 1,
+    "maximum ICU stay <=500 h": 1,
+    "maximum ICU stay <=1440 h": 1,
+    "maximum ICU stay <=168 h": 1
+   },
+   "repeated": {
+    "__none": 40,
+    "maximum ICU stay <=720 h": 5,
+    "maximum ICU stay <=1440 h": 2,
+    "Coders differ (not classified)": 1,
+    "maximum ICU stay <=240 h": 1,
+    "maximum ICU stay <=336 h": 1
+   },
+   "end_anchored": {
+    "__none": 28,
+    "Coders differ (not classified)": 3,
+    "maximum ICU stay <=500 h": 2,
+    "maximum ICU stay <=336 h": 1
+   }
+  },
+  "B": {
+   "single_time_point": {
+    "24 h after ICU admission": 192,
+    "48 h after ICU admission": 115,
+    "Coders differ (not classified)": 33,
+    "At ICU admission": 27,
+    "Another time origin": 16,
+    "72 h after ICU admission": 13,
+    "12 h after ICU admission": 12,
+    "36 h after ICU admission": 6,
+    "Several times or a range": 6,
+    "6 h after ICU admission": 6,
+    "Pending": 5,
+    "4 h after ICU admission": 5,
+    "16 h after ICU admission": 5,
+    "8 h after ICU admission": 4,
+    "32 h after ICU admission": 4,
+    "40 h after ICU admission": 4,
+    "18 h after ICU admission": 4,
+    "1 h after ICU admission": 4,
+    "20 h after ICU admission": 3,
+    "Not stated": 3,
+    "7 h after ICU admission": 2,
+    "13 h after ICU admission": 2,
+    "25 h after ICU admission": 2,
+    "120 h after ICU admission": 2,
+    "168 h after ICU admission": 2,
+    "10 h after ICU admission": 2,
+    "14 h after ICU admission": 2,
+    "44 h after ICU admission": 2,
+    "22 h after ICU admission": 2,
+    "46 h after ICU admission": 2,
+    "30 h after ICU admission": 2,
+    "42 h after ICU admission": 2,
+    "34 h after ICU admission": 2,
+    "26 h after ICU admission": 2,
+    "38 h after ICU admission": 2,
+    "28 h after ICU admission": 2,
+    "96 h after ICU admission": 1,
+    "33 h after ICU admission": 1,
+    "23 h after ICU admission": 1,
+    "35 h after ICU admission": 1,
+    "5 h after ICU admission": 1,
+    "45 h after ICU admission": 1,
+    "43 h after ICU admission": 1,
+    "11 h after ICU admission": 1,
+    "9 h after ICU admission": 1,
+    "17 h after ICU admission": 1,
+    "39 h after ICU admission": 1,
+    "41 h after ICU admission": 1,
+    "19 h after ICU admission": 1,
+    "29 h after ICU admission": 1,
+    "21 h after ICU admission": 1,
+    "31 h after ICU admission": 1,
+    "47 h after ICU admission": 1,
+    "15 h after ICU admission": 1,
+    "2 h after ICU admission": 1,
+    "3 h after ICU admission": 1,
+    "37 h after ICU admission": 1,
+    "27 h after ICU admission": 1
+   },
+   "repeated": {
+    "every 1 h": 19,
+    "At events or continuously": 7,
+    "Not stated": 6,
+    "every 24 h": 6,
+    "Fixed interval, length not stated": 3,
+    "every 4 h": 3,
+    "every 2 h": 3,
+    "every 0.5 h": 3,
+    "every 12 h": 2,
+    "Pending": 2,
+    "every 6 h": 1,
+    "Coders differ (not classified)": 1,
+    "every 3 h": 1
+   },
+   "end_anchored": {
+    "At the end of the ICU stay (0 h)": 14,
+    "Another stated placement": 9,
+    "12 h before the end of the ICU stay": 7,
+    "4 h before the end of the ICU stay": 6,
+    "2 h before the end of the ICU stay": 5,
+    "6 h before the end of the ICU stay": 5,
+    "48 h before the end of the ICU stay": 5,
+    "24 h before the end of the ICU stay": 5,
+    "Coders differ (not classified)": 4,
+    "1 h before the end of the ICU stay": 4,
+    "8 h before the end of the ICU stay": 4,
+    "72 h before the end of the ICU stay": 3,
+    "10 h before the end of the ICU stay": 2,
+    "144 h before the end of the ICU stay": 2,
+    "96 h before the end of the ICU stay": 2,
+    "120 h before the end of the ICU stay": 2,
+    "3 h before the end of the ICU stay": 2,
+    "312 h before the end of the ICU stay": 1,
+    "168 h before the end of the ICU stay": 1,
+    "0.5 h before the end of the ICU stay": 1,
+    "5 h before the end of the ICU stay": 1,
+    "16 h before the end of the ICU stay": 1,
+    "36 h before the end of the ICU stay": 1
+   }
+  },
+  "C": {
+   "single_time_point": {
+    "24 h": 212,
+    "48 h": 130,
+    "Another stated history": 24,
+    "Coders differ (not classified)": 18,
+    "12 h": 15,
+    "Data from before ICU admission": 13,
+    "Everything since ICU admission": 10,
+    "72 h": 10,
+    "Not stated": 9,
+    "6 h": 8,
+    "36 h": 6,
+    "1 h": 6,
+    "4 h": 5,
+    "168 h": 4,
+    "18 h": 3,
+    "8 h": 3,
+    "120 h": 2,
+    "10 h": 2,
+    "32 h": 2,
+    "16 h": 2,
+    "96 h": 1,
+    "3 h": 1,
+    "576 h": 1,
+    "40 h": 1,
+    "240 h": 1,
+    "20 h": 1,
+    "65700 h": 1,
+    "87600 h": 1,
+    "8760 h": 1,
+    "2160 h": 1,
+    "201480 h": 1,
+    "21900 h": 1,
+    "4320 h": 1,
+    "43800 h": 1,
+    "720 h": 1,
+    "5 h": 1,
+    "0.00277778 h": 1,
+    "0.0166667 h": 1,
+    "2 h": 1,
+    "28 h": 1
+   },
+   "repeated": {
+    "Everything since ICU admission": 20,
+    "Not stated": 9,
+    "24 h": 9,
+    "48 h": 8,
+    "Another stated history": 6,
+    "1 h": 5,
+    "12 h": 2,
+    "168 h": 2,
+    "Data from before ICU admission": 2,
+    "Coders differ (not classified)": 1,
+    "320 h": 1,
+    "96 h": 1,
+    "8 h": 1,
+    "240 h": 1,
+    "4 h": 1,
+    "0.5 h": 1,
+    "120 h": 1,
+    "6 h": 1,
+    "2 h": 1,
+    "300 h": 1,
+    "100 h": 1
+   },
+   "end_anchored": {
+    "24 h": 12,
+    "48 h": 8,
+    "5 h": 6,
+    "8 h": 4,
+    "Everything since ICU admission": 4,
+    "16 h": 3,
+    "1 h": 3,
+    "12 h": 3,
+    "72 h": 3,
+    "3 h": 2,
+    "Not stated": 2,
+    "4 h": 2,
+    "8760 h": 1,
+    "120 h": 1,
+    "Another stated history": 1,
+    "2 h": 1,
+    "Coders differ (not classified)": 1,
+    "7 h": 1,
+    "6 h": 1,
+    "9 h": 1,
+    "10 h": 1,
+    "28 h": 1
+   }
+  },
+  "D": {
+   "single_time_point": {
+    "Before hospital discharge": 219,
+    "Before ICU discharge": 103,
+    "Within a fixed number of days": 42,
+    "Another definition": 21,
+    "Not stated": 17,
+    "Death at any place": 10,
+    "Coders differ (not classified)": 2
+   },
+   "repeated": {
+    "Before ICU discharge": 25,
+    "Within 24 h of the prediction": 20,
+    "Before hospital discharge": 14,
+    "Within a fixed number of days": 9,
+    "Within 48 h of the prediction": 7,
+    "Death at any place": 5,
+    "Not stated": 4,
+    "Another definition": 3,
+    "Within 12 h of the prediction": 3,
+    "Within 72 h of the prediction": 3,
+    "Within 6 h of the prediction": 2,
+    "Within 2 h of the prediction": 2,
+    "Within 4 h of the prediction": 2,
+    "Within 1 h of the prediction": 2,
+    "Within 5 h of the prediction": 1,
+    "Within 3 h of the prediction": 1
+   },
+   "end_anchored": {
+    "Before ICU discharge": 18,
+    "Before hospital discharge": 13,
+    "Death at any place": 3,
+    "Another definition": 2,
+    "Within a fixed number of days": 2
+   }
+  },
+  "E": {
+   "single_time_point": {
+    "One record per ICU stay": 355,
+    "Another stated selection": 22,
+    "Coders differ (not classified)": 12,
+    "Pending": 3,
+    "Not stated": 3,
+    "Every prediction time": 1,
+    "Selected prediction times": 1
+   },
+   "repeated": {
+    "Every prediction time": 24,
+    "Not stated": 11,
+    "Another stated selection": 8,
+    "Coders differ (not classified)": 8,
+    "One summary per patient": 8,
+    "Selected prediction times": 7,
+    "One record per ICU stay": 6,
+    "Only the record before the end of the stay": 2
+   },
+   "end_anchored": {
+    "Only the record before the end of the stay": 23,
+    "Decedents placed before death, survivors otherwise": 5,
+    "Coders differ (not classified)": 4,
+    "Several records placed before the end of the stay": 2
+   }
+  },
+  "E_train": {
+   "single_time_point": {
+    "__none": 351,
+    "Pending": 10,
+    "Records selected relative to the end of the ICU stay": 3
+   },
+   "repeated": {
+    "__none": 43,
+    "Records selected relative to the end of the ICU stay": 6,
+    "Pending": 1
+   },
+   "end_anchored": {
+    "Records selected relative to the end of the ICU stay": 24,
+    "Coders differ (not classified)": 4,
+    "Decedents placed before death, survivors otherwise": 4,
+    "__none": 2
+   }
+  },
+  "F": {
+   "single_time_point": {
+    "A fixed clock time": 163,
+    "Not stated": 115,
+    "ICU admission": 55,
+    "Coders differ (not classified)": 16,
+    "Another stated anchor": 14,
+    "Pending": 13,
+    "The end of the ICU stay": 1
+   },
+   "repeated": {
+    "Not stated": 21,
+    "ICU admission": 13,
+    "Every available time point": 13,
+    "The end of the ICU stay": 7,
+    "Coders differ (not classified)": 3,
+    "Another stated anchor": 1,
+    "A fixed clock time": 1
+   },
+   "end_anchored": {
+    "The end of the ICU stay": 31,
+    "Another stated anchor": 3,
+    "Not stated": 3,
+    "ICU admission": 1,
+    "Every available time point": 1
+   }
+  },
+  "repr_grid": {
+   "single_time_point": {
+    "Not stated": 246,
+    "1 h grid": 82,
+    "24 h grid": 10,
+    "2 h grid": 10,
+    "6 h grid": 8,
+    "4 h grid": 6,
+    "12 h grid": 5,
+    "0.0833333 h grid": 3,
+    "8 h grid": 3,
+    "0.5 h grid": 2,
+    "0.25 h grid": 2,
+    "48 h grid": 2,
+    "0.8 h grid": 1,
+    "8760 h grid": 1,
+    "0.0166667 h grid": 1
+   },
+   "repeated": {
+    "Not stated": 20,
+    "1 h grid": 15,
+    "24 h grid": 4,
+    "0.5 h grid": 4,
+    "12 h grid": 2,
+    "2 h grid": 2,
+    "0.166667 h grid": 2,
+    "8 h grid": 1,
+    "0.8 h grid": 1,
+    "48 h grid": 1,
+    "320 h grid": 1,
+    "0.333333 h grid": 1,
+    "6 h grid": 1,
+    "3 h grid": 1
+   },
+   "end_anchored": {
+    "1 h grid": 14,
+    "Not stated": 14,
+    "8 h grid": 2,
+    "0.25 h grid": 2,
+    "0.0166667 h grid": 1,
+    "0.0833333 h grid": 1,
+    "24 h grid": 1,
+    "2 h grid": 1
+   }
+  },
+  "repr_fill": {
+   "single_time_point": {
+    "mean or median": 127,
+    "Not stated": 94,
+    "complete-case exclusion": 88,
+    "model-based imputation": 87,
+    "carry forward": 81,
+    "normal value": 32,
+    "interpolation": 28
+   },
+   "repeated": {
+    "carry forward": 28,
+    "mean or median": 19,
+    "Not stated": 14,
+    "complete-case exclusion": 8,
+    "normal value": 7,
+    "interpolation": 6,
+    "model-based imputation": 3
+   },
+   "end_anchored": {
+    "Not stated": 11,
+    "carry forward": 11,
+    "mean or median": 8,
+    "interpolation": 6,
+    "complete-case exclusion": 6,
+    "normal value": 4,
+    "model-based imputation": 2
+   }
+  }
+ },
+ "group_n": {
+  "single_time_point": 364,
+  "repeated": 50,
+  "end_anchored": 34
+ },
+ "time_of_day_discussed": 8,
+ "time_of_day_discussed_end": 3,
+ "reporting": {
+  "risk_set": {
+   "not stated": 302,
+   "stated": 319
+  },
+  "prediction_time": {
+   "stated": 449,
+   "not stated": 162,
+   "pending": 10
+  },
+  "history": {
+   "stated": 519,
+   "not stated": 102
+  },
+  "death": {
+   "stated": 586,
+   "not stated": 35
+  },
+  "representation": {
+   "stated": 579,
+   "not stated": 42
+  },
+  "route": {
+   "stated": 542,
+   "not stated": 68,
+   "pending": 11
+  },
+  "evaluation_records": {
+   "stated": 479,
+   "not stated": 133,
+   "pending": 9
+  },
+  "availability": {
+   "not stated": 554,
+   "stated": 67
+  },
+  "fit_scope": {
+   "at least one step on training data only": 135,
+   "not stated": 360,
+   "a step fitted on data outside the training set": 102,
+   "pending": 13,
+   "every step on training data only": 11
+  },
+  "comparison_test": {
+   "no": 443,
+   "yes": 178
+  },
+  "calibration": {
+   "yes": 174,
+   "no": 446,
+   "not stated": 1
+  },
+  "auprc_prev": {
+   "AUPRC with prevalence": 84,
+   "AUPRC without prevalence": 150,
+   "no AUPRC": 387
+  },
+  "auroc": {
+   "yes": 522,
+   "no": 92,
+   "not stated": 7
+  }
+ },
+ "metrics_by_design": {
+  "single_time_point": {
+   "n": 364,
+   "auroc": 316,
+   "auprc_prev": 57,
+   "calibration": 120
+  },
+  "repeated": {
+   "n": 50,
+   "auroc": 47,
+   "auprc_prev": 10,
+   "calibration": 20
+  },
+  "end_anchored": {
+   "n": 34,
+   "auroc": 31,
+   "auprc_prev": 8,
+   "calibration": 8
+  }
+ },
+ "deep_learning_studies": 391,
+ "auroc_by_design": {
+  "single_time_point": {
+   "n": 497,
+   "median": 0.868
+  },
+  "repeated": {
+   "n": 48,
+   "median": 0.897
+  },
+  "end_anchored": {
+   "n": 69,
+   "median": 0.88
+  }
+ },
+ "ladder": {
+  "1": {
+   "median": 0.032,
+   "lo": 0.029,
+   "hi": 0.036,
+   "n": 238,
+   "unit": "studies (one value each)",
+   "cells": 615
+  },
+  "2": {
+   "median": 0.055,
+   "lo": 0.048,
+   "hi": 0.062,
+   "n": 21721,
+   "unit": "study pairs",
+   "studies": 299,
+   "largest_study_share": {
+    "study": "FT0574",
+    "pairs": 416,
+    "share": 0.019
+   }
+  },
+  "3": {
+   "median": 0.059,
+   "lo": 0.05,
+   "hi": 0.072,
+   "n": 8371,
+   "unit": "study pairs",
+   "studies": 299,
+   "largest_study_share": {
+    "study": "FT0574",
+    "pairs": 416,
+    "share": 0.05
+   }
+  },
+  "diff12": {
+   "est": 0.023,
+   "lo": 0.015,
+   "hi": 0.03
+  },
+  "diff23": {
+   "est": 0.004,
+   "lo": -0.005,
+   "hi": 0.017
+  }
+ },
+ "auroc_comparison_studies": 414,
+ "auroc_comparison_tasks": 816,
+ "ladder_rows_used": 2486,
+ "deep_vs_other": {
+  "pairs": 146,
+  "deep_higher": 66
+ },
+ "auroc_by_design_median_of_families": {
+  "single_time_point": {
+   "n": 497,
+   "median": 0.85
+  },
+  "repeated": {
+   "n": 48,
+   "median": 0.886
+  },
+  "end_anchored": {
+   "n": 69,
+   "median": 0.87
+  }
+ },
+ "ladder_sensitivity": {
+  "family_median": {
+   "1": {
+    "median": 0.031,
+    "lo": 0.027,
+    "hi": 0.035,
+    "n": 238,
+    "unit": "studies (one value each)",
+    "cells": 615
+   },
+   "2": {
+    "median": 0.058,
+    "lo": 0.052,
+    "hi": 0.066,
+    "n": 21721,
+    "unit": "study pairs",
+    "studies": 299,
+    "largest_study_share": {
+     "study": "FT0574",
+     "pairs": 416,
+     "share": 0.019
+    }
+   },
+   "3": {
+    "median": 0.063,
+    "lo": 0.053,
+    "hi": 0.076,
+    "n": 8371,
+    "unit": "study pairs",
+    "studies": 299,
+    "largest_study_share": {
+     "study": "FT0574",
+     "pairs": 416,
+     "share": 0.05
+    }
+   },
+   "diff12": {
+    "est": 0.027,
+    "lo": 0.02,
+    "hi": 0.035
+   },
+   "diff23": {
+    "est": 0.004,
+    "lo": -0.004,
+    "hi": 0.017
+   }
+  },
+  "same_outcome": {
+   "1": {
+    "median": 0.032,
+    "lo": 0.029,
+    "hi": 0.036,
+    "n": 238,
+    "unit": "studies (one value each)",
+    "cells": 615
+   },
+   "2": {
+    "median": 0.051,
+    "lo": 0.043,
+    "hi": 0.06,
+    "n": 9287,
+    "unit": "study pairs",
+    "studies": 275,
+    "largest_study_share": {
+     "study": "FT1096",
+     "pairs": 236,
+     "share": 0.025
+    }
+   },
+   "3": {
+    "median": 0.057,
+    "lo": 0.042,
+    "hi": 0.081,
+    "n": 2333,
+    "unit": "study pairs",
+    "studies": 260,
+    "largest_study_share": {
+     "study": "FT0574",
+     "pairs": 229,
+     "share": 0.098
+    }
+   },
+   "diff12": {
+    "est": 0.019,
+    "lo": 0.01,
+    "hi": 0.027
+   },
+   "diff23": {
+    "est": 0.006,
+    "lo": -0.008,
+    "hi": 0.029
+   }
+  },
+  "same_outcome_evaltype": {
+   "1": {
+    "median": 0.032,
+    "lo": 0.029,
+    "hi": 0.036,
+    "n": 238,
+    "unit": "studies (one value each)",
+    "cells": 615
+   },
+   "2": {
+    "median": 0.05,
+    "lo": 0.042,
+    "hi": 0.059,
+    "n": 6211,
+    "unit": "study pairs",
+    "studies": 270,
+    "largest_study_share": {
+     "study": "FT0919",
+     "pairs": 193,
+     "share": 0.031
+    }
+   },
+   "3": {
+    "median": 0.056,
+    "lo": 0.041,
+    "hi": 0.082,
+    "n": 1520,
+    "unit": "study pairs",
+    "studies": 249,
+    "largest_study_share": {
+     "study": "FT0242",
+     "pairs": 164,
+     "share": 0.108
+    }
+   },
+   "diff12": {
+    "est": 0.018,
+    "lo": 0.009,
+    "hi": 0.027
+   },
+   "diff23": {
+    "est": 0.006,
+    "lo": -0.009,
+    "hi": 0.032
+   }
+  },
+  "same_outcome_evaltype_db": {
+   "1": {
+    "median": 0.032,
+    "lo": 0.029,
+    "hi": 0.036,
+    "n": 238,
+    "unit": "studies (one value each)",
+    "cells": 615
+   },
+   "2": {
+    "median": 0.044,
+    "lo": 0.035,
+    "hi": 0.054,
+    "n": 2163,
+    "unit": "study pairs",
+    "studies": 186,
+    "largest_study_share": {
+     "study": "FT0375",
+     "pairs": 122,
+     "share": 0.056
+    }
+   },
+   "3": {
+    "median": 0.057,
+    "lo": 0.029,
+    "hi": 0.088,
+    "n": 395,
+    "unit": "study pairs",
+    "studies": 155,
+    "largest_study_share": {
+     "study": "FT0242",
+     "pairs": 73,
+     "share": 0.185
+    }
+   },
+   "diff12": {
+    "est": 0.012,
+    "lo": 0.002,
+    "hi": 0.022
+   },
+   "diff23": {
+    "est": 0.013,
+    "lo": -0.015,
+    "hi": 0.047
+   }
+  }
+ },
+ "ladder_sensitivity_paired": {
+  "main": {
+   "1": {
+    "median": 0.032,
+    "lo": 0.026,
+    "hi": 0.036,
+    "n": 176,
+    "unit": "studies (one value each)",
+    "cells": 615
+   },
+   "2": {
+    "median": 0.059,
+    "lo": 0.05,
+    "hi": 0.067,
+    "n": 13330,
+    "unit": "study pairs",
+    "studies": 176,
+    "largest_study_share": {
+     "study": "FT0627",
+     "pairs": 329,
+     "share": 0.025
+    }
+   },
+   "3": {
+    "median": 0.06,
+    "lo": 0.05,
+    "hi": 0.079,
+    "n": 5136,
+    "unit": "study pairs",
+    "studies": 176,
+    "largest_study_share": {
+     "study": "FT0574",
+     "pairs": 316,
+     "share": 0.062
+    }
+   },
+   "diff12": {
+    "est": 0.027,
+    "lo": 0.018,
+    "hi": 0.036
+   },
+   "diff23": {
+    "est": 0.002,
+    "lo": -0.009,
+    "hi": 0.019
+   }
+  },
+  "same_outcome": {
+   "1": {
+    "median": 0.03,
+    "lo": 0.025,
+    "hi": 0.036,
+    "n": 162,
+    "unit": "studies (one value each)",
+    "cells": 615
+   },
+   "2": {
+    "median": 0.055,
+    "lo": 0.045,
+    "hi": 0.066,
+    "n": 5662,
+    "unit": "study pairs",
+    "studies": 162,
+    "largest_study_share": {
+     "study": "FT1096",
+     "pairs": 188,
+     "share": 0.033
+    }
+   },
+   "3": {
+    "median": 0.06,
+    "lo": 0.041,
+    "hi": 0.09,
+    "n": 1473,
+    "unit": "study pairs",
+    "studies": 152,
+    "largest_study_share": {
+     "study": "FT0574",
+     "pairs": 174,
+     "share": 0.118
+    }
+   },
+   "diff12": {
+    "est": 0.025,
+    "lo": 0.014,
+    "hi": 0.036
+   },
+   "diff23": {
+    "est": 0.005,
+    "lo": -0.014,
+    "hi": 0.035
+   }
+  },
+  "same_outcome_evaltype": {
+   "1": {
+    "median": 0.03,
+    "lo": 0.025,
+    "hi": 0.036,
+    "n": 159,
+    "unit": "studies (one value each)",
+    "cells": 615
+   },
+   "2": {
+    "median": 0.053,
+    "lo": 0.043,
+    "hi": 0.066,
+    "n": 3725,
+    "unit": "study pairs",
+    "studies": 159,
+    "largest_study_share": {
+     "study": "FT0919",
+     "pairs": 147,
+     "share": 0.039
+    }
+   },
+   "3": {
+    "median": 0.057,
+    "lo": 0.039,
+    "hi": 0.091,
+    "n": 926,
+    "unit": "study pairs",
+    "studies": 150,
+    "largest_study_share": {
+     "study": "FT0242",
+     "pairs": 126,
+     "share": 0.136
+    }
+   },
+   "diff12": {
+    "est": 0.023,
+    "lo": 0.013,
+    "hi": 0.036
+   },
+   "diff23": {
+    "est": 0.004,
+    "lo": -0.015,
+    "hi": 0.038
+   }
+  },
+  "same_outcome_evaltype_db": {
+   "1": {
+    "median": 0.029,
+    "lo": 0.024,
+    "hi": 0.035,
+    "n": 122,
+    "unit": "studies (one value each)",
+    "cells": 615
+   },
+   "2": {
+    "median": 0.048,
+    "lo": 0.037,
+    "hi": 0.06,
+    "n": 1500,
+    "unit": "study pairs",
+    "studies": 122,
+    "largest_study_share": {
+     "study": "FT0375",
+     "pairs": 105,
+     "share": 0.07
+    }
+   },
+   "3": {
+    "median": 0.061,
+    "lo": 0.034,
+    "hi": 0.095,
+    "n": 260,
+    "unit": "study pairs",
+    "studies": 96,
+    "largest_study_share": {
+     "study": "FT0242",
+     "pairs": 59,
+     "share": 0.227
+    }
+   },
+   "diff12": {
+    "est": 0.018,
+    "lo": 0.007,
+    "hi": 0.031
+   },
+   "diff23": {
+    "est": 0.013,
+    "lo": -0.014,
+    "hi": 0.05
+   }
+  }
+ },
+ "mixed_scope": {
+  "groups_checked": 67,
+  "studies_checked": 64,
+  "groups_dropped": [
+   [
+    "FT0181",
+    "repeated"
+   ]
+  ],
+  "values_dropped": 14,
+  "values_checked": 573
+ },
+ "outcome_conditioned": {
+  "evaluation": 5,
+  "training": 4,
+  "both": 4,
+  "candidates": 13
+ },
+ "end_record_check": {
+  "evaluation": {
+   "single_record_placed_before_end": 23,
+   "coders differ": 7,
+   "other_selection": 2,
+   "several_records_placed_before_end": 2
+  },
+  "training": {
+   "only_records_placed_before_end": 24,
+   "coders differ": 4,
+   "records_before_end_and_other_records": 4,
+   "records_placed_otherwise": 2
+  }
+ },
+ "scope_dropped_values": {
+  "data_source.centres": 64,
+  "data_source.databases": 84,
+  "data_source.period": 60,
+  "data_source.type": 73,
+  "participants.age_lower_limit": 44,
+  "participants.analysis_unit": 76,
+  "participants.eligibility": 186,
+  "participants.flow": 2,
+  "participants.population": 116,
+  "participants.stay_selection": 23,
+  "sample_size.cohort": 190,
+  "sample_size.deaths": 155,
+  "sample_size.splits": 262,
+  "outcome.event_scope": 41,
+  "outcome.horizon": 85,
+  "outcome.label_reference": 70,
+  "outcome.output_form": 18,
+  "task.design": 58,
+  "task.design_purpose": 54,
+  "task.evaluation_records": 122,
+  "task.gap": 0,
+  "task.history": 147,
+  "task.history_start": 60,
+  "task.later_event_selection": 46,
+  "task.list": 264,
+  "task.prediction_time": 131,
+  "task.record_clock_time": 88,
+  "task.risk_set": 66,
+  "task.schedule": 52,
+  "task.time_origin": 90,
+  "task.training_records": 121,
+  "predictors.channels": 177,
+  "predictors.count": 245,
+  "predictors.grid_width": 25,
+  "predictors.modalities": 108,
+  "predictors.representation": 89,
+  "predictors.selection": 60,
+  "processing.availability_at_prediction": 12,
+  "processing.fit_scope": 106,
+  "processing.missing_values": 32,
+  "processing.scaling_coding": 70,
+  "model.algorithms": 322,
+  "model.proposed": 0,
+  "model.tuning": 66,
+  "validation.route": 776,
+  "validation.split": 82,
+  "validation.split_unit": 50,
+  "validation.tuning_separation": 38,
+  "performance.alarm_burden": 0,
+  "performance.alarm_simulation": 0,
+  "performance.auprc_prevalence": 4,
+  "performance.auroc": 0,
+  "performance.brier": 0,
+  "performance.calibration": 4,
+  "performance.comparison_test": 0,
+  "performance.estimate": 570,
+  "performance.uncertainty": 0,
+  "performance.warning_time": 0,
+  "reporting.code_availability": 0,
+  "reporting.data_availability": 2,
+  "reporting.guideline": 0,
+  "reporting.supplement_not_provided": 0,
+  "use.clinical_stage": 0,
+  "use.intended_use": 0,
+  "data_source.geography": 54,
+  "task.outcome_dependent_sampling": 68,
+  "processing.class_imbalance": 8,
+  "validation.external_detail": 56,
+  "validation.patient_overlap": 8,
+  "processing.missing_indicator": 2,
+  "processing.post_prediction_information": 35,
+  "interpretation.limitations_timing": 0,
+  "outcome.definition_source": 36,
+  "model.comparators": 2,
+  "validation.recalibration": 39,
+  "performance.subgroups": 0,
+  "task.end_gap": 29,
+  "task.time_of_day_discussed": 0
+ },
+ "scope_studies_with_drops": 110,
+ "keyword_only_studies": {
+  "task.risk_set": {
+   "single_time_point": {
+    "Selected by information after the prediction time": 1
+   }
+  },
+  "task.prediction_time": {
+   "single_time_point": {
+    "72 h after ICU admission": 1
+   }
+  },
+  "task.history": {
+   "single_time_point": {
+    "72 h": 1
+   }
+  },
+  "predictors.grid_width": {
+   "single_time_point": {
+    "1 h grid": 82,
+    "24 h grid": 10,
+    "0.5 h grid": 2,
+    "4 h grid": 6,
+    "0.0833333 h grid": 3,
+    "12 h grid": 5,
+    "0.25 h grid": 2,
+    "6 h grid": 8,
+    "2 h grid": 10,
+    "48 h grid": 2,
+    "8 h grid": 3,
+    "0.8 h grid": 1,
+    "8760 h grid": 1,
+    "0.0166667 h grid": 1
+   },
+   "repeated": {
+    "12 h grid": 2,
+    "1 h grid": 15,
+    "24 h grid": 4,
+    "8 h grid": 1,
+    "0.8 h grid": 1,
+    "48 h grid": 1,
+    "320 h grid": 1,
+    "0.333333 h grid": 1,
+    "2 h grid": 2,
+    "0.5 h grid": 4,
+    "0.166667 h grid": 2,
+    "6 h grid": 1,
+    "3 h grid": 1
+   },
+   "end_anchored": {
+    "1 h grid": 14,
+    "8 h grid": 2,
+    "0.25 h grid": 2,
+    "0.0166667 h grid": 1,
+    "0.0833333 h grid": 1,
+    "24 h grid": 1,
+    "2 h grid": 1
+   }
+  },
+  "processing.missing_values": {
+   "single_time_point": {
+    "model-based imputation": 87,
+    "carry forward": 81,
+    "mean or median": 127,
+    "complete-case exclusion": 88,
+    "interpolation": 28,
+    "normal value": 32
+   },
+   "repeated": {
+    "mean or median": 19,
+    "complete-case exclusion": 8,
+    "carry forward": 28,
+    "normal value": 7,
+    "interpolation": 6,
+    "model-based imputation": 3
+   },
+   "end_anchored": {
+    "mean or median": 8,
+    "interpolation": 6,
+    "carry forward": 11,
+    "complete-case exclusion": 6,
+    "normal value": 4,
+    "model-based imputation": 2
+   }
+  }
+ },
+ "value_category_source": {
+  "outcome.event_scope|classified": 542,
+  "outcome.event_scope|classified with the report (round 3)": 24,
+  "outcome.event_scope|coders differ": 6,
+  "outcome.horizon|classified": 749,
+  "outcome.horizon|classified with the report (round 3)": 73,
+  "outcome.horizon|coders differ": 6,
+  "predictors.grid_width|not classified": 472,
+  "processing.missing_values|not classified": 1201,
+  "task.end_gap|classified": 126,
+  "task.end_gap|classified with the report (round 3)": 10,
+  "task.end_gap|coders differ": 8,
+  "task.evaluation_records|classified": 944,
+  "task.evaluation_records|classified with the report (round 3)": 44,
+  "task.evaluation_records|coders differ": 27,
+  "task.evaluation_records|not classified": 1,
+  "task.history|classified": 882,
+  "task.history|classified with the report (round 3)": 27,
+  "task.history|coders differ": 22,
+  "task.history|not classified": 1,
+  "task.later_event_selection|classified": 1290,
+  "task.later_event_selection|classified with the report (round 3)": 159,
+  "task.later_event_selection|coders differ": 48,
+  "task.prediction_time|classified": 904,
+  "task.prediction_time|classified with the report (round 3)": 107,
+  "task.prediction_time|coders differ": 52,
+  "task.prediction_time|not classified": 1,
+  "task.record_clock_time|classified": 958,
+  "task.record_clock_time|classified with the report (round 3)": 77,
+  "task.record_clock_time|coders differ": 24,
+  "task.risk_set|classified": 597,
+  "task.risk_set|classified with the report (round 3)": 60,
+  "task.risk_set|coders differ": 29,
+  "task.risk_set|not classified": 1,
+  "task.schedule|classified": 684,
+  "task.schedule|classified with the report (round 3)": 6,
+  "task.schedule|coders differ": 1,
+  "task.schedule|not classified": 1,
+  "task.training_records|classified": 909,
+  "task.training_records|classified with the report (round 3)": 23,
+  "task.training_records|not classified": 1
+ },
+ "perf_pairs": {
+  "studies": 41,
+  "median_diff": -0.028,
+  "iqr": [
+   -0.05,
+   -0.028,
+   -0.005
+  ],
+  "external_lower": 32,
+  "pairs_total": 125,
+  "pairs_per_study": {
+   "3": 6,
+   "5": 8,
+   "1": 20,
+   "2": 5,
+   "4": 2
+  },
+  "secondary_proposed": {
+   "n": 41,
+   "median": -0.028,
+   "iqr": [
+    -0.05,
+    -0.028,
+    -0.005
+   ],
+   "external_lower": 32,
+   "studies_with_proposed": 35
+  },
+  "pair_level_unweighted": {
+   "n": 125,
+   "median": -0.033,
+   "iqr": [
+    -0.063,
+    -0.033,
+    -0.004
+   ],
+   "external_lower": 97
+  },
+  "by_update": {
+   "not done (stated)": {
+    "n": 8,
+    "median": -0.013,
+    "iqr": [
+     -0.031,
+     -0.013,
+     0.007
+    ],
+    "external_lower": 5
+   },
+   "refit or recalibrated (printed)": {
+    "n": 3,
+    "median": -0.028,
+    "iqr": [
+     -0.217,
+     -0.028,
+     0.03
+    ],
+    "external_lower": 2
+   },
+   "model change not reported": {
+    "n": 30,
+    "median": -0.032,
+    "iqr": [
+     -0.052,
+     -0.032,
+     -0.008
+    ],
+    "external_lower": 25
+   }
+  },
+  "rows_dropped_scope": 11,
+  "rows_failed_row_check": 107,
+  "lost": {
+   "FT0068": "no comparable pair",
+   "FT0083": "rows not verified",
+   "FT0194": "no numeric value",
+   "FT0286": "no comparable pair",
+   "FT0291": "no numeric value",
+   "FT0323": "no comparable pair",
+   "FT0360": "no comparable pair",
+   "FT0494": "no numeric value",
+   "FT0513": "no numeric value",
+   "FT0517": "rows not verified",
+   "FT0520": "no numeric value",
+   "FT0644": "no comparable pair",
+   "FT0652": "rows not verified",
+   "FT0686": "no comparable pair",
+   "FT0839": "rows not verified",
+   "FT0968": "no comparable pair",
+   "FT1003": "rows not verified"
+  },
+  "lost_reasons": {
+   "no comparable pair": 7,
+   "rows not verified": 5,
+   "no numeric value": 5
+  }
+ },
+ "pending_rows": 114,
+ "pending_studies": 84
 }
