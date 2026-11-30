@@ -90,15 +90,18 @@ def fig3():
                 if c not in top: top.append(c)
         for c in cats:
             if c not in top and len(top) < k: top.append(c)
+        if L in ('A', 'E'): rows.append(('group', 'The prediction task' if L == 'A' else 'The evaluation records', None))
         rows.append(('title', f'({L}) {title}', None)); [rows.append(('cat', c, key)) for c in top]; rows.append(('cat', 'Not stated', key))
         if any(P[d].get('Coders differ (not classified)', 0) for d in DES): rows.append(('cat', 'Coders differ (not classified)', key))
-    H = .19 * len(rows) + 1.45; f = plt.figure(figsize=(7.2, H)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 7.2); ax.set_ylim(0, H); ax.axis('off')
+    H = .19 * len(rows) + 1.75; f = plt.figure(figsize=(7.2, H)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 7.2); ax.set_ylim(0, H); ax.axis('off')
     X0, CW = 2.75, 1.45; y = H - .2
     ax.text(.05, y, f"What differs between the three designs (studies; a study is counted in each design it has)", fontsize=8.5, weight='bold', va='top'); y -= .3
     for j, d in enumerate(DES):
         ax.text(X0 + j * CW, y, GN[d] + f"\n{N['studies_by_design'][d]} studies", fontsize=7.2, weight='bold', color=PAL[d], va='top')
     y -= .42
     for kind, txt, key in rows:
+        if kind == 'group':
+            y -= .1; ax.text(.05, y, txt.upper(), fontsize=7.6, weight='bold', color=PAL['muted'], va='center'); y -= .2; continue
         if kind == 'title':
             y -= .06; ax.plot([.05, 7.15], [y + .1, y + .1], color=PAL['rule'], lw=.7); ax.text(.05, y, txt, fontsize=7.4, weight='bold', va='center'); y -= .19; continue
         ax.text(.18, y, txt[:1].upper() + txt[1:], fontsize=6.8, va='center', color=PAL['muted'] if txt in ('Not stated', 'Coders differ (not classified)') else PAL['ink'])
