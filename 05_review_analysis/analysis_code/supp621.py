@@ -49,12 +49,12 @@ def search():
         flt = flt.replace(',title', ' AND title')
         rows.append((f'OpenAlex, search {k}', flt, f"{s['count']:,}" + (' (searches A and B united: ' + f"{FL['openalex']:,})" if k == 'B' else '')))
     o = [r'{\footnotesize\begin{longtable}{@{}P{0.13\textwidth}P{0.63\textwidth}P{0.16\textwidth}@{}}',
-         r'\caption{Search strategy and yield of each source. All searches were run on 2 November 2026 with the expressions shown, as executed, without date, language or publication-type limits. OpenAlex filters cannot combine fields with OR, so two searches were run and united: (A) model terms in the title or abstract and (B) prediction or model words in the title.}\label{tab:s-search}\\',
+         r'\caption{Search strategy and yield of each source. All searches were run on November 2, 2026, with the expressions shown, as executed, without date, language or publication-type limits. OpenAlex filters cannot combine fields with OR, so two searches were run and united: (A) model terms in the title or abstract and (B) prediction or model words in the title.}\label{tab:s-search}\\',
          r'\toprule Source & Search expression & Records \\ \midrule\endfirsthead', r'\toprule Source & Search expression & Records \\ \midrule\endhead\bottomrule\endfoot']
     for a, b, c in rows: o.append(f'{a} & {brk(tex(b))} & {c} \\\\ \\addlinespace[2pt]')
     o.append(r'\midrule')
     for lab, v in ((f"Records identified ({FL['pubmed']:,} + {FL['europepmc']:,} + {FL['openalex']:,})", FL['identified']),
-                   ('Duplicates removed (DOI, PMID or normalised title)', FL['duplicates']),
+                   ('Duplicates removed (DOI, PMID or normalized title)', FL['duplicates']),
                    ('Removed by the publication-type rules (reviews, editorials, letters, errata, preprints, theses, abstract-only records, retracted articles)', FL['type_rule'] + FL['type_update']),
                    ('Records screened on title and abstract', FL['screened'])):
         o.append(f'\\multicolumn{{2}}{{@{{}}P{{0.78\\textwidth}}}}{{{lab}}} & {v:,} \\\\ \\addlinespace[2pt]')
@@ -72,7 +72,7 @@ FIG = {'task.risk_set': '3A', 'task.later_event_selection': '3A', 'task.predicti
 
 def codebook():
     o = [r'{\scriptsize\begin{longtable}{@{}P{0.2\textwidth}P{0.77\textwidth}@{}}',
-         r'\caption{Extraction codebook: the 78 items coded for every report (items/ehr\_items\_v2.json), and the answer categories into which the coded values of the items in Figure 3 and Table 1 were classified. Every item was coded with a status (reported, not reported, unclear, not applicable), the value as printed and the numbered pieces of the report that state it; the unit in brackets is the object the item describes.}\label{tab:s-codebook}\\',
+         r'\caption{Extraction codebook: the 78 items coded for every report (items/ehr\_items\_v2.json), and the answer categories into which the coded values of the items in Figure 3 and Table 1 were classified. Every item was coded with a status (reported, not reported, unclear, not applicable), the value as printed and the numbered pieces of the report that state it; the unit in brackets is the object the item describes. Item definitions are reproduced as worded in the instructions given to the language models.}\label{tab:s-codebook}\\',
          r'\toprule Item & Definition \\ \midrule\endfirsthead', r'\toprule Item & Definition \\ \midrule\endhead\bottomrule\endfoot']
     for g, its in ITEMS['groups'].items():
         o.append(f'\\multicolumn{{2}}{{@{{}}l}}{{\\textit{{{GN.get(g, g)}}}}} \\\\')

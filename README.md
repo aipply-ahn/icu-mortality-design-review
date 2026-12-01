@@ -11,7 +11,7 @@ The repository lets a reader follow each step of the review: the search and its 
 coded data of the 621 included studies, every answer of the language models used for coding and checking, and the
 numbers in the figures and tables. It also gives the code of the MIMIC-IV analysis.
 
-**Version.** This version (December 2026) replaces the materials of 31 October 2026, which described an earlier selection
+**Version.** This version (December 2026) replaces the materials of October 31, 2026, which described an earlier selection
 during the development of the codebook. The selection was rebuilt from one search expression (80,660 records
 identified, 621 studies included) and all reports were coded again; earlier counts do not apply. The earlier
 files remain in the git history.
@@ -54,7 +54,7 @@ checks the reported values against the workbook (80,812 model answers are in `04
 - **MIMIC data.** No MIMIC-IV or MIMIC-III data and no patient-level derived data. Only aggregate outputs are given.
 - **Credentials.** No API keys, tokens or e-mail addresses are stored here.
 
-## Licence
+## License
 
-Code: MIT licence (`LICENSE`). Data tables, coded data and documentation: CC BY 4.0. Quotations from the included articles
+Code: MIT license (`LICENSE`). Data tables, coded data and documentation: CC BY 4.0. Quotations from the included articles
 remain under the copyright of their publishers and are reproduced as short excerpts for verification.

@@ -33,7 +33,7 @@ python tools/fig_time_of_day.py             # Supplementary Figure S4 (supp_time
 
 ## Expected aggregate outputs
 
-`aggregate_outputs/` holds the outputs of the project run (28 October 2026). They contain only aggregate values:
+`aggregate_outputs/` holds the outputs of the project run (October 28, 2026). They contain only aggregate values:
 
 - `leakage.json`: cohort counts (66,828 adult ICU stays of at least 12 h; 4,302 died in the ICU), share of stay ends by hour and outcome, AUROC of the clock hour for records placed at fixed gaps before the end of the stay and at midnight, accuracy of predicting the time of day from the recorded events, and AUROC of the inferred daytime for the outcome.
 - `same_cohort.json`: the same comparison in one cohort of 4,717 stays (279 deaths) with held-out patients (clock-hour AUROC 0.651 for records 6 h before the end of the stay, 0.5 at midnight), and the clock-hour AUROC over all stays with a bootstrap 95% CI (0.667, 0.658-0.676).

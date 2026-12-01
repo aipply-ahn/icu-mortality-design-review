@@ -219,7 +219,7 @@ def build():
             ('End-anchored tasks', 'Number of classified end-anchored tasks'), ('Classified tasks', 'Sum of the three columns before'),
             ('Unclassified tasks', "Coded tasks whose design value is 'unclassified'"), ('Coded tasks', 'All coded task entries of the study (sheet Tasks)'),
             ('Design pending', 'yes if the task.design field is unresolved (pending author adjudication)'),
-            ('Algorithm families', 'Algorithm families mapped from model.algorithms (numbers621.families, normalised)'),
+            ('Algorithm families', 'Algorithm families mapped from model.algorithms (numbers621.families, normalized)'),
             ('Deep learning', 'yes if any family is feedforward, recurrent, convolutional, transformer/attention or graph network'),
             ('Validation route (coded)', 'Coded values of validation.route'),
             ('Strongest validation route', 'another site or database > later period > internal only (random split, cross-validation, bootstrap) > apparent only > not stated'),
@@ -274,7 +274,7 @@ def build():
     sheets.append(('Task_values', 'Every coded value that enters Figure 3 and the Table 1 rows, for the 420 studies with a classified design.', cols, rows))
 
     cols = [('Study ID', 'Study'), ('Design group', 'Design group (a study with tasks of two designs has rows for both)'), ('Component', 'As in Task_values'), ('Panel', 'As in Task_values'),
-            ('Categories', f"Categories of the study in this design and component (union over its values). 'Not stated' = no categorised value; 'Pending' = field unresolved; '{NONE}' = component counts only stated categories"),
+            ('Categories', f"Categories of the study in this design and component (union over its values). 'Not stated' = no categorized value; 'Pending' = field unresolved; '{NONE}' = component counts only stated categories"),
             ('Category source', 'Source(s) of each category, in the order of Categories, separated by |')]
     rows = []
     for comp, panel, item, cls, ns in COMP:
@@ -294,10 +294,10 @@ def build():
     # full-text exclusions / not retrieved / set aside
     SEL = [json.loads(l) for l in open(os.path.join(S3, 'screening_ft/final_run/selection_record.jsonl'))]
     CODE = {'NOT_ICU': 'Not an ICU cohort', 'SINGLE_CONDITION': 'Single disease or condition', 'NOT_ML': 'No machine-learning model', 'NOT_PATIENT_EHR': 'Not patient-level EHR data',
-            'NOT_ORIGINAL': 'Not original research', 'NO_DEATH_OUTCOME': 'No death outcome', 'NOT_PREDICTION': 'Not a prediction', 'NOT_PEER_REVIEWED': 'Not peer reviewed', 'PAEDIATRIC': 'Paediatric only'}
+            'NOT_ORIGINAL': 'Not original research', 'NO_DEATH_OUTCOME': 'No death outcome', 'NOT_PREDICTION': 'Not a prediction', 'NOT_PEER_REVIEWED': 'Not peer reviewed', 'PAEDIATRIC': 'Pediatric only'}
     cols = [('Report ID', 'Full-text report identifier (FT####)'), ('Record ID', 'Search record identifier'), ('Title', 'Title of the report'), ('Year', 'Publication year'),
             ('Venue', 'Journal or proceedings'), ('Reason (Figure 1)', 'Exclusion reason as shown in Figure 1'), ('Reason code', 'Exclusion code of the eligibility criteria'),
-            ('Decided at', 'Selection step that settled the decision (stage 1 = two-AI decision; later stages = obtained material, author direction or author judgement)')]
+            ('Decided at', 'Selection step that settled the decision (stage 1 = two-AI decision; later stages = obtained material, author direction or author judgment)')]
     rows = []
     for x in sorted(SEL, key=lambda x: x['paper_id']):
         if x['final']['decision'] != 'EXCLUDE': continue

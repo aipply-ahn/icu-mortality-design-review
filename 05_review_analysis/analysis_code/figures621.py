@@ -1,5 +1,5 @@
 """Figures 2-5 of the JAMIA manuscript redrawn with the 621-study numbers (paper/src/generated621/numbers621.json, auroc621.json),
-keeping the layout and colours of the previous version (tools/build_prompt94_figures.py: PAL). Figure 1 (schematic) and
+keeping the layout and colors of the previous version (tools/build_prompt94_figures.py: PAL). Figure 1 (schematic) and
 Figure 6 (MIMIC-IV analysis) do not depend on the review counts and are reused unchanged.
 Output: paper/src/figures621/fig2_prisma.pdf, fig3_design.pdf, fig4_auroc.pdf, fig5_reporting.pdf (+ png)."""
 import json, os
