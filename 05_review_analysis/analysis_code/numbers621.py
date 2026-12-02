@@ -30,7 +30,8 @@ for o in A:
 # v12 review (2026-11-30, item 4): design groups resting only on mixed / unjudged eligibility labels were read again
 # (mixed_scope_check.py); values that both AIs said come from an ineligible experiment with a different value are removed,
 # and a study leaves a design group when both say no eligible experiment has a task of that design.
-MS = json.load(open(os.path.join(OUTD, 'mixed_scope_check.json'))) if os.path.exists(os.path.join(OUTD, 'mixed_scope_check.json')) else []
+# mixed_scope_check.py sets NUMBERS621_NO_MS so that its targets come from the design groups before its own earlier drops
+MS = json.load(open(os.path.join(OUTD, 'mixed_scope_check.json'))) if os.path.exists(os.path.join(OUTD, 'mixed_scope_check.json')) and not os.environ.get('NUMBERS621_NO_MS') else []
 MS_VAL = {(r['paper_id'], v['item'], v['unit'], v['value']) for r in MS for v in r['drop_values']}
 GROUP_DROP = {(r['paper_id'], r['design']) for r in MS if r['drop_group']}
 MS_DROPPED = 0
@@ -532,6 +533,21 @@ def main():
     N['tasks_unclassified'] = sum(1 for f in STUDIES for t in BY[f].get('task.design', {}).get('task_values', []) if first_cat(t['value'], DES + ('unclassified',)) == 'unclassified')
     N['studies_only_unclassified'] = sum(1 for f in STUDIES if not G[f] and BY[f].get('task.design', {}).get('class') != 'pending')
     tasks_per_study = collections.Counter(min(len(TASKS[f]), 3) for f in STUDIES if TASKS[f]); N['tasks_per_study'] = dict(tasks_per_study)
+    # why a study has no classified task (v9 re-review, 2026-12-02): 'other structure' (the input placement is given but fits
+    # none of the three designs, e.g. whole-stay input) > 'missing' (the time placement of the input is not given); a v9 design
+    # the two coders did not settle keeps the earlier coding ('coders differ'); a pending design field is 'pending'
+    F9 = {r['paper_id']: r.get('v9_flag') for r in map(json.loads, open(os.path.join(R2, 'final_items.jsonl'))) if r['item'] == 'task.design'}
+    def why(f):
+        d = BY[f].get('task.design', {})
+        if d.get('class') == 'pending': return 'pending'
+        if F9.get(f) == 'design_unresolved': return 'coders differ'
+        vals = [(t.get('value') or '').lower() for t in d.get('task_values', [])]
+        if any('other structure' in v for v in vals): return 'other structure'
+        return 'missing'
+    N['unclassified_reason'] = dict(collections.Counter(why(f) for f in STUDIES if not G[f]))
+    N['unclassified_reason_tasks'] = dict(collections.Counter(
+        'other structure' if 'other structure' in (t.get('value') or '').lower() else 'missing' if 'missing' in (t.get('value') or '').lower() else 'other'
+        for f in STUDIES for t in BY[f].get('task.design', {}).get('task_values', []) if first_cat(t['value'], DES + ('unclassified',)) == 'unclassified'))
     # years, databases, venue
     yrs = {f: int(meta.get(IDS[f]['record_id'], {}).get('year') or 0) for f in STUDIES}
     per = lambda y: 'to 2015' if y <= 2015 else '2016-2020' if y <= 2020 else '2021-2023' if y <= 2023 else '2024-2026'

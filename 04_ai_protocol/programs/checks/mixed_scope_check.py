@@ -13,6 +13,7 @@ Calls: runs/v2/mixed_scope_check_calls.jsonl; output paper/src/generated621/mixe
 Usage: CODING_ITEMS=v2 python -I mixed_scope_check.py"""
 import collections, concurrent.futures as cf, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ['NUMBERS621_NO_MS'] = '1'   # targets from the groups before this check's own drops (v9 fix, 2026-12-02)
 import numbers621 as M
 sys.path.insert(0, M.CV)
 import coding_field_rules as FRM, coding_render as CR, task_scope as TS

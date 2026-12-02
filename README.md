@@ -44,7 +44,7 @@ files remain in the git history.
 | Supplementary Table S5 (AUROC sensitivity) | Sheet AUROC_records (columns marked S5); `05_review_analysis/` |
 
 The sheet Reproduce of Additional File 1 describes each calculation; `05_review_analysis/reproduce_from_additional_file_1.py`
-checks the reported values against the workbook (80,812 model answers are in `04_ai_protocol/model_outputs/`).
+checks the reported values against the workbook (83,408 model answers are in `04_ai_protocol/model_outputs/`).
 
 ## What is not included, and why
 

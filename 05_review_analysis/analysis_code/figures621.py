@@ -22,33 +22,59 @@ def save(f, name):
 
 
 def fig2():
-    f = plt.figure(figsize=(6.4, 8.6)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 6.4); ax.set_ylim(-1.2, 7.6); ax.axis('off')
-
-    def box(x, y, w, h, lines, bold=0):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0,rounding_size=.05', facecolor=PAL['box'], edgecolor=PAL['boxe'], lw=.8))
-        for i, s in enumerate(lines): ax.text(x + .08, y + h - .14 - i * .16, s, va='center', ha='left', fontsize=7.2, weight='bold' if i < bold else 'normal')
-
-    def arrow(x0, y0, x1, y1): ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='-|>', lw=.8, color='#4A5560'))
-    F = FLOW; L, W, R, WR = .2, 3.0, 3.6, 2.7
-    box(L, 6.55, W, .85, [f"Records identified (n = {F['identified']:,})", f"PubMed {F['pubmed']:,}", f"Europe PMC {F['europepmc']:,}", f"OpenAlex {F['openalex']:,}"], 1)
-    box(R, 6.75, WR, .45, [f"Duplicates removed (n = {F['duplicates']:,})"], 1)
-    box(L, 5.75, W, .5, [f"Records after deduplication (n = {F['after_dedup']:,})"], 1)
-    box(R, 5.6, WR, .8, [f"Removed by the publication-type rule", f"(n = {F['type_rule']:,})", f"Removed by later type update (n = {F['type_update']:,})"], 1)
-    box(L, 4.95, W, .5, [f"Records screened (n = {F['screened']:,})"], 1)
-    box(R, 4.75, WR, .66, [f"Excluded at title and abstract", f"(n = {F['ta_excluded']:,})", f"No abstract, set aside (n = {F['no_abstract_set_aside']})"], 1)
-    box(L, 4.25, W, .5, [f"Records for full-text retrieval (n = {F['to_fulltext']:,})"], 1)
-    rb = F['removed_before_retrieval_reasons']
-    box(R, 3.85, WR, .82, [f"Removed before retrieval (n = {F['removed_before_retrieval']})"] + [f"  {k}: {v}" for k, v in rb.items()], 1)
-    box(L, 3.55, W, .5, [f"Reports sought (n = {F['sought']:,})"], 1)
-    box(R, 3.32, WR, .4, [f"Reports not retrieved (n = {F['not_retrieved']})"], 1)
-    box(L, 2.85, W, .5, [f"Reports assessed in full text (n = {F['assessed']:,})"], 1)
-    ex = F['ft_excluded_codes']; lines = [f"Reports excluded (n = {F['ft_excluded']:,})"] + [f"  {k}: {v}" for k, v in ex.items()]
-    hx = .16 * len(lines) + .2; box(R, 3.1 - hx, WR, hx, lines, 1)
-    box(L, 2.15, W, .5, [f"Studies included (n = {N['studies']})"], 1)
-    for y0, y1 in [(6.55, 6.25), (5.75, 5.45), (4.95, 4.75), (4.25, 4.05), (3.55, 3.35), (2.85, 2.65)]: arrow(L + W / 2, y0, L + W / 2, y1)
-    for y, yr in [(6.8, 6.97), (6.0, 6.0), (5.2, 5.08), (4.5, 4.26), (3.8, 3.52), (3.1, 2.9)]: arrow(L + W / 2, y, R, yr)
+    # Flow boxes in the style of the earlier Figure (tools/build_prompt94_figures.py fig2, v5.47): centred bold titles,
+    # a rule above the body lines, one main column with a straight spine, side boxes branching off horizontally.
+    F = FLOW; FS_ = 7.2; LP, TP, LH, IND = .08, .07, .16, .1
+    XL, WL, XR, WR = .2, 3.0, 3.45, 2.85; G_, GA = .12, .24; INK = '#4A5560'
+    tmp = plt.figure(figsize=(6.4, 4)); rr = tmp.canvas.get_renderer()
+    def tw(s, bold):
+        tx = tmp.text(0, 0, s, fontsize=FS_, weight='bold' if bold else 'normal'); w_ = tx.get_window_extent(rr).width / tmp.dpi; tx.remove(); return w_
+    def lines_of(title, w):
+        if tw(title, 1) <= w - .14: return [title]
+        i = title.index(' (n ='); return [title[:i], title[i + 1:]]
+    def height(title, body, w): return TP + len(lines_of(title, w)) * LH + (.09 + len(body) * LH if body else 0) + TP - .01
+    rb = F['removed_before_retrieval_reasons']; ex = F['ft_excluded_codes']
+    BX = [('identified', 'L', f"Records identified (n = {F['identified']:,})", [(0, f"PubMed {F['pubmed']:,}"), (0, f"Europe PMC {F['europepmc']:,}"), (0, f"OpenAlex {F['openalex']:,}")]),
+          ('duplicates', 'R', f"Duplicates removed (n = {F['duplicates']:,})", []),
+          ('dedup', 'L', f"Records after deduplication (n = {F['after_dedup']:,})", []),
+          ('type', 'R', f"Removed by the publication-type rule (n = {F['type_rule']:,})", [(0, f"Removed by later type update {F['type_update']:,}")]),
+          ('screened', 'L', f"Records screened (n = {F['screened']:,})", []),
+          ('ta', 'R', f"Excluded at title and abstract (n = {F['ta_excluded']:,})", [(0, f"No abstract, set aside {F['no_abstract_set_aside']}")]),
+          ('fulltext', 'L', f"Records for full-text retrieval (n = {F['to_fulltext']:,})", []),
+          ('rb', 'R', f"Removed before retrieval (n = {F['removed_before_retrieval']})", [(0, f"{k} {v}") for k, v in rb.items()]),
+          ('sought', 'L', f"Reports sought (n = {F['sought']:,})", []),
+          ('nr', 'R', f"Reports not retrieved (n = {F['not_retrieved']})", []),
+          ('assessed', 'L', f"Reports assessed in full text (n = {F['assessed']:,})", []),
+          ('excluded', 'R', f"Reports excluded (n = {F['ft_excluded']:,})", [(0, f"{k} {v}") for k, v in ex.items()]),
+          ('included', 'L', f"Studies included (n = {N['studies']})", [])]
+    hh = {b[0]: height(b[2], b[3], WL if b[1] == 'L' else WR) for b in BX}; plt.close(tmp)
+    pos = {}; y = 0.0
+    for l_, r_ in (('identified', 'duplicates'), ('dedup', 'type'), ('screened', 'ta'), ('fulltext', 'rb')):   # side box in the gap below
+        pos[l_] = y; y -= hh[l_]; pos[r_] = y - G_; y = pos[r_] - hh[r_] - G_
+    for l_, r_ in (('sought', 'nr'), ('assessed', 'excluded')):   # side box level with its step
+        pos[l_] = pos[r_] = y; y -= (max(hh[l_], hh[r_]) + GA) if l_ == 'sought' else hh[l_] + GA
+    pos['included'] = y; y -= hh['included']
+    flow_h = -min(y, pos['excluded'] - hh['excluded'])
+    top = 1.45 + flow_h; Hf = top + 1.62
+    f = plt.figure(figsize=(6.4, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 6.4); ax.set_ylim(-1.52, top + .1); ax.axis('off')
+    def arrow(x0, y0, x1, y1): ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='-|>', lw=.9, color=INK, mutation_scale=8, shrinkA=0, shrinkB=0))
+    for name, col, title, body in BX:
+        x, w = (XL, WL) if col == 'L' else (XR, WR); y1 = top + pos[name]; h = hh[name]
+        ax.add_patch(FancyBboxPatch((x, y1 - h), w, h, boxstyle='round,pad=0,rounding_size=.05', facecolor='#E9EFF6' if col == 'L' else '#F3F5F8', edgecolor='#AEB9C6', lw=.9))
+        yt = y1 - TP - LH / 2
+        for s_ in lines_of(title, w): ax.text(x + w / 2, yt, s_, ha='center', va='center', weight='bold', color='#1C3557', fontsize=FS_); yt -= LH
+        if body:
+            yr_ = yt + LH / 2 - .045; ax.plot([x + LP, x + w - LP], [yr_, yr_], color='#AEB9C6', lw=.7); yt = yr_ - .045 - LH / 2
+            for ind, s_ in body: ax.text(x + LP + IND * ind, yt, s_, ha='left', va='center', fontsize=FS_, color='#2B3036'); yt -= LH
+    xc = XL + WL / 2; bot = lambda k: top + pos[k] - hh[k]
+    for a_, b_ in (('identified', 'dedup'), ('dedup', 'screened'), ('screened', 'fulltext'), ('fulltext', 'sought'), ('sought', 'assessed'), ('assessed', 'included')):
+        arrow(xc, bot(a_), xc, top + pos[b_])
+    for k in ('duplicates', 'type', 'ta', 'rb'):   # branch off the spine at the title row of the side box
+        ym = top + pos[k] - TP - LH / 2; ax.plot([xc, XR - .2], [ym, ym], color=INK, lw=.9); arrow(XR - .2, ym, XR, ym)
+    for a_ in ('sought', 'assessed'):
+        ym = top + pos[a_] - hh[a_] / 2; arrow(XL + WL, ym, XR, ym)
     # bottom: designs
-    ax.add_patch(Rectangle((.1, -1.1), 6.2, 2.3, facecolor='white', edgecolor='#4A5560', lw=.9))
+    ax.add_patch(Rectangle((.1, -1.42), 6.2, 2.62, facecolor='white', edgecolor='#4A5560', lw=.9))
     cb = N['studies_design_combo']; multi = sum(v for k, v in cb.items() if '+' in k)
     ax.text(.25, 1.05, f"{N['studies']} included studies by the designs of their prediction tasks", fontsize=9, weight='bold', va='center')
     ax.text(.25, .83, f"Study counts (main unit); {multi} studies have tasks of two or more designs", fontsize=6.8, color=PAL['muted'], va='center')
@@ -68,6 +94,9 @@ def fig2():
     ax.text(.25, -.66, f"{nm(DES[2])} {N['studies_by_design'][DES[2]]}.", fontsize=6.4, color=PAL['muted'])
     ax.text(.25, -.86, f"Coded prediction tasks ({N['tasks_classified'] + N['tasks_unclassified']:,}): " + ', '.join(f"{nm(d)} {tb[d]}" for d in DES[:2]) + ',', fontsize=6.4, color=PAL['muted'])
     ax.text(.25, -1.02, f"{nm(DES[2])} {tb[DES[2]]}, unclassified {N['tasks_unclassified']}.", fontsize=6.4, color=PAL['muted'])
+    ur = N['unclassified_reason']   # v9 re-review: why a study has no classified task
+    ax.text(.25, -1.22, f"No classified task ({cb.get('none classified', 0)}): time placement of the input not reported {ur.get('missing', 0)}, input built another way", fontsize=6.4, color=PAL['muted'])
+    ax.text(.25, -1.38, f"(e.g., whole stay) {ur.get('other structure', 0)}, coders differed {ur.get('coders differ', 0)}, coding unresolved {ur.get('pending', 0)}.", fontsize=6.4, color=PAL['muted'])
     save(f, 'fig2_prisma')
 
 

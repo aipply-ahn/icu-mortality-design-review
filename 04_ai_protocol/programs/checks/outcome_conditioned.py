@@ -40,9 +40,12 @@ DEC = {
                    passages=['random time window during their ICU stay was used', 'before mortality']),
 }
 NOT = {'FT0116': 'decedents and survivors both placed within the hour before death or discharge (evaluation); training random for all',
-       'FT0154': 'both placed before death or discharge', 'FT0365': 'both placed before discharge or death', 'FT0379': 'both placed before the end',
+       'FT0154': 'both placed before death or discharge', 'FT0379': 'both placed before the end',
        'FT0398': 'both placed before the end', 'FT0636': 'both placed before death or discharge', 'FT0667': 'both placed before death or discharge',
-       'FT1151': 'evaluation at the last step for all; training every step for all'}
+       'FT1151': 'evaluation at the last step for all; training every step for all',
+       # v9 (2026-12-02): FT0365 is no longer end-anchored after the v9 re-review; FT0647 became a candidate (coders differ on
+       # the evaluation count) and is not counted: decedents and survivors both enter with their full history to the end of the stay
+       'FT0647': 'full history up to death or discharge for every patient (evaluation and training)'}
 
 
 def main():

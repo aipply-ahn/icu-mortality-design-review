@@ -1,16 +1,16 @@
 {
- "n_end_anchored": 34,
+ "n_end_anchored": 40,
  "candidates": [
   "FT0116",
   "FT0151",
   "FT0154",
   "FT0180",
   "FT0242",
-  "FT0365",
   "FT0379",
   "FT0398",
   "FT0513",
   "FT0636",
+  "FT0647",
   "FT0667",
   "FT1151",
   "FT1266"
@@ -80,12 +80,12 @@
  "not_counted": {
   "FT0116": "decedents and survivors both placed within the hour before death or discharge (evaluation); training random for all",
   "FT0154": "both placed before death or discharge",
-  "FT0365": "both placed before discharge or death",
   "FT0379": "both placed before the end",
   "FT0398": "both placed before the end",
   "FT0636": "both placed before death or discharge",
   "FT0667": "both placed before death or discharge",
-  "FT1151": "evaluation at the last step for all; training every step for all"
+  "FT1151": "evaluation at the last step for all; training every step for all",
+  "FT0647": "full history up to death or discharge for every patient (evaluation and training)"
  },
  "evaluation": [
   "FT0151",
