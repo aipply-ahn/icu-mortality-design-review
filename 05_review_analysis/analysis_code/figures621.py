@@ -48,31 +48,37 @@ def fig2():
           ('excluded', 'R', f"Reports excluded (n = {F['ft_excluded']:,})", [(0, f"{k} {v}") for k, v in ex.items()]),
           ('included', 'L', f"Studies included (n = {N['studies']})", [])]
     hh = {b[0]: height(b[2], b[3], WL if b[1] == 'L' else WR) for b in BX}; plt.close(tmp)
-    pos = {}; y = 0.0
-    for l_, r_ in (('identified', 'duplicates'), ('dedup', 'type'), ('screened', 'ta'), ('fulltext', 'rb')):   # side box in the gap below
-        pos[l_] = y; y -= hh[l_]; pos[r_] = y - G_; y = pos[r_] - hh[r_] - G_
-    for l_, r_ in (('sought', 'nr'), ('assessed', 'excluded')):   # side box level with its step
-        pos[l_] = pos[r_] = y; y -= (max(hh[l_], hh[r_]) + GA) if l_ == 'sought' else hh[l_] + GA
+    # Layout (author request 2026-12-05, as in the KNHANES review): the left count boxes are taller than one-line side boxes; each
+    # exclusion arrow leaves its left box at the lower third, and the side box starts just above that arrow and ends below the left box,
+    # so the exclusion reads as the result of applying the step to the left box.
+    HMIN, UP, DOWN = .46, .10, .09
+    for b in BX:
+        if b[1] == 'L': hh[b[0]] = max(hh[b[0]], HMIN if not b[3] else hh[b[0]] + .1)
+    pairs = (('identified', 'duplicates'), ('dedup', 'type'), ('screened', 'ta'), ('fulltext', 'rb'), ('sought', 'nr'), ('assessed', 'excluded'))
+    pos = {}; ya = {}; y = 0.0; rbot = 1e9
+    for l_, r_ in pairs:
+        hl = hh[l_]; hh[r_] = max(hh[r_], hl / 3 + UP + DOWN)
+        y = min(y, rbot - G_ - UP - hl * 2 / 3 + hl)   # keep the side box below the previous one
+        pos[l_] = y; ya[l_] = y - hl * 2 / 3; pos[r_] = ya[l_] + UP; rbot = pos[r_] - hh[r_]
+        y -= hl + GA
     pos['included'] = y; y -= hh['included']
-    flow_h = -min(y, pos['excluded'] - hh['excluded'])
+    flow_h = -min(y, rbot)
     top = 1.45 + flow_h; Hf = top + 1.62
     f = plt.figure(figsize=(6.4, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 6.4); ax.set_ylim(-1.52, top + .1); ax.axis('off')
     def arrow(x0, y0, x1, y1): ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='-|>', lw=.9, color=INK, mutation_scale=8, shrinkA=0, shrinkB=0))
     for name, col, title, body in BX:
         x, w = (XL, WL) if col == 'L' else (XR, WR); y1 = top + pos[name]; h = hh[name]
         ax.add_patch(FancyBboxPatch((x, y1 - h), w, h, boxstyle='round,pad=0,rounding_size=.05', facecolor='#E9EFF6' if col == 'L' else '#F3F5F8', edgecolor='#AEB9C6', lw=.9))
-        yt = y1 - TP - LH / 2
-        for s_ in lines_of(title, w): ax.text(x + w / 2, yt, s_, ha='center', va='center', weight='bold', color='#1C3557', fontsize=FS_); yt -= LH
+        tl = lines_of(title, w); used = TP + len(tl) * LH + (.09 + len(body) * LH if body else 0) + TP - .01
+        yt = y1 - TP - LH / 2 - (h - used) / 2   # content centred vertically in the box
+        for s_ in tl: ax.text(x + w / 2, yt, s_, ha='center', va='center', weight='bold', color='#1C3557', fontsize=FS_); yt -= LH
         if body:
             yr_ = yt + LH / 2 - .045; ax.plot([x + LP, x + w - LP], [yr_, yr_], color='#AEB9C6', lw=.7); yt = yr_ - .045 - LH / 2
             for ind, s_ in body: ax.text(x + LP + IND * ind, yt, s_, ha='left', va='center', fontsize=FS_, color='#2B3036'); yt -= LH
     xc = XL + WL / 2; bot = lambda k: top + pos[k] - hh[k]
     for a_, b_ in (('identified', 'dedup'), ('dedup', 'screened'), ('screened', 'fulltext'), ('fulltext', 'sought'), ('sought', 'assessed'), ('assessed', 'included')):
         arrow(xc, bot(a_), xc, top + pos[b_])
-    for k in ('duplicates', 'type', 'ta', 'rb'):   # branch off the spine at the title row of the side box
-        ym = top + pos[k] - TP - LH / 2; ax.plot([xc, XR - .2], [ym, ym], color=INK, lw=.9); arrow(XR - .2, ym, XR, ym)
-    for a_ in ('sought', 'assessed'):
-        ym = top + pos[a_] - hh[a_] / 2; arrow(XL + WL, ym, XR, ym)
+    for l_, r_ in pairs: arrow(XL + WL, top + ya[l_], XR, top + ya[l_])
     # bottom: designs
     ax.add_patch(Rectangle((.1, -1.42), 6.2, 2.62, facecolor='white', edgecolor='#4A5560', lw=.9))
     cb = N['studies_design_combo']; multi = sum(v for k, v in cb.items() if '+' in k)
