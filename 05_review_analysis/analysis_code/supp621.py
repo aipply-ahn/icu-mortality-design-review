@@ -72,12 +72,14 @@ FIG = {'task.risk_set': '3A', 'task.later_event_selection': '3A', 'task.predicti
 
 def codebook():
     o = [r'{\scriptsize\begin{longtable}{@{}P{0.2\textwidth}P{0.77\textwidth}@{}}',
-         r'\caption{Extraction codebook: the 78 items coded for every report (items/ehr\_items\_v2.json), and the answer categories into which the coded values of the items in Figure 3 and Table 1 were classified. Every item was coded with a status (reported, not reported, unclear, not applicable), the value as printed and the numbered pieces of the report that state it; the unit in brackets is the object the item describes. Item definitions are reproduced as worded in the instructions given to the language models.}\label{tab:s-codebook}\\',
+         r'\caption{Extraction codebook: the 78 items coded for every report (items/ehr\_items\_v2.json), and the answer categories into which the coded values of the items in Figure 3 and Table 1 were classified. Every item was coded with a status (reported, not reported, unclear, not applicable), the value as printed and the numbered pieces of the report that state it; the unit in brackets is the object the item describes. Item definitions are reproduced as worded in the instructions given to the language models; the design rule revised after coding is given as a separate row below task.design.}\label{tab:s-codebook}\\',
          r'\toprule Item & Definition \\ \midrule\endfirsthead', r'\toprule Item & Definition \\ \midrule\endhead\bottomrule\endfoot']
     for g, its in ITEMS['groups'].items():
         o.append(f'\\multicolumn{{2}}{{@{{}}l}}{{\\textit{{{GN.get(g, g)}}}}} \\\\')
         for it in its:
             o.append(f'{tex(it)} & {tex(ITEMS["items"][it])} \\\\ \\addlinespace[1pt]')
+            if it == 'task.design':   # round9: the original wording above is kept as given to the models; the revised rule (v9) applied in the final analysis follows
+                o.append(r'\textit{task.design, revised rule applied in the final analysis} & \textit{Revised after coding (rule v9; Supplementary Table~\ref{tab:s-verify-protocol}, step 6a) and applied in a blind re-coding:} the design is classified by the temporal placement of the input windows used in the evaluated analysis. single\_time\_point: one fixed input window or time point per stay, defined from ICU or hospital admission (e.g. the first 24 h); repeated: input windows formed at several times during the stay (sliding or expanding) and used in the evaluated analysis; end\_anchored: input windows placed relative to death or discharge. The outcome horizon, the number of model outputs, the model type and the evaluation records are coded in their own items and do not decide the design. unclassified (missing: ...) when the report does not give the time placement of the input; unclassified (other structure: ...) when it is given but fits none of the three (e.g. whole-stay input). \\ \addlinespace[1pt]')
     o.append(r'\midrule')
     o.append(r'\multicolumn{2}{@{}l}{\textit{Answer categories (Figure 3 and Table 1)}} \\')
     for it, (cats, guide) in VCL.CATS.items():

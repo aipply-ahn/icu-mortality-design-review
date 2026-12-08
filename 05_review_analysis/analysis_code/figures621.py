@@ -223,9 +223,11 @@ def fig5():
         ax.text(3.5, y, lab, ha='right', va='center', fontsize=7)
         ax.add_patch(Rectangle((X0, y - .07), WB * n / S, .14, facecolor=PAL['single_time_point'], edgecolor='none'))
         if n2: ax.add_patch(Rectangle((X0 + WB * n / S, y - .07), WB * n2 / S, .14, facecolor='#A9C8E6', edgecolor='none'))
-        ax.add_patch(Rectangle((X0 + WB * (n + n2) / S, y - .07), WB * (1 - (n + n2) / S), .14, facecolor='white', edgecolor='#8B96A0', hatch='////', lw=.3))
-        ax.text(X0 + WB + .08, y, f"{n} ({100 * n / S:.0f}%)" + (f" + {n2} partly" if n2 else ''), va='center', fontsize=6.8, color=PAL['muted']); y -= .24
-    ax.text(.05, .08, 'Dark, stated; light, stated for at least one step; hatched, not stated. Counts of stated items are lower bounds.', fontsize=6.2, color=PAL['muted'])
+        pu = c.get('pending', 0)   # round9: unresolved fields shown apart, not counted as not stated
+        if pu: ax.add_patch(Rectangle((X0 + WB * (n + n2) / S, y - .07), WB * pu / S, .14, facecolor='white', edgecolor='#8B96A0', hatch='....', lw=.3))
+        ax.add_patch(Rectangle((X0 + WB * (n + n2 + pu) / S, y - .07), WB * (1 - (n + n2 + pu) / S), .14, facecolor='white', edgecolor='#8B96A0', hatch='////', lw=.3))
+        ax.text(X0 + WB + .08, y, f"{n} ({100 * n / S:.0f}%)" + (f" + {n2} partly" if n2 else '') + (f"; {pu} unresolved" if pu else ''), va='center', fontsize=6.8, color=PAL['muted']); y -= .24
+    ax.text(.05, .08, 'Dark, stated; light, stated for at least one step; dotted, unresolved (the two models differed); hatched, not stated. Counts of stated items are lower bounds.', fontsize=6.2, color=PAL['muted'])
     save(f, 'fig5_reporting')
 
 
