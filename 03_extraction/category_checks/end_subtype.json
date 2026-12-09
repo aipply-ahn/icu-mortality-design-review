@@ -1,0 +1,1561 @@
+{
+ "FT0050": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "Table S9/S11/S13 footnotes: \"b First day after ICU admission.\" / \"c During hospitalization.\" (applied to sepsis, AKI, sedative/vasopressor/NSAID/opiate use); P0032: \"Using of sedatives during hospitalisation (OR 6.99...) and first blood urea nitrogen after ICU admission\" were predictors of in-hospital mortality; P0013: ocular diseases identified from ICD-9/ICD-10 diagnosis codes; \"we considered only the initial measurement after ICU admission.\""
+  },
+  "codex": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "Table S10 combines predictors from the “First day after ICU admission” and “First findings after ICU admission” (SUP1.P763–P765) with sepsis, AKI and medication-use indicators (SUP1.P728–P740), defined in Table S9 as occurring “During hospitalization” (SUP1.P685–P694, P716)."
+  }
+ },
+ "FT0074": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "end_dependent_other: Table 1 [T01-R22C01] \"Total LOS — Total length of stay in the hospital\" combined with admission-relative labs (\"values at admission\", \"right after transfer to ICU\"); P0021: \"Length of Stay and Days to Intensive Care Unit Transfer, are unknown at the time of admission\"."
+  },
+  "codex": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "Table 1: admission laboratory values are combined with Total LOS, defined as “Total length of stay in the hospital” (T01-R22C01). Section 2.4 (P0021) confirms that Length of Stay was included and is “unknown at the time of admission.”"
+  }
+ },
+ "FT0075": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: [P0030] \"Given a fixed time window W (8h, 16h, 24h, and 48h)... we only consider the medical events that occurred within W hours before the last recorded vital sign or lab value. Knowing the time of ICU death/discharge, we assume that the most important information about the critical event is at the end of the ICU stay\"; [P0025] \"8h, 16h, 24h, and 48h before the discharge/death event in the ICU\"; [P0072] \"the data used is from the end of the ICU stay, knowing the time of death/discharge\"."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "Section III.A, P0030: “Given a fixed time window W (8h, 16h, 24h, and 48h) ... we only consider the medical events that occurred within W hours before the last recorded vital sign or lab value.” The same paragraph identifies the endpoint as “the time of death in the ICU ... or the time of discharge from the ICU.”"
+  }
+ },
+ "FT0105": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay: §4.4 [P0049] \"Because the features summarize the complete available ICU trajectory, this analysis should be interpreted as retrospective outcome-associated validation rather than as a prospective early-warning model\"; §3.8 [P0034] \"For each stay and latent dimension, we calculated the mean, maximum, variance, and terminal smoothed posterior mean\"; [P0035] raw baseline \"mean, maximum, variance, and last recorded value of each of the four channels\"; §3.9 [P0037–P0038] per-stay empirical quantiles \"calculated from posterior latent-state estimates at actual observation-update times\"."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "§4.4 [P0048–P0049]: “Each ICU stay contributed one row” and “the features summarize the complete available ICU trajectory.” §3.8 [P0034–P0035] defines per-stay latent and raw summaries (mean, maximum, variance, terminal/last value) and their combination. §3.9 [P0037–P0038] defines empirical latent-trajectory quantiles, alone or combined with the original summaries, calculated at actual observation-update times. These are whole-stay feature sets; no separate end-relative fixed window or end-only snapshot task is described."
+  }
+ },
+ "FT0108": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history",
+   "whole_stay"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history",
+    "whole_stay"
+   ],
+   "end": "hospital_stay",
+   "quote": "fixed_history: \"the average result of the concepts is employed to keep the temporal value frequency of 48 hours before discharge\" (S03.02, P0030); \"N_with48h represents the clinical notes of 48 hours before discharge\" (S03.01, P0027). whole_stay: \"For non-chronic patients, we only include clinical notes within 48 hours before discharge. For chronic patients, clinical notes since the patient was admitted to hospital will be introduced in addition.\" (S03.03, P0035); Multi-atten: \"Both of the clinical reports during admission and clinical history related text are considered\" (P0071-P0072). End: \"whether the patient dies in hospital before discharge\" (P0027)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history",
+    "whole_stay"
+   ],
+   "end": "hospital_stay",
+   "quote": "fixed_history: P0030 specifies time-series values for '48 hours before discharge'; P0035 likewise includes notes 'within 48 hours before discharge.' whole_stay: P0035 adds, for chronic patients, 'clinical notes since the patient was admitted to hospital,' covering admission through discharge together with the final 48-hour notes; P0071–P0072 extends history inclusion to both patient groups in Multi-atten. Hospital end: P0060 identifies the grouping as the 'patients’ hospital stay id,' consistent with hospital admission in P0035."
+  }
+ },
+ "FT0116": {
+  "agree": false,
+  "subtypes": null,
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: Exp 1 static — \"Only time-points which are recorded in the dataset as corresponding to discharged alive or dead within the next hour, were eligible for selection\" (S06.08, P0105); Exp 2 static — \"all data instances are readings within 1 h before the patient is discharged alive ... or within 1 h before the patient died\" (P0054); Exp 2 temporal — \"five records per patient – one reading for each of the 5 h before discharge/death\" (P0054; weights 5 h…1 h before discharge/death, S06.09 P0108). End = ICU: \"1300 'Discharged Alive from ICU' and 1300 'Died in ICU' instances\" (P0105); \"'discharged alive from ICU' usually indicates the patient is discharged from ICU to a non-ICU hospital ward\" (P0106)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history",
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: Temporal input comprises “five records per patient – one reading for each of the 5 h before discharge/death” (P0054; weights in P0108). end_dependent_other: Static experiments use end-of-stay snapshots: “hourly snapshots” (P0046), selected “within the last hour before discharge/death” (experiment 1, P0105); experiment 2 likewise uses single readings within 1 h before discharge/death (P0054). The end is ICU discharge or death in ICU (P0105); P0106 explicitly distinguishes ICU discharge from hospital discharge."
+  }
+ },
+ "FT0151": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"For the positive group, we extracted the clinical signals in a 12 h observation window TP hours before the onset of the clinical condition.\" (§2.5, P0026; Fig. 3 T2 = Tonset − {1,2,4}; Table 4 adds 8 h). End: \"Mortality is defined as the patient's death while in the ICU.\" (§2.3.1, P0015; Table 2 \"Death during ICU stay\")."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "Section 2.5 [P0026]: “For the positive group, we extracted the clinical signals in a 12 h observation window TP hours before the onset of the clinical condition.” Mortality is “the patient’s death while in the ICU” (Section 2.3.1 [P0015]); Table 4 specifies TP = 1, 2, 4, and 8 h. Thus all four tasks use fixed 12 h histories anchored before ICU death. Negative windows were sampled randomly [P0026]."
+  }
+ },
+ "FT0154": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "differ",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "not_stated",
+   "quote": "fixed_history: \"At any time, we use 5 h of data to calculate our mortality score. For this retrospective study, we chose to make predictions at a time 12 h prior to the patient's discharge or death.\" [P0017, Sec 2.3]; Fig. 5 AUROC at 12/10/8/6/4/2 \"Hours before in-hospital death\". End: deaths are in-hospital, but whether \"discharge\" is ICU or hospital discharge is not specified."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "hospital_stay",
+   "quote": "§2.3 [P0017]: “At any time, we use 5 h of data to calculate our mortality score” and predictions were made “12 h prior to the patient's discharge or death.” Fig. 5 [F05-AX1, F05-TL1] places predictions at 12, 10, 8, 6, 4 and 2 “Hours before in-hospital death.”"
+  }
+ },
+ "FT0168": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "both",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "both",
+   "quote": "whole_stay — P0025 (S03.04.01): \"the model is trained to predict the appropriate label at the end of a patient's hospital stay... The task for all 3 labels was binary classification after using the entire patient record as input.\" End stated inconsistently: P0012 (S02.02): \"entire record classification where the model provides a prediction at the end of a patient's ICU stay\" vs P0025 \"end of a patient's hospital stay\"."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "both",
+   "quote": "Whole_stay: P0025 states classification occurs “after using the entire patient record as input.” End descriptions differ: P0012 says “at the end of a patient’s ICU stay,” whereas P0025 says “at the end of a patient’s hospital stay.” Thus both ends are stated, inconsistently."
+  }
+ },
+ "FT0180": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history (§S03.02, P0027): \"Where their death occurred after a longer stay than the risk window, then their time of death was set as the end time, and the 24-h prediction window was chosen to start from (end time—size of the risk window). For example, where 3-day mortality risk was considered, the death time would be set as '72 h'. Then, 72 h prior to death would be chosen as relative 0, with the prediction window thereafter being data recorded between hours 0 to 24.\" End = ICU death (P0018): \"Where the patient died during their ICU stay ... the 14 days of data prior to their death time were obtained.\""
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "S03.02, P0027: “their time of death was set as the end time, and the 24-h prediction window was chosen to start from (end time—size of the risk window).” Thus AIMS-3/7/14 use fixed 24-h windows starting 3/7/14 days before death for later deaths. P0018 specifies patients who “died during their ICU stay.” The admission-to-discharge extraction in P0019 is subsequently reduced to the selected 24-h model input, rather than used as whole-stay input."
+  }
+ },
+ "FT0210": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay (§S03.02, P0014): \"we randomly chose some of the time points within Ti from the event onset for positive instances ... After selecting the prediction times, we collected input features from the admission time to the prediction time\" (Appendix 2: \"All time-variant values\"). End = ICU stay (P0013): \"Mortality was defined as an in-ICU death recorded in the EMR\"; P0012 excludes patients \"whose event time was after their ICU stay.\""
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "P0014: “we randomly chose some of the time points within Ti from the event onset for positive instances” and “collected input features from the admission time to the prediction time.” SUP2.P24: “Age All time-variant values.” Thus, all three tasks use admission-to-prediction histories, truncated before the death anchor. P0013 defines mortality as “an in-ICU death recorded in the EMR.”"
+  }
+ },
+ "FT0224": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other",
+   "whole_stay"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay",
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "whole_stay (both tasks): \"The proposed framework follows a retrospective admission-level design in which all structured variables and discharge clinical notes associated with each hospital admission were included in the analysis. Therefore, the study was not based on a predefined early observation window.\" (S10, P0071); features are stay means (heart_rate_mean, sbp_mean; Tables 3-4) and \"medications administered during hospitalization\" (P0069). end_dependent_other (multimodal task): \"Clinical discharge notes were extracted exclusively from the mimiciv_note.discharge table\" (P0085), combined with scores \"computed ... using physiological measurements collected during the first 24 hours of ICU admission\" (P0071); Figure 6 also lists the feature \"status_Discontinued via patient discharge\"."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay",
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "whole_stay (both settings): §5, P0071 includes “all structured variables and discharge clinical notes associated with each hospital admission” and states there was no “predefined early observation window”; Table 4 lists physiological mean features. Baseline uses structured primary variables (§5.6, P0097). end_dependent_other (multimodal): P0071 combines scores using measurements from “the first 24 hours of ICU admission” with discharge notes; §5.3, P0085 confirms “only discharge summaries” linked to the corresponding hospital admission. Fig. 6 additionally identifies the predictor “status_Discontinued via patient discharge.” No fixed-length end-relative history window is described."
+  }
+ },
+ "FT0232": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay (§4.14, P0076): \"the TabNet model used static aggregated features for the whole ICU length of stay for the target of in-hospital mortality prediction\"; the fusion task inherits this via late fusion of TabNet and Informer embeddings (P0045, P0048-P0049). Note: TabNet inputs also draw on ADMISSIONS \"admission and discharge details\" and PATIENTS \"date of death\" (P0022, Table 1), information known only at or after the end, which adds to the end-anchoring."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "§4.14 [P0076]: “the TabNet model used static aggregated features for the whole ICU length of stay.” This also applies to fusion: §4.12 [P0048] states that TabNet and Informer embeddings were concatenated. The 48-hour Informer windows are described as sliding windows (§4.5.4 [P0035]), not end-relative windows."
+  }
+ },
+ "FT0234": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "hospital_stay",
+   "quote": "fixed_history (§3.2.1, P0023): \"For patients who died, we modeled mortality 12, 24, 48, and 72 h before death... In 12, 24, 48 and 72 h long lookahead predictions following a 3-h window of measurements, patients must have data for, respectively, 15, 27, 51 or 75 respective hours preceding the time of in-hospital mortality or the time of discharge.\" Also §3.1.1 (P0015): \"we averaged one value for each measurement each hour for up to 3 h preceding prediction time.\""
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "hospital_stay",
+   "quote": "§3.1.1 [P0015]: measurements were averaged hourly “for up to 3 h preceding prediction time.” §3.2.1 [P0023]: “In 12, 24, 48 and 72 h long lookahead predictions following a 3-h window of measurements, patients must have data for, respectively, 15, 27, 51 or 75 respective hours preceding the time of in-hospital mortality or the time of discharge.” Thus, all four tasks use a fixed 3-h input window placed relative to hospital death/discharge."
+  }
+ },
+ "FT0236": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay: \"The pre-processing of data for non-temporal analysis was performed by averaging the temporal data over the duration of stay.\" (§II-B, P0018); combined models fuse these static-model decisions with CRF over \"a sequence of ICU measurements x = {x1 … xT}\" (§II-D/E, P0024, P0030). End: static data \"does not change over the entire duration of the patient ICU stay\" (P0017); outcome \"mortality during the ICU stay\" vs \"successful discharge from the ICU\" (P0034)."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "Whole_stay: §II.B [P0018] states that non-temporal inputs were constructed by “averaging the temporal data over the duration of stay.” §II.A [P0017] identifies the stay as the “patient ICU stay.” The combined models inherit these inputs: §II.E [P0030] states, “The decision values and decisions from the 3 classifiers were combined.”"
+  }
+ },
+ "FT0242": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "hospital_stay",
+   "quote": "fixed_history: \"For non-survivors, the reference point was the recorded in-hospital death time, and each lookback window ended immediately before this point.\" (Cohort alignment, P0093; W24/W48/W72 = 24/48/72 h before reference, P0027). Gap tasks: \"the same reference-aligned windows were shifted earlier so that observations ended 6 h or 12 h before the reference point\" (P0094)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "hospital_stay",
+   "quote": "Methods, Cohort alignment (P0092–P0094): “The 24, 48, and 72 h lookback windows were defined as W24, W48, and W72”; for non-survivors, “the reference point was the recorded in-hospital death time, and each lookback window ended immediately before this point.” Gap analyses shifted these windows to end “6 h or 12 h before the reference point.” Survivors used matched pseudo-reference points “rather than the discharge time” (P0093)."
+  }
+ },
+ "FT0251": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "not_stated",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "not_stated",
+   "quote": "whole_stay — Sec 3.3.1 (P0018): \"After pre-processing, all data of each patient from admission to discharge (or death) were fed into the neural network for training.\" End: unclear. The report says \"ICU mortality prediction\" (P0031/P0035) and \"risk of death for ICU patients\" (P0024), but also \"throughout the hospitalization\" (P0027) and \"die during hospitalization\" (P0028). It never says whether admission/discharge means ICU or hospital."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "not_stated",
+   "quote": "§3.3.1 [P0018]: “all data of each patient from admission to discharge (or death) were fed into the neural network for training.” This describes whole-stay input but does not specify whether discharge means ICU or hospital discharge."
+  }
+ },
+ "FT0254": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"The mortality network is applied to the last 48 h of a stay\" (Sec 2.2); \"Mortality is scored on the final 48-h window\" (Abstract); Sec 3.7: \"re-evaluated ... at fixed lead times before the outcome: H = 0 ... and 6, 12, 24, 48, and 72 h earlier. For the patients who died, the window is anchored on the time before death; for the survivors, it is anchored symmetrically on the time before their own ICU discharge, so both groups are measured relative to the end of their own stay.\" End = ICU: Table 4 note \"death for the patients who died and their own ICU discharge for the survivors\"; Table 1 \"proportion of test stays that died in the ICU.\""
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "Section 2.2 [P0024]: “The mortality network is applied to the last 48 h of a stay.” Section 3.7 [P0068] evaluates “fixed lead times before the outcome: H = 0 ... and 6, 12, 24, 48, and 72 h earlier,” anchored before death for nonsurvivors and “before their own ICU discharge” for survivors. All coded tasks therefore use fixed 48-h end-relative windows."
+  }
+ },
+ "FT0259": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history (S07.01, P0038): \"For each patient, we extracted vital signs and lab values within a 48-hour window prior to ICU discharge or death, re-sampled hourly using the mean as the aggregation function\". S07.05 (P0052) supports this: \"a pronounced peak approximately 10 hours before the end of the ICU stay (corresponding to 37–38 hours from the start of the window)\"."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "[P0038, §III.A] “For each patient, we extracted vital signs and lab values within a 48-hour window prior to ICU discharge or death.”"
+  }
+ },
+ "FT0275": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "both",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "both",
+   "quote": "whole_stay: \"an extended horizon of up to 336 h covering the entire ICU stay\" (§3.1.3, P0024; MIMIC-IV, ICU-stay end); eICU: \"full hospitalization (up to 336 h)\" (§4.4, P0065; hospital-stay end); built once per stay from admission with \"the last six hours preceding the outcome label ... excluded from the input sequence\" (P0015; Fig. 1 \"Fixed Observation Window ... ≤336h (Capped ICU Stay)\")."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "both",
+   "quote": "whole_stay: MIMIC-IV—§3.1.3 [P0024], “an extended horizon of up to 336 h covering the entire ICU stay”; §4.1 [P0056] specifies one unique temporal graph per ICU admission. eICU—§4.4 [P0065], “full hospitalization (up to 336 h).” Thus the ends are ICU stay and hospital stay, respectively."
+  }
+ },
+ "FT0284": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history (Sec 3.4.1): \"TO hours of vital signs (7 variables) and laboratory observations (16 variables) before this time point were taken as the observation window... For the negative group, the observation window was defined as TO hours of vital signs and laboratory observations before patient discharge\" (TO = 8/16/24/48 h, Table 5). End = ICU stay: \"ICU mortality is defined as death while the patient is in the ICU\"; survivors \"were assumed to have survived until the ICU discharge\" (Sec 3.1)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "Section 3.4.1 [P0052]: “TO hours of vital signs (7 variables) and laboratory observations (16 variables) before this time point were taken as the observation window”; for survivors, “TO hours of vital signs and laboratory observations before patient discharge.” Section 4 [P0072] specifies 8/16/24/48-h windows. Section 3.1 [P0046] identifies the endpoints as death during the ICU stay or survival “until the ICU discharge.” These fixed end-relative windows apply across all listed variable sets; no whole_stay or end_dependent_other input is described."
+  }
+ },
+ "FT0301": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay — §2.2 [P0021]: \"For each ICU stay, we extracted all available vital signs, laboratory tests, medication administrations, and bedside assessment scores recorded in our EHR system while the patient was in the ICU\"; [P0026]: \"its corresponding temporal sequence only included what was measured during the corresponding ICU stay\"; §2.4 [P0034]: \"we set time of each [CLS] token equal to the total ICU length of stay\"."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "Section 2.2 [P0021]: “For each ICU stay, we extracted all available vital signs, laboratory tests, medication administrations, and bedside assessment scores ... while the patient was in the ICU.” Section 2.4 [P0034]: “we set time of each [CLS] token equal to the total ICU length of stay.”"
+  }
+ },
+ "FT0324": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other",
+   "whole_stay"
+  ],
+  "end": "both",
+  "claude": {
+   "subtypes": [
+    "whole_stay",
+    "end_dependent_other"
+   ],
+   "end": "both",
+   "quote": "whole_stay: §3.2 \"We consider health care processes like the total number of lab tests, number of caregivers, number of chart measure, and an average efficacy of caregivers\" (Table 5: Total Lab Tests, Total caregivers, Total Chart Measures). end_dependent_other: §3.2 \"Data related to temporal characteristics consists of the total length of stay in the hospital and the length of the most recent stay in ICU\" combined with OASIS score (Table 5: Length of hospital stay, Length of ICU stay, OASIS score; Fig. 6 splits on 'Length of stay in hospital')."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay",
+    "end_dependent_other"
+   ],
+   "end": "both",
+   "quote": "whole_stay: §3.2 (P0026–P0029) and Table 5 describe per-stay totals and averages, including “Total Lab Tests,” “Total Chart Measures,” “Total caregivers,” and “Average Efficacy of Caregiver,” without an earlier cutoff. end_dependent_other: §3.2 (P0026) includes “the total length of stay in the hospital and the length of the most recent stay in ICU”; both lengths are selected model inputs in Table 5. These require hospital and ICU stay ends, respectively. No fixed-length end-relative window is described."
+  }
+ },
+ "FT0358": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay: \"We used all the features associated with the patient that were available 1 day before the day he or she was discharged from the ICU\" (P0045); features = \"all the medical events for which patients were billed during their hospital stay ... For patients who received an intervention once or more than once, the corresponding feature was set to 1\" (P0043) — cumulative ever-flags from the start of the stay up to an ICU-discharge-anchored cutoff, built once per stay."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "§S05.01, P0043: interventions were encoded as 1 if received “once or more than once,” indicating cumulative event history. P0045: “We used all the features associated with the patient that were available 1 day before the day he or she was discharged from the ICU.” This is cumulative history with an ICU-end-relative cutoff, not a fixed one-day input window."
+  }
+ },
+ "FT0373": {
+  "agree": false,
+  "subtypes": null,
+  "end": "not_stated",
+  "claude": {
+   "subtypes": [
+    "fixed_history",
+    "end_dependent_other"
+   ],
+   "end": "not_stated",
+   "quote": "Sec 4.1 (eICU-CRD): \"(1) for features upon admission, the mean of each continuous physiological parameter within the first 24-hour monitoring period after patient's admission is extracted; (2) for features at the time of discharge, we extract the mean if the data within the last 24-hour before patient's discharge exists, otherwise we backtrack to penultimate 24-hour and calculate the mean.\" fixed_history = the last/penultimate 24 h before discharge; end_dependent_other = the first-24 h admission window combined with these end-of-stay features. The report says only \"discharge\" and does not say ICU or hospital (it mentions \"ICU admission time\" and \"ICU LoS\" but the outcome is in-hospital survival status)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "not_stated",
+   "quote": "Section 4.1 [P0106]: “for features at the time of discharge, we extract the mean if the data within the last 24-hour before patient's discharge exists, otherwise we backtrack to penultimate 24-hour and calculate the mean.” These are fixed 24-hour windows relative to discharge; ICU versus hospital discharge is not specified. No whole-stay input or additional end-dependent information is stated."
+  }
+ },
+ "FT0378": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "not_stated",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "not_stated",
+   "quote": "fixed_history — S04.02/P0067: \"our model predicts whether the patients suffer from sepsis onset or mortality after a hold-off prediction window (e.g., 10, 8, 6, 4 h). PAVE and baselines take patients' observed variables during the last 48 h as inputs (the data in the hold-off windows are excluded).\" Also Table 1 note: \"calculated based on the last 48 h data for each patient\"; Fig. 3 axis \"Time before Mortality (hours)\". End (ICU vs hospital) and control anchor not stated."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "not_stated",
+   "quote": "S04.02/P0067: “PAVE and baselines take patients' observed variables during the last 48 h as inputs (the data in the hold-off windows are excluded),” with hold-offs of “10, 8, 6, 4 h.” Fig. 3 labels time as “Time before Mortality (hours).” The report does not specify whether ICU-stay or hospital-stay end defines the input."
+  }
+ },
+ "FT0379": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"We bin the lab test events into 6, 12, 24, and 48 hours prior to patient death or discharge from ICU.\" (S07.01); \"we record every event with one-hour binned increments with respect to the patient death or discharge time\" (S07.02)"
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "§2.1 [P0012]: “We bin the lab test events into 6, 12, 24, and 48 hours prior to patient death or discharge from ICU.” §2.2 [P0014]: events use “one-hour binned increments with respect to the patient death or discharge time.”"
+  }
+ },
+ "FT0398": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "differ",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "hospital_stay",
+   "quote": "fixed_history — §5.4 (P0053): \"pre-discharge hourly snapshot evaluation. The latter uses non-accumulated 1-hour bins before discharge\"; Fig. 2: \"disjoint 1-hour bins before discharge\" (axis \"Hours before discharge\"). End — §6.2: \"Performance generally improves near discharge, which is consistent with denser measurements and more outcome-relevant information later in the hospital stay.\""
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "not_stated",
+   "quote": "§5.4 (P0053): “non-accumulated 1-hour bins before discharge.” Fig. 2 specifies “disjoint 1-hour bins before discharge” for all three tasks. These are fixed end-relative windows; the report does not explicitly identify the anchor as ICU versus hospital discharge."
+  }
+ },
+ "FT0413": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history (observation-basis, §3.2 P0051): \"all features are extracted within the last 84 observations which represent on average five days before the patient's discharge. The first 60 observations ... out of 84 are considered for feature extraction to predict mortality/survival 24 observations ahead ... at discharge\". fixed_history (time-basis, §5 P0090): \"considering the last 7 days before discharge, considering the first 5 days for feature extraction to predict mortality 2 days ahead.\" End (P0015): \"predicting the state (label) after the final record (last moment at ICU) ... The final record is the record preceding the patient's death (mortality label) or transfer to a lower care ward (survival label).\""
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "Observation basis (§3.2, P0051): “The first 60 observations ... out of 84 are considered for feature extraction to predict mortality/survival 24 observations ahead ... at discharge.” Time basis (§5, P0090): “considering the last 7 days before discharge, considering the first 5 days for feature extraction to predict mortality 2 days ahead.” The end is defined in §1 (P0015) as the “last moment at ICU,” preceding death or “transfer to a lower care ward.”"
+  }
+ },
+ "FT0416": {
+  "agree": false,
+  "subtypes": null,
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history",
+    "end_dependent_other",
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"we used data from the last 12 h before discharge to train our models\" [P0010]. end_dependent_other: \"length of stay (LOS) at ICU which is determined as the difference between the date of admission and discharge\", \"GCS discharge\" [P0011]; \"Pulmonary Embolism Wells Score discharge\", \"Deep vein thrombosis (DVT) score discharge\" (Table 2). whole_stay: \"having operation during hospitalization\" [P0011]; Mobility \"is an average movement of patients during hospitalization\" (Table 1)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history",
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: Methods [P0010], “data from the last 12 h before discharge.” end_dependent_other: Methodology [P0011] includes “GCS discharge” and “length of stay (LOS) at ICU,” defined as “the difference between the date of admission and discharge.” No complete-stay measurement aggregation is established; mobility’s general definition does not override the stated last-12-hour construction."
+  }
+ },
+ "FT0432": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history",
+   "whole_stay"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history",
+    "whole_stay"
+   ],
+   "end": "hospital_stay",
+   "quote": "fixed_history: \"non-survivor features were summarized over the final 24 hours prior to death\" (STAR Methods, Data extraction P0146-P0147; Table S10 \"Death | Last 24 h pre-death\"). whole_stay: \"For the extended survival cohort (Survival_L), survivor features were summarized across the entire index hospitalization\" (P0146; Table S10 \"Hospitalization | Entire stay | Summarize across stay\")."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history",
+    "whole_stay"
+   ],
+   "end": "hospital_stay",
+   "quote": "fixed_history: “non-survivor features were summarized over the final 24 hours prior to death” (P0147; Table S10). whole_stay: “survivor features were summarized across the entire index hospitalization” (P0146–P0147; Table S10). These Survival_L capture rules apply across the listed feature variants."
+  }
+ },
+ "FT0445": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: [P0038] \"a 3-day window was used to calculate features and predict mortality. For example, to make a 3-day ahead prediction, the recordings from day 3rd to day 6th before the patient's discharge are contained in the window... for a 7-day ahead prediction, a 1-day window is used\"; Fig. 3 windows counted back from \"discharge\". End: Fig. 4 \"time relative to ICU discharge\"; [P0015] \"patients who remained in an ICU for at least 8 days\"."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "§S03.04 [P0038]: “a 3-day window was used”; for 3-day ahead prediction, “recordings from day 3rd to day 6th before the patient's discharge” are included; for 7-day ahead prediction, “a 1-day window is used.” [P0040] locates statistical features within these windows. Figure 4 explicitly defines time as “relative to ICU discharge.”"
+  }
+ },
+ "FT0471": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay: [P0029] \"assessed the relationship between the highest hypoglycemia A1c during ICU stay and long- and short-term outcomes after discharge\"; [P0020] \"relationship between the highest HbA1c measurement and mortality\"; [P0033]/[P0041] stay-wide covariates (accumulated ventilation time, reintubation event, renal replacement therapy, drug use). Note: [P0045] instead says \"maximum HbA1c ... during their hospitalization\", but the background/methods description ties it to the ICU stay."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "P0029 (Background): “the highest hypoglycemia A1c during ICU stay”; P0020 identifies the input as “the highest HbA1c measurement.” This is a maximum summarising the ICU stay."
+  }
+ },
+ "FT0494": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay (S05.02, P0034): \"The entire waveform data of each patient was divided into 10-s segments... The AF burden was calculated as the ratio of AF waveforms to the total number of waveforms during ICU admission.\" Also P0028: \"The AF burden was calculated as the proportion of total ICU stay, limiting the assessment of its real-time implications.\""
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "P0028 (Discussion): “The AF burden was calculated as the proportion of total ICU stay, limiting the assessment of its real-time implications.” P0034 (Methods): “The entire waveform data of each patient was divided into 10-s segments”; AF burden was “the ratio of AF waveforms to the total number of waveforms during ICU admission.”"
+  }
+ },
+ "FT0496": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other",
+   "whole_stay"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay",
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "whole_stay — Suppl. App. 8.2: \"The time period T is chosen to be 180 days (i.e., 4,320 hours) such that it is longer than the longest hospital stay, allowing FIDDLE to consider all information within each hospital admission. We set dt = T so that there is only a single time bin.\" end_dependent_other — Suppl. App. 8.2: \"We extracted each patient's discharge ICD codes from the DIAGNOSIS_ICD table\" (each hospital admission treated as an example; label measured from DISCHTIME)."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay",
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "Supplementary Appendix 8.2 [SUP1.P523–P524]: whole_stay (Clinical and Clinical + ICD tasks): T was chosen to be “longer than the longest hospital stay,” allowing “all information within each hospital admission,” concatenated into “a single feature vector for each example.” end_dependent_other (ICD-code tasks): “We extracted each patient’s discharge ICD codes.” Hospital admission, rather than ICU stay, defines each example [SUP1.P521]."
+  }
+ },
+ "FT0498": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"Survivor data from the last 24 hours before discharge and four sets of nonsurvivor data from 48–72, 24–48, 8–24, and 0–8 hours before death were analyzed\" (P0008); \"The survivor data subset included the model features from 2821 patients within 24 hours before ICU discharge\" (P0032). ICU end: \"5157 adult patients during the last 72 hours of their ICU stays\" (P0008)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "§2 Method (P0032): survivors’ features were selected “within 24 hours before ICU discharge”; nonsurvivors’ features were selected “at 48–72, 24–48, 8–24, and 0–8 hours before death.” These are fixed end-relative windows across all four tasks. P0033’s “last values” remain restricted to the 0–8-hour window."
+  }
+ },
+ "FT0512": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay [P0103, Sec. 2.2]: \"the other measurement values are prone to change over the patient's progress during the ICU stay. Thus, for each patient, there are many measurements for most of the above features. To best express the range of measurements per patient, this study uses the range information, including minimum, maximum, and mean. Hence, in total, 165 features per patient are obtained.\" Also [P0120]: \"computing their statistical changes over the ICU stay of the patients through min, max, mean, and median operations\""
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "P0120: “computing their statistical changes over the ICU stay of the patients through min, max, mean, and median operations, among others.” P0103 describes a single summary of 165 features per patient; P0119 confirms the same feature set is used for both mortality and multiclass classification."
+  }
+ },
+ "FT0513": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history (P0023, Sample generation): \"based on the time of death of the dead patient in the ICU, a certain 48-h data is intercepted forward as a positive sample, where the 48-h data start time = death time − random time period − 48 h, data end time = death time − random time period, the random time period corresponds to the time window\". Negatives for ICU survivors use \"the data within 48 h after admission to the ICU\" (admission-relative, not end-anchored)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "Methods—Sample generation [P0023]: “based on the time of death of the dead patient in the ICU,” samples use “data start time = death time − random time period − 48 h, data end time = death time − random time period,” with the random period drawn from the corresponding prediction-window interval. Thus, all four tasks use fixed 48-h histories positioned relative to ICU death."
+  }
+ },
+ "FT0514": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history (§2.1/§2.2): \"All raw data was extracted in a 7-hours observation window and 1-hour prediction window setting... The raw dataset would consist of 7 hours minute-by-minute data with 1 hour prior to the onset time. The onset time referred to mortal time for case group (i.e., label 1) or discharge time for control group (i.e., label 0).\" Segmented into observation windows of 1-5 h and prediction windows of 1-4 h. End: cases \"die within the ICU admission\" (§2.2); deaths in non-ICU wards were excluded (§2.1). The control \"discharge time\" is not specified as ICU or hospital discharge, so icu_stay is inferred from the ICU-stay framing."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "§2.1 [P0012]: “7 hours minute-by-minute data with 1 hour prior to the onset time”; onset was “mortal time for case group … or discharge time for control group.” §2.2 [P0014] segments this into 11 fixed window combinations. ICU context: [P0013] defines cases as patients who “die within the ICU admission.”"
+  }
+ },
+ "FT0532": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "hospital_stay",
+   "quote": "fixed_history: \"The features were derived from a 24-hour window prior to the patient's discharge or death time\" (P0024); \"we defined specific time points based on the patient's proximity to death or discharge. The last 24-hour window to either event was defined as day 1, day 2, and so on until day 7. On each of these time points, we extracted relevant features\" (P0029). End = hospital: \"towards the end of their hospital stay\" (P0024); \"cohorts of patients with a hospital stay length ranging from 1 day to 7 days\" (P0029)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "hospital_stay",
+   "quote": "P0024: “The features were derived from a 24-hour window prior to the patient’s discharge or death time.” P0029 describes hospital-stay cohorts and defines time points by “the patient’s proximity to death or discharge,” with 24-hour windows designated day 1 through day 7. P0022 confirms inputs are minimum, maximum and mean values “over the 24-hour window.” The admission-to-discharge extraction in P0021 supplies these windows; it is not a whole-stay model input."
+  }
+ },
+ "FT0539": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "both",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "both",
+   "quote": "fixed_history: §2.2 [P0018] \"Lead II ECG data from 2 h to 0.5 h before the clinical endpoint (death or discharge from the hospital) was selected for each patient and segmented into 18 5-min epochs\"; Abstract [P0008] \"between 0.5h and 2h before the time of death in the ICU of deceased patients or time of discharge from the ICU of alive patients\" (ICU end), conflicting with §2.2 hospital end. Clinical inputs are admission-relative: \"initial clinical parameters within 24 h of ICU admission\" (§2.3 [P0020])."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "both",
+   "quote": "Fixed_history: §2.2 [P0018] selects ECG “from 2 h to 0.5 h before the clinical endpoint (death or discharge from the hospital).” Endpoint descriptions conflict: the abstract [P0008] instead specifies “death in the ICU” or “discharge from the ICU”; thus both ICU and hospital ends are stated. Clinical inputs are collected “within 24 h of ICU admission” (§2.3 [P0020]); no whole-stay or other end-dependent inputs are described."
+  }
+ },
+ "FT0551": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay (both full-episode tasks): \"The secondary full-episode construction is retained as a retrospective analysis because it summarized all available episode measurements and can therefore include information recorded after a clinically plausible prediction time... temporal leakage associated with full-stay measurements\" [P0020]; strict shared-feature variant: \"The resulting full-episode sensitivity predictor set contained age, gender, and shared heart-rate, respiratory-rate, glucose, creatinine, white-blood-cell, sodium, and blood-urea-nitrogen summary variables\" [P0074]. End: \"The unit of analysis was the ICU episode: icustay_id in MIMIC and patientunitstayid in eICU\" [P0016]."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "P0020 (§3.2): the full-episode construction “summarized all available episode measurements.” P0016 defines the unit as “the ICU episode.” P0074 and P0103 identify the corresponding full-episode strict shared-feature sensitivity analysis using shared summary variables."
+  }
+ },
+ "FT0587": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "end_dependent_other: \"The non-imaging (clinical) data were collected during the first 48 h after a patient had been admitted to the ICU. In contrast, the last chest radiograph acquired during a patient's ICU stay was included as the (paired) imaging data\" [P0019]; see also \"values ... for each hour within the first 48 h of patient admission to the ICU\" [P0024]. Missing-CP variants (2–14 CP missing, [P0031]) use the same construction."
+  },
+  "codex": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "P0019 (Discussion): “The non-imaging (clinical) data were collected during the first 48 h after a patient had been admitted to the ICU. In contrast, the last chest radiograph acquired during a patient's ICU stay was included as the (paired) imaging data.” P0031 confirms that the missing-parameter experiments retain the imaging input while removing clinical parameters."
+  }
+ },
+ "FT0611": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"Excluding the last vital sign, the remaining 10 h of the four vital signs were used. In one patient, only one dataset of 10 h immediately prior to leaving the ICU was used for modeling.\" (P0012); \"a model excluding the 3 h of data before discharge from the ICU was selected as the basic model\" (P0018); \"Using each vital sign data recorded from 5, 6, 7, 8, 9, and 10 h before discharge to the time of discharge, a model for predicting intensive care unit mortality after 6, 5, 4, 3, 2, and 1 h was developed\" (P0034). End: Fig. S2 \"hours before discharge from the intensive care unit\"; Fig. S1 \"Discharge (alive or death)\"."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "§2.2 [P0012]: “only one dataset of 10 h immediately prior to leaving the ICU was used for modeling.” Figure S1 [RS01] places the basic model’s input at 10–4 h before “Discharge (alive or death)”; §3.3 [P0034] describes the other end-relative observation windows."
+  }
+ },
+ "FT0635": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"Each patient record includes age, gender, length of ICU stay, outcome (recovered, death, intubated), and the last 24 hours of time series data\" (§3.1, P0018); data organized as (285, 24, 6) → 144 features (P0019); \"excluding vital sign data from the 12 hours immediately preceding the outcome within the last 24 hours\" (P0028). End = ICU stay: Fig. 1 \"Last 24 hour of icu stay vital sign data collected\"; §4.1 \"our dataset primarily captures the last 24 hours of a patient's ICU stay\" and recovered patients \"discharged from the ICU were not monitored until their discharge\" (P0032)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "Fig. 1 [F01-B3]: “Last 24 hour of icu stay vital sign data collected.” For the shorter window, §3.3 [P0028]: “excluding vital sign data from the 12 hours immediately preceding the outcome within the last 24 hours,” leaving the 24–12 hours before the outcome. Both are fixed-length, end-relative windows."
+  }
+ },
+ "FT0636": {
+  "agree": false,
+  "subtypes": null,
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"extracted relevant measurements during a 5-h window, ending 12-h prior to patient MICU death/discharge\" [P0023]; \"each 5-h data interval ending at a fixed time approaching MICU death/discharge (ending at 10-h, 8-h, 6-h, and 4-h before MICU death/discharge)\" [P0031]; \"serial SOFA score which is calculated also at 12-h prior to patient death/discharge, based on 24 hours of data\" [P0028]."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history",
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: §2.1 [P0023]: “a 5-h window, ending 12-h prior to patient MICU death/discharge”; §2.2 [P0031] specifies additional 5-h intervals ending 10, 8, 6 and 4 h before MICU death/discharge. Serial SOFA is calculated “at 12-h prior to patient death/discharge, based on 24 hours of data” [P0028]. whole_stay: the ML inputs additionally include a static flag summarising “the need for vasopressors during the MICU stay” [P0023–P0024; Table 1, vaso_flag]."
+  }
+ },
+ "FT0647": {
+  "agree": false,
+  "subtypes": null,
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay (complete history): \"We train the Cox model on the complete history of a thousand patients\" / \"predicted correct using their full history\" (§IV.B), with data \"between ICU intake and discharge\" (Intro; §III.A). whole_stay truncated from end (earliest prediction): \"we iteratively remove time frames of 4 hours starting from the moment of death and work backwards\" (§IV.B; Fig. 3 \"Hours before death\"). End = ICU stay: \"8,7% died at the ICU\" (§II)."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay",
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay: P0047, “We train the Cox model on the complete history”; P0007 specifies “EMR data between ICU intake and discharge.” end_dependent_other: P0047, “we iteratively remove time frames of 4 hours starting from the moment of death and work backwards.” These are variable-length histories truncated relative to ICU death, not fixed-length input windows."
+  }
+ },
+ "FT0667": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history (§2.2, P0022): \"we set the endpoint of the study window as 2 h before the ICU endpoint (death or discharge). Therefore, our study windows are a 12-h window and a 24-h window ... 2–14 h (12 h) and 2–26 h (24 h) before the death or discharge. These 4-h-long segments are derived from a segmentation within 12 h and 24 h preceding the endpoint of the study window.\" Also: \"segments within the last 14 h and 26 h prior to the patient's ICU endpoint (death or discharge)\"."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "Section 2.2, P0022: “we set the endpoint of the study window as 2 h before the ICU endpoint (death or discharge),” using “2–14 h (12 h) and 2–26 h (24 h) before the death or discharge.” “Our model then uses these 4-h segments as input.” Both tasks therefore use fixed end-relative histories."
+  }
+ },
+ "FT0686": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other"
+  ],
+  "end": "both",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "both",
+   "quote": "end_dependent_other (ICU stay): Supp. Table S3 \"all features + los 1,588 0.8827 0.5504 -0.0017\", where \"los is the total length of stay\"; §3.3 \"adding the length-of-stay feature back to the rebuilt matrix\". end_dependent_other (hospital stay): §3.4 [P0075] \"Supplying the total ICU length of stay to the model inflates MC-MED at the 48-h window: The field mapped onto it is total hospital length of stay... Without it, the cohort scores an AUROC of 0.7835 rather than 0.9418\". Supp. Fig. S9 \"published definition (discharge summaries and radiology reports selected by charting time)\"; §2.2 [P0033–P0034] discharge summaries \"are written after the hospital course has ended... 98.6% of those summaries had a filing timestamp after the end of the prediction window\"."
+  },
+  "codex": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "both",
+   "quote": "ICU end: Supplementary Table S3 (SUP1.P75) evaluates “all features + los”; §3.3 (P0064) identifies this as “total ICU length of stay.” Hospital end: §3.4 (P0075) states that the LOS field supplied to MC-MED “is total hospital length of stay.” For both text-admissibility variants, Supplementary Figure S9 (SUP1.P305; RS09) evaluates “discharge summaries and radiology reports selected by charting time”; §2.2 (P0034) states that discharge summaries “are written after the hospital course has ended.” These add end-dependent information to the first-six-hour inputs."
+  }
+ },
+ "FT0687": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay: \"To ensure that all samples represent patient conditions in the ICU, we only include notes written within ICU stays.\" (§4, P0046) + \"After obtaining time-binned cohort data, we extract measurements within the same time frames as the selected notes.\" (§4, P0044); series summarised via \"the mean GRU output\" (§5.2, P0053); \"The structured inputs contain measurements after the onset of patient outcomes\" (§5.2, P0054)."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "Whole_stay: §4 [P0044] extracts structured “measurements within the same time frames as the selected notes”; mortality notes are restricted to those “written within ICU stays” [P0046]. §5.2 [P0053] summarises the structured time series by projecting “the mean GRU output” to one patient feature vector. This construction applies to all nine structured feature groups."
+  }
+ },
+ "FT0690": {
+  "agree": false,
+  "subtypes": null,
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "end_dependent_other (P0056): \"Procedures refer to the interventions or operations performed during the ICU stay, while medications indicate the drug treatments administered after ICU discharge... For ICU observational indicators, we included the minimum and maximum values recorded during the first 48 h of ICU admission.\""
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay",
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay — P0056: procedures are interventions “performed during the ICU stay,” summarised per patient as binary presence/absence features. end_dependent_other — P0056 combines observational minima/maxima from “the first 48 h of ICU admission” with medications “administered after ICU discharge.”"
+  }
+ },
+ "FT0716": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay: \"The features are extracted from the relational database by aggregating data from ICU stay at a given hospital.\" (S08.02/P0024); means of vitals (Table I: heart_rate_mean, sbp_mean, etc.) and los_icu \"length of ICU stay\" (Table I) summarise the full ICU stay; \"complex SQL queries are written to obtain the aggregated features based on the patient admission identification number\" (S08.05/P0030)."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "§III.B [P0024]: “The features are extracted from the relational database by aggregating data from ICU stay at a given hospital,” including mean vital signs. §III.E [P0030]: aggregated features are obtained “based on the patient admission identification number.”"
+  }
+ },
+ "FT0722": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"In the case of the mortality model, only the last 48 h of data have been used to train the model\" (§2.4, P0051); \"the LSTM mortality model is evaluated using the last 48 h of every stay (the same data used for training)\" (§3, P0060/P0063); Input 16 x 48 (Fig. 2); Table 5 column \"LSTM 12 h Before Discharge\" with \"12h before disch.\" line in Figs 8–9 (P0067). End: ICU stay — target is \"ICU mortality\" (P0034), segments \"within each patient's ICU stay\" (P0051)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "§3 (P0063): “the LSTM mortality model is evaluated using the last 48 h of every stay.” For the second task, Table 5 specifies “LSTM 12 h Before Discharge”; §4 (P0074) describes inputs as “the previous 48 h of the patient’s ICU stay,” consistent with Figure 2’s fixed input (16 × 48)."
+  }
+ },
+ "FT0771": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay: \"SOFA scores were calculated using the worst recorded values within each 24-hour period... For each patient, the maximum SOFA score during the ICU stay was selected and used for mortality prediction.\" (Methods, P0021); models \"developed using the automated SOFA scores\" to predict ICU mortality (P0022, P0027)."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "P0021: “For each patient, the maximum SOFA score during the ICU stay was selected and used for mortality prediction.”"
+  }
+ },
+ "FT0785": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay — §5 Conclusion (P0080): \"Because we constructed patient networks from the full ICU stay, their topology may reflect diagnoses and procedures recorded after relevant clinical events.\" Also §3.1.1 (P0027): \"For each patient, events are ordered chronologically and min–max normalized to the interval [0, 1]\" (per-stay normalization over the complete trajectory)."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "Section 5, P0080: “Because we constructed patient networks from the full ICU stay, their topology may reflect diagnoses and procedures recorded after relevant clinical events.”"
+  }
+ },
+ "FT0788": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other",
+   "whole_stay"
+  ],
+  "end": "both",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other",
+    "whole_stay"
+   ],
+   "end": "both",
+   "quote": "end_dependent_other (UPMC ICU mortality): \"The UPMC Mortality Model was developed using data curated for the eGOSSIS with the addition of COVID-19 vaccination status ... and ICU length of stay\" (SUP1.P240); predictors measured \"during the first 24 hours of their unit stay\" (Supp Table 8); icu_los_days listed as predictor (Supp Table 9). whole_stay (Vizient hospital mortality): \"The predictors for the Vizient model are derived from the entire hospitalization, not just the ICU encounter.\" (SUP1.P238)"
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay",
+    "end_dependent_other"
+   ],
+   "end": "both",
+   "quote": "whole_stay — Vizient, hospital_stay: “The predictors for the Vizient model are derived from the entire hospitalization, not just the ICU encounter” (SUP1.P238). end_dependent_other — UPMC Mortality Model, icu_stay: measurements are from “the first 24 hours of their unit stay” (Supplemental Table 8, SUP1.P193–P219), combined with “the addition of ... ICU length of stay” (SUP1.P240)."
+  }
+ },
+ "FT0829": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "end_dependent_other (Sec. III-A, P0051): \"In-hospital mortality prediction aims to estimate the probability of a patient's death within the first 48 hours of admission... the EHR data comprises 17 clinical variables, while the CXR data includes the last chest X-ray image collected during the ICU stay.\""
+  },
+  "codex": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "Section III-A, P0051: “the CXR data includes the last chest X-ray image collected during the ICU stay.” This is an end-dependent last-observation snapshot."
+  }
+ },
+ "FT0863": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other",
+   "whole_stay"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay",
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "whole_stay: \"Clinical notes are denoted as N = {n_1, n_2, ..., n_i}, which include all clinical notes during a patient's single hospitalization episode (excluding \"discharge summary\" type notes...)\" [P0029]; Table 1: \"Collection of all clinical notes during a patient's single hospitalization\"; notes processed \"in reverse chronological order\" [P0042]. end_dependent_other: \"SummFuseCare_b3: Only uses the last text record in the text data\" [P0092]; \"relies solely on the last text record\" [P0115]."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay",
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "whole_stay: §3 [P0029] includes “all clinical notes during a patient's single hospitalization episode” (excluding discharge summaries); repeated in §4.2 [P0037]. end_dependent_other: §5.3 [P0092], SummFuseCare_b3 “Only uses the last text record in the text data”—the final-record snapshot from that hospitalization-wide collection. No fixed-duration end-relative input window is described."
+  }
+ },
+ "FT0892": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "end_dependent_other: P0014 \"The probability of new-onset shock from each ML model was used to predict ICU and in-hospital mortality using logistic regression, before and after adjustment for age, gender, CCI, APACHE-IV predicted mortality, ... discharge ICD code for shock, height, weight...\" combined with the first-4-h ICU window (P0012 \"using variables recorded during ICU block 1 (first 4 h of the ICU stay)\"); the code is the \"hospital discharge ICD code for shock\" (P0009)."
+  },
+  "codex": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "hospital_stay",
+   "quote": "§2.6 (P0012, P0014): shock probability uses the “first 4 h of the ICU stay”; both mortality models adjust for “discharge ICD code for shock,” explicitly identified as “hospital discharge ICD code for shock” in §2.3 (P0009). Thus, admission-relative input is combined with hospital-end information."
+  }
+ },
+ "FT0916": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "differ",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay — §III.A [P0040]: \"We used the temporal data by converting it into values averaged over the duration of stay\" (static data defined as not changing \"over the entire duration of the patient ICU stay\"); features also include \"administrative data (e.g., length of stay, ICD-9)\" [P0041], with Hospital/ICU length of stay among top features (Table V)."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "both",
+   "quote": "Whole_stay: §III.A [P0040], “We used the temporal data by converting it into values averaged over the duration of stay,” referring to the patient’s ICU stay. Both ends are represented: Table V includes “Hospital Length of Stay” [XT06-R01C07] and “Icustay Length of Stay” [XT06-R04C01]."
+  }
+ },
+ "FT0936": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "P0019: \"Model I (Base model): This model included variables— namely, age, gender, admission weight, diagnosis at admission, LOS, home medications, total medications at 24 hours, and the APACHE III score.\" Models II/III include \"model I variables\"; sub-model I is model I omitting APACHE (P0031). LOS = ICU stay: Table 1 \"Length of ICU stays (min, mean, max), days\" (T01-R13C00); P0016 \"ICU length of stay (LOS)\"."
+  },
+  "codex": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "P0019: Model I includes admission variables, “LOS,” and “total medications at 24 hours”; models II and III include “model I variables.” Table 1 (T01-R13C00) identifies LOS as “Length of ICU stays,” requiring the observed ICU end. P0031 describes the submodel as “utilizing model I ... omitting the APACHE score,” retaining LOS. Thus admission/24-hour inputs are combined with total ICU LOS. No end-relative fixed-history window or whole-stay measurement series/summary is described."
+  }
+ },
+ "FT0953": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "end_dependent_other: admission-time predictors (baseline thyroid panel \"collected within 2 h of ICU admission\", APACHE II components from first 24 h) combined with ICU-discharge measurements — P0023 \"Thyroid function (FT3, FT4, TSH, and rT3) was reassessed at ICU discharge (T1)\"; Fig. 4 legend (P0050) \"Suffix \"_2\" denotes measurements taken at ICU discharge\" with rT3_2/FT3_2/TSH_2/FT4_2 among model features; P0046 \"rT3 at ICU discharge (T1) ranked third for in-hospital mortality and second for 90-day mortality\" (same in Suppl. Figs 8–9 for MACE/infection subgroups)."
+  },
+  "codex": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "ICU-discharge snapshots combined with admission predictors. P0023: “Thyroid function (FT3, FT4, TSH, and rT3) was reassessed at ICU discharge (T1).” P0046: “rT3 at ICU discharge (T1) ranked third for in-hospital mortality and second for 90-day mortality.” Fig. 4 (P0050) and Supplementary Figs. 8–9 (SUP1.P199, P203): “Suffix \"_2\" denotes measurements taken at the time of ICU discharge.”"
+  }
+ },
+ "FT0954": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"Vital signs within seven days before ICU discharge ... For each variable, three sample statistics, namely, minimum, maximum and, mean were extracted for every day\" (P0025; likewise labs P0026 and mean daily IV drug dose P0027; Fig. 1 note F01-T3 \"* data were extracted within seven days before ICU discharge\"; P0021 \"measurements within seven days before the end of the critical state for each patient were used\")."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "Methods B, P0025–P0027: vital signs, laboratory measurements, and mean daily intravenous drug doses were extracted “within seven days before ICU discharge,” with daily summary statistics. Fig. 1 (F01-T3) confirms this extraction window."
+  }
+ },
+ "FT0967": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "end_dependent_other: SAPS II uses \"the worst values observed within the first 24 h after admission\" (P0079), combined with \"variables known only at the end of the ICU stay such as the length of the ICU stay and the presence of organ failures\" (P0081; Table 1 predictors 6, 9-14)."
+  },
+  "codex": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "Section 3, P0079: SAPS II uses the “worst values observed within the first 24 h after admission.” P0081: “we also included variables known only at the end of the ICU stay such as the length of the ICU stay and the presence of organ failures.”"
+  }
+ },
+ "FT0974": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other",
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history",
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"This work uses data only from the last day of life from the patients that did not survive or the last day before discharging for the patients that survives\" (S11, P0062); time series \"discretized using either their median value, mean value or final value\" (P0024). end_dependent_other: last-value variant, a final-observation snapshot at the end — \"the median and last value of blood urea nitrogen (ID 5), the last value of chloride\" (P0055); \"discretized using the median value, the last value and the mean value\" (P0053). End: \"predicting in-ICU patient outcome up until the patients ICU discharge\" (P0016); outcome \"In ICU Mortality\" (Table I)."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history",
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: P0062—“data only from the last day of life ... or the last day before discharging”; mean/median summaries use this final-day window. end_dependent_other: P0024/P0053—separate models use the “final value”/“last value,” providing an end-of-stay snapshot. ICU end: P0016 specifies prediction of “in-ICU patient outcome up until the patients ICU discharge.”"
+  }
+ },
+ "FT1052": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history",
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history",
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: Table 1 Calvert et al. (2016a) W='5*', note T01-N1: 'Window start time defined as 17 hours before ICU discharge or death.' whole_stay: Table 1/Table 2 Window column 'Entire stay' for Grnarova et al. (2016) (T01-R13C01, T02-R07C01, T02-R15C01), Luo and Rumshisky (2016) (T02-R05C01, T02-R12C01), Wojtusiak et al. (2017) (T02-R11C01); ICU vs hospital stay not stated for these."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history",
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: Calvert (2016a), Table 1 [T01-R05C01], W=5 h; [T01-N1]: “Window start time defined as 17 hours before ICU discharge or death.” whole_stay: “Entire stay” for Grnarova [T01-R13C01; T02-R07C01; T02-R15C01], Luo and Rumshisky [T02-R05C01; T02-R12C01], and Wojtusiak [T02-R11C01]. ICU stay is the explicitly identified input anchor for Calvert; the whole-stay tasks do not specify whether the input ends at ICU or hospital discharge. No end_dependent_other input is described."
+  }
+ },
+ "FT1081": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history [P0019]: \"only laboratory results performed 24 hours prior to death (positive label) or discharge from CCU (negative label) were included in the analysis. Furthermore, the lowest and highest laboratory result values within this 24-hour window were selected\"; also Abstract [P0014]: \"24 hours prior to death during critical care unit (CCU) stay or discharge from CCU\"."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "S03, P0019: “only laboratory results performed 24 hours prior to death (positive label) or discharge from CCU (negative label) were included”; “the lowest and highest laboratory result values within this 24-hour window were selected”."
+  }
+ },
+ "FT1102": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "hospital_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "hospital_stay",
+   "quote": "fixed_history (Sec 3.1): \"Each data point in either eICU or AKI datasets is formulated through a hospital stay... we further process each hospital stay by taking three 24-hour consecutive windows either ahead of the event for true labels or ahead of discharge for false labels, as the input sequence of 'visits' or 'timesteps'\"; Sec 3.2: \"a maximum of three timesteps in the history\"."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "hospital_stay",
+   "quote": "§3.1, P0125: “we further process each hospital stay by taking three 24-hour consecutive windows either ahead of the event for true labels or ahead of discharge for false labels, as the input sequence.” §3.2, P0128 confirms “a maximum of three timesteps in the history.”"
+  }
+ },
+ "FT1151": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay: \"\\\"(ls)\\\" for retrospective classification using the full stay at the last step\" (Sec. 4, P0214); end: \"retrospective phenotyping corresponds to predicting outcomes at the end of the entire ICU stay\" (Sec. 4.2, P0219)"
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "All four retrospective (ls) tasks use whole_stay input: “(ls) for retrospective classification using the full stay at the last step” (P0214, Section 4). The end is explicitly the ICU stay: “retrospective phenotyping corresponds to predicting outcomes at the end of the entire ICU stay” (P0219, Section 4.2). Section 4.4 (P0227) applies these evaluation contexts to all four mortality tasks."
+  }
+ },
+ "FT1155": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "end_dependent_other: \"Four numeric variables are available: age, length of ICU stay (hours), weight at ICU admission, and weight at ICU discharge.\" (Dataset, P0070) — node features include total ICU LOS and ICU-discharge weight."
+  },
+  "codex": {
+   "subtypes": [
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "S12, P0070: “Four numeric variables are available: age, length of ICU stay (hours), weight at ICU admission, and weight at ICU discharge.” Node features therefore include the completed ICU length of stay and an ICU-discharge snapshot."
+  }
+ },
+ "FT1168": {
+  "agree": true,
+  "subtypes": [
+   "whole_stay"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "whole_stay: \"MVAMOUNT: is the amount of a drug or substance administered to the patient within the ICU stay\" (P0043); ChartEvent \"contains all charted data ... for their ICU stay\" (P0037); \"I used average values for analysis in blood and urine measurement when patients have more than one tests\" (P0117); \"LOS: is the length of stay for the patient for the given ICU stay\" (P0025), used in \"glm(Expireflag~LOS+MVAmount+Patientweight+BLOOD+URINE+chartvalue\" (E05); \"I am considering Length of Stay (LOS) as a main independent variable\" (P0116)."
+  },
+  "codex": {
+   "subtypes": [
+    "whole_stay"
+   ],
+   "end": "icu_stay",
+   "quote": "P0117: “I used average values for analysis in blood and urine measurement when patients have more than one tests.” P0037 describes “all the charted data available for a patient, during their ICU stay.” P0025 defines LOS as “the length of stay for the patient for the given ICU stay”; LOS is included as a predictor in E04–E05."
+  }
+ },
+ "FT1170": {
+  "agree": true,
+  "subtypes": [
+   "end_dependent_other",
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history",
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history: \"frequency of nursing documentation related to nurses' concerns 24 hours before death\" (Methods, P0012); end_dependent_other: \"predictors involved age, gender, type of hospital admission and ICU, length of stay in ICU\" (Methods, P0012)"
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history",
+    "end_dependent_other"
+   ],
+   "end": "icu_stay",
+   "quote": "Methods [P0012]: predictors included “frequency of nursing documentation related to nurses' concerns 24 hours before death” (fixed_history) and “length of stay in ICU” (end_dependent_other)."
+  }
+ },
+ "FT1266": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "icu_stay",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "fixed_history (P0017): \"When evaluating the model, patients who died in the ICU had the end of the window set to 0, 4, 8, 16, and 24 hours before mortality.\" Fixed window W (4 h; labs extended 24 h back) per P0009-P0010/Table 2; anchored to ICU death (Figure 2 caption: \"ti,w is fixed at a certain distance from death for those patients who died in the ICU\")."
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "icu_stay",
+   "quote": "P0016: “We utilized a window size W := 4 hours.” P0017: “patients who died in the ICU had the end of the window set to 0, 4, 8, 16, and 24 hours before mortality.” Laboratory windows extend an additional 24 hours backward (P0010; Table 2)."
+  }
+ }
+}

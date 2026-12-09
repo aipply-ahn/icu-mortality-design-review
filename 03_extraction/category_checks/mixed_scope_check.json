@@ -906,126 +906,6 @@
   }
  },
  {
-  "paper_id": "FT0129",
-  "design": "repeated",
-  "drop_group": false,
-  "agree_group": true,
-  "drop_values": [],
-  "n_values": 3,
-  "claude": {
-   "eligible_has_design": true,
-   "reason": "X2 met every criterion and is the repeated decompensation task, with predictions made at each time step (P0018, P0034). X4 is the diagnostic-text-only ablation of the same task and failed the input criterion. It shares the task label, but the report describes the same prediction schedule and evaluation details for both.",
-   "values": [
-    {
-     "id": "V0",
-     "judgement": "same",
-     "reason": "P0018 says predictions are made at each time step for the decompensation task. This applies to the eligible X2 and in the same way to the ineligible text-only X4."
-    },
-    {
-     "id": "V1",
-     "judgement": "same",
-     "reason": "The report gives neither the first prediction time nor the length of a time step for the decompensation task. That holds for X2 and X4 alike."
-    },
-    {
-     "id": "V2",
-     "judgement": "same",
-     "reason": "The report does not say which records were evaluated (how the per-time-step predictions were sampled or counted for evaluation) for either the eligible X2 or the ineligible X4. Table 1 counts time steps only for the cohort as a whole."
-    }
-   ]
-  },
-  "codex": {
-   "eligible_has_design": true,
-   "reason": "Eligible experiment X2 predicts decompensation repeatedly during ICU care: predictions occur at each time step (P0018, P0034).",
-   "values": [
-    {
-     "id": "V0",
-     "judgement": "same",
-     "reason": "The task-wide schedule is prediction at each time step (P0018), shared by X2 and X4. X4’s lack of temporal input does not establish a different prediction schedule."
-    },
-    {
-     "id": "V1",
-     "judgement": "same",
-     "reason": "Neither the first prediction time relative to admission nor timestep duration is specified for X2 or X4. The next-24-hour horizon does not specify either."
-    },
-    {
-     "id": "V2",
-     "judgement": "same",
-     "reason": "Evaluation records are not separately specified for X2 or X4. Table 1 gives cohort and overall observation counts, without identifying the records used for evaluation."
-    }
-   ]
-  }
- },
- {
-  "paper_id": "FT0129",
-  "design": "single_time_point",
-  "drop_group": false,
-  "agree_group": true,
-  "drop_values": [],
-  "n_values": 5,
-  "claude": {
-   "eligible_has_design": true,
-   "reason": "X1 meets every criterion. It is the in-hospital mortality task, which makes one prediction per ICU stay from a fixed 48-hour window, so it has the single_time_point design. X3, the text-only ablation on the same mortality task, failed the input criterion and shares this task label. The decompensation experiments (X2, X4) make repeated predictions, so they do not belong to this design group.",
-   "values": [
-    {
-     "id": "V0",
-     "judgement": "same",
-     "reason": "The prediction time comes from the task definition, which is shared, so it applies the same way to eligible X1 and ineligible X3."
-    },
-    {
-     "id": "V1",
-     "judgement": "differs",
-     "reason": "The 48-hour history describes the time-series input of eligible X1. Ineligible X3 uses only diagnostic text, which is not tied to a 48-hour observation window, so its history is not the same."
-    },
-    {
-     "id": "V2",
-     "judgement": "same",
-     "reason": "Both X1 and X3 use one evaluation record per stay at the fixed time, because that comes from the shared task definition."
-    },
-    {
-     "id": "V3",
-     "judgement": "same",
-     "reason": "The report does not say how evaluated units map to patients versus ICU stays, and this gap applies equally to X1 and X3."
-    },
-    {
-     "id": "V4",
-     "judgement": "same",
-     "reason": "The outcome is 'in-hospital mortality' with no place stated, and this definition is shared by X1 and X3."
-    }
-   ]
-  },
-  "codex": {
-   "eligible_has_design": true,
-   "reason": "Eligible X1 uses the fixed-window, single-output mortality task (P0016). X2 uses repeated predictions and is outside this design group (P0018).",
-   "values": [
-    {
-     "id": "V0",
-     "judgement": "same",
-     "reason": "The inferred admission anchor comes from the shared mortality-task definition, covering X1 and X3. P0027 creates timing uncertainty, but establishes no difference between these experiments."
-    },
-    {
-     "id": "V1",
-     "judgement": "same",
-     "reason": "P0016 specifies a common 48-hour mortality-task window; no different window is reported for X3. Removing structured inputs does not itself establish a different task history."
-    },
-    {
-     "id": "V2",
-     "judgement": "same",
-     "reason": "X1 and X3 share the single-output mortality task; no separate evaluation schedule is reported for the text-only ablation. The precise admission anchor remains inferred."
-    },
-    {
-     "id": "V3",
-     "judgement": "same",
-     "reason": "P0018 reports both patient and ICU-stay counts, but does not explain evaluation-unit mapping or multiple-stay handling for either X1 or X3."
-    },
-    {
-     "id": "V4",
-     "judgement": "same",
-     "reason": "X1 and X3 share the in-hospital mortality endpoint, with no experiment-specific difference in event location reported. This judgement concerns agreement across experiments, not whether 'place not stated' is the best coding."
-    }
-   ]
-  }
- },
- {
   "paper_id": "FT0137",
   "design": "single_time_point",
   "drop_group": false,
@@ -1903,6 +1783,56 @@
   }
  },
  {
+  "paper_id": "FT0251",
+  "design": "end_anchored",
+  "drop_group": false,
+  "agree_group": true,
+  "drop_values": [],
+  "n_values": 3,
+  "claude": {
+   "eligible_has_design": true,
+   "reason": "X1 (the main SeMO and baseline whole-stay models, plus physiological ablations) and X3 (the diagnostic-information ablations) both met every criterion. Both use the single coded task: mortality prediction from \"all data of each patient from admission to discharge (or death)\" (P0018). This places the record relative to the end of the stay, so the design is end_anchored. X2 failed only the input criterion and uses the same task.",
+   "values": [
+    {
+     "id": "V0",
+     "judgement": "same",
+     "reason": "The whole-stay history (admission to discharge or death, P0018) is the one preprocessing step used for every model and ablation. Eligible X1 and X3 and ineligible X2 all have this value."
+    },
+    {
+     "id": "V1",
+     "judgement": "same",
+     "reason": "There is one outcome definition for the whole study (P0028–P0029: death during hospitalization, mortality status = 1). It applies the same way to X1, X3 and X2. Only the input features differ between them."
+    },
+    {
+     "id": "V2",
+     "judgement": "same",
+     "reason": "The risk set is defined by the shared cohort filter (P0027: age over 18, and ICU type and ward unchanged during the stay). All the ablations use subsets of the same dataset, so X2's risk set does not differ."
+    }
+   ]
+  },
+  "codex": {
+   "eligible_has_design": true,
+   "reason": "Eligible X1 uses records from admission through discharge or death (P0018), establishing an end_anchored whole-stay task.",
+   "values": [
+    {
+     "id": "V0",
+     "judgement": "differs",
+     "reason": "Whole-stay history describes eligible X1 (P0018), whereas ineligible X2 uses only static attributes at ICU entry (P0047)."
+    },
+    {
+     "id": "V1",
+     "judgement": "same",
+     "reason": "Eligible experiments and X2 share the mortality label (P0028–P0029). The suggested in-hospital scope and its uncertainty are unchanged across ablations."
+    },
+    {
+     "id": "V2",
+     "judgement": "same",
+     "reason": "The unchanged ICU type and ward restriction applies to the shared cohort, including eligible experiments and X2 (P0027). Its temporal relation to prediction remains unresolved."
+    }
+   ]
+  }
+ },
+ {
   "paper_id": "FT0259",
   "design": "end_anchored",
   "drop_group": false,
@@ -2301,63 +2231,63 @@
   "n_values": 5,
   "claude": {
    "eligible_has_design": true,
-   "reason": "X1 meets every criterion. It covers first ICU stays of 63,203 adults from MIMIC-IV, uses vital-sign summaries over the first 24 hours of the ICU stay to predict in-hospital mortality, and is tested on a 30% held-out split. That gives one prediction per stay at a fixed time from ICU admission (P0023, SUP1.P13, P0029). The pediatric transfer and retraining evaluations (X2) fail the population criterion. They use the same first-24-hour window.",
+   "reason": "X1 meets every criterion. It is the Experiment B adult source evaluation: MIMIC-IV adults, first ICU stay, vital summaries from the first 24 h after ICU intime, predicting in-hospital mortality. That is one prediction per stay at a fixed 24 h from admission, so it has the single_time_point design. The pediatric transfer and retraining evaluations (X2) use the same task label but fail the population criterion.",
    "values": [
     {
      "id": "V0",
      "judgement": "same",
-     "reason": "The adult features are built from the first 24 hours after ICU admission, so the prediction is made 24 hours after admission. The ineligible pediatric target table (peds_win_24h) uses the same 24-hour anchor, so the value matches."
+     "reason": "For the eligible adult evaluation, prediction time is the end of the 24 h window after ICU intime (WINDOW_H = 24 in build_real_adult_icu.py). The ineligible pediatric 24 h window is also measured from first ICU intime, so it has the same value."
     },
     {
      "id": "V1",
      "judgement": "same",
-     "reason": "Both the adult evaluation (P0023, WINDOW_H=24) and the window-matched pediatric table use a fixed first-24-hour history."
+     "reason": "Adult features cover the first 24 h of the ICU stay (P0023, SUP1.P13). The pediatric peds_win_24h target uses the same fixed first-24-hour window."
     },
     {
      "id": "V2",
      "judgement": "differs",
-     "reason": "Only the adult 30% held-out set belongs to the eligible experiment. The value also lists the pediatric transfer cohort (n=2314) and the pediatric 50% held-out set, which are ineligible evaluation sets with different sizes."
+     "reason": "The adult evaluation unit is the 30% held-out set of first-ICU-stay patients. The value also includes the 2314 window-matched children and the 50% pediatric held-out set, which come from the ineligible X2 evaluations and have different evaluated units."
     },
     {
      "id": "V3",
      "judgement": "same",
-     "reason": "The adult outcome is in-hospital mortality from hospital_expire_flag, and the paper says this matches the pediatric outcome (P0021)."
+     "reason": "The adult outcome is actual in-hospital mortality (admissions.hospital_expire_flag). The pediatric outcome is also in-hospital mortality, which the authors describe as matched (P0021)."
     },
     {
      "id": "V4",
      "judgement": "same",
-     "reason": "Neither group's report states who was at risk at 24 hours, such as whether patients who died or were discharged before then were excluded. The only stated requirement is that all four vitals were measured within 24 hours. So the value is not_reported for both."
+     "reason": "The report does not say whether patients had to survive or stay in the ICU until 24 h. Inclusion only requires at least one value for each vital within the 24 h window, in both the adult and pediatric cohorts, so 'not_reported' applies equally to both."
     }
    ]
   },
   "codex": {
    "eligible_has_design": true,
-   "reason": "X1 uses one first-24-hour feature vector per adult’s first ICU stay for a single mortality prediction, meeting the single_time_point design (P0021–P0023).",
+   "reason": "X1 evaluates one mortality prediction per adult’s first ICU stay using fixed first-24-hour summaries (P0021–P0023; T02, Adult → Adult source).",
    "values": [
     {
      "id": "V0",
      "judgement": "same",
-     "reason": "Both eligible adult and window-matched pediatric evaluations imply prediction at the end of the first 24 hours; this timing is constructed rather than explicitly printed."
+     "reason": "Both eligible adults and the window-matched pediatric evaluations use a 24-hour window anchored at ICU admission. Prediction at its end is inferred for both, not explicitly printed (P0023; SUP1.P474)."
     },
     {
      "id": "V1",
      "judgement": "same",
-     "reason": "Both use a fixed first-24-hour history in Experiment B (P0023; SUP1.P474–P481)."
+     "reason": "The eligible adult evaluation and the shared Experiment B pediatric evaluations use the same fixed first-24-hour history (P0023; SUP1.P474–P481)."
     },
     {
      "id": "V2",
      "judgement": "same",
-     "reason": "Each scenario produces one prediction per evaluated patient. Different cohort sizes and evaluation splits do not change that record structure (SUP1.P443)."
+     "reason": "Both have one prediction record per evaluated patient at the fixed time. Different cohort sizes and held-out proportions do not change that multiplicity (P0021; P0029; SUP1.P443)."
     },
     {
      "id": "V3",
      "judgement": "same",
-     "reason": "The eligible adult outcome is actual in-hospital death and explicitly matches the pediatric outcome (P0021)."
+     "reason": "The eligible adult outcome is actual in-hospital death, explicitly matched to the pediatric outcome (P0021; F03 caption)."
     },
     {
      "id": "V4",
      "judgement": "same",
-     "reason": "Neither evaluation specifies a requirement to remain alive and at risk at 24 hours; the first-24-hour measurement requirement does not establish such a restriction."
+     "reason": "Neither the adult nor window-matched pediatric evaluation specifies an alive-and-still-in-ICU risk set at 24 hours. Vital-measurement completeness does not establish that restriction (SUP1.P20–P46; SUP1.P87–P90)."
     }
    ]
   }
@@ -3374,6 +3304,156 @@
      "id": "V20",
      "judgement": "same",
      "reason": "Eligible X3's eICU hourly evaluation explicitly samples records relative to discharge."
+    }
+   ]
+  }
+ },
+ {
+  "paper_id": "FT0408",
+  "design": "repeated",
+  "drop_group": false,
+  "agree_group": true,
+  "drop_values": [],
+  "n_values": 7,
+  "claude": {
+   "eligible_has_design": true,
+   "reason": "X1 (Medical and Surgical ICUs) met every criterion. It makes dynamic in-hospital mortality predictions using information from the first y hours after admission (5 ≤ y ≤ 48), shown in Fig. 3 for each domain. So an eligible experiment has the repeated design. X2 (Cardiac and Coronary ICUs) is ineligible but uses the same dynamic prediction set-up.",
+   "values": [
+    {
+     "id": "V0",
+     "judgement": "same",
+     "reason": "The 5–48 h prediction times are a shared protocol applied to all four domains (Fig. 3 and Fig. 4), so the eligible Medical and Surgical domains have the same value as Cardiac and Coronary."
+    },
+    {
+     "id": "V1",
+     "judgement": "same",
+     "reason": "Every domain uses the same CNN–LSTM, which gives a predicted outcome at each time and updates as new information arrives (P0012, P0114). This does not differ between eligible and ineligible domains."
+    },
+    {
+     "id": "V2",
+     "judgement": "same",
+     "reason": "The early-prediction window of 5–20 h after admission is the same for all domains. Only the size of the gain differs (4% for Medical up to 8% for Coronary), and that is a result, not a feature of prediction timing."
+    },
+    {
+     "id": "V3",
+     "judgement": "same",
+     "reason": "The exact grid of evaluated times and the time of the first output are not reported for any domain, so this is equally unreported for eligible and ineligible domains."
+    },
+    {
+     "id": "V4",
+     "judgement": "same",
+     "reason": "All domains use the same expanding history, from admission up to hour y."
+    },
+    {
+     "id": "V5",
+     "judgement": "same",
+     "reason": "Each domain has one evaluation record per patient for each y, with AUC reported for each domain. Medical and Surgical follow the same structure as the ineligible domains."
+    },
+    {
+     "id": "V6",
+     "judgement": "same",
+     "reason": "The outcome is in-hospital death (whether the patient survived the hospitalization) for all domains."
+    }
+   ]
+  },
+  "codex": {
+   "eligible_has_design": true,
+   "reason": "Eligible experiment X1 makes repeated predictions from expanding admission-relative histories in Medical and Surgical ICUs (P0064; F03).",
+   "values": [
+    {
+     "id": "V0",
+     "judgement": "same",
+     "reason": "The evaluated 5–48-hour prediction range applies to both X1 and X2 (F03–F04)."
+    },
+    {
+     "id": "V1",
+     "judgement": "same",
+     "reason": "Outputs at each time and updating with new information describe the shared model across eligible and ineligible domains (P0012; P0114)."
+    },
+    {
+     "id": "V2",
+     "judgement": "same",
+     "reason": "The early 5–20-hour prediction period applies across domains; differences in accuracy gains do not change this timing value (P0015; P0064)."
+    },
+    {
+     "id": "V3",
+     "judgement": "same",
+     "reason": "Neither X1 nor X2 has a separately specified first model output time or complete evaluated time grid; the shared range does not establish these details (F03–F04)."
+    },
+    {
+     "id": "V4",
+     "judgement": "same",
+     "reason": "Both experiments use expanding histories containing information from admission through hour y (P0064; F03)."
+    },
+    {
+     "id": "V5",
+     "judgement": "same",
+     "reason": "For each evaluated y and ICU domain, the design yields one prediction per evaluated patient at that time; this structure is shared by X1 and X2 (F03)."
+    },
+    {
+     "id": "V6",
+     "judgement": "same",
+     "reason": "Hospitalization survival defines the outcome for both experiments, including their repeated prediction tasks (P0028)."
+    }
+   ]
+  }
+ },
+ {
+  "paper_id": "FT0408",
+  "design": "single_time_point",
+  "drop_group": false,
+  "agree_group": false,
+  "drop_values": [],
+  "n_values": 4,
+  "claude": {
+   "eligible_has_design": true,
+   "reason": "X1 (Medical and Surgical ICU domains) meets every criterion. It includes the 48-hour in-hospital mortality prediction made once per stay: Table II and Table III give AUCs for each domain, including Medical and Surgical, from data in the first 48 h (P0049, P0120). So at least one eligible experiment has a single-time-point task.",
+   "values": [
+    {
+     "id": "V0",
+     "judgement": "same",
+     "reason": "Every ICU domain uses the same PhysioNet 2012 48 h input window, so the 48 h prediction time applies to the eligible Medical/Surgical experiment and to the ineligible Cardiac/Coronary one alike."
+    },
+    {
+     "id": "V1",
+     "judgement": "same",
+     "reason": "The data for every patient in every domain covers the first 48 h of the ICU stay (P0049). The eligible and ineligible experiments use the same history."
+    },
+    {
+     "id": "V2",
+     "judgement": "same",
+     "reason": "The report doesn't say which per-patient outputs were scored in Table II/III for any domain. This gap applies equally to the Medical/Surgical and Cardiac/Coronary experiments."
+    },
+    {
+     "id": "V3",
+     "judgement": "same",
+     "reason": "The outcome is whether the patient survived the hospitalization (P0028). It is defined the same way for all domains, eligible and ineligible."
+    }
+   ]
+  },
+  "codex": {
+   "eligible_has_design": false,
+   "reason": "X1 predicts dynamically at multiple times from 5–48 hours (P0028, P0064; F03). A 48-hour input limit or endpoint does not establish a separate task making one prediction per ICU stay.",
+   "values": [
+    {
+     "id": "V0",
+     "judgement": "not_applicable",
+     "reason": "The inferred 48-hour prediction time does not establish a single_time_point task; 48 hours is an endpoint of dynamic predictions."
+    },
+    {
+     "id": "V1",
+     "judgement": "not_applicable",
+     "reason": "The first 48 hours describe available data (P0049); dynamic predictions use accumulating history through different prediction times (P0064)."
+    },
+    {
+     "id": "V2",
+     "judgement": "not_applicable",
+     "reason": "Table II/III scoring records are unspecified, so these evaluations cannot be assigned to single_time_point."
+    },
+    {
+     "id": "V3",
+     "judgement": "not_applicable",
+     "reason": "Hospitalization death is shared by X1 and X2 (P0028), but their tasks are dynamic; no single_time_point task is established."
     }
    ]
   }
@@ -6157,166 +6237,56 @@
   "drop_group": false,
   "agree_group": false,
   "drop_values": [],
-  "n_values": 15,
+  "n_values": 4,
   "claude": {
    "eligible_has_design": true,
-   "reason": "X1 and X2 both met every criterion. Each makes one in-hospital mortality prediction per ICU stay at a fixed point, using min/max ICU indicators from the first 48 h of admission. On MIMIC-III test, X1 is also compared with SAPS II, which uses a fixed 24 h window. The only ineligible experiment is X3, the MIMIC-III text-only ablation. It shares the MIMIC-III labels but leaves out the tabular ICU indicators.",
+   "reason": "The only coded task of this design is the SAPS II comparator (first-24 h physiology, one prediction per ICU stay) on MIMIC-III test (Table 3). It belongs to X1, the eligible general adult MIMIC-III comparison. X3, the ineligible text-only ablations in Table 4, does not include SAPS II, so no ineligible experiment shares this task label.",
    "values": [
     {
      "id": "V0",
-     "judgement": "differs",
-     "reason": "The MIMIC-III 48 h label covers both X1 and the ineligible text-only ablation X3. X3 omits the ICU observational indicators, so the fixed 48 h min/max window doesn't apply to it. Its history is only the diagnosis, procedure and medication text, which has no quantified window."
+     "judgement": "same",
+     "reason": "A prediction time of 24 h after ICU admission follows from the SAPS II input window ('within the first 24 h of ICU admission'). It belongs to the eligible X1 comparison on MIMIC-III test, and no ineligible experiment shares the label."
     },
     {
      "id": "V1",
      "judgement": "same",
-     "reason": "MIMIC-IV was used only for external evaluation of eligible X1. The text-only ablations (X3) were run on MIMIC-III only."
+     "reason": "The fixed first-24 h history applies to the SAPS II comparator in eligible X1. The ineligible X3 ablations do not include SAPS II."
     },
     {
      "id": "V2",
      "judgement": "same",
-     "reason": "The WCHSU task belongs only to eligible X2."
+     "reason": "There is one prediction per evaluated unit on MIMIC-III test, whose data were 'grouped by unique ICU stays' and split 6:1:3. This is X1's evaluation set and is not shared with an ineligible SAPS II task."
     },
     {
      "id": "V3",
      "judgement": "same",
-     "reason": "SAPS II's fixed first-24 h window belongs to X1's comparison on MIMIC-III test. X3 has no SAPS II comparator."
-    },
-    {
-     "id": "V4",
-     "judgement": "same",
-     "reason": "The label is limited to the CRISP multimodal and tabular models on MIMIC-III and WCHSU test sets. These belong to eligible X1 and X2."
-    },
-    {
-     "id": "V5",
-     "judgement": "same",
-     "reason": "MIMIC-IV evaluation belongs only to eligible X1."
-    },
-    {
-     "id": "V6",
-     "judgement": "same",
-     "reason": "The label covers the multimodal models and the text-only ablation. Evaluation timing is not reported for either, so the value is the same."
-    },
-    {
-     "id": "V7",
-     "judgement": "same",
-     "reason": "The SAPS II comparator is in X1's MIMIC-III test comparison. It is not part of X3."
-    },
-    {
-     "id": "V8",
-     "judgement": "same",
-     "reason": "The other Table 3 comparators belong to X1's MIMIC-III test comparison. Their evaluation records are not reported, and X3 doesn't use them."
-    },
-    {
-     "id": "V9",
-     "judgement": "same",
-     "reason": "X1 and X3 share the MIMIC-III outcome label, and both predict in-hospital mortality."
-    },
-    {
-     "id": "V10",
-     "judgement": "same",
-     "reason": "The MIMIC-IV outcome applies only to eligible X1."
-    },
-    {
-     "id": "V11",
-     "judgement": "same",
-     "reason": "X1 and X3 draw on the same MIMIC-III cohort, which requires an ICU stay longer than 24 h. Survival at 48 h is not reported for either."
-    },
-    {
-     "id": "V12",
-     "judgement": "same",
-     "reason": "The MIMIC-IV risk set belongs only to X1."
-    },
-    {
-     "id": "V13",
-     "judgement": "same",
-     "reason": "The WCHSU risk set belongs only to X2, and it is not reported."
-    },
-    {
-     "id": "V14",
-     "judgement": "same",
-     "reason": "This is the risk set for the SAPS II comparator on the shared MIMIC-III cohort (ICU stay longer than 24 h). It belongs to X1, and no ineligible experiment has a different value."
+     "reason": "'ICU stay duration > 24 hours' is a Fig. 1 inclusion step for the MIMIC-III cohort. X1 and X3 use that same cohort, so the value is the same for both and describes the eligible experiment."
     }
    ]
   },
   "codex": {
    "eligible_has_design": false,
-   "reason": "Only SAPS II explicitly establishes this design, and it is a conventional score rather than an eligible ML experiment (P0074). X1 and X2 use first-48-hour ICU summaries, but their other inputs lack a common history cutoff; a fixed prediction time is not established.",
+   "reason": "The only established fixed-time task is SAPS II using first-24-hour physiology (P0074), a conventional score rather than an eligible ML experiment. X1 and X2 use first-48-hour observations, but their other inputs are not restricted to that window; a fixed prediction time is not established (P0056).",
    "values": [
     {
      "id": "V0",
      "judgement": "not_applicable",
-     "reason": "The MIMIC-III first-48-hour task was not established as single_time_point."
+     "reason": "The constructed 24-hour prediction time belongs to SAPS II, outside the eligible experiments."
     },
     {
      "id": "V1",
      "judgement": "not_applicable",
-     "reason": "The MIMIC-IV first-48-hour task was not established as single_time_point."
+     "reason": "The first-24-hour history describes SAPS II (P0074), not an eligible task in this design group."
     },
     {
      "id": "V2",
      "judgement": "not_applicable",
-     "reason": "The WCHSU first-48-hour task was not established as single_time_point."
+     "reason": "This evaluation-record description belongs to the excluded SAPS II task; it cannot establish eligible fixed-time evaluation."
     },
     {
      "id": "V3",
-     "judgement": "differs",
-     "reason": "The explicit 24-hour history belongs to SAPS II, an ineligible non-ML comparator (P0074)."
-    },
-    {
-     "id": "V4",
      "judgement": "not_applicable",
-     "reason": "These CRISP and tabular-model tasks have no established fixed prediction time."
-    },
-    {
-     "id": "V5",
-     "judgement": "not_applicable",
-     "reason": "The MIMIC-IV CRISP and tabular-model tasks were not assigned this design."
-    },
-    {
-     "id": "V6",
-     "judgement": "not_applicable",
-     "reason": "This value concerns CRISP and its ablations, whose fixed prediction timing is unestablished."
-    },
-    {
-     "id": "V7",
-     "judgement": "differs",
-     "reason": "The fixed-time evaluation record belongs solely to the ineligible SAPS II comparator."
-    },
-    {
-     "id": "V8",
-     "judgement": "not_applicable",
-     "reason": "The other Table 3 comparators were not established as tasks of this design."
-    },
-    {
-     "id": "V9",
-     "judgement": "same",
-     "reason": "In-hospital death is shared by eligible X1, excluded X3 and the SAPS II task (P0094; Table 4)."
-    },
-    {
-     "id": "V10",
-     "judgement": "not_applicable",
-     "reason": "No MIMIC-IV task was established as belonging to this design group."
-    },
-    {
-     "id": "V11",
-     "judgement": "not_applicable",
-     "reason": "This concerns the unassigned MIMIC-III first-48-hour task."
-    },
-    {
-     "id": "V12",
-     "judgement": "not_applicable",
-     "reason": "This concerns the unassigned MIMIC-IV first-48-hour task."
-    },
-    {
-     "id": "V13",
-     "judgement": "not_applicable",
-     "reason": "This concerns the unassigned WCHSU first-48-hour task."
-    },
-    {
-     "id": "V14",
-     "judgement": "differs",
-     "reason": "The 24-hour landmark interpretation belongs to SAPS II; no eligible 24-hour fixed-time task is established."
+     "reason": "The >24-hour ICU-stay filter is shared cohort selection (F01-B5), but does not establish a fixed prediction landmark for X1."
     }
    ]
   }
@@ -7238,126 +7208,6 @@
   }
  },
  {
-  "paper_id": "FT1052",
-  "design": "end_anchored",
-  "drop_group": false,
-  "agree_group": true,
-  "drop_values": [],
-  "n_values": 10,
-  "claude": {
-   "eligible_has_design": true,
-   "reason": "Calvert et al. (2016a) is a general adult MICU cohort predicting in-hospital mortality, part of X1 (met every criterion). It uses a 5 h window starting 17 h before ICU discharge or death (T01-N1), which is end-anchored. The shared label also covers Calvert 2016b, an alcohol-withdrawal cohort in X2 that fails the population criterion.",
-   "values": [
-    {
-     "id": "V0",
-     "judgement": "same",
-     "reason": "Both Calvert 2016a (eligible) and 2016b (ineligible) use W=5 h starting 17 h before ICU discharge or death (T01-R04C01, T01-R05C01, T01-N1)."
-    },
-    {
-     "id": "V1",
-     "judgement": "not_applicable",
-     "reason": "Grnarova 2016 uses the entire stay, which is not end-anchored."
-    },
-    {
-     "id": "V2",
-     "judgement": "same",
-     "reason": "The 24 h backward extension for labs and blood gases applies the same way to all tasks, including both Calvert replications (Table 5)."
-    },
-    {
-     "id": "V3",
-     "judgement": "same",
-     "reason": "End-anchored placement with W=5 is the same for Calvert 2016a and 2016b."
-    },
-    {
-     "id": "V4",
-     "judgement": "same",
-     "reason": "The number of records per stay is not reported for either Calvert task."
-    },
-    {
-     "id": "V5",
-     "judgement": "not_applicable",
-     "reason": "This is about entire-stay tasks, not the end-anchored design."
-    },
-    {
-     "id": "V6",
-     "judgement": "same",
-     "reason": "Both Calvert tasks predict in-hospital mortality (Table 1/Table 3)."
-    },
-    {
-     "id": "V7",
-     "judgement": "same",
-     "reason": "The base exclusion of stays under 4 h applies to all replications, and an independent landmark is not reported for either Calvert task."
-    },
-    {
-     "id": "V8",
-     "judgement": "differs",
-     "reason": "Sampling relative to death or discharge is shared, but the eligibility criterion differs: Calvert 2016a (eligible) requires 500hr ≥ LOS ≥ 17hr, while the ineligible 2016b requires only LOS ≥ 17hr, with no 500 h cap and an alcohol-withdrawal restriction (T01-R04C02 vs T01-R05C02)."
-    },
-    {
-     "id": "V9",
-     "judgement": "not_applicable",
-     "reason": "This is the risk set for the Grnarova entire-stay task, which is not end-anchored."
-    }
-   ]
-  },
-  "codex": {
-   "eligible_has_design": true,
-   "reason": "The eligible Calvert 2016a replication uses a 5-hour window starting 17 hours before ICU discharge or death (T01-R05C01; T01-N1).",
-   "values": [
-    {
-     "id": "V0",
-     "judgement": "same",
-     "reason": "This specifically describes eligible Calvert 2016a: W=5, starting 17 hours before discharge or death."
-    },
-    {
-     "id": "V1",
-     "judgement": "not_applicable",
-     "reason": "Grnarova's entire-stay history belongs to the whole-stay design group."
-    },
-    {
-     "id": "V2",
-     "judgement": "same",
-     "reason": "The same 24-hour backward extension applies to eligible and ineligible replications (P0018; T05-R04–R06)."
-    },
-    {
-     "id": "V3",
-     "judgement": "same",
-     "reason": "Eligible Calvert 2016a and ineligible Calvert 2016b share the same 5-hour end-anchored window (T01-N1)."
-    },
-    {
-     "id": "V4",
-     "judgement": "same",
-     "reason": "The number of records per stay is not explicitly reported for either Calvert replication."
-    },
-    {
-     "id": "V5",
-     "judgement": "not_applicable",
-     "reason": "This value concerns entire-stay tasks, outside the end-anchored group."
-    },
-    {
-     "id": "V6",
-     "judgement": "same",
-     "reason": "Both eligible and ineligible experiments sharing this label predict in-hospital death (T01; T03)."
-    },
-    {
-     "id": "V7",
-     "judgement": "same",
-     "reason": "The 4-hour base exclusion applies to all replications; neither Calvert task reports an independently specified prediction landmark (P0016; T01-N1)."
-    },
-    {
-     "id": "V8",
-     "judgement": "same",
-     "reason": "This label specifically identifies eligible Calvert 2016a, which has the stated anchoring and 17–500-hour LOS restriction (T01-R05C02)."
-    },
-    {
-     "id": "V9",
-     "judgement": "not_applicable",
-     "reason": "Grnarova's whole-stay sampling and admission restriction concern the whole-stay design group."
-    }
-   ]
-  }
- },
- {
   "paper_id": "FT1073",
   "design": "single_time_point",
   "drop_group": false,
@@ -7779,6 +7629,86 @@
      "id": "V6",
      "judgement": "same",
      "reason": "X1's 24-hour mortality outcome does not specify where death occurs (F03). X2 has a separate ED task label."
+    }
+   ]
+  }
+ },
+ {
+  "paper_id": "FT0781",
+  "design": "single_time_point",
+  "drop_group": false,
+  "agree_group": true,
+  "drop_values": [],
+  "n_values": 6,
+  "claude": {
+   "eligible_has_design": true,
+   "reason": "X1 met every criterion. It uses a mixed adult ICU cohort and an XGBoost model on variables from the first 24 hours of ICU admission. It makes one in-hospital mortality prediction per patient at the end of that fixed 24-hour window, which matches the single_time_point design. X2 (the separate subgroup models by admission diagnosis, Table 1 note b) failed the population criterion. It shares the same task label, but its inputs, prediction time and outcome definition are the same as X1's.",
+   "values": [
+    {
+     "id": "V0",
+     "judgement": "same",
+     "reason": "Both X1 and the ineligible X2 subgroup models use variables from the first 24 hours of ICU admission (P0014), so both predict at 24 hours after admission."
+    },
+    {
+     "id": "V1",
+     "judgement": "same",
+     "reason": "X1 and X2 use the same fixed first-24-hour window ('first 24 hours of all ICU admissions'). Only the patient population differs."
+    },
+    {
+     "id": "V2",
+     "judgement": "same",
+     "reason": "The cardiac and respiratory arrest variables ('within 24 hours prior to ICU admission', SUP1.P242) are in the shared variable set, so the eligible model and the subgroup models use them in the same way."
+    },
+    {
+     "id": "V3",
+     "judgement": "same",
+     "reason": "Each patient has one record per ICU stay, evaluated at the end of the 24-hour window, in both the overall model (X1) and the subgroup models (X2)."
+    },
+    {
+     "id": "V4",
+     "judgement": "same",
+     "reason": "The primary outcome, 'all-cause death prior to hospital discharge' (P0016), is the same for X1 and for the X2 subgroup models."
+    },
+    {
+     "id": "V5",
+     "judgement": "same",
+     "reason": "The 72-hour mortality model is a single separate XGBoost model in the supplementary analysis (SUP1.P238), apparently fitted on the whole mixed cohort. No subgroup version is reported, so no ineligible experiment shares this label with a different value."
+    }
+   ]
+  },
+  "codex": {
+   "eligible_has_design": true,
+   "reason": "Eligible experiment X1 makes one prediction per ICU stay using the fixed first-24-hour input window (P0014, P0018, P0032).",
+   "values": [
+    {
+     "id": "V0",
+     "judgement": "same",
+     "reason": "X1 and X2 use the same first-24-hour window, giving the same constructed prediction time; neither explicitly reports that time."
+    },
+    {
+     "id": "V1",
+     "judgement": "same",
+     "reason": "The fixed first-24-hour ICU history applies to both the eligible overall model and excluded subgroup models (P0014)."
+    },
+    {
+     "id": "V2",
+     "judgement": "same",
+     "reason": "Both use the same arrest-variable definitions: events within 24 hours before ICU admission (SUP1.P242)."
+    },
+    {
+     "id": "V3",
+     "judgement": "same",
+     "reason": "Both use one patient-level record with the same fixed input window; the 24-hour evaluation time is constructed by design."
+    },
+    {
+     "id": "V4",
+     "judgement": "same",
+     "reason": "X1 and X2 share the outcome definition of all-cause death before hospital discharge (P0016)."
+    },
+    {
+     "id": "V5",
+     "judgement": "same",
+     "reason": "The supplementary 72-hour XGBoost experiment uses the study's mixed cohort and ICU variables, satisfying the criteria; its death location is unspecified (SUP1.P238)."
     }
    ]
   }

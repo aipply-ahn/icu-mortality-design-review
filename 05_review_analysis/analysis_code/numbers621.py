@@ -123,6 +123,9 @@ ER_LAB = {'task.evaluation_records': ('evaluation', {'single_record_placed_befor
 
 # v13 review (2026-12-01): outcome-conditioned record selection (outcome_conditioned.py): decedents' evaluation records placed
 # before death, survivors' placed by another rule. Counted as its own evaluation-record category of the end-anchored group.
+# v10 review (2026-12-09): end-anchored input subtype per study (end_subtype.py; both AIs, same set -> subtypes, else coders differ)
+_ESP = os.path.join(OUTD, 'end_subtype.json')
+ES = json.load(open(_ESP)) if os.path.exists(_ESP) else {}
 _OCP = os.path.join(OUTD, 'outcome_conditioned.json')
 OC = json.load(open(_OCP)) if os.path.exists(_OCP) else {'evaluation': [], 'training': []}
 OC_LAB = 'Decedents placed before death, survivors otherwise'
@@ -536,7 +539,8 @@ def main():
     # why a study has no classified task (v9 re-review, 2026-12-02): 'other structure' (the input placement is given but fits
     # none of the three designs, e.g. whole-stay input) > 'missing' (the time placement of the input is not given); a v9 design
     # the two coders did not settle keeps the earlier coding ('coders differ'); a pending design field is 'pending'
-    F9 = {r['paper_id']: r.get('v9_flag') for r in map(json.loads, open(os.path.join(R2, 'final_items.jsonl'))) if r['item'] == 'task.design'}
+    # v10 (2026-12-09): a design the v10 re-review did not settle (v10_flag) also keeps the earlier coding -> 'coders differ'
+    F9 = {r['paper_id']: r.get('v10_flag') or r.get('v9_flag') for r in map(json.loads, open(os.path.join(R2, 'final_items.jsonl'))) if r['item'] == 'task.design'}
     def why(f):
         d = BY[f].get('task.design', {})
         if d.get('class') == 'pending': return 'pending'
@@ -656,6 +660,12 @@ def main():
     N['mixed_scope'] = dict(groups_checked=len(MS), studies_checked=len({r['paper_id'] for r in MS}), groups_dropped=sorted(map(list, GROUP_DROP)), values_dropped=MS_DROPPED,
                             values_checked=sum(r['n_values'] for r in MS))
     N['outcome_conditioned'] = dict(evaluation=len(OC['evaluation']), training=len(OC['training']), both=len(set(OC['evaluation']) & set(OC['training'])), candidates=OC.get('n_candidates'))
+    _es = {f: v for f, v in ES.items() if f in G and 'end_anchored' in G[f]}
+    N['end_subtype'] = dict(studies=len(_es), coders_differ=sum(not v['agree'] for v in _es.values()),
+                            combos=dict(collections.Counter(' + '.join(v['subtypes']) for v in _es.values() if v['agree'])),
+                            any={t: sum(v['agree'] and t in v['subtypes'] for v in _es.values()) for t in ('fixed_history', 'whole_stay', 'end_dependent_other')},
+                            end=dict(collections.Counter(v['end'] for v in _es.values())),
+                            not_checked=sorted(f for f in G if 'end_anchored' in G[f] and f not in ES))
     N['end_record_check'] = {k: dict(collections.Counter(' + '.join(v[k]['cats']) if v[k]['agree'] else 'coders differ' for v in ER.values())) for k in ('evaluation', 'training')}
     N['scope_dropped_values'] = dict(SCOPE_DROPPED); N['scope_studies_with_drops'] = len([f for f in DROP if DROP[f]])
     N['keyword_only_studies'] = {it: {d: dict(c) for d, c in v.items()} for it, v in FALLBACK.items()}

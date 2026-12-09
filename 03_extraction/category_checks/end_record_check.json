@@ -1,4 +1,88 @@
 {
+ "FT0050": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "One record per patient (first admission, ICU stay >=24h; P0012-P0013). Predictors include treatments/complications 'c During hospitalization' (SUP1 Tables S9/S11: sedatives, vasopressors, sepsis, AKI), which can only be filled in at the end of the hospital stay, alongside 'First day after ICU admission' vitals and first labs. Note: no AUROC for the 1-year task (RF reports OOB error only); the AUROC 0.785 (P0032) is for the in-hospital model in the acute subgroup, which also uses 'Using of sedatives during hospitalisation'."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0012–P0013 select the first admission per patient; Figure 3 describes patient-level evaluation. Table S10 includes treatment-use indicators identified in Table S9 as “During hospitalization” (SUP1.P687–P694, P716). Thus each patient contributes one hospital-stay summary, structurally dependent on the hospital stay’s end. A separate 1-year AUROC evaluation set is not described."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "No separate training/test split is described; the random forest (Fig 3b, OOB error) and Cox models were fitted on the same 40,149 one-per-patient records, whose 'During hospitalization' variables (SUP1 Table S9 footnote c) extend to the end of the hospital stay."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0016 and Table S10 describe the 1-year random forest using the same patient-level extracted features, including treatment-use indicators “During hospitalization” (SUP1.P716). One summary per first admission is inferred; admission measurements and hospital-wide indicators are combined within that record."
+   }
+  }
+ },
+ "FT0074": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "one_record_placement_not_stated"
+   ],
+   "claude": {
+    "cats": [
+     "one_record_placement_not_stated"
+    ],
+    "basis": "explicit",
+    "quote": "P0015: 'We extracted all the admissions that resulted in ICU transfer... Two thousand four hundred twenty-five (2,425) such records' and P0018: 'split into training/validation (90%) and testing (10%)'. Each admission is one row, so the test set has one record per stay. The features are the first lab value at admission (T01-R11/R15/R18), the next lab value right after ICU transfer (T01-R12/R16/R19), and Total LOS (T01-R22). Total LOS can only be known after hospital discharge, but the report never says the record is taken at a time fixed relative to death or ICU discharge. The labs are anchored to admission and ICU transfer, not to the end of the stay."
+   },
+   "codex": {
+    "cats": [
+     "one_record_placement_not_stated"
+    ],
+    "basis": "structural",
+    "quote": "P0015: “We extracted all the admissions that resulted in ICU transfer… 2,425… records.” P0018 splits these admission-level records into training/validation and testing. One record per admission is implied, but its placement relative to ICU death/discharge is unspecified. “Total length of stay in the hospital” (T01-R22C01) does not establish an ICU-end prediction time."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "one_record_placement_not_stated"
+   ],
+   "claude": {
+    "cats": [
+     "one_record_placement_not_stated"
+    ],
+    "basis": "explicit",
+    "quote": "P0018/P0020: the same one-row-per-admission dataset is split 90% to training/validation, with 10-fold cross-validation. 'SMOTE ... was used to balance the training dataset', which adds synthetic minority-class rows. Training records have the same feature construction as the test records (admission labs, post-ICU-transfer labs, total LOS). No timing relative to death or discharge is stated."
+   },
+   "codex": {
+    "cats": [
+     "one_record_placement_not_stated"
+    ],
+    "basis": "structural",
+    "quote": "P0018: “the data was split into training/validation (90%) and testing (10%).” Thus training uses the same admission-level records with unspecified placement relative to ICU death/discharge. P0020 additionally reports SMOTE-generated training examples; no separate temporal extraction is described."
+   }
+  }
+ },
  "FT0075": {
   "evaluation": {
    "agree": true,
@@ -38,6 +122,48 @@
     ],
     "basis": "explicit",
     "quote": "One end-anchored record per first ICU stay for each window task, using the same extraction as evaluation (P0026, P0030, P0058). P0064 partitions this dataset into testing, training and validation sets: “The remaining four folds are again split into 85% training and 15% validation set.” No additional training windows are described."
+   }
+  }
+ },
+ "FT0105": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "P0048: \"Each ICU stay contributed one row to a retrospective logistic-regression analysis\"; P0049: \"the features summarize the complete available ICU trajectory\" (mean, maximum, variance, terminal smoothed posterior mean / last recorded value, P0034-P0035; quantile sets from the same whole-stay posterior trajectory, P0037-P0038); evaluated on 750 held-out stays."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "P0048: “Each ICU stay contributed one row” and evaluation used “750 held-out stays.” P0049: “the features summarize the complete available ICU trajectory.” Thus each stay supplies one whole-stay record through the ICU endpoint. P0035 and P0037–P0038 extend this construction to raw, combined, and quantile representations; quantiles are features, not additional evaluated records."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0034/P0048: same stay-level summaries (mean, maximum, variance, terminal smoothed posterior mean over the complete stay) with one row per stay; \"Logistic regression ... was fitted using the 2248 training stays\"; quantile models used the same specification (P0037)."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "P0048: “Each ICU stay contributed one row” and “The model was fitted on 2248 training stays.” P0049 identifies the features as summarizing “the complete available ICU trajectory.” P0037 specifies the same training-test split and logistic-regression specification for every quantile representation. Across all listed tasks, training therefore uses one whole-stay record per stay."
    }
   }
  },
@@ -288,6 +414,131 @@
    }
   }
  },
+ "FT0210": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "other_selection"
+   ],
+   "claude": {
+    "cats": [
+     "other_selection"
+    ],
+    "basis": "structural",
+    "quote": "[P0014] 'we randomly chose some of the time points within Ti from the event onset for positive instances and some of the time points within Ti from randomly chosen time points for negative instances. After selecting the prediction times, we collected input features from the admission time to the prediction time.' Evaluated by 5-fold CV and external validation on the same preprocessed instances ([P0016]). Note: positives = one or more records sampled within 3/6/12 h before death (end of stay); negatives = records anchored to a random time in the stay, not to discharge. The number per stay is not stated."
+   },
+   "codex": {
+    "cats": [
+     "other_selection"
+    ],
+    "basis": "explicit",
+    "quote": "P0014: “randomly chose some of the time points within Ti from the event onset for positive instances” and “within Ti from randomly chosen time points for negative instances.” Thus positives are sampled relative to death, negatives relative to random anchors; the number evaluated per stay is unspecified. No separate evaluation sampling rule is given (P0016)."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "records_before_end_and_other_records"
+   ],
+   "claude": {
+    "cats": [
+     "records_before_end_and_other_records"
+    ],
+    "basis": "explicit",
+    "quote": "[P0014] 'randomly chose some of the time points within Ti from the event onset for positive instances and some of the time points within Ti from randomly chosen time points for negative instances' - positive training records are placed before death (end of stay); negative training records are anchored to random times."
+   },
+   "codex": {
+    "cats": [
+     "records_before_end_and_other_records"
+    ],
+    "basis": "explicit",
+    "quote": "P0014: “randomly chose some of the time points within Ti from the event onset for positive instances” and “within Ti from randomly chosen time points for negative instances.” Training therefore mixes death-relative positives with randomly anchored negatives; the number per stay is unspecified."
+   }
+  }
+ },
+ "FT0224": {
+  "evaluation": {
+   "agree": false,
+   "cats": null,
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0071: 'retrospective admission-level design in which all structured variables and discharge clinical notes associated with each hospital admission were included... not based on a predefined early observation window'; P0085: discharge notes from mimiciv_note.discharge, 'admissions and their associated discharge notes were treated as independent observations'. Each record therefore covers the whole admission up to discharge, including the discharge summary and discharge-time medication status (Fig. 6, 'status_Discontinued via patient discharge'). Note: the unit is the hospital admission, not the ICU stay, and Table 5 lists 964 records for 918 admissions, so a few admissions have more than one record (P0076)."
+   },
+   "codex": {
+    "cats": [
+     "other_selection"
+    ],
+    "basis": "explicit",
+    "quote": "Both tasks use held-out hospital-admission-linked records, with a variable number per admission rather than a specified number per ICU stay. P0076: “Multiple records could be associated with the same admission”; Table 5 reports 964 records for 918 admissions. P0102 identifies the held-out test set as the final evaluation set. P0071 describes retrospective inclusion of admission-associated data, but individual record placement relative to ICU death/discharge is not established."
+   }
+  },
+  "training": {
+   "agree": false,
+   "cats": null,
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0102/P0075: the same admission-level records are split 66%/34% by stratified random partitioning. Training records are built the same way, from whole-admission data plus discharge summaries (P0088: 'clustering were learned only from the training notes'). The training set was oversampled with ROSE (P0095)."
+   },
+   "codex": {
+    "cats": [
+     "not_stated"
+    ],
+    "basis": "none",
+    "quote": "P0102 describes a 66%/34% training/test split of the admission-linked dataset; P0095 additionally describes ROSE sampling of training data. However, the number and temporal placement of training records per ICU stay are unresolved. Discharge summaries are hospital-admission-linked (P0085), and multiple records may belong to an admission (P0076); neither establishes that every training row is fixed relative to ICU death/discharge."
+   }
+  }
+ },
+ "FT0232": {
+  "evaluation": {
+   "agree": false,
+   "cats": null,
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end",
+     "other_selection"
+    ],
+    "basis": "structural",
+    "quote": "P0076: \"the TabNet model used static aggregated features for the whole ICU length of stay\" (one whole-stay record per stay, ending at death/discharge -> single_record_placed_before_end for the structured task). Fusion task: P0035 \"sliding time windows were constructed... For each patient stay, a fixed-length window of size w = 48 h\" with a 12 h horizon; which window(s) are scored on the test set is not stated -> other_selection (whole-stay static record joined to sliding 48 h windows of unclear placement)."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end",
+     "not_stated"
+    ],
+    "basis": "structural",
+    "quote": "TabNet: P0076, “static aggregated features for the whole ICU length of stay,” implies one whole-stay record, structurally anchored to ICU end. Fusion: the number and selection of records entering AUROC are not stated; P0035 specifies sliding windows as training samples only."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end",
+    "records_before_end_and_other_records"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end",
+     "records_before_end_and_other_records"
+    ],
+    "basis": "structural",
+    "quote": "P0076: TabNet trained on \"static aggregated features for the whole ICU length of stay\" (end-placed, structured task). P0035: \"sliding time windows were constructed to transform continuous patient records into discrete training samples\" for the Informer branch of the fusion model -> fusion training mixes whole-stay records with windows across the stay."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end",
+     "records_before_end_and_other_records"
+    ],
+    "basis": "structural",
+    "quote": "TabNet: one whole-stay aggregate per stay (P0076). Fusion combines this end-anchored structured input with sequential samples: P0035 says “sliding time windows were constructed” into “discrete training samples,” using 48-hour observations and a subsequent 12-hour horizon. These windows are not fixed relative to death/discharge; their number and stride are unspecified (fusion: P0045–P0050)."
+   }
+  }
+ },
  "FT0234": {
   "evaluation": {
    "agree": true,
@@ -299,14 +550,14 @@
      "single_record_placed_before_end"
     ],
     "basis": "explicit",
-    "quote": "P0023: \"For patients who died, we modeled mortality 12, 24, 48, and 72 h before death... patients must have data for, respectively, 15, 27, 51 or 75 respective hours preceding the time of in-hospital mortality or the time of discharge.\" One 3-h feature window per stay per lookahead task (P0015/P0019), ending at the lookahead before death/discharge; one-per-stay count is inferred from this single-window design."
+    "quote": "§3.2.1 [P0023]: \"For patients who died, we modeled mortality 12, 24, 48, and 72 h before death... In 12, 24, 48 and 72 h long lookahead predictions following a 3-h window of measurements, patients must have data for, respectively, 15, 27, 51 or 75 respective hours preceding the time of in-hospital mortality or the time of discharge.\" One prediction time per stay for each separately trained window model; the 3-h input ends at the window's lead time before death or discharge."
    },
    "codex": {
     "cats": [
      "single_record_placed_before_end"
     ],
-    "basis": "explicit",
-    "quote": "P0023: “For patients who died, we modeled mortality 12, 24, 48, and 72 h before death”; “Predictors were trained independently for each distinct lookahead time.” One evaluated record per eligible stay per lookahead, using the preceding 3-h measurement window (P0015); the four lookaheads are separate tasks."
+    "basis": "structural",
+    "quote": "P0023: “Predictors were trained independently for each distinct lookahead time”; a “3-h window of measurements” precedes each lookahead, requiring 15, 27, 51 or 75 hours “preceding the time of in-hospital mortality or the time of discharge.” Thus, each task uses one record per eligible stay, ending 12, 24, 48 or 72 hours before hospital death/discharge."
    }
   },
   "training": {
@@ -319,14 +570,56 @@
      "only_records_placed_before_end"
     ],
     "basis": "explicit",
-    "quote": "P0023: \"Predictors were trained independently for each distinct lookahead time... Accordingly, we selected patients with the appropriate stays for the training and testing of each lookahead.\" Training and test folds come from the same per-lookahead extraction via fivefold CV (P0022)."
+    "quote": "§3.2.1 [P0023]: \"Predictors were trained independently for each distinct lookahead time... Accordingly, we selected patients with the appropriate stays for the training and testing of each lookahead.\" With fivefold CV [P0022], training records are built the same way as test records (3-h window ending at the lead time before death or discharge)."
    },
    "codex": {
     "cats": [
      "only_records_placed_before_end"
     ],
-    "basis": "explicit",
-    "quote": "P0023: “Predictors were trained independently for each distinct lookahead time,” using a “3-h window of measurements” preceding the lookahead to “in-hospital mortality or the time of discharge”; patients were selected “for the training and testing of each lookahead.” This specifies one end-anchored training record per eligible stay per model."
+    "basis": "structural",
+    "quote": "P0023 describes the same end-relative 3-hour extraction and states: “Accordingly, we selected patients with the appropriate stays for the training and testing of each lookahead.” One record per eligible stay per independently trained lookahead; all are placed relative to hospital death/discharge."
+   }
+  }
+ },
+ "FT0236": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0018: \"The pre-processing of data for non-temporal analysis was performed by averaging the temporal data over the duration of stay. For temporal analysis, we binned the data into intervals of 6 hours\" — one whole-stay record/sequence per stay (aggregated to death/discharge); combination models (M1–M4) merge per-stay classifier decisions. Note: metrics are MCC/accuracy via 10-fold CV x3 (P0033), no AUROC reported."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0018: “averaging the temporal data over the duration of stay” produces one whole-stay static record per stay. P0030–P0032 combine classifier outputs into one final decision per stay. Both listed tasks therefore use the completed stay through death/discharge. P0033 reports MCC and accuracy, not AUROC."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0033: \"evaluation ... was performed using 10-fold cross validation\" — training folds use the same per-stay whole-stay averaged/sequence records as test (P0018); no additional training windows described."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0018 applies whole-stay averaging to the dataset before model training and cross-validation (P0021–P0023, P0033). Thus each stay contributes one whole-stay static training record; the combined models use its decision together with the temporal sequence (P0030–P0032). The 6-hour bins are sequence components, not separately classified training records (P0024)."
    }
   }
  },
@@ -368,6 +661,48 @@
     ],
     "basis": "explicit",
     "quote": "One window per retained stay per window/gap task, with death-aligned non-survivors and sampled pseudo-reference-aligned survivors (P0093–P0094). P0096: “patient-level input matrices within each lookback window” were “used for both prediction model training and interpretive analysis.” Models were “trained and evaluated independently for W24, W48, and W72” (P0104–P0105). Consequently, training includes both death-aligned records and records placed otherwise."
+   }
+  }
+ },
+ "FT0251": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "§3.3.1 [P0018]: \"After pre-processing, all data of each patient from admission to discharge (or death) were fed into the neural network\"; §4.2 [P0029]: \"patients are randomly divided into training set (80%) and validation set(10%) and test set(10%)\" (one labelled record per patient, aggregated over the whole stay up to discharge/death)."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "§3.3.1 [P0018]: “all data of each patient from admission to discharge (or death)” are used; §3.3.2 [P0019] integrates the “final storage state.” With patient-level labels and test splitting [P0029], this supports one evaluated whole-stay record per patient. Whether discharge ends the ICU or hospital stay is unclear."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "§3.3.1 [P0018]: \"all data of each patient from admission to discharge (or death) were fed into the neural network for training\" (one whole-stay record per patient ending at discharge/death)."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "§3.3.1 [P0018]: “all data of each patient from admission to discharge (or death) were fed into the neural network for training.” This supports one whole-stay sequence per patient, ending at discharge/death; the measurements within that sequence are inputs, not separate prediction records."
    }
   }
  },
@@ -455,6 +790,48 @@
    }
   }
  },
+ "FT0275": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "P0056: 'every admission to the ICU is represented by a single unique temporal graph that uses only the data available up to that horizon'; P0015/Fig.1: 'the last six hours preceding the outcome label are excluded from the input sequence' ('Drop last 6h before event'); P0024: 'extended horizon of up to 336 h covering the entire ICU stay'. eICU applies the same pipeline (P0063), though the 6 h exclusion is not restated for it."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "P0056: 'For each experimental setup' every ICU admission is represented by 'a single unique temporal graph.' P0024 specifies the extended horizon covers 'the entire ICU stay'; P0015 excludes 'the last six hours preceding the outcome label.' For eICU, P0065 specifies 'full hospitalization (up to 336 h)'—structurally end-anchored under the same graph formulation. One evaluated record per stay for each listed full-stay task."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "Same one-graph-per-stay construction for all splits (P0054 'identical train, validation, and test splits'; P0056 single temporal graph per ICU admission per horizon); whole-stay graphs end 6 h before death/discharge (P0015, Fig. 1 'Drop last 6h before event'). Training on MIMIC-IV only."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "P0015 describes event-truncated preprocessing followed by construction of 'a single temporal graph'; P0056 applies this construction to 'each experimental setup,' and P0054 trains in batches of ICU stays. Thus the listed full-stay setup uses one end-anchored training record per stay. P0065: eICU uses the trained model 'without any retraining or fine-tuning.'"
+   }
+  }
+ },
  "FT0284": {
   "evaluation": {
    "agree": true,
@@ -466,14 +843,14 @@
      "single_record_placed_before_end"
     ],
     "basis": "explicit",
-    "quote": "§3.4.1: \"TO hours of vital signs ... and laboratory observations ... before this time point were taken as the observation window. The data from this window were extracted and used for training and evaluation\"; \"For the negative group, the observation window was defined as TO hours ... before patient discharge.\" One window per stay (first ICU admission only, §3.1)."
+    "quote": "§3.4.1: \"TO hours of vital signs ... and laboratory observations ... before this time point [last measurement / deathtime] were taken as the observation window. The data from this window were extracted and used for training and evaluation\"; \"For the negative group, the observation window was defined as TO hours ... before patient discharge.\" Each stay is the patient's first ICU admission, so there is one window per stay. The sliding 8-h windows in Figs 8–9 are descriptive only and are not used to compute AUROC."
    },
    "codex": {
     "cats": [
      "single_record_placed_before_end"
     ],
     "basis": "explicit",
-    "quote": "§3.4.1 [P0052]: “TO hours ... before this time point were taken as the observation window”; for survivors, “TO hours ... before patient discharge.” This defines one terminal sequence per stay for each window-length task (8/16/24/48 h), ending at the reported mortality time (last measurement or deathtime) or discharge. The sliding-window trajectories in §5.5 [P0097–P0102] are illustrative risk plots, not the records used for AUROC."
+    "quote": "§3.4.1 [P0052]: “TO hours ... before this time point were taken as the observation window”; the mortality endpoint is the last measurement time or specified death time. For survivors, the window is “TO hours ... before patient discharge.” This gives one terminal-window record per stay per task (8/16/24/48 h). The sliding-window trajectories in §5.5 are illustrative risk plots, not the records used for the reported AUROCs."
    }
   },
   "training": {
@@ -486,14 +863,14 @@
      "only_records_placed_before_end"
     ],
     "basis": "explicit",
-    "quote": "§3.4.1: \"The data from this window were extracted and used for training and evaluation of the predictive models\" (window = TO hours before death/last measurement or before discharge); §3.4.3 oversampling of positives only duplicates these records."
+    "quote": "§3.4.1: \"The data from this window were extracted and used for training and evaluation of the predictive models.\" The window is the TO hours before the last measurement or death (positives) and before discharge (negatives). Positives were oversampled at random (§3.4.3), but no other window placements were added."
    },
    "codex": {
     "cats": [
      "only_records_placed_before_end"
     ],
     "basis": "explicit",
-    "quote": "§3.4.1 [P0052]: “The data from this window were extracted and used for training and evaluation of the predictive models.” Thus each stay supplies one terminal sequence per window-length task before oversampling. §3.4.3 [P0059–P0060] randomly oversamples positive samples; this duplicates terminal records without introducing other temporal placements."
+    "quote": "§3.4.1 [P0052]: “The data from this window were extracted and used for training and evaluation of the predictive models.” Thus each stay supplies one terminal-window record per task. §3.4.3 [P0059–P0060] reports random oversampling of positive samples, which repeats these records without introducing other temporal placements."
    }
   }
  },
@@ -539,6 +916,48 @@
    }
   }
  },
+ "FT0324": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "§3.2: 'the total length of stay in the hospital and the length of the most recent stay in ICU ... the total number of lab tests, number of caregivers, number of chart measure' (Table 5 features) — one row per admission/ICU stay with whole-stay totals up to discharge/death; AUC from sevenfold CV (§3.3)."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "§3.2 [P0026]: “the total length of stay in the hospital and the length of the most recent stay in ICU”; Table 5 includes these and total lab/chart counts. This structurally gives one completed-stay aggregate record per admission/selected ICU stay, anchored to hospital death/discharge, without a specified lead time."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "§3.3: 'Sevenfold cross-validation is used to train and test all the algorithms ... train on N-1 folds and test on left out fold' — training rows are the same one-per-stay whole-stay aggregates (total LOS, total lab tests, etc.)."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "§3.3 [P0036]: “Sevenfold cross-validation is used to train and test all the algorithms” using “N-1 folds” for training. Training therefore uses the same single completed-stay aggregate records described in §3.2 [P0026] and Table 5."
+   }
+  }
+ },
  "FT0358": {
   "evaluation": {
    "agree": true,
@@ -578,6 +997,48 @@
     ],
     "basis": "explicit",
     "quote": "P0045: “We randomly sampled 60% of the patients to create the training dataset and used the remaining 40% for evaluation.” The shared extraction uses features “available 1 day before the day he or she was discharged from the ICU”; P0025 specifies one feature vector per patient."
+   }
+  }
+ },
+ "FT0373": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "§4.1: one tabular row per patient/stay (multiple admissions treated as multiple 'patients'; 9102 patients) combining '(1) ... mean ... within the first 24-hour ... after patient's admission' and '(2) for features at the time of discharge, we extract the mean if the data within the last 24-hour before patient's discharge exists, otherwise we backtrack to penultimate 24-hour'. Record therefore anchored at discharge/end of stay (ICU vs hospital discharge not specified)."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "§3.1 defines one feature record per patient/admission (P0029–P0035). §4.1 (P0106): “for features at the time of discharge,” use the mean within “the last 24-hour before patient's discharge,” otherwise the penultimate 24 hours. Admission and discharge features belong to the same record, rather than separate evaluated records. ICU versus hospital discharge is not specified."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "§4.2.2: 'we randomly split it into training and test sets in a 0.8:0.2 ratio' — training rows are built from the same per-stay feature table (admission 24 h + last 24 h before discharge), so every training record contains the end-anchored window."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "The same patient-level records containing discharge-window features are preprocessed in §4.1 (P0106), then randomly split into training and test sets “in a 0.8:0.2 ratio” (§4.2.2, P0115). Thus each training admission contributes one end-dependent record; admission-window features are components of that record, not additional training records."
    }
   }
  },
@@ -787,6 +1248,48 @@
    }
   }
  },
+ "FT0432": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "STAR Methods, Data extraction (P0146–P0147) and Table S10: 'For the extended survival cohort (Survival_L), survivor features were summarized across the entire index hospitalization, whereas non-survivor features were summarized over the final 24 hours prior to death; all inputs precede outcome definition.' Each admission gives one row (Fig. S1B: n=58,615 split 80/20; external MIMIC-III and eICU cohorts built the same way). Non-survivor records cover the last 24 h before death. Survivor records are aggregated over the whole stay up to discharge. So each stay's single record ends at death or discharge. The chief-complaint and ICD text are dated to ≤6 h after admission, but the structured record is anchored to the end of the stay. The window is defined on the hospitalization, not strictly the ICU stay."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "All four Survival_L variants use one summarized record per index hospitalization. P0146–P0147: “survivor features were summarized across the entire index hospitalization, whereas non-survivor features were summarized over the final 24 hours prior to death.” Table S10 confirms these windows across MIMIC-IV/III and eICU (SUP1.P438, P461–P470). The survivor anchor is hospitalization end, not explicitly ICU discharge."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "Fig. S1B / P0149: the MIMIC-IV Survival_L cohort (one summarized record per admission, built with the end-anchored windows in Table S10: 'Death | Last 24 h pre-death' for non-survivors and 'Entire stay | Summarize across stay' for survivors) was split by stratification into training and test sets (80/20 in Fig. S1; 6:2:2 in the Methods). The training rows therefore use the same end-anchored construction. No separate sampling of training windows is described."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "The same Survival_L extraction produces one summary per hospitalization before partitioning into training and testing cohorts (P0146–P0149; Figure S1B, SUP1.P39). Survivors use the entire hospitalization; non-survivors use the final 24 hours before death (Table S10). Admission-associated text is a feature of these records, not an additional prediction record."
+   }
+  }
+ },
  "FT0445": {
   "evaluation": {
    "agree": true,
@@ -829,6 +1332,132 @@
    }
   }
  },
+ "FT0471": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "One row per patient (first ICU stays, N = 3,154; Fig. 1). Features are summarised over the whole stay: 'the highest hypoglycemia A1c during ICU stay' (P0029), 'accumulated ventilation time', 'reintubation event' (P0033). Testing AUC 0.826 (Fig. 5)."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0029: “the highest hypoglycemia A1c during ICU stay”; P0031: “patients admitted into the ICU for the first time.” One patient-level record per first ICU stay, using the stay-wide HbA1c maximum, structurally anchors the record to the stay’s end (P0044/F05: training and testing AUROCs)."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "The XGBoost training set comes from the same one-row-per-patient, whole-stay-summarised dataset ('highest ... A1c during ICU stay', P0029; 'accumulated ventilation time', P0033). Training AUC 0.928 (Fig. 5). The split is not described separately."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0029/P0031 describe one first-stay record per patient using the highest HbA1c during the ICU stay. P0044/F05 identify training and testing datasets for this same XGBoost model; the shared stay-wide extraction implies one end-anchored training record per included stay."
+   }
+  }
+ },
+ "FT0494": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0034: 'The AF burden was calculated as the ratio of AF waveforms to the total number of waveforms during ICU admission'; P0028: 'calculated as the proportion of total ICU stay'; P0039: 'divided into training and test sets in an 8:2 ratio' (one patient-level row per stay, whole-stay aggregate up to death/discharge)."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0034: “The entire waveform data of each patient was divided into 10-s segments”; these were aggregated into one AF burden per patient. P0028: “The AF burden was calculated as the proportion of total ICU stay.” Thus each evaluated mortality record uses a whole-stay aggregate ending at ICU discharge or death."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0039: 'The dataset was divided into training and test sets in an 8:2 ratio'; same patient-level records with whole-ICU-stay AF burden (P0034, P0028)."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0034 and P0028 define one whole-ICU-stay AF burden per patient. P0039: “The dataset was divided into training and test sets in an 8:2 ratio”; P0040 describes the same split for the external cohort. Training therefore uses the same single, whole-stay mortality record per patient."
+   }
+  }
+ },
+ "FT0496": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "SUP1.P521/P523 (App. 8.2): 'We treated each hospital admission in MIMIC-III (rather than each ICU stay) as an example'; 'T is chosen to be 180 days ... longer than the longest hospital stay, allowing FIDDLE to consider all information within each hospital admission. We set dt = T so that there is only a single time bin'; ICD-only sets use 'discharge ICD codes'. Test N=2,928 (Table S8.3)."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "Supplementary §8.2 [SUP1.P521–P525]: “each hospital admission ... as an example”; “a single feature vector for each example.” ICD-only inputs use “discharge ICD codes”; clinical inputs include “all information within each hospital admission.” Thus each task evaluates one discharge-anchored record per hospital admission, rather than per ICU stay."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "SUP1.P523: one feature vector per admission aggregating all information within the admission (T=4,320 h, dt=T) plus discharge ICD codes, 'concatenated to create a single feature vector for each example and input to LR and RF models' — same construction for training examples."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "Supplementary §8.2 [SUP1.P523–P524]: discharge ICD codes and/or whole-admission clinical information are concatenated into “a single feature vector for each example and input to LR and RF models.” This representation implies one discharge-anchored training record per hospital admission; no additional training windows are described."
+   }
+  }
+ },
  "FT0498": {
   "evaluation": {
    "agree": true,
@@ -868,6 +1497,48 @@
     ],
     "basis": "explicit",
     "quote": "One patient-level record per native-model training dataset, using the same end-relative windows as evaluation. P0046: 'the datasets were divided into the training and testing sets (60% and 40%, respectively).' P0051 states that native models were trained on each named dataset; backcasting applies the trained LEMA 0–8 model to earlier EMA test datasets. All training records therefore remain anchored to death or discharge (P0032–P0033)."
+   }
+  }
+ },
+ "FT0512": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0103: 'for each patient, there are many measurements... this study uses the range information, including minimum, maximum, and mean. Hence, in total, 165 features per patient'; P0120: 'computing their statistical changes over the ICU stay of the patients through min, max, mean, and median operations' — one whole-stay summary per patient/stay, ending at death/discharge."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "Both tasks use one whole-stay summary per patient: “165 features per patient” (P0103), computed through “statistical changes over the ICU stay ... through min, max, mean, and median operations” (P0120). The same features are used across experiments (P0119), structurally anchoring each summary to death/discharge."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0085: 'the complete dataset is divided into training and test sets following the common 80-20% division rate within a 5-fold cross-validation framework' — training uses the same one-per-patient whole-stay summaries (P0103, P0120); no other training records described."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "One whole-stay summary per patient, using the same feature extraction as evaluation: “165 features per patient” (P0103), summarizing measurements “over the ICU stay” (P0120). This dataset is “divided into training and test sets” (P0085); no additional training windows are described."
    }
   }
  },
@@ -1039,6 +1710,89 @@
    }
   }
  },
+ "FT0551": {
+  "evaluation": {
+   "agree": false,
+   "cats": null,
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0016/P0020: unit of analysis = ICU episode; the full-episode construction \"summarized all available episode measurements and can therefore include information recorded after a clinically plausible prediction time\"; each episode is aggregated (mean/SD/min/max, Eq. 1-3) into one fixed-length vector. Caveat: Table 3 shows the full-episode eICU set used 3,676 APACHE rows for 1,838 stays (later de-duplicated), so eICU stays may have appeared about twice with identical whole-stay features."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end",
+     "several_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0020–P0021: full-episode construction “summarized all available episode measurements” into an episode feature vector, structurally anchoring it to the completed ICU stay. MIMIC contributes one record per stay (T02-R01: 136 rows, 136 stays). eICU contributes multiple full-episode records: T03-R03 reports 3,676 secondary-workflow rows; P0019 identifies these as APACHE rows for 1,838 unique ICU stays. These are repeated episode records, not distinct prediction horizons. Both listed full-episode specifications use this construction (P0074, P0103)."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0020-P0021: the time series of each episode, t in {1..Ti}, is aggregated into one fixed-dimensional vector; in the full-episode analyses this covers all available episode measurements, i.e. the whole stay up to its end. The same construction applies to the source-domain training set (Algorithm 2: 'Train model on training set'). Possible duplicate eICU APACHE rows (3,676 rows / 1,838 stays, Table 3) do not change placement."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0020–P0021: all available episode measurements are aggregated into fixed-dimensional episode representations. P0050–P0052: these constructed datasets are split into training and evaluation sets. Thus both listed full-episode tasks train on completed-stay records: one per MIMIC stay and multiple APACHE/full-episode rows per eICU stay (T03-R01, T03-R03; P0019)."
+   }
+  }
+ },
+ "FT0587": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "[P0019] 'The non-imaging (clinical) data were collected during the first 48 h after a patient had been admitted to the ICU. In contrast, the last chest radiograph acquired during a patient's ICU stay was included as the (paired) imaging data'; Table 1: test set 1373 paired CXR+CP for 1257 patients (one pair per ICU stay). The record mixes anchors: the CXR is end-anchored and the clinical parameters are admission-anchored (first 48 h). If mixed-anchor records count separately, other_selection is the alternative."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "P0019: “the last chest radiograph acquired during a patient's ICU stay was included as the (paired) imaging data,” paired with first-48-h clinical data. This selects one last-CXR record per stay, without a fixed lead time before discharge. P0031's missing-parameter experiments repeat evaluation with masked variables, not additional prediction times. Table 1 reports more pairs than patients, so this does not imply one record per patient."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "[P0023] same extraction applied to all data before 72/8/20 split; [P0019] 'the last chest radiograph acquired during a patient's ICU stay was included as the (paired) imaging data'; Table 1: training set 4885 paired samples for 4396 patients, built the same way as the test records."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "P0019 specifies the last-ICU-stay CXR selection; P0023 splits these paired data into training, validation and test sets. P0025 trains the combined model on the corresponding CXR/CP inputs, initially withholding imaging and later applying vision dropout. These modality changes do not introduce records from other prediction times."
+   }
+  }
+ },
  "FT0611": {
   "evaluation": {
    "agree": true,
@@ -1173,15 +1927,15 @@
      "single_record_placed_before_end",
      "several_records_placed_before_end"
     ],
-    "basis": "explicit",
-    "quote": "S09.01: \"We apply the model to a set-aside test set (of 967 patients)... AUC on the set aside test set of 0.78\" using the full history (\"we only consider patients that were predicted correct using their full history\"; structural: whole stay up to death/discharge); for the true positives \"we iteratively remove time frames of 4 hours starting from the moment of death and work backwards\" (several records per stay, placed relative to death; used only for time-to-detection, not for an AUROC)."
+    "basis": "structural",
+    "quote": "[P0047] AUC 0.78 computed on the set-aside test set (967 patients) using each patient's complete history (whole stay up to death/discharge) -> one end-placed record per stay. Earliest-prediction task: 'we iteratively remove time frames of 4 hours starting from the moment of death and work backwards' -> several end-anchored records per stay, but only for the 67 true positives, with no AUROC on them."
    },
    "codex": {
     "cats": [
      "single_record_placed_before_end"
     ],
     "basis": "structural",
-    "quote": "§IV.B, P0047–P0048: the AUROC of 0.78 uses the 967-patient test set with patients’ “full history,” yielding one temporally aggregated record per patient through the stay’s end. Removing successive 4-hour frames is a subsequent true-positive analysis, not the AUROC evaluation."
+    "quote": "P0021 describes temporal aggregation into patient features; P0047 reports AUC 0.78 on the 967-patient test set using complete histories, yielding one whole-stay record per patient. The subsequent backward truncations—“remove time frames of 4 hours starting from the moment of death”—are restricted to 67 true positives and assess earliest prediction time, not AUROC (P0047–P0048)."
    }
   },
   "training": {
@@ -1194,14 +1948,14 @@
      "only_records_placed_before_end"
     ],
     "basis": "structural",
-    "quote": "S09.01: \"We train the Cox model on the complete history of a thousand patients\" - features cover the whole stay up to death/discharge, so each training record ends at the end of the stay."
+    "quote": "[P0047] 'We train the Cox model on the complete history of a thousand patients' - features aggregated over the whole stay from ICU intake to death/discharge ([P0007], [S05.01]), one record per stay."
    },
    "codex": {
     "cats": [
      "only_records_placed_before_end"
     ],
     "basis": "structural",
-    "quote": "P0047: “We train the Cox model on the complete history of a thousand patients.” Combined with temporal aggregation (§III.B.1, P0021), this gives one full-stay aggregate per patient, structurally anchored to the stay’s end."
+    "quote": "P0047: “We train the Cox model on the complete history of a thousand patients.” Combined with temporal aggregation (P0021) and histories spanning “ICU intake and discharge” (P0019), this gives one whole-stay training record per patient, ending at death/discharge. Backward-truncated histories are used only in the subsequent test analysis."
    }
   }
  },
@@ -1245,6 +1999,170 @@
    }
   }
  },
+ "FT0686": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "one_record_placed_otherwise"
+   ],
+   "claude": {
+    "cats": [
+     "one_record_placed_otherwise"
+    ],
+    "basis": "explicit",
+    "quote": "Each stay contributes one evaluated record, built from the first 6 h after ICU admission, so it is anchored to admission. In all four tasks the end dependence comes from one added feature: total ICU or hospital length of stay (Suppl. Table S3 'all features + los'; Sec. 3.4 MC-MED 48 h) or discharge summaries (Suppl. Fig. S9). It does not come from where the record is placed. Sec. 2.1: 'Every predictor is drawn from the first 6 h after ICU admission'; Sec. 2.4: 'Each patient contributed one ICU stay in the development cohort'. External cohorts are scored the same way, one record per stay."
+   },
+   "codex": {
+    "cats": [
+     "one_record_placed_otherwise"
+    ],
+    "basis": "explicit",
+    "quote": "One stay-level record per task, anchored to the first 6 h after admission. P0018: “The task is admission-window risk scoring”; P0042: “patient and observation were the same resampling unit.” The LOS additions (Supplementary Table S3; P0075) and discharge-summary comparison (Supplementary Figure S9) introduce end-dependent information, but do not select prediction records at an end-relative time."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "records_placed_otherwise"
+   ],
+   "claude": {
+    "cats": [
+     "records_placed_otherwise"
+    ],
+    "basis": "explicit",
+    "quote": "Training uses the same records: one per first ICU stay in the MIMIC-IV training split (45,756 stays), taken from the 6 h window after admission. Sec. 2.2: 'Structured EHR features were extracted from chartevents and labevents recorded during the first 6 h after ICU admission'. The external cohorts (MC-MED and the others) were never used for training: 'applied ... without retraining'. In the LOS and discharge-summary variants, the end-dependent input is a feature added to that admission-anchored record."
+   },
+   "codex": {
+    "cats": [
+     "records_placed_otherwise"
+    ],
+    "basis": "explicit",
+    "quote": "One admission-window record per included stay per task. P0020 describes the patient-level training/validation/test split; P0023 summarizes measurements “during the first 6 h after ICU admission.” Table 2 note: preprocessing is “applied unchanged to the validation and test splits.” The listed sensitivity arms alter input features or text admissibility, without describing end-relative sampling; MC-MED is evaluated without retraining (P0069)."
+   }
+  }
+ },
+ "FT0687": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "S06 P0044: \"we extract measurements within the same time frames as the selected notes\" (notes \"written within ICU stays\", notes after outcomes excluded, P0043/P0046); S07.02 P0053: GRU \"to project the mean GRU output to a feature vector\" -> one whole-stay record per patient; P0054: \"The structured inputs contain measurements after the onset of patient outcomes\"."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "All nine tasks: §4 concatenates notes into “one document for each patient” (P0041), includes notes “within ICU stays” (P0046), and extracts structured measurements “within the same time frames as the selected notes” (P0044). §5.2 obtains “a single vector from time-series structured data” using the “mean GRU output” (P0053). Together these imply one patient-level record aggregating the ICU-stay sequence through its end, rather than repeated prediction records."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "S07.02 P0053: \"Only the patients that appear in the language model cohort are selected. Each model is trained for 50 epochs\"; same whole-ICU-stay extraction (P0044, P0046) used to build the single structured dataset; split not described separately."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "The same patient-level, whole-stay extraction applies to training (P0041, P0044, P0046). §5.2 describes one vector per structured time series and states, “Each model is trained for 50 epochs” (P0053); no separate training-window selection is described."
+   }
+  }
+ },
+ "FT0690": {
+  "evaluation": {
+   "agree": false,
+   "cats": null,
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0076: 'Data instances, grouped by unique ICU stays, were split into training, validation, and testing sets with a ratio of 6:1:3'; P0082: only first admission/ICU stay retained; P0056: 'Procedures refer to the interventions or operations performed during the ICU stay, while medications indicate the drug treatments administered after ICU discharge' + discharge ICD diagnoses → one record per stay aggregated over the whole stay up to discharge/death (note: vitals/labs are min/max of first 48 h of admission; placement not explicitly stated)."
+   },
+   "codex": {
+    "cats": [
+     "one_record_placement_not_stated"
+    ],
+    "basis": "structural",
+    "quote": "P0018 and P0082 describe one patient-case representation per retained first ICU admission. No common prediction-record cutoff relative to death or ICU discharge is specified. P0056 combines indicators from the 'first 48 h of ICU admission,' procedures 'during the ICU stay,' and medications 'after ICU discharge'; this does not unambiguously place the complete record just before the ICU stay ends."
+   }
+  },
+  "training": {
+   "agree": false,
+   "cats": null,
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0076: same per-ICU-stay records split 6:1:3; P0018: 'each case i consists of a single outcome value Yi'; whole-stay procedures/post-discharge medications/discharge diagnoses (P0056). CMG adds synthetic minority records built from these same stay-level records (P0038–P0052)."
+   },
+   "codex": {
+    "cats": [
+     "one_record_placement_not_stated"
+    ],
+    "basis": "structural",
+    "quote": "P0076: 'Data instances, grouped by unique ICU stays, were split into training, validation, and testing sets.' The same case representation therefore applies to original training records, with endpoint placement unspecified. P0038–P0054 describe additional synthetic counterfactual cases, not additional prediction windows at stated times within each stay."
+   }
+  }
+ },
+ "FT0716": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0024: \"The features are extracted from the relational database by aggregating data from ICU stay\"; P0030: \"aggregated features based on the patient admission identification number\"; Table I includes los_icu (length of ICU stay). P0047: 9111 patients \"randomly divided into test ... and train\". This gives one record per patient, aggregated over the whole stay up to its end (death or discharge)."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0024: features extracted by “aggregating data from ICU stay”; P0030: “aggregated features based on the patient admission identification number.” This yields one whole-stay summary record per admission, incorporating ICU length of stay (Table II), structurally anchored at the stay’s end."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0047: \"The patients randomly divided into test (n=6834, 75%) and train data (n=2277, 25%)\". Training records are built by the same whole-stay aggregation (P0024/P0030, los_icu feature), so there is one end-anchored record per patient."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0030: aggregated admission-level features are exported, then “The dataset is split into standard train and test.” Thus training uses the same single whole-stay summary record per admission as evaluation (P0024, P0030; split confirmed in P0047)."
+   }
+  }
+ },
  "FT0722": {
   "evaluation": {
    "agree": true,
@@ -1256,14 +2174,14 @@
      "single_record_placed_before_end"
     ],
     "basis": "explicit",
-    "quote": "P0060/P0063: \"the LSTM mortality model is evaluated using the last 48 h of every stay (the same data used for training)\"; Table 5 column 'LSTM 12 h Before Discharge'. Note: P0051 says 'For the evaluation of the models, however, all the available data has been considered', which conflicts; the Results statement specific to the mortality AUROC was preferred."
+    "quote": "P0060/P0063: \"the LSTM mortality model is evaluated using the last 48 h of every stay (the same data used for training)\"; Table 5 column \"LSTM 12 h Before Discharge\" (accuracy). Note: P0051 also says \"For the evaluation of the models, however, all the available data has been considered\", which conflicts with this; the more specific Results statement was followed."
    },
    "codex": {
     "cats": [
      "single_record_placed_before_end"
     ],
-    "basis": "structural",
-    "quote": "P0063 specifies that the mortality AUROC uses “the last 48 h of every stay (the same data used for training)”; Figure 2 (F06-B1) defines a 16 × 48 input, implying one final 48-hour sequence per stay. This AUROC-specific statement is more specific than P0051’s general reference to evaluating all available data. The “12 h Before Discharge” result in Table 5 concerns accuracy."
+    "basis": "explicit",
+    "quote": "P0060/P0063: “the LSTM mortality model is evaluated using the last 48 h of every stay (the same data used for training).” Figure 2 (F06) identifies these 48 h as one input sequence, supporting one evaluated record per stay. Table 5 additionally evaluates one prediction 12 h before discharge, but reports accuracy, not a separate AUROC. The specific AUROC description takes precedence over P0051’s general statement that evaluation uses “all the available data.”"
    }
   },
   "training": {
@@ -1276,14 +2194,353 @@
      "only_records_placed_before_end"
     ],
     "basis": "explicit",
-    "quote": "P0051: \"In the case of the mortality model, only the last 48 h of data have been used to train the model\" (the three 48 h segments apply only to the discharge model)."
+    "quote": "P0051: \"In the case of the mortality model, only the last 48 h of data have been used to train the model\" (the discharge model, which is not coded here, used first/middle/last 48 h segments)."
    },
    "codex": {
     "cats": [
      "only_records_placed_before_end"
     ],
     "basis": "explicit",
-    "quote": "P0051: “In the case of the mortality model, only the last 48 h of data have been used to train the model.” Together with the 16 × 48 input in Figure 2, this indicates one final 48-hour sequence per stay."
+    "quote": "P0051: “In the case of the mortality model, only the last 48 h of data have been used to train the model.” Together with Figure 2’s 16 × 48 input, this supports one final 48-h sequence per stay. The first/middle/last segments described subsequently concern the discharge model, not the listed mortality tasks."
+   }
+  }
+ },
+ "FT0771": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "[P0021] \"For each patient, the maximum SOFA score during the ICU stay was selected and used for mortality prediction\"; daily SOFA computed throughout the stay ([P0015]); test set N = 511 admissions (Table 2). One record per stay, aggregated over the whole stay up to death or discharge."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0021: “For each patient, the maximum SOFA score during the ICU stay was selected and used for mortality prediction.” One whole-stay aggregate record per patient; its extraction spans the stay through death/discharge, rather than a fixed pre-end interval."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "[P0022] \"The dataset was randomly divided into training (80%) and testing (20%) sets\" — training records are built the same way as test records: one per stay, using the maximum SOFA over the whole ICU stay ([P0021])."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0021 specifies one maximum SOFA score over each patient's ICU stay. P0022: “The dataset was randomly divided into training (80%) and testing (20%) sets.” Thus training uses the same single whole-stay aggregate record per patient."
+   }
+  }
+ },
+ "FT0785": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0080: \"Because we constructed patient networks from the full ICU stay, their topology may reflect diagnoses and procedures recorded after relevant clinical events.\" One ego graph/hypergraph per patient, time-normalised to [0,1] over the full trajectory (P0027, P0031); patient-level 5-fold CV (P0067). Note: the unit is the patient (65,366 patients vs 94,458 stays), so multiple stays may be merged into one record."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0027: “a patient-specific ego graph”; P0080: “we constructed patient networks from the full ICU stay.” One full-stay representation per patient, rather than repeated prediction records; separate records per ICU stay are not established."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "Training uses the same single per-patient ego network/hypergraph built from the full ICU stay (P0026-P0028, P0080: \"constructed patient networks from the full ICU stay\"); no other training windows are described (P0067-P0068)."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0080: “we constructed patient networks from the full ICU stay.” P0067 splits these patient-level records into cross-validation training, validation and evaluation subsets; no additional training windows are described."
+   }
+  }
+ },
+ "FT0788": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "UPMC: one record per patient (first ICU encounter, 30% test split, n=43,905), built from first-24 h ICU data plus ICU length of stay, so it is only complete when the stay ends (SUP1.P240: 'with the addition of ... ICU length of stay'; 'Data from the first ICU encounter for all qualifying patients ... were split into training and testing datasets 70%/30%'). Vizient: 'The predictors for the Vizient model are derived from the entire hospitalization, not just the ICU encounter. A random cross-sectional cohort of 500 patients...' (SUP1.P238)."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "UPMC: one record per selected first ICU encounter, combining first-24-hour features with completed ICU length of stay. SUP1.P240: “with the addition of ... ICU length of stay”; “Data from the first ICU encounter ... were split into training and testing datasets 70%/30%.” Vizient: one prediction per sampled hospitalization (500 patients), using whole-hospitalization data. SUP1.P238: “The predictors for the Vizient model are derived from the entire hospitalization.” Both are structurally end-dependent; no fixed pre-end offset is specified."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "not_stated",
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end",
+     "not_stated"
+    ],
+    "basis": "structural",
+    "quote": "UPMC: same construction in the 70% training split (n=102,445), first-ICU-encounter records that include ICU length of stay as a feature (SUP1.P240). Vizient is a commercial ('proprietary') model and the report says nothing about its training records (SUP1.P238)."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end",
+     "not_stated"
+    ],
+    "basis": "structural",
+    "quote": "UPMC: only_records_placed_before_end—one record per selected first ICU encounter, including completed ICU length of stay; the same curated dataset was split 70%/30% into training/testing (SUP1.P240; training N=102,445, SUP1.P803). Vizient: not_stated—SUP1.P238 describes a proprietary model and its evaluation cohort, but gives no training-record count or placement."
+   }
+  }
+ },
+ "FT0829": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "[P0051] 'For both tasks, the EHR data comprises 17 clinical variables, while the CXR data includes the last chest X-ray image collected during the ICU stay.' This gives one sample per stay (cases). The CXR part is fixed to the end of the stay (the last image before discharge or death). The EHR part follows MedFuse's first-48h window, which is anchored to admission."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "P0051: “the CXR data includes the last chest X-ray image collected during the ICU stay.” This selects one final CXR per stay when available; placement of EHR-only records is not specified."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "[P0051] 'All datasets were randomly split according to a 70%, 10%, and 20% ratio for training, validating, and testing.' The training cases are built the same way as the test cases: one per stay, using the last CXR collected during the ICU stay. Training records are not described separately."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "P0051 applies the same last-CXR selection before datasets are “randomly split” into training, validation and testing. This classification concerns the coded CXR-available task; the report does not establish end placement for unpaired EHR-only records."
+   }
+  }
+ },
+ "FT0863": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0029/P0037: clinical notes N 'include all clinical notes during a patient's single hospitalization episode (excluding \"discharge summary\" type notes)', processed in reverse chronological order (Eq. 7); b3 variant 'Only uses the last text record' (P0092). One record per patient visit per split (Table 2: test 3,059 / 3,289); AUROC by bootstrapping test samples (P0101). Whole-stay aggregation fixes the record at the end of the stay; no explicit prediction time stated."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "One prediction sample per hospitalization, combining notes rather than evaluating each note separately (§3; E20). P0029: “all clinical notes during a patient's single hospitalization episode”; P0092: b3 “Only uses the last text record”. Both selections depend on the completed hospital episode; the anchor is hospital end, not specifically ICU discharge."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "Same per-visit record construction for all splits: 'preprocessed data provided by benchmark research [23], which was divided into training, validation, and test sets' (P0069); Table 2 train 13,825 / 10,760 records; input = all notes of the hospitalization (P0029). No separate training-record sampling described."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "The same episode-level extraction applies to training: P0069 describes the preprocessed data as “divided into training, validation, and test sets”. Thus each hospitalization contributes one training sample using whole-hospitalization notes (P0029) or the last note for b3 (P0092)."
+   }
+  }
+ },
+ "FT0892": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "one_record_placed_otherwise"
+   ],
+   "claude": {
+    "cats": [
+     "one_record_placed_otherwise"
+    ],
+    "basis": "explicit",
+    "quote": "[P0002] 'We used routine vital sign data collected from the first 4 h of the ICU stay'; [P0014] 'The probability of new-onset shock from each ML model was used to predict ICU and in-hospital mortality using logistic regression, before and after adjustment...' - one record per stay anchored to ICU admission (block 1), not to the end of the stay; the cohort used for the mortality AUROC is not specified."
+   },
+   "codex": {
+    "cats": [
+     "one_record_placed_otherwise"
+    ],
+    "basis": "structural",
+    "quote": "Both mortality tasks use one patient-admission record based on the first 4 h after ICU admission: P0012 specifies “variables recorded during ICU block 1 (first 4 h of the ICU stay)”; P0014 uses the resulting shock probability for mortality regression. Adjustment for “discharge ICD code for shock” adds an end-dependent covariate but does not place the record relative to discharge or death."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "records_placed_otherwise"
+   ],
+   "claude": {
+    "cats": [
+     "records_placed_otherwise"
+    ],
+    "basis": "explicit",
+    "quote": "[P0010] 'We separated each ICU stay into 4-h blocks timed from ICU admission'; [P0012] 'variables recorded during ICU block 1 (first 4 h of the ICU stay)'; [P0013] derivation cohort 75 % (n = 8478) - training records are block-1 (admission-anchored) features, one per stay."
+   },
+   "codex": {
+    "cats": [
+     "records_placed_otherwise"
+    ],
+    "basis": "structural",
+    "quote": "P0012–P0014: one first-4-h feature record per patient-admission underlies the shock models and subsequent mortality regressions. P0013 divides the population into “derivation (75 % ... ) and validation (25 % ... ) cohorts.” A separate training split for the mortality regressions is not specified; no end-relative record selection is described."
+   }
+  }
+ },
+ "FT0916": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "[P0040] 'We used the temporal data by converting it into values averaged over the duration of stay.' One record per stay, aggregated over the whole stay up to death or discharge. Evaluated by 3x3 nested cross-validation on random forests (MCC and accuracy; no AUROC reported) [P0039]."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0040: “We used the temporal data by converting it into values averaged over the duration of stay.” This produces one whole-stay record per ICU stay, extending through death or discharge (P0041). Evaluation reports MCC and accuracy, not AUROC."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "[P0040] 'converting it into values averaged over the duration of stay'; the same per-stay records are used for training in the nested cross-validation [P0039]. Length-of-stay features (Table V) also show whole-stay aggregation."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0040: “values averaged over the duration of stay”; P0039: “3 × 3 nested cross-validation.” Training folds therefore use the same single whole-stay record per stay, aggregated through death or discharge."
+   }
+  }
+ },
+ "FT0936": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "one_record_placement_not_stated"
+   ],
+   "claude": {
+    "cats": [
+     "one_record_placement_not_stated"
+    ],
+    "basis": "structural",
+    "quote": "Each of the 130 patients is one row (\"The data set was randomly segregated into training (80%) and test data (20%)\", S07.01), so the AUROC is computed on one record per stay. The features are admission/24-h values (APACHE III at admission, total medications and MRC-ICU at 24 hours) plus ICU LOS (Model I, S07). The report never states a prediction time relative to death or discharge, and no window is placed relative to the end of the stay. The end dependence comes only from the LOS feature, so placement is coded as not stated."
+   },
+   "codex": {
+    "cats": [
+     "one_record_placement_not_stated"
+    ],
+    "basis": "structural",
+    "quote": "Across all four tasks, one static record per patient is inferred from the 130-patient data set and patient-level variables (P0016–P0019). P0019 includes “LOS” and “total medications at 24 hours,” but does not place the prediction record relative to discharge or death. End-dependent LOS alone does not establish record placement."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "one_record_placement_not_stated"
+   ],
+   "claude": {
+    "cats": [
+     "one_record_placement_not_stated"
+    ],
+    "basis": "structural",
+    "quote": "The training set is the same patient-level table (an 80% random split, 10-fold CV repeated 10 times; S07.01). That gives one record per ICU stay, built from admission and 24-h variables plus LOS, and no timing relative to the end of the stay is stated."
+   },
+   "codex": {
+    "cats": [
+     "one_record_placement_not_stated"
+    ],
+    "basis": "structural",
+    "quote": "P0021: “The data set was randomly segregated into training (80% of total data set) and test data (20% of total data set).” Thus training uses the same single patient-level records; no separate training-record timing is described. This applies to models I–III and the submodel (P0031)."
    }
   }
  },
@@ -1371,6 +2628,48 @@
    }
   }
  },
+ "FT0967": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0081: 'we also included variables known only at the end of the ICU stay such as the length of the ICU stay and the presence of organ failures'; P0083: 87 099 observations = patients (readmissions removed), randomly split into learning (43 550) and test (43 549) samples. One whole-stay record per ICU stay, completed only at death/discharge (SAPS II itself from first 24 h)."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0083: “87 099 observations corresponding to the patients”; ICU readmissions within the same hospital stay were removed. P0081: predictors include “variables known only at the end of the ICU stay such as the length of the ICU stay and the presence of organ failures.” Thus each evaluated patient contributes one complete-stay record, anchored at ICU-stay completion."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0083/P0071: learning sample of 43 550 observations (one per patient/ICU stay, same predictors incl. length of ICU stay and organ failures known only at end of ICU stay, P0081), used for model fitting and five-fold cross-validation."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0083: the same patient-record dataset was “randomly divided in a learning and a test sample of 43 550 and 43 549 observations.” Training therefore also uses one complete-stay record per included patient, with the end-of-ICU-stay predictors described in P0081."
+   }
+  }
+ },
  "FT0974": {
   "evaluation": {
    "agree": true,
@@ -1424,14 +2723,14 @@
      "single_record_placed_before_end"
     ],
     "basis": "explicit",
-    "quote": "T01-N1: 'Window start time defined as 17 hours before ICU discharge or death' (W = 5 h for Calvert 2016a/b). Each stay yields one feature vector over this window (S04.04; Table 5: features over [t_{i,w} − W, t_{i,w}]), and the AUROC comes from 5-fold CV over stays (S05)."
+    "quote": "Calvert et al. (2016a), W=5: T01-N1 'Window start time defined as 17 hours before ICU discharge or death.' Entire-stay tasks (Grnarova, Luo and Rumshisky, Wojtusiak): Window = 'Entire stay' (T01-R13C01, T02-R05/R07/R11/R12/R15C01); features use the window [t_{i,w} - W, t_{i,w}] (Table 5), so the window runs up to the end of the stay (structural). Each stay contributes one row in the cohort ('Sample size'), and AUROC comes from '5-fold cross-validation' (S05)."
    },
    "codex": {
     "cats": [
      "single_record_placed_before_end"
     ],
-    "basis": "explicit",
-    "quote": "For both Calvert replications, Table 1 specifies one 5-hour window per stay (T01-R04C01, T01-R05C01): “Window start time defined as 17 hours before ICU discharge or death” (T01-N1). Thus the aggregated evaluation record covers 17–12 hours before the end."
+    "basis": "structural",
+    "quote": "One aggregated record per stay per task is implied by §2.4/P0018 and Table 5: features include the 'first, last, minimum, and maximum value across the window.' Calvert: W=5 h (T01-R05C01), with 'Window start time defined as 17 hours before ICU discharge or death' (T01-N1), giving a window from 17 to 12 h before the end. All six other tasks use 'Entire stay' (T01-R13C01; T02-R05C01, R07C01, R11C01, R12C01, R15C01), structurally anchoring their aggregate records to stay end; ICU versus hospital stay is not clarified."
    }
   },
   "training": {
@@ -1444,14 +2743,14 @@
      "only_records_placed_before_end"
     ],
     "basis": "structural",
-    "quote": "S05: 'We use 5-fold cross-validation to obtain estimates of model performance... stays were grouped in the same fold.' The training folds come from the same replication dataset, so each stay gives one record in the 5 h window that starts 17 h before ICU discharge or death (T01-N1)."
+    "quote": "S05: 'We use 5-fold cross-validation to obtain estimates of model performance. When a patient had multiple stays in the dataset, we ensured that stays were grouped in the same fold.' Training folds come from the same one-record-per-stay dataset, so every training record has the same end-anchored placement (17 h before discharge or death for Calvert 2016a; the whole stay up to its end for the entire-stay tasks)."
    },
    "codex": {
     "cats": [
      "only_records_placed_before_end"
     ],
-    "basis": "explicit",
-    "quote": "The same end-anchored, 5-hour-window replication datasets supply training records: “We use 5-fold cross-validation” (P0021) and evaluate classifiers “trained using replication datasets for each study” (P0022). One aggregated record per included stay, covering 17–12 hours before ICU discharge or death (Table 1; T01-N1)."
+    "basis": "structural",
+    "quote": "For this report's reproduction models, training uses the same extracted records described above: 'We use 5-fold cross-validation' (P0021) and evaluate 'classifiers trained using replication datasets for each study' (P0022). Thus one end-anchored record per stay per task is inferred for training as well. No additional training windows are described; separate training-record selection in the original studies is not established."
    }
   }
  },
@@ -1581,6 +2880,90 @@
    }
   }
  },
+ "FT1155": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0070: 'Graph nodes represent patients... Four numeric variables are available: age, length of ICU stay (hours), weight at ICU admission, and weight at ICU discharge.' P0095: test set of 96 nodes. Each stay is one node, and its features (LOS, discharge weight) are only known at the end of the ICU stay, so the single evaluated record is placed at discharge/death."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0070: node features include “length of ICU stay (hours)” and “weight at ICU discharge,” structurally fixing the record to the completed ICU stay. P0080 distinguishes separate stays of the same patient; P0095 partitions nodes into training, validation and test sets, implying one evaluated node-record per included stay."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0095: 'The nodes in the graph (a total of 637 patients) were partitioned into three disjoint subsets... training set with 445 samples'. Training nodes have the same static node features as the test nodes, including LOS and discharge weight (P0070), so each training record is also fixed at the end of the stay."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0095: “The nodes in the graph … were partitioned into three disjoint subsets: training, validation, and test,” including 445 training samples. Thus training uses the same one-record-per-stay representation, with completed ICU length of stay and discharge weight (P0070)."
+   }
+  }
+ },
+ "FT1168": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0046: 'I used 9699 ICU stays assuming all of them are unique patients'; S09.02/T01: 20% test set (1812 records); features are whole-stay summaries: LOS (P0025, the length of the given ICU stay), MVAMOUNT 'administered to the patient within the ICU stay' (P0043), 'I used average values for analysis in blood and urine measurement when patients have more than one tests' (P0117). The whole-stay aggregation, including total LOS, places the single record at the end of the stay. The report gives accuracy/MAE, not AUROC."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "One summary record per ICU stay, structurally anchored at completion through full-stay LOS and averaged measurements: P0025 defines LOS for the given ICU stay; P0116 treats repeat ICU stays as separate patients; P0117: 'I used average values for analysis in blood and urine measurement when patients have more than one tests.' Applies to raw and clustered models. The report evaluates accuracy/MAE, not AUROC."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "P0105: 'The main data set was randomly split in 80%, 20% ratio as training and testing set'; T01: training set of 7247 records with the same one-record-per-stay, whole-stay features (LOS, MVAmount, PatientWeight, BLOOD, URINE, chartvalue; E04/E05)."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "The same completed-stay summary records are used for training: P0105: 'The main data set was randomly split in 80%, 20% ratio as training and testing set.' Thus one record per training stay, containing full-stay LOS and averaged measurements (P0025, P0116–P0117), for both raw and clustered models."
+   }
+  }
+ },
  "FT1170": {
   "evaluation": {
    "agree": true,
@@ -1634,14 +3017,14 @@
      "other_selection"
     ],
     "basis": "explicit",
-    "quote": "[P0017] \"When evaluating the model, patients who died in the ICU had the end of the window set to 0, 4, 8, 16, and 24 hours before mortality. If the patient did not expire in the ICU, then a random time window during their ICU stay was used\". This is a mixed selection with one record per stay in each lead-time task. For ICU deaths, the record is placed at a fixed time before death. For survivors and for patients who died after ICU discharge, it is placed at a random time during the stay, not relative to the end. Also see the Figure 2 caption [P0027]."
+    "quote": "[P0017] \"When evaluating the model, patients who died in the ICU had the end of the window set to 0, 4, 8, 16, and 24 hours before mortality. If the patient did not expire in the ICU, then a random time window during their ICU stay was used as was done during normal model development, and their outcome was set to zero.\" Note: one record per stay for each lead time. Patients who died in the ICU are placed before death; all other patients get a random-time window, so the evaluated set is mixed."
    },
    "codex": {
     "cats": [
      "other_selection"
     ],
     "basis": "explicit",
-    "quote": "P0017: One window per stay per lead-time AUROC, with mixed placement: ICU deaths had windows ending “0, 4, 8, 16, and 24 hours before mortality”; otherwise, “a random time window during their ICU stay was used.” The five lead times are separate evaluations, not several records pooled into one AUROC."
+    "quote": "P0017: outcome-conditioned selection, with one record per stay for each separately evaluated lead time. ICU deaths: “the end of the window set to 0, 4, 8, 16, and 24 hours before mortality.” Other stays: “a random time window during their ICU stay was used.” Thus each AUROC mixes end-anchored death records and randomly placed comparison records."
    }
   },
   "training": {
@@ -1654,14 +3037,14 @@
      "records_placed_otherwise"
     ],
     "basis": "explicit",
-    "quote": "[P0017] \"the models were trained as detailed above using a random time window during the patient's ICU stay\"; [P0016] \"ti,w ∼U[ti,adm, min(ti,dis, ti,dnr)]\"; [P0024] \"a window of length W = 4 hours located at a random time point during a patient's ICU stay\". Each stay contributes one training record, placed at a random time rather than relative to the end of the stay."
+    "quote": "[P0017] \"the models were trained as detailed above using a random time window during the patient's ICU stay\"; [P0016] \"ti,w ~ U[ti,adm, min(ti,dis, ti,dnr)]\"; [P0024] \"a window of length W = 4 hours located at a random time point during a patient's ICU stay\". One random-time record per stay."
    },
    "codex": {
     "cats": [
      "records_placed_otherwise"
     ],
     "basis": "explicit",
-    "quote": "P0017: “the models were trained as detailed above using a random time window during the patient’s ICU stay.” T04 specifies “a single window of data occurring at a random time”—one training record per stay, randomly placed rather than fixed relative to death or discharge."
+    "quote": "P0017: “the models were trained as detailed above using a random time window during the patient’s ICU stay.” T04 specifies “a single window of data occurring at a random time during a patient’s ICU stay”: one training record per stay, randomly placed rather than fixed relative to its end."
    }
   }
  }

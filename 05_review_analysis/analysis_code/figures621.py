@@ -102,7 +102,7 @@ def fig2():
     ax.text(.25, -1.02, f"{nm(DES[2])} {tb[DES[2]]}, unclassified {N['tasks_unclassified']}.", fontsize=6.4, color=PAL['muted'])
     ur = N['unclassified_reason']   # v9 re-review: why a study has no classified task
     ax.text(.25, -1.22, f"No classified task ({cb.get('none classified', 0)}): time placement of the input not reported {ur.get('missing', 0)}, input built another way", fontsize=6.4, color=PAL['muted'])
-    ax.text(.25, -1.38, f"(e.g., whole stay) {ur.get('other structure', 0)}, coders differed {ur.get('coders differ', 0)}, coding unresolved {ur.get('pending', 0)}.", fontsize=6.4, color=PAL['muted'])
+    ax.text(.25, -1.38, f"(e.g., one random-time window) {ur.get('other structure', 0)}, coders differed {ur.get('coders differ', 0)}, coding unresolved {ur.get('pending', 0)}.", fontsize=6.4, color=PAL['muted'])
     save(f, 'fig2_prisma')
 
 
