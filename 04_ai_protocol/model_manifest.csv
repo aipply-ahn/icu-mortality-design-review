@@ -24,10 +24,10 @@ model_outputs/corr_check_calls,other check,claude,claude-opus-5-5,medium,188
 model_outputs/corr_check_calls,other check,codex,gpt-6.1-sol,high,188
 model_outputs/design_review_calls,other check,claude,claude-opus-5-5,medium,289
 model_outputs/design_review_calls,other check,codex,gpt-6.1-sol,high,289
-model_outputs/end_record_check_calls,8. Answer categories,claude,claude-opus-5-5,medium,86
-model_outputs/end_record_check_calls,8. Answer categories,codex,gpt-6.1-sol,high,86
-model_outputs/end_subtype_calls,8. Answer categories,claude,claude-opus-5-5,medium,73
-model_outputs/end_subtype_calls,8. Answer categories,codex,gpt-6.1-sol,high,73
+model_outputs/end_record_check_calls,8. Answer categories,claude,claude-opus-5-5,medium,98
+model_outputs/end_record_check_calls,8. Answer categories,codex,gpt-6.1-sol,high,98
+model_outputs/end_subtype_calls,8. Answer categories,claude,claude-opus-5-5,medium,136
+model_outputs/end_subtype_calls,8. Answer categories,codex,gpt-6.1-sol,high,136
 model_outputs/evidence_check_calls,other check,claude,claude-opus-5-5,medium,2126
 model_outputs/evidence_check_calls,other check,codex,gpt-6.1-sol,high,2126
 model_outputs/field_decide_calls,5. Reconciliation,claude,claude-opus-5-5,medium,6812
@@ -38,8 +38,8 @@ model_outputs/key_link_check_calls,other check,claude,claude-opus-5-5,medium,11
 model_outputs/key_link_check_calls,other check,codex,gpt-6.1-sol,high,11
 model_outputs/ladder_verify_calls,9. Performance rows,claude,claude-opus-5-5,medium,598
 model_outputs/ladder_verify_calls,9. Performance rows,codex,gpt-6.1-sol,high,250
-model_outputs/mixed_scope_check_calls,7. Experiment scope,claude,claude-opus-5-5,medium,97
-model_outputs/mixed_scope_check_calls,7. Experiment scope,codex,gpt-6.1-sol,high,97
+model_outputs/mixed_scope_check_calls,7. Experiment scope,claude,claude-opus-5-5,medium,99
+model_outputs/mixed_scope_check_calls,7. Experiment scope,codex,gpt-6.1-sol,high,99
 model_outputs/mod_classify_calls,other check,claude,claude-opus-5-5,medium,524
 model_outputs/mod_classify_calls,other check,codex,gpt-6.1-sol,high,524
 model_outputs/opsum_check_calls,other check,claude,claude-opus-5-5,medium,26
@@ -50,6 +50,8 @@ model_outputs/perf_row_check_calls,9. Performance rows,claude,claude-opus-5-5,me
 model_outputs/perf_row_check_calls,9. Performance rows,codex,gpt-6.1-sol,high,523
 model_outputs/perf_verify_calls,other check,claude,claude-opus-5-5,medium,116
 model_outputs/perf_verify_calls,other check,codex,gpt-6.1-sol,high,71
+model_outputs/post_info_calls,6c. Analysis rule v11,claude,claude-opus-5-5,medium,26
+model_outputs/post_info_calls,6c. Analysis rule v11,codex,gpt-6.1-sol,high,26
 model_outputs/premise_check_calls,other check,claude,claude-opus-5-5,medium,26
 model_outputs/premise_check_calls,other check,codex,gpt-6.1-sol,high,26
 model_outputs/quote_fix_calls,other check,claude,claude-opus-5-5,medium,49
@@ -76,9 +78,11 @@ model_outputs/structure_v6_calls,6. Second pass,claude,claude-opus-5-5,medium,15
 model_outputs/structure_v6_calls,6. Second pass,codex,gpt-6.1-sol,high,1580
 model_outputs/structure_v9_calls,6a. Input-window re-review,claude,claude-opus-5-5,medium,685
 model_outputs/structure_v9_calls,6a. Input-window re-review,codex,gpt-6.1-sol,high,685
-model_outputs/task_scope_calls,7. Experiment scope,claude,claude-opus-5-5,medium,167
-model_outputs/task_scope_calls,7. Experiment scope,codex,gpt-6.1-sol,high,167
-model_outputs/value_classify_calls,8. Answer categories,claude,claude-opus-5-5,medium,562
-model_outputs/value_classify_calls,8. Answer categories,codex,gpt-6.1-sol,high,562
-model_outputs/value_source_check_calls,8. Answer categories,claude,claude-opus-5-5,medium,721
-model_outputs/value_source_check_calls,8. Answer categories,codex,gpt-6.1-sol,high,721
+model_outputs/task_group_calls,6c. Analysis rule v11,claude,claude-opus-5-5,medium,146
+model_outputs/task_group_calls,6c. Analysis rule v11,codex,gpt-6.1-sol,high,146
+model_outputs/task_scope_calls,7. Experiment scope,claude,claude-opus-5-5,medium,173
+model_outputs/task_scope_calls,7. Experiment scope,codex,gpt-6.1-sol,high,173
+model_outputs/value_classify_calls,8. Answer categories,claude,claude-opus-5-5,medium,739
+model_outputs/value_classify_calls,8. Answer categories,codex,gpt-6.1-sol,high,739
+model_outputs/value_source_check_calls,8. Answer categories,claude,claude-opus-5-5,medium,822
+model_outputs/value_source_check_calls,8. Answer categories,codex,gpt-6.1-sol,high,822

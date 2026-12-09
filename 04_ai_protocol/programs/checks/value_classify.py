@@ -33,7 +33,10 @@ CATS = {
     'task.evaluation_records': (['one_record_per_stay', 'every_prediction_time', 'selected_prediction_times', 'one_summary_per_patient', 'only_record_before_end_of_stay', 'other_selection', 'not_stated'],
                                 "Which records are used to compute the AUROC. one_summary_per_patient: maximum or last score of repeated predictions per patient."),
     'task.record_clock_time': (['fixed_clock_time', 'end_of_stay', 'every_available_time', 'icu_admission', 'other_anchor', 'not_stated', 'training_only_entry'],
-                               "What fixes the clock time of the EVALUATION records. training_only_entry if the value is only about training records."),
+                               "What fixes the clock time of the EVALUATION records. training_only_entry if the value is only about training records. "
+                               "fixed_clock_time ONLY when the records are taken at a stated time of day (e.g. midnight, 06:00, 00/06/12/18 h) whatever the time of admission or of the end; "
+                               "a record placed a fixed number of hours after ICU admission (e.g. at 24 h) takes its clock time from the admission -> icu_admission; "
+                               "a record placed a fixed number of hours before death or discharge -> end_of_stay (round 11 clarification)."),
     'task.training_records': (['relative_to_end_of_stay', 'not_relative_to_end'],
                               "Whether the training records were selected relative to the end of the stay (death or discharge)."),
 }

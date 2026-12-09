@@ -1,0 +1,1880 @@
+{
+ "FT0048": [
+  {
+   "study": "FT0048",
+   "index": 0,
+   "unit": "in-hospital mortality, entire ICU stay",
+   "old": "[in-hospital mortality, entire ICU stay] end_anchored [whole_stay; end: ICU stay] (explicit): \"processing the entire duration of each patient's stay in ICU\"; predictions \"consider data across each patient's entire intensive care unit stay\"; also uses \"length of stay\" and \"last care-unit\"",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_diagnoses_or_codes",
+    "other_end_information",
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [
+     "total_length_of_stay",
+     "discharge_diagnoses_or_codes",
+     "other_end_information"
+    ],
+    "quote": "Window: P0018 \"processing the entire duration of each patient's stay in ICU\"; T02 \"predictions consider data across each patient's entire intensive care unit stay\". Post-prediction inputs: P0023 features include \"last care-unit ... length of stay, most occurring ICD code, second most occurring ICD code, and total number of unique ICD codes\"; F01 \"Top and second ICD codes are the two most frequently occurring ICD codes throughout the entire ICU stay\"; P0034 \"the model for the entire stay includes additional features, such as length of stay, not available to the earlier time frames\"."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [
+     "total_length_of_stay",
+     "discharge_diagnoses_or_codes",
+     "other_end_information"
+    ],
+    "quote": "T02: predictions “consider data across each patient's entire intensive care unit stay.” §2.3 [P0023] includes “last care-unit,” “length of stay,” and the most/second-most occurring ICD codes and total unique ICD codes. F01: ICD codes are aggregated “throughout the entire ICU stay.”"
+   }
+  }
+ ],
+ "FT0050": [
+  {
+   "study": "FT0050",
+   "index": 0,
+   "unit": "1-year mortality after ICU admission",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): \"First day after ICU admission\" and \"First findings after ICU admission\" combined with complications and treatment-use indicators defined as \"During hospitalization\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "during_stay_event_indicators"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "during_stay_event_indicators",
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "Table S9/S10 footnotes: 'First day after ICU admission' (SOFA, HR, MBP, RR, GCS) and 'First findings after ICU admission' (labs); P0013 'we considered only the initial measurement after ICU admission'. Sepsis, AKI and use of neuroblock/norepinephrine/NSAID/vasopressin/opiates etc. footnoted 'c During hospitalization' (S9). Ocular disease and comorbidities 'identified using ... ICD-9 ... ICD-10 codes' (P0013), covering ocular disease 'before or during ICU stay' (P0019); Limitations: 'reliance on ICD coding' (P0040)."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "during_stay_event_indicators"
+    ],
+    "quote": "Table S10: “First day after ICU admission” (SUP1.P763) and “First findings after ICU admission” (SUP1.P765). Table S9 labels sepsis, AKI and treatment-use indicators (SUP1.P685–P694) as “During hospitalization” (SUP1.P716)."
+   }
+  }
+ ],
+ "FT0074": [
+  {
+   "study": "FT0074",
+   "index": 0,
+   "unit": "death within 30 days of admission, 22 variables",
+   "old": "[death within 30 days of admission, 22 variables] end_anchored [end_dependent_other; end: hospital stay] (structural): admission and post-ICU-transfer values combined with \"Total length of stay in the hospital\" (known only at the end of the hospital stay)",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "Table 1: 'Platelet values at admission' / 'Platelet values right after transfer to ICU' (same for lymphocytes, hemoglobin), 'Days of stay from admission to ICU transfer'; 'Total LOS: Total length of stay in the hospital' [T01-R22C01]; P0021: 'Length of Stay and Days to Intensive Care Unit Transfer, are unknown at the time of admission'"
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "Table 1: laboratory values are taken “at admission” and “right after transfer to ICU” (T01-R11C01–R19C01); Total LOS is “Total length of stay in the hospital” (T01-R22C01)."
+   }
+  }
+ ],
+ "FT0116": [
+  {
+   "study": "FT0116",
+   "index": 0,
+   "unit": "discharge status, static (experiment 1)",
+   "old": "end_anchored (\"Only time-points which are recorded in the dataset as corresponding to discharged alive or dead within the next hour, were eligible for selection.\")",
+   "window": "end_relative_window",
+   "post_info": [],
+   "claude": {
+    "task": 1,
+    "base_window": "end_relative_window",
+    "post_info": [],
+    "quote": "S06.08 (P0105): 'Only time-points which are recorded in the dataset as corresponding to discharged alive or dead within the next hour, were eligible for selection' — single hourly snapshot of 6 variables in the last hour before discharge/death"
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "end_relative_window",
+    "post_info": [],
+    "quote": "P0105: “patient's physiological/pharmacological status within the last hour before discharge/death”; only time-points corresponding to discharge alive or dead “within the next hour” were eligible. P0034: input contains the same six clinical variables; discharge status is the outcome."
+   }
+  },
+  {
+   "study": "FT0116",
+   "index": 1,
+   "unit": "discharge status, static (experiment 2)",
+   "old": "end_anchored (\"within 1 h before the patient is discharged alive\"; \"within 1 h before the patient died\")",
+   "window": "end_relative_window",
+   "post_info": [],
+   "claude": {
+    "task": 2,
+    "base_window": "end_relative_window",
+    "post_info": [],
+    "quote": "P0054: 'all data instances are readings within 1 h before the patient is discharged alive ... or within 1 h before the patient died' (1064 records, one per patient)"
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "end_relative_window",
+    "post_info": [],
+    "quote": "P0054: static inputs are “readings within 1 h before the patient is discharged alive” or “within 1 h before the patient died.” P0107: inputs contain six physiological/pharmacological variables; no post-prediction input items are described."
+   }
+  },
+  {
+   "study": "FT0116",
+   "index": 2,
+   "unit": "discharge status, temporal (five hours before discharge/death)",
+   "old": "end_anchored (\"five records per patient – one reading for each of the 5 h before discharge/death\")",
+   "window": "end_relative_window",
+   "post_info": [],
+   "claude": {
+    "task": 3,
+    "base_window": "end_relative_window",
+    "post_info": [],
+    "quote": "P0054/P0108: 'five records per patient – one reading for each of the 5 h before discharge/death'; weighted sum with weights 0.1–0.3 by hour before discharge/death"
+   },
+   "codex": {
+    "task": 3,
+    "base_window": "end_relative_window",
+    "post_info": [],
+    "quote": "P0054: “five records per patient – one reading for each of the 5 h before discharge/death.” P0055: these are combined into one severity classification per patient. P0107: inputs contain the same six physiological/pharmacological variables; no post-prediction input items are described."
+   }
+  }
+ ],
+ "FT0224": [
+  {
+   "study": "FT0224",
+   "index": 0,
+   "unit": "short-term mortality (in hospital or within 30 days after discharge), multimodal",
+   "old": "[short-term mortality (in hospital or within 30 days after discharge), multimodal] end_anchored [whole_stay; end: hospital stay] (structural): \"all structured variables and discharge clinical notes associated with each hospital admission were included\"; \"not based on a predefined early observation window\"; \"only discharge summaries were included\"; severity scores from \"the first 24 hours of ICU admission\" are one component",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_note",
+    "during_stay_event_indicators",
+    "other_end_information",
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_note",
+     "discharge_diagnoses_or_codes",
+     "total_length_of_stay",
+     "during_stay_event_indicators",
+     "other_end_information"
+    ],
+    "quote": "P0071: \"all structured variables and discharge clinical notes associated with each hospital admission were included... not based on a predefined early observation window\" (scores SOFA/SAPS II/LODS from first 24 h); P0085: \"only discharge summaries were included\"; P0042: CCI from ICD diagnosis codes; P0069: administrative data incl. \"length of hospital stay\", pharmaceutical data \"administered during hospitalization\" (only total_icu_los excluded, P0073/P0096); Fig 6 feature \"status_Discontinued via patient discharge\"."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [
+     "total_length_of_stay",
+     "during_stay_event_indicators",
+     "discharge_note",
+     "other_end_information"
+    ],
+    "quote": "P0071: “all structured variables and discharge clinical notes associated with each hospital admission were included”; “not based on a predefined early observation window.” P0069 includes “length of hospital stay” and “medications administered during hospitalization.” P0085: “only discharge summaries were included.” F06-TL2 includes “status_Discontinued via patient discharge.” P0073/P0096 exclude total_icu_los specifically."
+   }
+  },
+  {
+   "study": "FT0224",
+   "index": 1,
+   "unit": "short-term mortality (in hospital or within 30 days after discharge), baseline",
+   "old": "[short-term mortality (in hospital or within 30 days after discharge), baseline] end_anchored [whole_stay; end: hospital stay] (structural): \"trained solely on primary structured data\" within the \"retrospective admission-level design in which all structured variables ... associated with each hospital admission were included\"; primary variables include \"length of hospital stay\" and \"medications administered during hospitalization\"",
+   "window": "whole_stay",
+   "post_info": [
+    "during_stay_event_indicators",
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 2,
+    "base_window": "whole_stay",
+    "post_info": [
+     "total_length_of_stay",
+     "during_stay_event_indicators"
+    ],
+    "quote": "P0097: baseline \"trained solely on primary structured data (see Subsection 4.3)\" within the admission-level design of P0071 (\"all structured variables ... associated with each hospital admission\"); P0069: primary variables include \"length of hospital stay\" and \"medications administered during hospitalization\"; T07-N1: baseline excludes clinical scores and notes."
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "whole_stay",
+    "post_info": [
+     "total_length_of_stay",
+     "during_stay_event_indicators"
+    ],
+    "quote": "P0097: baseline classifiers were “trained solely on primary structured data.” P0071 describes inclusion of “all structured variables ... associated with each hospital admission,” without “a predefined early observation window.” P0069 lists primary variables including “length of hospital stay” and “medications administered during hospitalization.” P0073/P0096 exclude total_icu_los specifically."
+   }
+  }
+ ],
+ "FT0324": [
+  {
+   "study": "FT0324",
+   "index": 0,
+   "unit": "in-hospital mortality, ages 40-70, admission types combined | MIMIC III",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): evaluated inputs include \"total length of stay in the hospital\" and \"length of the most recent stay in ICU\"; collection windows for the other predictors are not stated.",
+   "window": "differ",
+   "post_info": [
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "§3.2: \"Data related to temporal characteristics consists of the total length of stay in the hospital and the length of the most recent stay in ICU\"; \"We consider the total number of lab tests from the lab events table\". Table 5 selected inputs: Total Lab Tests, Total caregivers, Total Chart Measures, Average Efficacy of Caregiver, Age, Length of hospital stay, Length of ICU stay, OASIS. Process counts are stay totals and no other window is given."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "not_stated",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "§3.2 [P0026]: “total length of stay in the hospital and the length of the most recent stay in ICU”; both are evaluated predictors in Table 5. §3.2 [P0026–P0030] describes OASIS and healthcare-process predictors without stating their collection windows."
+   }
+  }
+ ],
+ "FT0373": [
+  {
+   "study": "FT0373",
+   "index": 0,
+   "unit": "in-hospital mortality, features upon admission and at the time of discharge | eICU-CRD",
+   "old": "end_anchored [end_dependent_other; end: not stated (ICU versus hospital stay)] (structural): combines the \"first 24-hour monitoring period after patient's admission\" with the \"last 24-hour before patient's discharge\", otherwise the \"penultimate 24-hour\".",
+   "window": "differ",
+   "post_info": "differ",
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "Sec. 4.1 (eICU-CRD): \"(1) for features upon admission, the mean of each continuous physiological parameter within the first 24-hour monitoring period after patient's admission is extracted; (2) for features at the time of discharge, we extract the mean if the data within the last 24-hour before patient's discharge exists, otherwise we backtrack to penultimate 24-hour and calculate the mean.\" The base window is the first 24 h after admission. The discharge-time means (last 24 h, otherwise the penultimate 24 h) are end-selected measurements, so they are post-prediction input. The report does not say whether 'discharge' means ICU or hospital discharge."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "end_relative_window",
+    "post_info": [],
+    "quote": "Section 4.1 [P0106]: combines the “first 24-hour monitoring period after patient's admission” with means from the “last 24-hour before patient's discharge,” otherwise the “penultimate 24-hour.” This includes a substantive discharge-relative input window, rather than a single end-selected measurement."
+   }
+  }
+ ],
+ "FT0398": [
+  {
+   "study": "FT0398",
+   "index": 0,
+   "unit": "MIMIC-IV 30-day post-discharge mortality, pre-discharge hourly snapshots",
+   "old": "end_anchored [fixed_history; end: hospital stay] (explicit): 'non-accumulated 1-hour bins before discharge'",
+   "window": "differ",
+   "post_info": [],
+   "claude": {
+    "task": 1,
+    "base_window": "end_relative_window",
+    "post_info": [],
+    "quote": "S10.04: 'pre-discharge hourly snapshot evaluation ... uses non-accumulated 1-hour bins before discharge'; S10.02: 'Discharge notes are absent at pre-discharge timepoints.'"
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "repeated",
+    "post_info": [],
+    "quote": "§5.4 (P0053): “non-accumulated 1-hour bins before discharge”; §6.2 (P0062): “hourly bins are evaluated independently.” P0031: discharge notes are absent at pre-discharge timepoints."
+   }
+  },
+  {
+   "study": "FT0398",
+   "index": 1,
+   "unit": "MIMIC-IV 90-day post-discharge mortality, pre-discharge hourly snapshots",
+   "old": "end_anchored [fixed_history; end: hospital stay] (explicit): 'non-accumulated 1-hour bins before discharge'",
+   "window": "differ",
+   "post_info": [],
+   "claude": {
+    "task": 2,
+    "base_window": "end_relative_window",
+    "post_info": [],
+    "quote": "S10.04: 'non-accumulated 1-hour bins before discharge'; F02 axis 'Hours before discharge'; P0031: 'discharge notes are treated as absent at pre-discharge timepoints.'"
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "repeated",
+    "post_info": [],
+    "quote": "§5.4 (P0053): “non-accumulated 1-hour bins before discharge”; §6.2 (P0062): “hourly bins are evaluated independently.” P0031: discharge notes are absent at pre-discharge timepoints."
+   }
+  },
+  {
+   "study": "FT0398",
+   "index": 2,
+   "unit": "eICU 10-day in-hospital mortality, pre-discharge hourly snapshots",
+   "old": "end_anchored [fixed_history; end: hospital stay] (explicit): 'disjoint 1-hour bins before discharge'; axis 'Hours before discharge'; 'pre-discharge hourly bins under the 24-hour benchmark setup'",
+   "window": "differ",
+   "post_info": [],
+   "claude": {
+    "task": 3,
+    "base_window": "end_relative_window",
+    "post_info": [],
+    "quote": "F02: 'disjoint 1-hour bins before discharge', axis 'Hours before discharge'; Table A.1: 'pre-discharge hourly bins under the 24-hour benchmark setup'"
+   },
+   "codex": {
+    "task": 3,
+    "base_window": "repeated",
+    "post_info": [],
+    "quote": "Fig. 2: “disjoint 1-hour bins before discharge”; P0062: “hourly bins are evaluated independently.” Table A.1 (XT09-R03C03): “pre-discharge hourly bins under the 24-hour benchmark setup.”"
+   }
+  },
+  {
+   "study": "FT0398",
+   "index": 3,
+   "unit": "MIMIC-IV 30-day post-discharge mortality, final timepoint, Note",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): the input is 'discharge-note text'; 'discharge notes are produced only at the point of discharge'",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_note"
+   ],
+   "claude": {
+    "task": 4,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "S10.02: input is 'discharge-note text'; P0006: 'discharge notes are produced only at the point of discharge'; P0061: 'note modality becomes available only at discharge'"
+   },
+   "codex": {
+    "task": 4,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "§5.2 (P0049): “discharge-note text”; Introduction (P0006): “discharge notes are produced only at the point of discharge.” The discharge note alone falls under the stay-summary fallback."
+   }
+  },
+  {
+   "study": "FT0398",
+   "index": 4,
+   "unit": "MIMIC-IV 30-day post-discharge mortality, final timepoint, Tabular + Note",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): input includes 'discharge-note text', which is available 'only at discharge'",
+   "window": "differ",
+   "post_info": [
+    "discharge_note"
+   ],
+   "claude": {
+    "task": 5,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "P0030/S10.03: final timepoint = 'last available timepoint per patient'; S10.02 modalities include 'discharge-note text'; P0061: note 'available only at discharge'"
+   },
+   "codex": {
+    "task": 5,
+    "base_window": "not_stated",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "§5.2 (P0049): “tabular EHR context (demographics, diagnosis codes, procedure codes, and prescription codes)” and “discharge-note text.” P0006 places the note at discharge; the temporal coverage of the remaining tabular input is unspecified."
+   }
+  },
+  {
+   "study": "FT0398",
+   "index": 5,
+   "unit": "MIMIC-IV 30-day post-discharge mortality, final timepoint, Lab/Vital + Note",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): input includes 'discharge-note text', which is available 'only at discharge'",
+   "window": "differ",
+   "post_info": [
+    "discharge_note"
+   ],
+   "claude": {
+    "task": 6,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "P0030: 'each patient contributes the final available observation'; Lab/Vital 'follow actual observation history'; note 'available only at discharge' (P0061)"
+   },
+   "codex": {
+    "task": 6,
+    "base_window": "not_stated",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "§5.2 (P0049): “lab/vital trajectories” and “discharge-note text”; Appendix A (P0113): trajectories “follow actual observation history.” P0006 places notes at discharge, but the final-timepoint lab/vital input window is unspecified."
+   }
+  },
+  {
+   "study": "FT0398",
+   "index": 6,
+   "unit": "MIMIC-IV 30-day post-discharge mortality, final timepoint, Tabular + Lab/Vital + Note",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): input includes 'discharge-note text', which is available 'only at discharge'",
+   "window": "differ",
+   "post_info": [
+    "discharge_note"
+   ],
+   "claude": {
+    "task": 7,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "S10.05/P0030: final-timepoint prediction on the last available observation with Tabular, Lab/Vital and 'discharge-note text' (S10.02), note 'available only at discharge' (P0061)"
+   },
+   "codex": {
+    "task": 7,
+    "base_window": "not_stated",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "§5.2 (P0049) lists tabular context, “lab/vital trajectories,” and “discharge-note text”; P0006 places notes at discharge. The report does not specify the remaining measured input’s temporal coverage for final-timepoint evaluation."
+   }
+  },
+  {
+   "study": "FT0398",
+   "index": 7,
+   "unit": "MIMIC-IV 90-day post-discharge mortality, final timepoint, Note",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): the input is 'discharge-note text'; 'discharge notes are produced only at the point of discharge'",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_note"
+   ],
+   "claude": {
+    "task": 8,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "S10.02: 'discharge-note text'; P0006: 'discharge notes are produced only at the point of discharge'"
+   },
+   "codex": {
+    "task": 8,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "§5.2 (P0049): “discharge-note text”; Introduction (P0006): “discharge notes are produced only at the point of discharge.” The discharge note alone falls under the stay-summary fallback."
+   }
+  },
+  {
+   "study": "FT0398",
+   "index": 8,
+   "unit": "MIMIC-IV 90-day post-discharge mortality, final timepoint, Tabular + Note",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): input includes 'discharge-note text', which is available 'only at discharge'",
+   "window": "differ",
+   "post_info": [
+    "discharge_note"
+   ],
+   "claude": {
+    "task": 9,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "S10.03: 'Training uses the last available timepoint per patient'; final-timepoint evaluation; S10.02 'discharge-note text', available 'only at discharge' (P0061)"
+   },
+   "codex": {
+    "task": 9,
+    "base_window": "not_stated",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "§5.2 (P0049): “tabular EHR context (demographics, diagnosis codes, procedure codes, and prescription codes)” and “discharge-note text.” P0006 places the note at discharge; the temporal coverage of the remaining tabular input is unspecified."
+   }
+  },
+  {
+   "study": "FT0398",
+   "index": 9,
+   "unit": "MIMIC-IV 90-day post-discharge mortality, final timepoint, Lab/Vital + Note",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): input includes 'discharge-note text', which is available 'only at discharge'",
+   "window": "differ",
+   "post_info": [
+    "discharge_note"
+   ],
+   "claude": {
+    "task": 10,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "P0030: 'final available observation'; P0061: 'the note modality becomes available only at discharge'"
+   },
+   "codex": {
+    "task": 10,
+    "base_window": "not_stated",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "§5.2 (P0049): “lab/vital trajectories” and “discharge-note text”; Appendix A (P0113): trajectories “follow actual observation history.” P0006 places notes at discharge, but the final-timepoint lab/vital input window is unspecified."
+   }
+  },
+  {
+   "study": "FT0398",
+   "index": 10,
+   "unit": "MIMIC-IV 90-day post-discharge mortality, final timepoint, Tabular + Lab/Vital + Note",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): input includes 'discharge-note text', which is available 'only at discharge'",
+   "window": "differ",
+   "post_info": [
+    "discharge_note"
+   ],
+   "claude": {
+    "task": 11,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "P0030/S10.04: final-timepoint results on last available observation; S10.02 inputs include 'discharge-note text' (P0061: 'available only at discharge')"
+   },
+   "codex": {
+    "task": 11,
+    "base_window": "not_stated",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "§5.2 (P0049) lists tabular context, “lab/vital trajectories,” and “discharge-note text”; P0006 places notes at discharge. The report does not specify the remaining measured input’s temporal coverage for final-timepoint evaluation."
+   }
+  }
+ ],
+ "FT0416": [
+  {
+   "study": "FT0416",
+   "index": 0,
+   "unit": "ICU mortality, last 12 h before discharge",
+   "old": "end_anchored (explicit): \"data from the last 12 h before discharge\"",
+   "window": "end_relative_window",
+   "post_info": [
+    "during_stay_event_indicators",
+    "measurement_or_image_at_end",
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "total_length_of_stay",
+     "measurement_or_image_at_end",
+     "during_stay_event_indicators"
+    ],
+    "quote": "[P0010] \"we used data from the last 12 h before discharge to train our models\"; [P0011] inputs include \"GCS discharge\", \"having operation during hospitalization\", \"length of stay (LOS) at ICU which is determined as the difference between the date of admission and discharge\"; Table 2 lists \"Pulmonary Embolism Wells Score discharge\" and \"DVT score discharge\"."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "total_length_of_stay",
+     "during_stay_event_indicators",
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0010: “data from the last 12 h before discharge to train our models.” P0011 lists inputs including “having operation during hospitalization,” “length of stay (LOS) at ICU ... the difference between the date of admission and discharge,” and “GCS discharge.” Table 2 also lists discharge PE Wells and DVT scores."
+   }
+  }
+ ],
+ "FT0496": [
+  {
+   "study": "FT0496",
+   "index": 3,
+   "unit": "90-day post-discharge mortality, ICD codes {1}",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (explicit): admission-level input containing \"discharge ICD codes\", hierarchy {1}.",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "Supp 8.2: \"We extracted each patient's discharge ICD codes from the DIAGNOSIS_ICD table\"; input = ICD codes {1} only (Table S8.3, 17 dims). The only input is diagnoses coded over the admission, so the window is whole_stay."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "SUP1.P521–P524, §8.2: “each hospital admission ... as an example”; “each patient’s discharge ICD codes”; “a single feature vector for each example.” Table S8.3: ICD codes {1}."
+   }
+  },
+  {
+   "study": "FT0496",
+   "index": 4,
+   "unit": "90-day post-discharge mortality, ICD codes {1,2}",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (explicit): admission-level input containing \"discharge ICD codes\", hierarchy {1,2}.",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 2,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "Supp 8.2 / Table S8.3: input = \"ICD codes {1,2}\" (112 dims) from \"discharge ICD codes\". There is no measured input, so the window comes from the discharge coding summary."
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "SUP1.P521–P524, §8.2: “each hospital admission ... as an example”; “each patient’s discharge ICD codes”; “a single feature vector for each example.” Table S8.3: ICD codes {1,2}."
+   }
+  },
+  {
+   "study": "FT0496",
+   "index": 5,
+   "unit": "90-day post-discharge mortality, ICD codes {1,2,3}",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (explicit): admission-level input containing \"discharge ICD codes\", hierarchy {1,2,3}.",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 3,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "Supp 8.2 / Table S8.3: input = \"ICD codes {1,2,3}\" (314 dims) from \"discharge ICD codes\". These are discharge diagnoses coded over the admission."
+   },
+   "codex": {
+    "task": 3,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "SUP1.P521–P524, §8.2: “each hospital admission ... as an example”; “each patient’s discharge ICD codes”; “a single feature vector for each example.” Table S8.3: ICD codes {1,2,3}."
+   }
+  },
+  {
+   "study": "FT0496",
+   "index": 6,
+   "unit": "90-day post-discharge mortality, Clinical",
+   "old": "end_anchored [whole_stay; end: hospital stay] (explicit): \"all information within each hospital admission\", represented once as a \"single feature vector for each example\".",
+   "window": "whole_stay",
+   "post_info": [],
+   "claude": {
+    "task": 4,
+    "base_window": "whole_stay",
+    "post_info": [],
+    "quote": "Supp 8.2: \"T = 4,320 ... longer than the longest hospital stay, allowing FIDDLE to consider all information within each hospital admission. We set dt = T so that there is only a single time bin\"; features \"concatenated to create a single feature vector for each example\"."
+   },
+   "codex": {
+    "task": 4,
+    "base_window": "whole_stay",
+    "post_info": [],
+    "quote": "SUP1.P523–P524, §8.2: “all information within each hospital admission”; “a single feature vector for each example.” Table S8.3: Clinical. No separate post-prediction input stated."
+   }
+  },
+  {
+   "study": "FT0496",
+   "index": 7,
+   "unit": "90-day post-discharge mortality, Clinical + ICD codes {1}",
+   "old": "end_anchored [whole_stay; end: hospital stay] (explicit): \"all information within each hospital admission\" plus \"discharge ICD codes\", hierarchy {1}, represented once per hospital admission.",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 5,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "Supp 8.2: clinical data with T = dt = 4,320 h (\"all information within each hospital admission\", a single bin) plus \"discharge ICD codes\" level {1} (Table S8.3, 4,506 dims)."
+   },
+   "codex": {
+    "task": 5,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "SUP1.P523–P524, §8.2: “all information within each hospital admission”; “each patient’s discharge ICD codes”; “a single feature vector for each example.” Table S8.3: Clinical + ICD codes {1}."
+   }
+  },
+  {
+   "study": "FT0496",
+   "index": 8,
+   "unit": "90-day post-discharge mortality, Clinical + ICD codes {1,2}",
+   "old": "end_anchored [whole_stay; end: hospital stay] (explicit): \"all information within each hospital admission\" plus \"discharge ICD codes\", hierarchy {1,2}, represented once per hospital admission.",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 6,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "Supp 8.2: whole-admission clinical data (single 4,320-h bin) plus \"discharge ICD codes\" levels {1,2} (Table S8.3, 4,601 dims)."
+   },
+   "codex": {
+    "task": 6,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "SUP1.P523–P524, §8.2: “all information within each hospital admission”; “each patient’s discharge ICD codes”; “a single feature vector for each example.” Table S8.3: Clinical + ICD codes {1,2}."
+   }
+  },
+  {
+   "study": "FT0496",
+   "index": 9,
+   "unit": "90-day post-discharge mortality, Clinical + ICD codes {1,2,3}",
+   "old": "end_anchored [whole_stay; end: hospital stay] (explicit): \"all information within each hospital admission\" plus \"discharge ICD codes\", hierarchy {1,2,3}, represented once per hospital admission.",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 7,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "Supp 8.2: whole-admission clinical data (single 4,320-h bin) plus \"discharge ICD codes\" levels {1,2,3} (Table S8.3, 4,803 dims)."
+   },
+   "codex": {
+    "task": 7,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "SUP1.P523–P524, §8.2: “all information within each hospital admission”; “each patient’s discharge ICD codes”; “a single feature vector for each example.” Table S8.3: Clinical + ICD codes {1,2,3}."
+   }
+  }
+ ],
+ "FT0587": [
+  {
+   "study": "FT0587",
+   "index": 2,
+   "unit": "in-hospital survival, CP+CXR, first 48 h CP and last ICU-stay CXR",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (explicit): clinical data from \"the first 48 h after a patient had been admitted to the ICU\" combined with \"the last chest radiograph acquired during a patient's ICU stay\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "measurement_or_image_at_end"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0019: \"The non-imaging (clinical) data were collected during the first 48 h after a patient had been admitted to the ICU. In contrast, the last chest radiograph acquired during a patient's ICU stay was included\"; P0024: T=48 hourly values \"within the first 48 h of patient admission to the ICU\""
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0019: clinical data collected during 'the first 48 h after a patient had been admitted to the ICU'; paired with 'the last chest radiograph acquired during a patient's ICU stay'."
+   }
+  },
+  {
+   "study": "FT0587",
+   "index": 3,
+   "unit": "in-hospital survival, CP+CXR, first 48 h CP and last ICU-stay CXR, 2 CP missing",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (explicit): first-48-h clinical input combined with \"the last chest radiograph acquired during a patient's ICU stay\"; 2 clinical parameters set to \"missing\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "measurement_or_image_at_end"
+   ],
+   "claude": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0031: full imaging data with 2 CP set to \"missing\"; P0019: first 48 h CP + \"the last chest radiograph acquired during a patient's ICU stay\""
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0019: 'first 48 h' clinical data paired with 'the last chest radiograph acquired during a patient's ICU stay'. P0031: full imaging input with 2 clinical parameters set to 'missing'."
+   }
+  },
+  {
+   "study": "FT0587",
+   "index": 4,
+   "unit": "in-hospital survival, CP+CXR, first 48 h CP and last ICU-stay CXR, 4 CP missing",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (explicit): first-48-h clinical input combined with \"the last chest radiograph acquired during a patient's ICU stay\"; 4 clinical parameters set to \"missing\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "measurement_or_image_at_end"
+   ],
+   "claude": {
+    "task": 3,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0031: 4 CP set to \"missing\"; P0019: first 48 h CP + \"the last chest radiograph acquired during a patient's ICU stay\""
+   },
+   "codex": {
+    "task": 3,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0019: 'first 48 h' clinical data paired with 'the last chest radiograph acquired during a patient's ICU stay'. P0031: full imaging input with 4 clinical parameters set to 'missing'."
+   }
+  },
+  {
+   "study": "FT0587",
+   "index": 5,
+   "unit": "in-hospital survival, CP+CXR, first 48 h CP and last ICU-stay CXR, 6 CP missing",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (explicit): first-48-h clinical input combined with \"the last chest radiograph acquired during a patient's ICU stay\"; 6 clinical parameters set to \"missing\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "measurement_or_image_at_end"
+   ],
+   "claude": {
+    "task": 4,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0031: 6 CP set to \"missing\"; P0019: first 48 h CP + \"the last chest radiograph acquired during a patient's ICU stay\""
+   },
+   "codex": {
+    "task": 4,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0019: 'first 48 h' clinical data paired with 'the last chest radiograph acquired during a patient's ICU stay'. P0031: full imaging input with 6 clinical parameters set to 'missing'."
+   }
+  },
+  {
+   "study": "FT0587",
+   "index": 6,
+   "unit": "in-hospital survival, CP+CXR, first 48 h CP and last ICU-stay CXR, 8 CP missing",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (explicit): first-48-h clinical input combined with \"the last chest radiograph acquired during a patient's ICU stay\"; 8 clinical parameters set to \"missing\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "measurement_or_image_at_end"
+   ],
+   "claude": {
+    "task": 5,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0031: 8 CP set to \"missing\"; P0019: first 48 h CP + \"the last chest radiograph acquired during a patient's ICU stay\""
+   },
+   "codex": {
+    "task": 5,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0019: 'first 48 h' clinical data paired with 'the last chest radiograph acquired during a patient's ICU stay'. P0031: full imaging input with 8 clinical parameters set to 'missing'."
+   }
+  },
+  {
+   "study": "FT0587",
+   "index": 7,
+   "unit": "in-hospital survival, CP+CXR, first 48 h CP and last ICU-stay CXR, 10 CP missing",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (explicit): first-48-h clinical input combined with \"the last chest radiograph acquired during a patient's ICU stay\"; 10 clinical parameters set to \"missing\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "measurement_or_image_at_end"
+   ],
+   "claude": {
+    "task": 6,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0031: 10 CP set to \"missing\"; P0019: first 48 h CP + \"the last chest radiograph acquired during a patient's ICU stay\""
+   },
+   "codex": {
+    "task": 6,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0019: 'first 48 h' clinical data paired with 'the last chest radiograph acquired during a patient's ICU stay'. P0031: full imaging input with 10 clinical parameters set to 'missing'."
+   }
+  },
+  {
+   "study": "FT0587",
+   "index": 8,
+   "unit": "in-hospital survival, CP+CXR, first 48 h CP and last ICU-stay CXR, 12 CP missing",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (explicit): first-48-h clinical input combined with \"the last chest radiograph acquired during a patient's ICU stay\"; 12 clinical parameters set to \"missing\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "measurement_or_image_at_end"
+   ],
+   "claude": {
+    "task": 7,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0031: 12 CP set to \"missing\"; P0019: first 48 h CP + \"the last chest radiograph acquired during a patient's ICU stay\""
+   },
+   "codex": {
+    "task": 7,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0019: 'first 48 h' clinical data paired with 'the last chest radiograph acquired during a patient's ICU stay'. P0031: full imaging input with 12 clinical parameters set to 'missing'."
+   }
+  },
+  {
+   "study": "FT0587",
+   "index": 9,
+   "unit": "in-hospital survival, CP+CXR, first 48 h CP and last ICU-stay CXR, 14 CP missing",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (explicit): first-48-h clinical input combined with \"the last chest radiograph acquired during a patient's ICU stay\"; 14 clinical parameters set to \"missing\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "measurement_or_image_at_end"
+   ],
+   "claude": {
+    "task": 8,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0031: 14 CP set to \"missing\"; P0019: first 48 h CP + \"the last chest radiograph acquired during a patient's ICU stay\""
+   },
+   "codex": {
+    "task": 8,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0019: 'first 48 h' clinical data paired with 'the last chest radiograph acquired during a patient's ICU stay'. P0031: full imaging input with 14 clinical parameters set to 'missing'."
+   }
+  }
+ ],
+ "FT0647": [
+  {
+   "study": "FT0647",
+   "index": 1,
+   "unit": "mortality, complete history",
+   "old": "mortality, complete history (Cox): end_anchored [whole_stay; end: ICU stay] (structural): \"complete history\" / \"their full history\" on the time line \"between ICU intake and discharge\"",
+   "window": "whole_stay",
+   "post_info": [],
+   "claude": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [],
+    "quote": "P0007: \"predict mortality among ICU patients by using their EMR data between ICU intake and discharge\"; P0047: \"We train the Cox model on the complete history\"; P0048: \"predicted correct using their full history\". Features are aggregated (min/max/mean/SD, averages) over the selected period (P0021)."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [],
+    "quote": "P0047: “complete history”; P0007: “EMR data between ICU intake and discharge.” P0009 describes inputs as “acute ICU data combined with some background information”; no listed post-prediction inputs are stated."
+   }
+  },
+  {
+   "study": "FT0647",
+   "index": 2,
+   "unit": "earliest mortality prediction, backward-truncated histories",
+   "old": "earliest mortality prediction, backward-truncated histories (Cox): end_anchored [whole_stay; end: ICU stay] (structural): histories from the start of the ICU time line to death minus successive 4 h steps, \"iteratively remove time frames of 4 hours starting from the moment of death and work backwards\"; only decedents predicted correctly (true positives) evaluated",
+   "window": "repeated",
+   "post_info": [],
+   "claude": {
+    "task": 2,
+    "base_window": "repeated",
+    "post_info": [],
+    "quote": "P0047: \"we iteratively remove time frames of 4 hours starting from the moment of death and work backwards\" — the model is applied to each truncated history (admission to death minus k×4 h), and each cut point is checked to see whether death is still predicted. Only true positives are included (\"We then apply the model to the test set and select the true positives\"). The cut points are set by the time of death, but no end-of-stay item is used as an input."
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "repeated",
+    "post_info": [],
+    "quote": "P0047: “iteratively remove time frames of 4 hours starting from the moment of death and work backwards”; P0048: “only consider patients that were predicted correct using their full history.” These repeatedly evaluated histories contain no stated post-prediction input items."
+   }
+  }
+ ],
+ "FT0686": [
+  {
+   "study": "FT0686",
+   "index": 30,
+   "unit": "death within 30 days, first 6 h + total ICU length of stay, EHR",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (structural): \"all features + los\" adds total ICU length of stay, which \"represents the entire ICU stay\"",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "Supp. Table S3: 'all features + los 1,588 0.8827' — 'los is the total length of stay'; features are 6-h aggregates (mean/min/max/last/count over 6 h, Table 2); §3.3: LOS 'represents the entire ICU stay and is not available within the prediction window'"
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "P0023: EHR features were recorded during the “first 6 h after ICU admission.” Supplementary Table S3 (SUP1.P75): “all features + los.” P0064: total ICU length of stay “represents the entire ICU stay.”"
+   }
+  },
+  {
+   "study": "FT0686",
+   "index": 31,
+   "unit": "death within 48 h, first 6 h + total hospital length of stay, EHR | MC-MED",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): first-six-hour EHR plus \"total hospital length of stay\", \"measured from emergency department arrival\"",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "§3.4 [P0075]: 'Supplying the total ICU length of stay to the model inflates MC-MED at the 48-h window: The field mapped onto it is total hospital length of stay... Without it, the cohort scores an AUROC of 0.7835 rather than 0.9418... measured from emergency department arrival'; base inputs are first-6-h EHR features"
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "Section 2.1 (P0019): predictors collected during the “first 6 h after ICU admission.” P0075: the added MC-MED field is “total hospital length of stay,” “measured from emergency department arrival.”"
+   }
+  },
+  {
+   "study": "FT0686",
+   "index": 46,
+   "unit": "mortality, first 6 h, text-admissibility comparison, EHR + discharge summaries + radiology | MIMIC-IV",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): \"discharge summaries and radiology reports selected by charting time\" includes summaries \"written after the hospital course has ended\"; exact mortality horizon: not_reported",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "discharge_note"
+   ],
+   "claude": {
+    "task": 3,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "Supp. Fig. S9: 'published definition (discharge summaries and radiology reports selected by charting time)' within the 6-h window, model C; §2.2: discharge summaries 'are written after the hospital course has ended'; 98.6% filed after the window"
+   },
+   "codex": {
+    "task": 3,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "P0023: EHR features from the “first 6 h after ICU admission.” Supplementary Figure S9 (SUP1.P305): “discharge summaries and radiology reports selected by charting time.” P0034: summaries “are written after the hospital course has ended.”"
+   }
+  },
+  {
+   "study": "FT0686",
+   "index": 47,
+   "unit": "mortality, first 6 h, text-admissibility comparison, EHR + ECG + discharge summaries + radiology | MIMIC-IV",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): \"discharge summaries and radiology reports selected by charting time\" includes summaries \"written after the hospital course has ended\"; exact mortality horizon: not_reported",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "discharge_note"
+   ],
+   "claude": {
+    "task": 4,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "Supp. Fig. S9, variant D (EHR+ECG+text): 'Published: discharge + radiology... D · 37.8% of stays'; ECG studies 'recorded within the 6-h window' (§2.2); discharge summaries 'written after the hospital course has ended'"
+   },
+   "codex": {
+    "task": 4,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_note"
+    ],
+    "quote": "P0023: EHR features from the “first 6 h after ICU admission”; P0030: ECG studies “within the 6-h window.” Supplementary Figure S9 (SUP1.P305; RS09-L17–L18): D uses “discharge summaries and radiology reports selected by charting time.” P0034: summaries “are written after the hospital course has ended.”"
+   }
+  }
+ ],
+ "FT0690": [
+  {
+   "study": "FT0690",
+   "index": 0,
+   "unit": "in-hospital mortality, Tabular + Text | CRISP | MIMIC-III test, MIMIC-IV test, WCHSU test",
+   "old": "in-hospital mortality, Tabular + Text | CRISP | MIMIC-III test, MIMIC-IV test, WCHSU test: end_anchored [end_dependent_other; end: ICU stay] (explicit): fixed admission-relative window (\"minimum and maximum values recorded during the first 48 h of ICU admission\") combined with information known only at or after the end of the ICU stay (\"interventions or operations performed during the ICU stay\"; \"drug treatments administered after ICU discharge\"); timing of diagnoses not stated",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "during_stay_event_indicators",
+    "post_discharge_information"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "during_stay_event_indicators",
+     "post_discharge_information",
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0056: 'For ICU observational indicators, we included the minimum and maximum values recorded during the first 48 h of ICU admission'; 'Procedures refer to the interventions or operations performed during the ICU stay, while medications indicate the drug treatments administered after ICU discharge'; diagnoses/procedures as categorical + ClinicalBERT text from ICD codes (P0083), medications as SMILES text. The diagnosis ICD codes are not time-stamped, so I classed them as admission-level coded diagnoses."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "during_stay_event_indicators",
+     "post_discharge_information"
+    ],
+    "quote": "P0056: ICU indicators used “minimum and maximum values ... during the first 48 h of ICU admission”; procedures were “performed during the ICU stay”; medications were “administered after ICU discharge.”"
+   }
+  },
+  {
+   "study": "FT0690",
+   "index": 1,
+   "unit": "in-hospital mortality, Tabular | LR, SVM, RF, XGBoost, CRISP | MIMIC-III test, MIMIC-IV test, WCHSU test (CRISP Tabular: MIMIC-III test only)",
+   "old": "in-hospital mortality, Tabular | LR, SVM, RF, XGBoost, CRISP: end_anchored [end_dependent_other; end: ICU stay] (explicit): numerical ICU indicators from the \"first 48 h of ICU admission\" plus categorical procedure (\"during the ICU stay\") and medication (\"administered after ICU discharge\") indicators",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "during_stay_event_indicators",
+    "post_discharge_information"
+   ],
+   "claude": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "during_stay_event_indicators",
+     "post_discharge_information",
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0056: numerical ICU indicators = 'minimum and maximum values recorded during the first 48 h of ICU admission'; categorical indicators: 'if a specific diagnoses, procedure or medication was administered, the corresponding feature is assigned a value of 1'; procedures 'performed during the ICU stay', medications 'administered after ICU discharge'; diagnoses as ICD codes (P0083). Table 4: 'Tabular denotes categorical variables and numerical variables'."
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "during_stay_event_indicators",
+     "post_discharge_information"
+    ],
+    "quote": "P0056: numerical indicators used “the first 48 h of ICU admission”; categorical features indicate procedures “during the ICU stay” and medications “after ICU discharge.” T04 defines Tabular as “categorical variables and numerical variables.”"
+   }
+  }
+ ],
+ "FT0788": [
+  {
+   "study": "FT0788",
+   "index": 1,
+   "unit": "ICU mortality, first 24 h of unit stay plus ICU length of stay (UPMC Mortality Model)",
+   "old": "[ICU mortality, first 24 h of unit stay plus ICU length of stay (UPMC Mortality Model)] end_anchored [end_dependent_other; end: ICU stay] (structural): eGOSSIS-curated first-24-h unit-stay data combined with \"ICU length of stay\" (icu_los_days), which is known only at the end of the ICU stay",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "discharge_diagnoses_or_codes",
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay",
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "Supplemental Table 8: continuous predictors are taken 'during the first 24 hours of their unit stay'. SUP1.P240: 'The UPMC Mortality Model was developed using data curated for the eGOSSIS with the addition of COVID-19 vaccination status ... and ICU length of stay' (icu_los_days, Supplemental Table 9). SUP1.P232: diagnoses come from 'medical billing data, including ... diagnoses, and procedure codes', with ICD-10 code stems mapped to APACHE IV categories; comorbidities are 'Determined according to the presence of certain ICD-10 codes' (Supplemental Table 7)."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay",
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "Supplemental Table 8 (SUP1.P193–P219): measurements are from “the first 24 hours of their unit stay.” SUP1.P240: “data curated for the eGOSSIS” with added “ICU length of stay.” SUP1.P232 describes encounter-linked medical billing diagnoses mapped from ICD-10 codes to APACHE IV diagnosis categories."
+   }
+  },
+  {
+   "study": "FT0788",
+   "index": 2,
+   "unit": "hospital mortality, entire hospitalization (Vizient)",
+   "old": "[hospital mortality, entire hospitalization (Vizient)] end_anchored [whole_stay; end: hospital stay] (explicit): \"The predictors for the Vizient model are derived from the entire hospitalization, not just the ICU encounter.\"",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 2,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "SUP1.P238: 'generates a probability of hospital mortality using administrative data, including patient demographics, diagnoses codes, and procedure codes. The predictors for the Vizient model are derived from the entire hospitalization, not just the ICU encounter.'"
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "SUP1.P238: inputs are “administrative data, including patient demographics, diagnoses codes, and procedure codes”; predictors “are derived from the entire hospitalization, not just the ICU encounter.”"
+   }
+  }
+ ],
+ "FT0829": [
+  {
+   "study": "FT0829",
+   "index": 0,
+   "unit": "In-hospital mortality prediction",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (explicit): CXR input, when available, is \"the last chest X-ray image collected during the ICU stay\"",
+   "window": "not_stated",
+   "post_info": [
+    "measurement_or_image_at_end"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "not_stated",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0051: \"In-hospital mortality prediction aims to estimate the probability of a patient's death within the first 48 hours of admission... the EHR data comprises 17 clinical variables, while the CXR data includes the last chest X-ray image collected during the ICU stay.\" The 48 h is stated as the timing of the outcome (death), not as the EHR input window. No time window for the 17 EHR variables is given apart from deferring to [1] for preprocessing. The CXR is chosen at the end of the stay."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "not_stated",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "S07, P0051: “the EHR data comprises 17 clinical variables” (EHR input window unspecified); CXR includes “the last chest X-ray image collected during the ICU stay.” “Within the first 48 hours of admission” describes the mortality objective, not explicitly the EHR input window."
+   }
+  }
+ ],
+ "FT0830": [
+  {
+   "study": "FT0830",
+   "index": 3,
+   "unit": "6-month postdischarge mortality, Elixhauser",
+   "old": "end_anchored [whole_stay; end: hospital stay] (structural): comorbidity categories \"based on diagnoses during the hospital admission\"",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0023: \"Patients' comorbidity categories were based on diagnoses during the hospital admission and coded using the International Classification of Disease, version 9\"; Elixhauser-only model (T03-R03), no other measured input"
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0023: “Patients’ comorbidity categories were based on diagnoses during the hospital admission and coded using the International Classification of Disease, version 9.”"
+   }
+  },
+  {
+   "study": "FT0830",
+   "index": 4,
+   "unit": "12-month postdischarge mortality, Elixhauser",
+   "old": "end_anchored [whole_stay; end: hospital stay] (structural): comorbidity categories \"based on diagnoses during the hospital admission\"",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 2,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0023: comorbidity categories \"based on diagnoses during the hospital admission\" (ICD-9); Elixhauser-only model, 12-month (T03-R03C02)"
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0023: “Patients’ comorbidity categories were based on diagnoses during the hospital admission and coded using the International Classification of Disease, version 9.”"
+   }
+  },
+  {
+   "study": "FT0830",
+   "index": 5,
+   "unit": "in-hospital mortality, Elixhauser",
+   "old": "end_anchored [whole_stay; end: hospital stay] (structural): comorbidity categories \"based on diagnoses during the hospital admission\"",
+   "window": "whole_stay",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 3,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0023: comorbidity categories \"based on diagnoses during the hospital admission\"; P0031: separate model for in-hospital mortality"
+   },
+   "codex": {
+    "task": 3,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0023: “Patients’ comorbidity categories were based on diagnoses during the hospital admission and coded using the International Classification of Disease, version 9.”"
+   }
+  },
+  {
+   "study": "FT0830",
+   "index": 6,
+   "unit": "6-month postdischarge mortality, VA IPEC index",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): fixed laboratory window \"24 hours before and 24 hours after admission\" combined with comorbidity categories \"based on diagnoses during the hospital admission\"; timing of the other inputs not stated",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 4,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0022: labs, most abnormal value \"in the time period 24 hours before and 24 hours after admission\"; P0023: Elixhauser categories \"based on diagnoses during the hospital admission\"; T03-N1: IPEC includes these variables"
+   },
+   "codex": {
+    "task": 4,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0022: laboratory values selected within “24 hours before and 24 hours after admission.” P0023: IPEC includes comorbidity categories “based on diagnoses during the hospital admission.”"
+   }
+  },
+  {
+   "study": "FT0830",
+   "index": 7,
+   "unit": "12-month postdischarge mortality, VA IPEC index",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): fixed laboratory window \"24 hours before and 24 hours after admission\" combined with comorbidity categories \"based on diagnoses during the hospital admission\"; timing of the other inputs not stated",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 5,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0022: lab window \"24 hours before and 24 hours after admission\"; P0023: comorbidities \"based on diagnoses during the hospital admission\"; T03-R07C02"
+   },
+   "codex": {
+    "task": 5,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0022: laboratory values selected within “24 hours before and 24 hours after admission.” P0023: IPEC includes comorbidity categories “based on diagnoses during the hospital admission.”"
+   }
+  },
+  {
+   "study": "FT0830",
+   "index": 8,
+   "unit": "in-hospital mortality, VA IPEC index",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): fixed laboratory window \"24 hours before and 24 hours after admission\" combined with comorbidity categories \"based on diagnoses during the hospital admission\"; timing of the other inputs not stated",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 6,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0022: lab window \"24 hours before and 24 hours after admission\"; P0023: diagnoses during the hospital admission; P0035: IPEC in-hospital AUC 0.85"
+   },
+   "codex": {
+    "task": 6,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0022: laboratory values selected within “24 hours before and 24 hours after admission.” P0023: IPEC includes comorbidity categories “based on diagnoses during the hospital admission.”"
+   }
+  },
+  {
+   "study": "FT0830",
+   "index": 9,
+   "unit": "6-month postdischarge mortality, all variables",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): fixed laboratory window \"24 hours before and 24 hours after admission\" combined with comorbidity categories \"based on diagnoses during the hospital admission\"; timing of the other inputs (incl. MMI) not stated",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 7,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0022: labs \"24 hours before and 24 hours after admission\"; P0023/P0026: Elixhauser and MMI from admission ICD-9 diagnoses (P0038: iatrogenic in-hospital diagnoses included); T03-R09 All variables"
+   },
+   "codex": {
+    "task": 7,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0022: laboratory window “24 hours before and 24 hours after admission.” P0023: comorbidity categories “based on diagnoses during the hospital admission.” P0031 lists the combined predictors; MMI timing is not specified."
+   }
+  },
+  {
+   "study": "FT0830",
+   "index": 10,
+   "unit": "12-month postdischarge mortality, all variables",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): fixed laboratory window \"24 hours before and 24 hours after admission\" combined with comorbidity categories \"based on diagnoses during the hospital admission\"; timing of the other inputs (incl. MMI) not stated",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 8,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0022: labs \"24 hours before and 24 hours after admission\"; P0023: \"diagnoses during the hospital admission\"; MMI from 5695 ICD9 diagnoses (T03-N2); T03-R09C02"
+   },
+   "codex": {
+    "task": 8,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0022: laboratory window “24 hours before and 24 hours after admission.” P0023: comorbidity categories “based on diagnoses during the hospital admission.” P0031 lists the combined predictors; MMI timing is not specified."
+   }
+  }
+ ],
+ "FT0863": [
+  {
+   "study": "FT0863",
+   "index": 0,
+   "unit": "in-hospital mortality prediction, all hospitalization notes | all datasets",
+   "old": "end_anchored [whole_stay; end: hospital stay] (explicit): text input includes \"all clinical notes during a patient's single hospitalization episode\", excluding \"discharge summary\" type notes; laboratory-stream span and placement: not_reported",
+   "window": "whole_stay",
+   "post_info": "differ",
+   "claude": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "[P0029]/[P0037] notes N \"include all clinical notes during a patient's single hospitalization episode (excluding 'discharge summary' type notes)\"; [P0028] X_t = visit records \"during hospitalization\"; D = \"diagnosed diseases\", static information \"during hospitalization\", multi-hot; [P0069] \"disease diagnosis codes (128 dimensions)\"; ICD9 codes in Fig. 7. Lab span/placement not otherwise reported."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [],
+    "quote": "P0029: “all clinical notes during a patient's single hospitalization episode,” excluding “discharge summary” notes. P0030 describes diagnoses as “historical diagnosed diseases”; discharge codes are not established."
+   }
+  },
+  {
+   "study": "FT0863",
+   "index": 1,
+   "unit": "in-hospital mortality prediction, last text record | all datasets",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): SummFuseCare_b3 \"Only uses the last text record in the text data\", selected from the hospitalization's eligible notes",
+   "window": "differ",
+   "post_info": [
+    "discharge_diagnoses_or_codes",
+    "measurement_or_image_at_end",
+    "other_end_information"
+   ],
+   "claude": {
+    "task": 2,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "measurement_or_image_at_end",
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "[P0092] SummFuseCare_b3: \"Only uses the last text record in the text data\" (the last of the hospitalization's notes, [P0037]; [P0115] \"relies solely on the last text record\"); structured inputs unchanged, including diagnosis codes \"during hospitalization\" ([P0028], [P0069]); lab window not reported."
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "not_stated",
+    "post_info": [
+     "other_end_information"
+    ],
+    "quote": "P0092: “Only uses the last text record in the text data” (end-selected note; other_end_information). P0069 includes laboratory measurements but does not specify their input window; after setting aside the last note, the measured-input window is unstated."
+   }
+  }
+ ],
+ "FT0892": [
+  {
+   "study": "FT0892",
+   "index": 2,
+   "unit": "ICU mortality, first 4 h shock probability with multivariable adjustment",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): first-four-hour shock probability combined with adjustment including \"discharge ICD code for shock\", identified as \"hospital discharge ICD code for shock\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0014: 'The probability of new-onset shock from each ML model [first 4 h vital signs, P0002/P0012] was used to predict ICU and in-hospital mortality using logistic regression ... after adjustment for age, gender, CCI, APACHE-IV predicted mortality, noninvasive ventilator use, invasive ventilator use, admission ICU ... discharge ICD code for shock'; P0009: 'hospital discharge ICD code for shock'; Table 3 ICU mortality adjusted AUC."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0002: “routine vital sign data collected from the first 4 h of the ICU stay.” P0014: shock probability predicted “ICU and in-hospital mortality” after adjustment including “discharge ICD code for shock”; P0009 identifies this as “hospital discharge ICD code for shock.”"
+   }
+  },
+  {
+   "study": "FT0892",
+   "index": 3,
+   "unit": "in-hospital mortality, first 4 h shock probability with multivariable adjustment",
+   "old": "end_anchored [end_dependent_other; end: hospital stay] (structural): first-four-hour shock probability combined with adjustment including \"discharge ICD code for shock\", identified as \"hospital discharge ICD code for shock\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "discharge_diagnoses_or_codes"
+   ],
+   "claude": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0014: probability of new-onset shock (from first-4-h vital signs) 'used to predict ICU and in-hospital mortality ... after adjustment for ... discharge ICD code for shock'; P0009: 'hospital discharge ICD code for shock'; Table 3 in-hospital mortality adjusted AUC."
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "discharge_diagnoses_or_codes"
+    ],
+    "quote": "P0002: “routine vital sign data collected from the first 4 h of the ICU stay.” P0014: shock probability predicted “ICU and in-hospital mortality” after adjustment including “discharge ICD code for shock”; P0009 identifies this as “hospital discharge ICD code for shock.”"
+   }
+  }
+ ],
+ "FT0936": [
+  {
+   "study": "FT0936",
+   "index": 0,
+   "unit": "inpatient mortality, model I",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (structural): admission variables and \"total medications at 24 hours\" combined with \"LOS\" (\"ICU length of stay\"), known only at the end of the ICU stay",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "Model I included \"age, gender, admission weight, diagnosis at admission, LOS, home medications, total medications at 24 hours, and the APACHE III score\" (S07, P0019). The measured inputs are values at admission or at 24 h. LOS is the ICU length of stay (P0016), which is known only at the end of the stay."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "P0019: Model I included “admission weight, diagnosis at admission, LOS, home medications, total medications at 24 hours, and the APACHE III score”; T01-R13C00: “Length of ICU stays”."
+   }
+  },
+  {
+   "study": "FT0936",
+   "index": 1,
+   "unit": "inpatient mortality, model II",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (structural): \"model I variables with the addition of each individual medication as a binary variable\" (model I variables include \"LOS\")",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "Model II included \"model I variables with the addition of each individual medication as a binary variable\" (P0019). These are the MRC-ICU medication components scored in the 24-hour window (P0017, Table 1). Because the model I variables include LOS, this task also uses the total length of stay."
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "P0019: Model II included “model I variables with the addition of each individual medication as a binary variable”; model I includes admission variables, “total medications at 24 hours,” and “LOS.” P0024 describes medications “prescribed at the 24-hour interval”; T01-R13C00 identifies ICU length of stay."
+   }
+  },
+  {
+   "study": "FT0936",
+   "index": 2,
+   "unit": "inpatient mortality, model III",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (structural): \"model I variables as well as the MRC-ICU score at 24 hours\" (model I variables include \"LOS\")",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 3,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "Model III included \"model I variables as well as the MRC-ICU score at 24 hours\" (P0019). The score is evaluated \"at the 24-hour interval\" (P0017). Because the model I variables include LOS, this task also uses the total length of stay."
+   },
+   "codex": {
+    "task": 3,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "P0019: Model III included “model I variables as well as the MRC-ICU score at 24 hours”; model I includes admission variables, “total medications at 24 hours,” and “LOS.” T01-R13C00: “Length of ICU stays”."
+   }
+  },
+  {
+   "study": "FT0936",
+   "index": 3,
+   "unit": "inpatient mortality, sub-model I",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (structural): \"a submodel analysis utilizing model I was created omitting the APACHE score\" (model I variables include \"LOS\"; MRC_score_24h among its features)",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 4,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "\"a submodel analysis utilizing model I was created omitting the APACHE score\" (P0031). Supplementary Table 2 describes it as the \"base model only with medication regimen complexity and MRC-ICU values at 24h\", and its top features are MRC_score_24h, Admi_diag and Tot_orders_24h (Supplementary Figure 5). The report gives no sign that LOS was removed, so I assume it is still among the model I variables."
+   },
+   "codex": {
+    "task": 4,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "P0031: “a submodel analysis utilizing model I was created omitting the APACHE score”; “MRC_score_24h is the most important variable.” P0019 includes admission variables, “total medications at 24 hours,” and “LOS” in model I; T01-R13C00 identifies ICU length of stay."
+   }
+  }
+ ],
+ "FT0953": [
+  {
+   "study": "FT0953",
+   "index": 1,
+   "unit": "",
+   "old": "in-hospital mortality | XGBoost | multicenter cohort (overall, MACE and infection subgroups): end_anchored (structural): thyroid measurements \"taken at ICU discharge\" (\"_2\" features; \"reassessed at ICU discharge (T1)\") combined with retained admission/first-24-h covariates",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "measurement_or_image_at_end"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "Admission inputs: thyroid sample 'collected within 2 h of ICU admission' and APACHE II 'within the first 24 h of ICU admission' (P0021–P0022). End measurement: 'Thyroid function (FT3, FT4, TSH, and rT3) was reassessed at ICU discharge (T1)' (P0023); the in-hospital model includes FT3_2, TSH_2, rT3_2, FT4_2, where 'Suffix \"_2\" denotes measurements taken at ICU discharge' (Fig. 4E legend; Suppl. Figs 8E/9E)."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0021: APACHE II used parameters “within the first 24 h of ICU admission”; P0022: baseline thyroid samples were “collected within 2 h of ICU admission.” P0050: “Suffix \"_2\" denotes measurements taken at ICU discharge.” Discharge and admission features appear together in F04-TL10, RS08-L49–L76 and RS09-L23."
+   }
+  },
+  {
+   "study": "FT0953",
+   "index": 2,
+   "unit": "",
+   "old": "90-day post-discharge mortality | XGBoost | multicenter cohort (overall, MACE and infection subgroups): end_anchored (structural): thyroid measurements \"taken at ICU discharge\" (\"_2\" features; \"reassessed at ICU discharge (T1)\") combined with retained admission/first-24-h covariates",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "measurement_or_image_at_end"
+   ],
+   "claude": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "Same admission inputs: thyroid sample within 2 h of ICU admission and APACHE II over the first 24 h (P0021–P0022), plus the ICU-discharge (T1) reassessment (P0023). The post-discharge model includes rT3_2, FT3_2, TSH_2 (Fig. 4H), and 'rT3 at ICU discharge (T1) ranked... second for 90-day mortality' (P0046). Also 'rT3 at T1 was the top predictor for predicting 90-day mortality in patients with MACE' (Suppl. Figs 8H/9H)."
+   },
+   "codex": {
+    "task": 2,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0021: APACHE II used parameters “within the first 24 h of ICU admission”; P0022: baseline thyroid samples were “collected within 2 h of ICU admission.” P0050: “Suffix \"_2\" denotes measurements taken at ICU discharge.” Discharge and admission features appear together in F04-TL16, RS08-L91–L120 and RS09-L38."
+   }
+  }
+ ],
+ "FT0967": [
+  {
+   "study": "FT0967",
+   "index": 0,
+   "unit": "hospital mortality of ICU patients, end-of-ICU-stay variables",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (explicit): SAPS II combined with \"variables known only at the end of the ICU stay such as the length of the ICU stay and the presence of organ failures\"",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "during_stay_event_indicators",
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay",
+     "during_stay_event_indicators"
+    ],
+    "quote": "Base window: SAPS II 'using the worst values observed within the first 24 h after admission' [P0079], plus admission characteristics (age, sex, length of in-hospital stay before ICU admission, patient's origin; Table 1). End information: 'we also included variables known only at the end of the ICU stay such as the length of the ICU stay and the presence of organ failures' [P0081]. Table 1 lists length of ICU stay, the organ-failure indicators (neurologic, respiratory, circulatory, renal, hematologic, hepatic) and the stay-level indicators for central/Swan-Ganz catheter and sedation."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay",
+     "during_stay_event_indicators"
+    ],
+    "quote": "[P0079] SAPS II uses “the worst values observed within the first 24 h after admission”; [P0081] additional inputs include “variables known only at the end of the ICU stay such as the length of the ICU stay and the presence of organ failures.”"
+   }
+  }
+ ],
+ "FT0974": [
+  {
+   "study": "FT0974",
+   "index": 0,
+   "unit": "",
+   "old": "[all tasks] end_anchored (\"data only from the last day of life from the patients that did not survive or the last day before discharging for the patients that survives\")",
+   "window": "end_relative_window",
+   "post_info": "differ",
+   "claude": {
+    "task": 1,
+    "base_window": "end_relative_window",
+    "post_info": [],
+    "quote": "P0062: \"This work uses data only from the last day of life from the patients that did not survive or the last day before discharging for the patients that survives\"; P0024/P0053: time series discretized by median, mean or last value; P0063-64: \"in real time it is not possible to know beforehand when the last day is going to be.\" No LOS, discharge codes, notes or post-discharge data are used as inputs; AKI stage is \"determined for each day\" (P0026)."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "measurement_or_image_at_end"
+    ],
+    "quote": "P0062: “data only from the last day of life ... or the last day before discharging.” P0024: time series were discretized using “median value, mean value or final value” (end-selected measurements in the final-value variants)."
+   }
+  }
+ ],
+ "FT1155": [
+  {
+   "study": "FT1155",
+   "index": 0,
+   "unit": "in-hospital mortality",
+   "old": "end_anchored [end_dependent_other; end: ICU stay] (structural): node features include \"length of ICU stay (hours)\" and \"weight at ICU discharge\".",
+   "window": "admission_fixed_window",
+   "post_info": [
+    "measurement_or_image_at_end",
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay",
+     "measurement_or_image_at_end"
+    ],
+    "quote": "[P0070] \"Four numeric variables are available: age, length of ICU stay (hours), weight at ICU admission, and weight at ICU discharge.\" The measured inputs that remain are age and weight at ICU admission, so the window is fixed at admission. Length of ICU stay counts as total length of stay, and weight at ICU discharge is a measurement taken at the end. Graph edges come from three-digit ICD-9 codes in the diagnosis table ([P0073], [P0077]), but the report does not say when these codes were recorded, so they are not counted as discharge codes."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "admission_fixed_window",
+    "post_info": [
+     "total_length_of_stay",
+     "measurement_or_image_at_end"
+    ],
+    "quote": "[P0070] “Four numeric variables are available: age, length of ICU stay (hours), weight at ICU admission, and weight at ICU discharge.” The admission weight establishes the base window; ICU length of stay and discharge weight are post-prediction inputs."
+   }
+  }
+ ],
+ "FT1168": [
+  {
+   "study": "FT1168",
+   "index": 0,
+   "unit": "ICU mortality (death state, EXPIRE FLAG), raw and clustered data",
+   "old": "ICU mortality (death state, EXPIRE FLAG), raw and clustered data: end_anchored [end_dependent_other; end: ICU stay] (structural): input includes LOS, \"the length of stay for the patient for the given ICU stay\", together with MV amount, patient weight, averaged blood/urine and chart value; no time window (start/end) for the measurement inputs is printed beyond use of \"measurements after admission to the ICU\"",
+   "window": "differ",
+   "post_info": [
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "whole_stay",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "Inputs: 'LOS: is the length of stay for the patient for the given ICU stay' (P0025), used as a predictor in 'glm(Expireflag~LOS+MVAmount+Patientweight+BLOOD+URINE+chartvalue)' (E05). The measured inputs cover the whole ICU stay: 'MVAMOUNT: is the amount of a drug or substance administered to the patient within the ICU stay' (P0043); ChartEvent 'contains all charted data ... during their ICU stay' (P0037); 'I used average values ... in blood and urine measurement when patients have more than one tests' (P0117); 'considering the measurements after admission to the ICU' (P0116). No fixed start or end window is given."
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "not_stated",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "P0116: “considering the measurements after admission to the ICU as independent variables”; P0117: “used average values for analysis in blood and urine measurement when patients have more than one tests.” No measurement-window endpoint is specified. P0025: LOS is “the length of stay for the patient for the given ICU stay”; E05 includes LOS as a predictor."
+   }
+  }
+ ],
+ "FT1170": [
+  {
+   "study": "FT1170",
+   "index": 0,
+   "unit": "ICU mortality, nursing documentation 24 hours before death",
+   "old": "ICU mortality, nursing documentation 24 hours before death: end_anchored (explicit): \"frequency of nursing documentation related to nurses' concerns 24 hours before death\"",
+   "window": "end_relative_window",
+   "post_info": [
+    "total_length_of_stay"
+   ],
+   "claude": {
+    "task": 1,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "Methods [P0012]: \"predictors involved age, gender, type of hospital admission and ICU, length of stay in ICU, and frequency of nursing documentation related to nurses' concerns 24 hours before death.\""
+   },
+   "codex": {
+    "task": 1,
+    "base_window": "end_relative_window",
+    "post_info": [
+     "total_length_of_stay"
+    ],
+    "quote": "Methods [P0012]: predictors included “length of stay in ICU, and frequency of nursing documentation related to nurses' concerns 24 hours before death.”"
+   }
+  }
+ ]
+}

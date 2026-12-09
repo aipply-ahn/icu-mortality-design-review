@@ -79,9 +79,11 @@ def build():
             n += 1; tid = f'{f}-T{n:02d}'
             c = M.first_cat(t['value'], DES + ('unclassified',))
             classified = t['task_class'] == 'established' and o.get('class') in ('usable', 'unclear') and c in DES and (f, c) not in M.GROUP_DROP
+            atid = ''
             if classified:
-                assert TASKS[f][k][0] == c, (f, k); TID[(f, k)] = tid; k += 1
-            task_rows.append(dict(f=f, tid=tid, unit=t.get('unit') or '', value=t['value'], tclass=t['task_class'],
+                assert TASKS[f][k][0] == c, (f, k); TID[(f, k)] = tid; atid = f'{f}-A{M.ATASK[f][k]:02d}'; k += 1
+            pim = re.search(r'\[post-prediction input: ([^\]]+)\]', t['value'] or '')
+            task_rows.append(dict(f=f, tid=tid, atid=atid, pinfo=pim.group(1) if pim else '', unit=t.get('unit') or '', value=t['value'], tclass=t['task_class'],
                                   design=GN[c] if classified else 'Unclassified' if c == 'unclassified' else 'Not counted',
                                   counted='yes' if classified else 'no', uncl='yes' if c == 'unclassified' else 'no', ev=j(o.get('evidence_ids') or [])))
         assert k == len(TASKS[f]), f
@@ -175,9 +177,10 @@ def build():
     for (f, t, sp), fm in sorted(C.items()):
         cid = cell_id.setdefault((f, t, sp), f'C{len(cell_id) + 1:04d}')
         d = M.task_design(f, t); s = LD.setting(f, t)
+        _a = M.atask_of(f, t); at = f'{f}-A{_a[1]:02d}' if _a else f'{f} | {t}'; ad = _a[0] if _a else d
         for fam, (v, i) in sorted(fm.items()):
             x = IX[i][0]; rc = RC.get(i); lv = LV.get(i)
-            au_rows.append(dict(idx=i, f=f, task=x['task'], split=x['dataset_or_split'], cell=cid, model=x['model'], fam=fam, deep='yes' if fam in M.DEEP else 'no',
+            au_rows.append(dict(idx=i, f=f, task=x['task'], at=at, ad=GN[ad] if ad else 'No single classified design', split=x['dataset_or_split'], cell=cid, model=x['model'], fam=fam, deep='yes' if fam in M.DEEP else 'no',
                                 metric=x['metric'], printed=x['estimate'] or x['value'], ci=x.get('ci') or '', v=round(v, 6), ev=x.get('evidence_id') or '', src=x.get('source') or '',
                                 rc=('verified' if rc['verified'] else 'failed') + f" ({rc['source']})" if rc else 'not checked',
                                 lv=('verified' if lv['verified'] else 'failed') if lv else 'not in this check',
@@ -217,6 +220,7 @@ def build():
             ('Design combination', "Exclusive combination of design groups (Figure 1 bar); 'none classified' when no task has a classified design"),
             ('Single-time-point tasks', 'Number of classified single-time-point prognosis tasks'), ('Repeated tasks', 'Number of classified repeated-prediction tasks'),
             ('End-anchored tasks', 'Number of classified end-anchored tasks'), ('Classified tasks', 'Sum of the three columns before'),
+            ('Analysis tasks', 'Round 11: number of analysis prediction tasks (classified coded tasks grouped by prediction question; sheet Tasks, Analysis task ID)'),
             ('Unclassified tasks', "Coded tasks whose design value is 'unclassified'"), ('Coded tasks', 'All coded task entries of the study (sheet Tasks)'),
             ('Design pending', 'yes if the task.design field is unresolved (pending author adjudication)'),
             ('Algorithm families', 'Algorithm families mapped from model.algorithms (numbers621.families, normalized)'),
@@ -235,7 +239,7 @@ def build():
         rows.append([f, rid(f), doi(f), title(f), yrs[f] or None, meta.get(rid(f), {}).get('journal') or '', 'Conference or proceedings' if conf(f) else 'Journal article', per(yrs[f]),
                      j(t['value'] for t in est(BY[f].get('data_source.databases'))), yn('mimic' in db(f)), yn('eicu' in db(f)), yn(own(f)), yn(own(f) and not pub(f)),
                      j(GN[d] for d in G[f]), ' + '.join(G[f]) if G[f] else 'none classified', cnt(f, 'single_time_point'), cnt(f, 'repeated'), cnt(f, 'end_anchored'),
-                     len(TASKS[f]), uncl[f], all_tasks[f], yn(f in M.pending_design), fam_txt(f), yn(bool({M.NORM.get(v, v) for v in M.families(f).values()} & M.DEEP)),
+                     len(TASKS[f]), len(set(M.ATASK[f])), uncl[f], all_tasks[f], yn(f in M.pending_design), fam_txt(f), yn(bool({M.NORM.get(v, v) for v in M.families(f).values()} & M.DEEP)),
                      j(t['value'] for t in est(BY[f].get('validation.route'))), strongest(f), BY[f].get('validation.route', {}).get('holdout_method') or '',
                      yn(metric['auroc'](f)), yn(metric['auprc_prev'](f)), yn(metric['calibration'](f)), yn(tod(f)), yn(f in in_lad), yn(f in in_pair)])
     sheets.append(('Studies', 'One row per included study (621).', cols, rows))
@@ -249,15 +253,17 @@ def build():
             ('Task class', "established = task taken as coded; unclear = task entry kept but not established (not counted)"),
             ('Design group', "Design category read from the coded value (first of single_time_point / repeated / end_anchored); 'Unclassified' or 'Not counted' otherwise"),
             ('Counted in Figure 1', 'yes for established tasks with a design category (task counts in numbers621.json tasks_by_design)'),
-            ('Unclassified task', "yes if the coded design is 'unclassified' (counted in the 1,053 coded tasks)"),
-            ('Evidence IDs (task.design)', 'IDs of the numbered pieces of the transcribed report cited for task.design')]
+            ('Unclassified task', "yes if the coded design is 'unclassified' (counted among the coded tasks)"),
+            ('Evidence IDs (task.design)', 'IDs of the numbered pieces of the transcribed report cited for task.design'),
+            ('Analysis task ID', 'Round 11: coded tasks posing the same prediction question (same design, input window or prediction time, history and mortality outcome) share one analysis task; they differ only in input variables, algorithm, dataset or split (task_group.py; blank for tasks not classified)'),
+            ('Post-prediction input', 'Round 11: information known only at or after the end of the stay contained in the evaluated input (post_info.py); blank = none recorded; the design is that of the input window')]
     for it, lab in IT13:
         cols += [(f'{lab}: coded value', f'Coded {it} value(s) attached to this task (label match, see Task_values); display only'),
                  (f'{lab}: category', f'Figure 3 / Table 1 category assigned to those value(s) for the task\'s design (numbers621 rules)'),
                  (f'{lab}: category source', 'classified (both AIs, from the coded text) / classified with the report (round 3) / coders differ / keyword rule; blank = no value attached')]
     rows = []
     for r in task_rows:
-        row = [r['f'], r['tid'], r['unit'], r['value'], r['tclass'], r['design'], r['counted'], r['uncl'], r['ev']]
+        row = [r['f'], r['tid'], r['unit'], r['value'], r['tclass'], r['design'], r['counted'], r['uncl'], r['ev'], r['atid'], r['pinfo']]
         for it, lab in IT13:
             tc = task_cat.get((r['tid'], it), {})
             row += [j(dict.fromkeys(tc.get('value', []))), j(dict.fromkeys(tc.get('cat', []))), j(dict.fromkeys(tc.get('how', [])))]
@@ -331,6 +337,8 @@ def build():
     sheets.append(('Set_aside_records', 'Records without an abstract (19) and records removed before retrieval (37).', cols, rows))
 
     cols = [('Row index', 'Index of the row in the extracted performance rows (perf_rows_analysis.jsonl)'), ('Study ID', 'Study'), ('Task (as extracted)', 'Task label of the performance row'),
+            ('Analysis task (Figure 4 unit)', 'Round 11: analysis task ID (sheet Tasks) that the row label matches; rows of one analysis task form one cell per split; a label matching no single analysis task keeps its own label'),
+            ('Analysis task design (Figure 4A)', 'Design of the analysis task (Figure 4A grouping)'),
             ('Dataset or split', 'Internal evaluation dataset or split'), ('Cell ID', 'Cell = study x task x dataset/split'), ('Model', 'Model name as reported'),
             ('Algorithm family', 'Family mapped from the model name (numbers621.fam_of)'), ('Deep learning family', 'yes for feedforward, recurrent, convolutional, transformer/attention, graph'),
             ('Metric', 'Metric as reported'), ('Value printed', 'Point estimate as printed'), ('CI printed', 'Confidence interval as printed'),
@@ -342,7 +350,7 @@ def build():
             ('Death definition (S5)', 'Death definition read from the task for the restricted analyses of Supplementary Table S5 (ladder621.outcome_of); blank = not assigned, cell left out of restricted analyses'),
             ('Internal evaluation type (S5)', 'held-out split, cross-validation or bootstrap, read from the split (ladder621.evaltype_of); blank = not assigned'),
             ('Database (S5)', 'MIMIC-IV, MIMIC-III, eICU, PhysioNet 2012 or another MIMIC version, read from the split and task (ladder621.db_of); blank = not assigned')]
-    rows = [[r['idx'], r['f'], r['task'], r['split'], r['cell'], r['model'], r['fam'], r['deep'], r['metric'], r['printed'], r['ci'], r['v'], r['ev'], r['src'], r['rc'], r['lv'], r['d'], r['s'], r['ncell'], r['o'], r['et'], r['db']] for r in au_rows]
+    rows = [[r['idx'], r['f'], r['task'], r['at'], r['ad'], r['split'], r['cell'], r['model'], r['fam'], r['deep'], r['metric'], r['printed'], r['ci'], r['v'], r['ev'], r['src'], r['rc'], r['lv'], r['d'], r['s'], r['ncell'], r['o'], r['et'], r['db']] for r in au_rows]
     sheets.append(('AUROC_records', 'Every internal AUROC row used in Figure 4A/B (one row per family and cell).', cols, rows))
 
     cols = [('Study ID', 'Study'), ('Pair keys', 'Number of usable model-task pairs with internal and external AUROC'), ('Internal AUROC', 'Median over the pair keys of the internal AUROC'),
@@ -402,7 +410,7 @@ def build():
          'Most common categories per design as in Figure 3; minimum stay = A_minstay; training records = E_train; grid and filling = T1_grid, T1_fill; metrics = Studies rows of the design with AUROC reported / AUPRC with the death rate / Calibration reported (Table 1) = yes.',
          f"single: 24 h after ICU admission {P['B']['single_time_point'].get('24 h after ICU admission')}, history 24 h {P['C']['single_time_point'].get('24 h')}, before hospital discharge {P['D']['single_time_point'].get('Before hospital discharge')}; "
          f"end-anchored training relative to end {P['E_train']['end_anchored'].get('Records selected relative to the end of the ICU stay')}; metrics {json.dumps(N['metrics_by_design'])}"),
-        ('Figure 4A', 'AUROC_records: Study ID, Task (as extracted), AUROC used, Task design',
+        ('Figure 4A', 'AUROC_records: Analysis task (Figure 4 unit), AUROC used, Analysis task design (Figure 4A); study-level sensitivity: largest per Study ID and design',
          'Per study x task, the largest AUROC used over all its cells and families; median per Task design (tasks without a single classified design are left out).',
          '; '.join(f"{GN[d]} median {ab[d]['median']} ({ab[d]['n']} tasks)" for d in DES)),
         ('Figure 4B (ladder)', 'AUROC_records: Study ID, Cell ID, Algorithm family, AUROC used, Setting',
@@ -474,6 +482,7 @@ def verify():
     for d in DES: chk(f'studies {d}', sum(GN[d] in (s['Design groups'] or '') for s in S), N['studies_by_design'][d])
     chk('tasks by design', dict(collections.Counter(NG[t['Design group']] for t in T if t['Counted in Figure 1'] == 'yes')), N['tasks_by_design'])
     chk('tasks unclassified', sum(t['Unclassified task'] == 'yes' for t in T), N['tasks_unclassified'])
+    chk('analysis tasks', len({t['Analysis task ID'] for t in T if t['Analysis task ID']}), N['analysis_tasks']['total'])
     chk('design combinations', dict(collections.Counter(s['Design combination'] for s in S)), N['studies_design_combo'])
     chk('conference', sum(s['Publication type'] != 'Journal article' for s in S), N['conference'])
     chk('mimic', sum(s['MIMIC'] == 'yes' for s in S), N['mimic']); chk('own data only', sum(s["Own data only"] == 'yes' for s in S), N['own_data_only'])
@@ -515,7 +524,7 @@ def verify():
         chk(f'Fig 5 {key}', dict(collections.Counter(r[col] for r in RP)), N['reporting'][key])
     # Figure 4A
     bt = collections.defaultdict(float); des = {}
-    for r in AR: k = (r['Study ID'], r['Task (as extracted)']); bt[k] = max(bt[k], r['AUROC used']); des[k] = r['Task design']
+    for r in AR: k = r['Analysis task (Figure 4 unit)']; bt[k] = max(bt[k], r['AUROC used']); des[k] = r['Analysis task design (Figure 4A)']
     for d in DES:
         v = [x for k, x in bt.items() if des[k] == GN[d]]
         chk(f'Fig 4A median {d}', (len(v), round(st.median(v), 3)), (N['auroc_by_design'][d]['n'], N['auroc_by_design'][d]['median']))
@@ -569,7 +578,7 @@ def verify():
     for k, rs_ in (('main', ()), ('same_outcome_evaltype_db', ('Death definition (S5)', 'Internal evaluation type (S5)', 'Database (S5)'))):
         e = N['ladder_sensitivity_paired'][k]
         chk(f'S5 part B {k}', paired(rs_), (e['diff12']['est'], e['1']['n']))
-    chk('AUROC rows / studies / tasks', (len(AR), len({r['Study ID'] for r in AR}), len({(r['Study ID'], r['Task (as extracted)']) for r in AR})), (N['ladder_rows_used'], N['auroc_comparison_studies'], N['auroc_comparison_tasks']))
+    chk('AUROC rows / studies / tasks', (len(AR), len({r['Study ID'] for r in AR}), len({r['Analysis task (Figure 4 unit)'] for r in AR})), (N['ladder_rows_used'], N['auroc_comparison_studies'], N['auroc_comparison_tasks']))
     # Figure 4C
     dv = [r['External minus internal'] for r in AP]
     chk('Fig 4C studies / median', (len(dv), round(st.median(dv), 3), sum(x < 0 for x in dv)), (N['perf_pairs']['studies'], N['perf_pairs']['median_diff'], N['perf_pairs']['external_lower']))

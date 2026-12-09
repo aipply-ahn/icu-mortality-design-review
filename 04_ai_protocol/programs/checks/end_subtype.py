@@ -1,4 +1,4 @@
-"""End-anchored input subtype (round 10, author decision 2026-12-09, 프롬프트_20261209b): for every study with an end-anchored task,
+"""End-anchored input subtype (round 10; round 11: two subtypes, end_dependent_other withdrawn, author decision 2026-12-09, 프롬프트_20261209b): for every study with an end-anchored task,
 both AIs read the whole report and give, for the study's end-anchored tasks, which input subtype(s) they use and which end
 (ICU stay / hospital stay): fixed_history (a fixed-length window placed relative to the end), whole_stay (the stay from
 admission or the start of the data to its observed end, built once), end_dependent_other (a fixed admission-relative window
@@ -14,7 +14,7 @@ sys.path.insert(0, M.CV)
 import coding_field_rules as FRM, coding_render as CR
 FRM.CALLS = os.path.join(M.R2, 'end_subtype_calls.jsonl'); FRM._cache = None
 S = {'type': 'string'}
-ST = ['fixed_history', 'whole_stay', 'end_dependent_other']
+ST = ['fixed_history', 'whole_stay']   # round 11: end_dependent_other withdrawn (post-prediction input is its own axis, post_info.py)
 P = """A systematic review of ICU mortality-prediction studies classed the tasks below of this report as END-ANCHORED: the
 evaluated model input can be built only with knowledge of the observed end of the stay (death, ICU discharge or hospital
 discharge). Read the whole report and say which input subtype the end-anchored tasks use (all that apply across the tasks):
@@ -22,8 +22,8 @@ discharge). Read the whole report and say which input subtype the end-anchored t
   discharge; several end-relative windows are still fixed_history);
 - whole_stay: the input covers or summarises the stay from admission (or the start of the data) to its observed end, built
   once per stay (e.g. all measurements during the ICU stay, mean or maximum over the stay, the complete series to discharge);
-- end_dependent_other: a fixed admission-relative window combined with information known only at or after the end (e.g.
-  total length of stay, discharge diagnoses, post-discharge medications), or a last-observation snapshot taken at the end.
+Information known only at or after the end that is added to the input (total length of stay, discharge diagnoses, a
+value or image selected at the end) is recorded elsewhere and does not decide the subtype.
 Also say which end defines the input (icu_stay, hospital_stay, both, not_stated) and give a short quote or section reference
 for each subtype. Decide from what the report states or its described data construction; do not infer from the dataset.
 

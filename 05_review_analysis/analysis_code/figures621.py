@@ -98,8 +98,9 @@ def fig2():
     tb = N['tasks_by_design']; nm = lambda d: GN[d].replace(chr(10), ' ').lower()
     ax.text(.25, -.5, "Studies with each design (a study can count in more than one): " + ', '.join(f"{nm(d)} {N['studies_by_design'][d]}" for d in DES[:2]) + ',', fontsize=6.4, color=PAL['muted'])
     ax.text(.25, -.66, f"{nm(DES[2])} {N['studies_by_design'][DES[2]]}.", fontsize=6.4, color=PAL['muted'])
-    ax.text(.25, -.86, f"Coded prediction tasks ({N['tasks_classified'] + N['tasks_unclassified']:,}): " + ', '.join(f"{nm(d)} {tb[d]}" for d in DES[:2]) + ',', fontsize=6.4, color=PAL['muted'])
-    ax.text(.25, -1.02, f"{nm(DES[2])} {tb[DES[2]]}, unclassified {N['tasks_unclassified']}.", fontsize=6.4, color=PAL['muted'])
+    at = N['analysis_tasks']; ab = at['by_design']
+    ax.text(.25, -.86, f"Analysis prediction tasks ({at['total']:,}): " + ', '.join(f"{nm(d)} {ab.get(d, 0)}" for d in DES) + ';', fontsize=6.4, color=PAL['muted'])
+    ax.text(.25, -1.02, f"coded task entries {N['tasks_classified'] + N['tasks_unclassified']:,} (classified {N['tasks_classified']:,}, unclassified {N['tasks_unclassified']}).", fontsize=6.4, color=PAL['muted'])
     ur = N['unclassified_reason']   # v9 re-review: why a study has no classified task
     ax.text(.25, -1.22, f"No classified task ({cb.get('none classified', 0)}): time placement of the input not reported {ur.get('missing', 0)}, input built another way", fontsize=6.4, color=PAL['muted'])
     ax.text(.25, -1.38, f"(e.g., one random-time window) {ur.get('other structure', 0)}, coders differed {ur.get('coders differ', 0)}, coding unresolved {ur.get('pending', 0)}.", fontsize=6.4, color=PAL['muted'])
@@ -165,10 +166,12 @@ def fig4():
         v = np.array(AU['by_design'].get(d, [])); yy = j + rnd.uniform(-.22, .22, len(v))
         ax.scatter(v, yy, s=5, color=PAL[d], alpha=.55, lw=0)
         m = np.median(v); ax.plot([m], [j], 'o', ms=7, mfc='white', mec=PAL['ink'], mew=1.2)
-        ax.text(1.005, j, f"{m:.3f}", va='center', fontsize=7, color=PAL['ink'])
-    ax.set_yticks(range(3)); ax.set_yticklabels([GN[d].replace('\n', ' ') + f"\n({len(AU['by_design'].get(d, []))} tasks)" for d in DES]); ax.invert_yaxis()
-    ax.set_xlim(.5, 1.0); ax.set_xlabel('Largest reported internal AUROC of the task'); ax.spines[['top', 'right']].set_visible(False)
-    f.text(.02, .985, '(A) Best reported internal AUROC per task, by design (largest over the models tested)', weight='bold', fontsize=8, va='top')
+        ms = np.median(AU['by_design_study'].get(d, [m])); ax.plot([ms], [j], 'D', ms=4.5, mfc=PAL['ink'], mec=PAL['ink'])
+        ax.text(1.005, j, f"{m:.3f}\n({ms:.3f})", va='center', fontsize=6.6, color=PAL['ink'])
+    ax.set_yticks(range(3)); ax.set_yticklabels([GN[d].replace('\n', ' ') + f"\n({len(AU['by_design'].get(d, []))} tasks; {len(AU['by_design_study'].get(d, []))} studies)" for d in DES]); ax.invert_yaxis()
+    ax.set_xlim(.5, 1.0); ax.set_xlabel('Largest reported internal AUROC of the analysis task'); ax.spines[['top', 'right']].set_visible(False)
+    f.text(.02, .985, '(A) Best reported internal AUROC per analysis task, by design (largest over the models tested)', weight='bold', fontsize=8, va='top')
+    f.text(.3, .945, 'Open circle, median over tasks; filled diamond and value in parentheses, median with one value per study', fontsize=6.2, color=PAL['muted'], va='top')
     ax2 = f.add_axes([.3, .4, .65, .24]); L = N['ladder']
     labs = [f"Different algorithm families,\nsame study, task and split\n{L['1']['n']} studies", f"Same algorithm family,\ntwo studies, same setting\n{L['2']['studies']} studies\n({L['2']['n']:,} study pairs)",
             f"Same algorithm family,\ntwo studies, different settings\n{L['3']['studies']} studies\n({L['3']['n']:,} study pairs)"]

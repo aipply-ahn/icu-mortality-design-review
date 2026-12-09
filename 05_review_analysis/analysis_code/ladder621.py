@@ -51,7 +51,19 @@ def rows_ok():
     return out
 
 
+def canon(rs):
+    """Round 11 item 3: performance-row task labels that map to the same analysis prediction task are read as one task; the
+    first label seen stands for the analysis task (labels of one analysis task share its design, window and outcome)."""
+    first = {}; out = {}
+    for i, x, fam, v in rs:
+        f, t = x['paper_id'], x['task']; a = M.atask_of(f, t)
+        out[i] = first.setdefault((f, a[1]), t) if a else t
+    return out
+
+
 def cells(rs, agg='max'):
+    CN = canon(rs)
+    rs = [(i, dict(x, task=CN[i]), fam, v) for i, x, fam, v in rs]
     C = collections.defaultdict(dict)   # (f, task, split) -> fam -> (v, idx)
     if agg == 'median':   # sensitivity (v11 review): the family's median over its rows in the cell instead of its largest
         T = collections.defaultdict(list)
@@ -164,20 +176,29 @@ def compute(B=2000, seed=1, agg='max', restrict=None, paired=False):
     lad['diff12'] = dict(est=round(est['2'] - est['1'], 3), lo=ci(res['diff12'])[0], hi=ci(res['diff12'])[1])
     lad['diff23'] = dict(est=round(est['3'] - est['2'], 3), lo=ci(res['diff23'])[0], hi=ci(res['diff23'])[1])
     # design panel
-    bt = collections.defaultdict(float)
-    for (f, t, sp), fm in C.items(): bt[(f, t)] = max(bt[(f, t)], max(v for v, i in fm.values()))
+    # round 11 item 3: unit = analysis prediction task (performance-row task label -> coded task -> analysis task); a label that
+    # matches no single analysis task keeps its own unit with the design of numbers621.task_design
+    def unit(f, t):
+        a = M.atask_of(f, t)
+        return ((f, 'A', a[1]), a[0]) if a else ((f, 'T', t), M.task_design(f, t))
+    bt = collections.defaultdict(float); dsg = {}
+    for (f, t, sp), fm in C.items():
+        u, d = unit(f, t); bt[u] = max(bt[u], max(v for v, i in fm.values())); dsg[u] = d
     bd = collections.defaultdict(list); allv = collections.defaultdict(list); bdm = collections.defaultdict(list)
-    for (f, t, sp), fm in C.items(): allv[(f, t)] += [v for v, i in fm.values()]
-    for (f, t), v in bt.items():
-        d = M.task_design(f, t)
-        if d: bd[d].append(v); bdm[d].append(st.median(allv[(f, t)]))
+    for (f, t, sp), fm in C.items(): allv[unit(f, t)[0]] += [v for v, i in fm.values()]
+    bs = collections.defaultdict(float)   # sensitivity: one value per study and design (largest over its analysis tasks)
+    for u, v in bt.items():
+        d = dsg[u]
+        if d: bd[d].append(v); bdm[d].append(st.median(allv[u])); bs[(u[0], d)] = max(bs[(u[0], d)], v)
+    bds = collections.defaultdict(list)
+    for (f, d), v in bs.items(): bds[d].append(v)
     # deep vs other
     dv = collections.defaultdict(list)
     for (f, t, sp), fm in C.items():
         dp = [v for fam, (v, i) in fm.items() if fam in M.DEEP]; ot = [v for fam, (v, i) in fm.items() if fam not in M.DEEP]
         if dp and ot: dv[f].append(max(dp) - max(ot))
     deep = dict(studies=len(dv), deep_higher=sum(st.median(v) > 0 for v in dv.values()), tie=sum(st.median(v) == 0 for v in dv.values()))
-    return dict(ladder=lad, by_design=bd, by_design_median=bdm, L1=list(l1v), L2=list(pd[lv == 2]), L3=list(pd[lv == 3]), used=used, deep=deep,
+    return dict(ladder=lad, by_design=bd, by_design_median=bdm, by_design_study=bds, L1=list(l1v), L2=list(pd[lv == 2]), L3=list(pd[lv == 3]), used=used, deep=deep,
                 studies=len({f for f, t, sp in C}), tasks=len({(f, t) for f, t, sp in C}), rows=len(rs))
 
 

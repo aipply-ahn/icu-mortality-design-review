@@ -24,6 +24,7 @@ def verify():
     for d in DES: chk(f'studies {d}', sum(GN[d] in (s['Design groups'] or '') for s in S), N['studies_by_design'][d])
     chk('tasks by design', dict(collections.Counter(NG[t['Design group']] for t in T if t['Counted in Figure 1'] == 'yes')), N['tasks_by_design'])
     chk('tasks unclassified', sum(t['Unclassified task'] == 'yes' for t in T), N['tasks_unclassified'])
+    chk('analysis tasks', len({t['Analysis task ID'] for t in T if t['Analysis task ID']}), N['analysis_tasks']['total'])
     chk('design combinations', dict(collections.Counter(s['Design combination'] for s in S)), N['studies_design_combo'])
     chk('conference', sum(s['Publication type'] != 'Journal article' for s in S), N['conference'])
     chk('mimic', sum(s['MIMIC'] == 'yes' for s in S), N['mimic']); chk('own data only', sum(s["Own data only"] == 'yes' for s in S), N['own_data_only'])
@@ -65,7 +66,7 @@ def verify():
         chk(f'Fig 5 {key}', dict(collections.Counter(r[col] for r in RP)), N['reporting'][key])
     # Figure 4A
     bt = collections.defaultdict(float); des = {}
-    for r in AR: k = (r['Study ID'], r['Task (as extracted)']); bt[k] = max(bt[k], r['AUROC used']); des[k] = r['Task design']
+    for r in AR: k = r['Analysis task (Figure 4 unit)']; bt[k] = max(bt[k], r['AUROC used']); des[k] = r['Analysis task design (Figure 4A)']
     for d in DES:
         v = [x for k, x in bt.items() if des[k] == GN[d]]
         chk(f'Fig 4A median {d}', (len(v), round(st.median(v), 3)), (N['auroc_by_design'][d]['n'], N['auroc_by_design'][d]['median']))
@@ -119,7 +120,7 @@ def verify():
     for k, rs_ in (('main', ()), ('same_outcome_evaltype_db', ('Death definition (S5)', 'Internal evaluation type (S5)', 'Database (S5)'))):
         e = N['ladder_sensitivity_paired'][k]
         chk(f'S5 part B {k}', paired(rs_), (e['diff12']['est'], e['1']['n']))
-    chk('AUROC rows / studies / tasks', (len(AR), len({r['Study ID'] for r in AR}), len({(r['Study ID'], r['Task (as extracted)']) for r in AR})), (N['ladder_rows_used'], N['auroc_comparison_studies'], N['auroc_comparison_tasks']))
+    chk('AUROC rows / studies / tasks', (len(AR), len({r['Study ID'] for r in AR}), len({r['Analysis task (Figure 4 unit)'] for r in AR})), (N['ladder_rows_used'], N['auroc_comparison_studies'], N['auroc_comparison_tasks']))
     # Figure 4C
     dv = [r['External minus internal'] for r in AP]
     chk('Fig 4C studies / median', (len(dv), round(st.median(dv), 3), sum(x < 0 for x in dv)), (N['perf_pairs']['studies'], N['perf_pairs']['median_diff'], N['perf_pairs']['external_lower']))

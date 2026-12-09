@@ -78,24 +78,24 @@
   ]
  },
  "values": {
-  "round3_value_uses": 1664,
+  "round3_value_uses": 1815,
   "round3_status": {
-   "not used by a panel": 325,
-   "agreed in round 3": 923,
-   "still differ in at least one panel": 230,
-   "same figure labels (all panels)": 186
+   "not used by a panel": 488,
+   "agreed in round 3": 1014,
+   "still differ in at least one panel": 192,
+   "same figure labels (all panels)": 121
   },
   "evaluations_all_panels": {
-   "round3": 831,
-   "classified": 9487,
-   "differ": 269,
-   "not classified": 1832
+   "round3": 620,
+   "classified": 9839,
+   "differ": 242,
+   "not classified": 1829
   },
   "unique_value_use_x_classifier": {
-   "round3": 716,
-   "classified": 7937,
-   "differ": 246,
-   "not classified": 1819
+   "round3": 540,
+   "classified": 8185,
+   "differ": 218,
+   "not classified": 1813
   },
   "note": "value_category_source counts evaluations: per_group is called once per panel component and classifier, so a value use read by several components (e.g. later-event selection for 3A, minimum and maximum stay) is counted once per component."
  },
@@ -104,20 +104,20 @@
    "item": "task.risk_set",
    "classifier": "risk",
    "design": "single_time_point",
-   "group_n": 377,
-   "studies_with_differ": 12,
-   "differ_only": 1,
-   "differ_with_other": 11,
+   "group_n": 383,
+   "studies_with_differ": 11,
+   "differ_only": 2,
+   "differ_with_other": 9,
    "leading": [
     {
      "category": "Alive and in the ICU at the prediction time",
-     "n": 137,
-     "bound_if_all_differ_only_belonged": 138
+     "n": 140,
+     "bound_if_all_differ_only_belonged": 142
     },
     {
-     "category": "Selected by information after the prediction time",
-     "n": 93,
-     "bound_if_all_differ_only_belonged": 94
+     "category": "Another rule",
+     "n": 69,
+     "bound_if_all_differ_only_belonged": 71
     }
    ]
   },
@@ -125,20 +125,20 @@
    "item": "task.risk_set",
    "classifier": "risk",
    "design": "repeated",
-   "group_n": 59,
-   "studies_with_differ": 8,
-   "differ_only": 2,
-   "differ_with_other": 6,
+   "group_n": 60,
+   "studies_with_differ": 6,
+   "differ_only": 1,
+   "differ_with_other": 5,
    "leading": [
     {
      "category": "Alive and in the ICU at the prediction time",
-     "n": 37,
-     "bound_if_all_differ_only_belonged": 39
+     "n": 39,
+     "bound_if_all_differ_only_belonged": 40
     },
     {
      "category": "Selected by information after the prediction time",
      "n": 23,
-     "bound_if_all_differ_only_belonged": 25
+     "bound_if_all_differ_only_belonged": 24
     }
    ]
   },
@@ -146,20 +146,20 @@
    "item": "task.risk_set",
    "classifier": "risk",
    "design": "end_anchored",
-   "group_n": 73,
-   "studies_with_differ": 3,
-   "differ_only": 1,
-   "differ_with_other": 2,
+   "group_n": 63,
+   "studies_with_differ": 14,
+   "differ_only": 5,
+   "differ_with_other": 9,
    "leading": [
     {
      "category": "Selected relative to the end of the stay",
-     "n": 48,
-     "bound_if_all_differ_only_belonged": 49
+     "n": 41,
+     "bound_if_all_differ_only_belonged": 46
     },
     {
-     "category": "Another rule",
-     "n": 28,
-     "bound_if_all_differ_only_belonged": 29
+     "category": "Selected by information after the prediction time",
+     "n": 22,
+     "bound_if_all_differ_only_belonged": 27
     }
    ]
   },
@@ -167,15 +167,15 @@
    "item": "task.later_event_selection",
    "classifier": "later",
    "design": "single_time_point",
-   "group_n": 377,
-   "studies_with_differ": 6,
-   "differ_only": 2,
-   "differ_with_other": 4,
+   "group_n": 383,
+   "studies_with_differ": 9,
+   "differ_only": 3,
+   "differ_with_other": 6,
    "leading": [
     {
      "category": "Selected by information after the prediction time",
-     "n": 128,
-     "bound_if_all_differ_only_belonged": 130
+     "n": 129,
+     "bound_if_all_differ_only_belonged": 132
     }
    ]
   },
@@ -183,15 +183,15 @@
    "item": "task.later_event_selection",
    "classifier": "later",
    "design": "repeated",
-   "group_n": 59,
-   "studies_with_differ": 4,
+   "group_n": 60,
+   "studies_with_differ": 3,
    "differ_only": 1,
-   "differ_with_other": 3,
+   "differ_with_other": 2,
    "leading": [
     {
      "category": "Selected by information after the prediction time",
-     "n": 36,
-     "bound_if_all_differ_only_belonged": 37
+     "n": 38,
+     "bound_if_all_differ_only_belonged": 39
     }
    ]
   },
@@ -199,15 +199,15 @@
    "item": "task.later_event_selection",
    "classifier": "later",
    "design": "end_anchored",
-   "group_n": 73,
-   "studies_with_differ": 8,
-   "differ_only": 4,
+   "group_n": 63,
+   "studies_with_differ": 5,
+   "differ_only": 1,
    "differ_with_other": 4,
    "leading": [
     {
      "category": "Selected by information after the prediction time",
-     "n": 43,
-     "bound_if_all_differ_only_belonged": 47
+     "n": 44,
+     "bound_if_all_differ_only_belonged": 45
     }
    ]
   },
@@ -215,19 +215,19 @@
    "item": "task.later_event_selection",
    "classifier": "min_stay",
    "design": "single_time_point",
-   "group_n": 377,
-   "studies_with_differ": 3,
-   "differ_only": 2,
-   "differ_with_other": 1,
+   "group_n": 383,
+   "studies_with_differ": 5,
+   "differ_only": 3,
+   "differ_with_other": 2,
    "leading": [
     {
      "category": "minimum ICU stay >=24 h",
-     "n": 20,
-     "bound_if_all_differ_only_belonged": 22
+     "n": 18,
+     "bound_if_all_differ_only_belonged": 21
     },
     {
      "category": "minimum ICU stay >=48 h",
-     "n": 13,
+     "n": 12,
      "bound_if_all_differ_only_belonged": 15
     }
    ]
@@ -236,15 +236,15 @@
    "item": "task.later_event_selection",
    "classifier": "min_stay",
    "design": "repeated",
-   "group_n": 59,
+   "group_n": 60,
    "studies_with_differ": 2,
    "differ_only": 1,
    "differ_with_other": 1,
    "leading": [
     {
      "category": "minimum ICU stay >=48 h",
-     "n": 5,
-     "bound_if_all_differ_only_belonged": 6
+     "n": 6,
+     "bound_if_all_differ_only_belonged": 7
     },
     {
      "category": "minimum ICU stay >=12 h",
@@ -257,20 +257,20 @@
    "item": "task.later_event_selection",
    "classifier": "min_stay",
    "design": "end_anchored",
-   "group_n": 73,
-   "studies_with_differ": 2,
-   "differ_only": 1,
+   "group_n": 63,
+   "studies_with_differ": 3,
+   "differ_only": 2,
    "differ_with_other": 1,
    "leading": [
     {
      "category": "minimum ICU stay >=24 h",
-     "n": 5,
+     "n": 4,
      "bound_if_all_differ_only_belonged": 6
     },
     {
      "category": "minimum ICU stay >=17 h",
      "n": 2,
-     "bound_if_all_differ_only_belonged": 3
+     "bound_if_all_differ_only_belonged": 4
     }
    ]
   },
@@ -278,20 +278,20 @@
    "item": "task.later_event_selection",
    "classifier": "max_stay",
    "design": "single_time_point",
-   "group_n": 377,
-   "studies_with_differ": 3,
-   "differ_only": 3,
-   "differ_with_other": 0,
+   "group_n": 383,
+   "studies_with_differ": 5,
+   "differ_only": 4,
+   "differ_with_other": 1,
    "leading": [
     {
      "category": "maximum ICU stay <=240 h",
      "n": 5,
-     "bound_if_all_differ_only_belonged": 8
+     "bound_if_all_differ_only_belonged": 9
     },
     {
      "category": "maximum ICU stay <=72 h",
      "n": 4,
-     "bound_if_all_differ_only_belonged": 7
+     "bound_if_all_differ_only_belonged": 8
     }
    ]
   },
@@ -299,7 +299,7 @@
    "item": "task.later_event_selection",
    "classifier": "max_stay",
    "design": "repeated",
-   "group_n": 59,
+   "group_n": 60,
    "studies_with_differ": 2,
    "differ_only": 2,
    "differ_with_other": 0,
@@ -320,20 +320,20 @@
    "item": "task.later_event_selection",
    "classifier": "max_stay",
    "design": "end_anchored",
-   "group_n": 73,
-   "studies_with_differ": 2,
-   "differ_only": 2,
+   "group_n": 63,
+   "studies_with_differ": 3,
+   "differ_only": 3,
    "differ_with_other": 0,
    "leading": [
     {
      "category": "maximum ICU stay <=500 h",
      "n": 2,
-     "bound_if_all_differ_only_belonged": 4
+     "bound_if_all_differ_only_belonged": 5
     },
     {
      "category": "maximum ICU stay <=336 h",
      "n": 2,
-     "bound_if_all_differ_only_belonged": 4
+     "bound_if_all_differ_only_belonged": 5
     }
    ]
   },
@@ -341,19 +341,19 @@
    "item": "task.prediction_time",
    "classifier": "ptime_item",
    "design": "single_time_point",
-   "group_n": 377,
-   "studies_with_differ": 32,
-   "differ_only": 21,
-   "differ_with_other": 11,
+   "group_n": 383,
+   "studies_with_differ": 27,
+   "differ_only": 18,
+   "differ_with_other": 9,
    "leading": [
     {
      "category": "24 h after ICU admission",
-     "n": 195,
-     "bound_if_all_differ_only_belonged": 216
+     "n": 200,
+     "bound_if_all_differ_only_belonged": 218
     },
     {
      "category": "48 h after ICU admission",
-     "n": 120,
+     "n": 123,
      "bound_if_all_differ_only_belonged": 141
     }
    ]
@@ -362,20 +362,20 @@
    "item": "task.prediction_time",
    "classifier": "ptime_item",
    "design": "end_anchored",
-   "group_n": 73,
+   "group_n": 63,
    "studies_with_differ": 10,
-   "differ_only": 8,
-   "differ_with_other": 2,
+   "differ_only": 7,
+   "differ_with_other": 3,
    "leading": [
     {
      "category": "Another stated placement",
-     "n": 13,
-     "bound_if_all_differ_only_belonged": 21
+     "n": 11,
+     "bound_if_all_differ_only_belonged": 18
     },
     {
      "category": "At the end of the ICU stay (0 h)",
      "n": 8,
-     "bound_if_all_differ_only_belonged": 16
+     "bound_if_all_differ_only_belonged": 15
     }
    ]
   },
@@ -383,19 +383,19 @@
    "item": "task.schedule",
    "classifier": "<lambda>",
    "design": "repeated",
-   "group_n": 59,
-   "studies_with_differ": 4,
-   "differ_only": 2,
-   "differ_with_other": 2,
+   "group_n": 60,
+   "studies_with_differ": 1,
+   "differ_only": 1,
+   "differ_with_other": 0,
    "leading": [
     {
      "category": "every 1 h",
      "n": 23,
-     "bound_if_all_differ_only_belonged": 25
+     "bound_if_all_differ_only_belonged": 24
     },
     {
      "category": "At events or continuously",
-     "n": 12,
+     "n": 13,
      "bound_if_all_differ_only_belonged": 14
     }
    ]
@@ -404,20 +404,20 @@
    "item": "task.end_gap",
    "classifier": "<lambda>",
    "design": "end_anchored",
-   "group_n": 73,
-   "studies_with_differ": 3,
-   "differ_only": 1,
+   "group_n": 63,
+   "studies_with_differ": 2,
+   "differ_only": 0,
    "differ_with_other": 2,
    "leading": [
     {
-     "category": "Another stated placement",
+     "category": "At the end of the ICU stay (0 h)",
      "n": 16,
-     "bound_if_all_differ_only_belonged": 17
+     "bound_if_all_differ_only_belonged": 16
     },
     {
-     "category": "At the end of the ICU stay (0 h)",
-     "n": 15,
-     "bound_if_all_differ_only_belonged": 16
+     "category": "Another stated placement",
+     "n": 14,
+     "bound_if_all_differ_only_belonged": 14
     }
    ]
   },
@@ -425,20 +425,20 @@
    "item": "task.history",
    "classifier": "hist",
    "design": "single_time_point",
-   "group_n": 377,
-   "studies_with_differ": 18,
-   "differ_only": 3,
+   "group_n": 383,
+   "studies_with_differ": 17,
+   "differ_only": 2,
    "differ_with_other": 15,
    "leading": [
     {
      "category": "24 h",
-     "n": 219,
-     "bound_if_all_differ_only_belonged": 222
+     "n": 223,
+     "bound_if_all_differ_only_belonged": 225
     },
     {
      "category": "48 h",
-     "n": 135,
-     "bound_if_all_differ_only_belonged": 138
+     "n": 139,
+     "bound_if_all_differ_only_belonged": 141
     }
    ]
   },
@@ -446,15 +446,15 @@
    "item": "task.history",
    "classifier": "hist",
    "design": "repeated",
-   "group_n": 59,
-   "studies_with_differ": 2,
+   "group_n": 60,
+   "studies_with_differ": 3,
    "differ_only": 1,
-   "differ_with_other": 1,
+   "differ_with_other": 2,
    "leading": [
     {
      "category": "Everything since ICU admission",
-     "n": 22,
-     "bound_if_all_differ_only_belonged": 23
+     "n": 23,
+     "bound_if_all_differ_only_belonged": 24
     },
     {
      "category": "24 h",
@@ -467,20 +467,20 @@
    "item": "task.history",
    "classifier": "hist",
    "design": "end_anchored",
-   "group_n": 73,
-   "studies_with_differ": 3,
-   "differ_only": 2,
-   "differ_with_other": 1,
+   "group_n": 63,
+   "studies_with_differ": 4,
+   "differ_only": 1,
+   "differ_with_other": 3,
    "leading": [
     {
      "category": "Everything since ICU admission",
-     "n": 25,
-     "bound_if_all_differ_only_belonged": 27
+     "n": 28,
+     "bound_if_all_differ_only_belonged": 29
     },
     {
      "category": "24 h",
-     "n": 20,
-     "bound_if_all_differ_only_belonged": 22
+     "n": 16,
+     "bound_if_all_differ_only_belonged": 17
     }
    ]
   },
@@ -488,62 +488,20 @@
    "item": "outcome.event_scope",
    "classifier": "death",
    "design": "single_time_point",
-   "group_n": 377,
-   "studies_with_differ": 1,
-   "differ_only": 0,
-   "differ_with_other": 1,
-   "leading": [
-    {
-     "category": "Before hospital discharge",
-     "n": 227,
-     "bound_if_all_differ_only_belonged": 227
-    },
-    {
-     "category": "Before ICU discharge",
-     "n": 105,
-     "bound_if_all_differ_only_belonged": 105
-    }
-   ]
-  },
-  {
-   "item": "outcome.event_scope",
-   "classifier": "death",
-   "design": "repeated",
-   "group_n": 59,
-   "studies_with_differ": 1,
+   "group_n": 383,
+   "studies_with_differ": 4,
    "differ_only": 1,
-   "differ_with_other": 0,
-   "leading": [
-    {
-     "category": "Before ICU discharge",
-     "n": 27,
-     "bound_if_all_differ_only_belonged": 28
-    },
-    {
-     "category": "Before hospital discharge",
-     "n": 20,
-     "bound_if_all_differ_only_belonged": 21
-    }
-   ]
-  },
-  {
-   "item": "outcome.event_scope",
-   "classifier": "death",
-   "design": "end_anchored",
-   "group_n": 73,
-   "studies_with_differ": 1,
-   "differ_only": 0,
-   "differ_with_other": 1,
+   "differ_with_other": 3,
    "leading": [
     {
      "category": "Before hospital discharge",
-     "n": 37,
-     "bound_if_all_differ_only_belonged": 37
+     "n": 233,
+     "bound_if_all_differ_only_belonged": 234
     },
     {
      "category": "Before ICU discharge",
-     "n": 25,
-     "bound_if_all_differ_only_belonged": 25
+     "n": 106,
+     "bound_if_all_differ_only_belonged": 107
     }
    ]
   },
@@ -551,7 +509,7 @@
    "item": "outcome.horizon",
    "classifier": "horizon",
    "design": "single_time_point",
-   "group_n": 377,
+   "group_n": 383,
    "studies_with_differ": 1,
    "differ_only": 0,
    "differ_with_other": 1,
@@ -572,10 +530,10 @@
    "item": "outcome.horizon",
    "classifier": "horizon",
    "design": "repeated",
-   "group_n": 59,
-   "studies_with_differ": 3,
+   "group_n": 60,
+   "studies_with_differ": 2,
    "differ_only": 0,
-   "differ_with_other": 3,
+   "differ_with_other": 2,
    "leading": [
     {
      "category": "Within 24 h of the prediction",
@@ -593,7 +551,7 @@
    "item": "outcome.horizon",
    "classifier": "horizon",
    "design": "end_anchored",
-   "group_n": 73,
+   "group_n": 63,
    "studies_with_differ": 1,
    "differ_only": 0,
    "differ_with_other": 1,
@@ -614,20 +572,20 @@
    "item": "task.evaluation_records",
    "classifier": "evalrec",
    "design": "single_time_point",
-   "group_n": 377,
-   "studies_with_differ": 3,
+   "group_n": 383,
+   "studies_with_differ": 4,
    "differ_only": 0,
-   "differ_with_other": 3,
+   "differ_with_other": 4,
    "leading": [
     {
      "category": "One record per ICU stay",
-     "n": 374,
-     "bound_if_all_differ_only_belonged": 374
+     "n": 376,
+     "bound_if_all_differ_only_belonged": 376
     },
     {
      "category": "Another stated selection",
-     "n": 28,
-     "bound_if_all_differ_only_belonged": 28
+     "n": 30,
+     "bound_if_all_differ_only_belonged": 30
     }
    ]
   },
@@ -635,20 +593,20 @@
    "item": "task.evaluation_records",
    "classifier": "evalrec",
    "design": "repeated",
-   "group_n": 59,
-   "studies_with_differ": 7,
+   "group_n": 60,
+   "studies_with_differ": 8,
    "differ_only": 2,
-   "differ_with_other": 5,
+   "differ_with_other": 6,
    "leading": [
     {
      "category": "Every prediction time",
-     "n": 22,
-     "bound_if_all_differ_only_belonged": 24
+     "n": 20,
+     "bound_if_all_differ_only_belonged": 22
     },
     {
      "category": "Selected prediction times",
-     "n": 11,
-     "bound_if_all_differ_only_belonged": 13
+     "n": 12,
+     "bound_if_all_differ_only_belonged": 14
     }
    ]
   },
@@ -656,20 +614,20 @@
    "item": "task.evaluation_records",
    "classifier": "evalrec",
    "design": "end_anchored",
-   "group_n": 73,
-   "studies_with_differ": 9,
-   "differ_only": 9,
+   "group_n": 63,
+   "studies_with_differ": 8,
+   "differ_only": 8,
    "differ_with_other": 0,
    "leading": [
     {
      "category": "Only the record before the end of the stay",
-     "n": 52,
-     "bound_if_all_differ_only_belonged": 61
+     "n": 47,
+     "bound_if_all_differ_only_belonged": 55
     },
     {
      "category": "Decedents placed before death, survivors otherwise",
      "n": 7,
-     "bound_if_all_differ_only_belonged": 16
+     "bound_if_all_differ_only_belonged": 15
     }
    ]
   },
@@ -677,7 +635,7 @@
    "item": "task.training_records",
    "classifier": "train_end",
    "design": "single_time_point",
-   "group_n": 377,
+   "group_n": 383,
    "studies_with_differ": 1,
    "differ_only": 1,
    "differ_with_other": 0,
@@ -693,20 +651,20 @@
    "item": "task.training_records",
    "classifier": "train_end",
    "design": "end_anchored",
-   "group_n": 73,
-   "studies_with_differ": 5,
-   "differ_only": 5,
+   "group_n": 63,
+   "studies_with_differ": 4,
+   "differ_only": 4,
    "differ_with_other": 0,
    "leading": [
     {
      "category": "Records selected relative to the end of the ICU stay",
-     "n": 56,
-     "bound_if_all_differ_only_belonged": 61
+     "n": 50,
+     "bound_if_all_differ_only_belonged": 54
     },
     {
      "category": "Decedents placed before death, survivors otherwise",
      "n": 6,
-     "bound_if_all_differ_only_belonged": 11
+     "bound_if_all_differ_only_belonged": 10
     }
    ]
   },
@@ -714,20 +672,20 @@
    "item": "task.record_clock_time",
    "classifier": "clock",
    "design": "single_time_point",
-   "group_n": 377,
-   "studies_with_differ": 43,
-   "differ_only": 39,
-   "differ_with_other": 4,
+   "group_n": 383,
+   "studies_with_differ": 10,
+   "differ_only": 10,
+   "differ_with_other": 0,
    "leading": [
     {
-     "category": "A fixed clock time",
-     "n": 108,
-     "bound_if_all_differ_only_belonged": 147
+     "category": "ICU admission",
+     "n": 214,
+     "bound_if_all_differ_only_belonged": 224
     },
     {
-     "category": "ICU admission",
-     "n": 84,
-     "bound_if_all_differ_only_belonged": 123
+     "category": "Another stated anchor",
+     "n": 10,
+     "bound_if_all_differ_only_belonged": 20
     }
    ]
   },
@@ -735,41 +693,20 @@
    "item": "task.record_clock_time",
    "classifier": "clock",
    "design": "repeated",
-   "group_n": 59,
-   "studies_with_differ": 2,
-   "differ_only": 1,
+   "group_n": 60,
+   "studies_with_differ": 3,
+   "differ_only": 2,
    "differ_with_other": 1,
    "leading": [
     {
      "category": "Every available time point",
-     "n": 17,
-     "bound_if_all_differ_only_belonged": 18
+     "n": 15,
+     "bound_if_all_differ_only_belonged": 17
     },
     {
      "category": "ICU admission",
-     "n": 11,
-     "bound_if_all_differ_only_belonged": 12
-    }
-   ]
-  },
-  {
-   "item": "task.record_clock_time",
-   "classifier": "clock",
-   "design": "end_anchored",
-   "group_n": 73,
-   "studies_with_differ": 1,
-   "differ_only": 1,
-   "differ_with_other": 0,
-   "leading": [
-    {
-     "category": "The end of the ICU stay",
-     "n": 48,
-     "bound_if_all_differ_only_belonged": 49
-    },
-    {
-     "category": "ICU admission",
-     "n": 4,
-     "bound_if_all_differ_only_belonged": 5
+     "n": 13,
+     "bound_if_all_differ_only_belonged": 15
     }
    ]
   }

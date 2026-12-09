@@ -1,7 +1,6 @@
 {
- "n_end_anchored": 73,
+ "n_end_anchored": 63,
  "candidates": [
-  "FT0074",
   "FT0116",
   "FT0151",
   "FT0154",
@@ -18,15 +17,11 @@
   "FT0636",
   "FT0647",
   "FT0667",
-  "FT0686",
-  "FT0690",
   "FT0788",
-  "FT0892",
-  "FT0936",
   "FT1151",
   "FT1266"
  ],
- "n_candidates": 24,
+ "n_candidates": 19,
  "studies": {
   "FT0151": {
    "evaluation": true,
@@ -119,15 +114,10 @@
   "FT0667": "both placed before death or discharge",
   "FT1151": "evaluation at the last step for all; training every step for all",
   "FT0647": "full history up to death or discharge for every patient (evaluation and training)",
-  "FT0074": "one admission-level record for every patient (end dependence from total length of stay)",
   "FT0224": "admission-level records with discharge notes for every patient",
   "FT0232": "whole-stay aggregate (TabNet) and sliding windows (fusion) for every patient",
   "FT0551": "full-episode summary for every patient",
-  "FT0686": "first-6-h record for every patient (end dependence from length of stay or discharge summaries)",
-  "FT0690": "one ICU-stay case for every patient (procedures during the stay, post-discharge medications)",
-  "FT0788": "first-24-h record plus ICU length of stay for every patient",
-  "FT0892": "first-4-h record for every patient (adjustment for a discharge code)",
-  "FT0936": "admission and 24-h variables plus ICU length of stay for every patient"
+  "FT0788": "first-24-h record plus ICU length of stay for every patient"
  },
  "evaluation": [
   "FT0151",

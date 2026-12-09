@@ -9,7 +9,8 @@ groups; a value is assigned to the group whose task label it matches, or to all 
 matches). Categories are read mechanically from the coded values (regular expressions below); values that match no category
 are 'other stated'.
 Output: paper/src/generated621/numbers621.json"""
-import collections, csv, json, math, os, random, re, statistics as st, sys
+import numpy as np
+import collections, csv, hashlib, json, math, os, random, re, statistics as st, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = '/data2/project/ahnbi_c2/paper_EHR_survival_review'
 CV = os.path.join(ROOT, 'results/derived/search_v3/coding_v1'); R2 = os.path.join(CV, 'runs/v2')
@@ -88,13 +89,40 @@ def toks(s): return set(re.findall(r'[a-z0-9]+', (s or '').lower())) - {'all', '
 
 # ---------------------------------------------------------------- design per task and per study
 TASKS = {}   # study -> list of (design, unit)
+TASKV = {}   # study -> list of (design, unit, value), same order (round 11: input of task_group.py)
 for f in STUDIES:
-    TASKS[f] = []
+    TASKS[f] = []; TASKV[f] = []
     for t in est(BY[f].get('task.design')):
         c = first_cat(t['value'], DES)
-        if c and (f, c) not in GROUP_DROP: TASKS[f].append((c, (t.get('unit') or '') + ' ' + t['value'][:80]))
+        if c and (f, c) not in GROUP_DROP:
+            TASKS[f].append((c, (t.get('unit') or '') + ' ' + t['value'][:80])); TASKV[f].append((c, (t.get('unit') or '').strip(), t['value']))
+# round 11 item 3 (2026-12-10): analysis prediction tasks (task_group.py, common refinement of both AIs' partitions); coded
+# tasks of a study that pose the same prediction question share one analysis task. Missing or stale entry -> each coded task
+# is its own analysis task.
+_TGP = os.path.join(OUTD, 'task_group.json')
+TG = json.load(open(_TGP)) if os.path.exists(_TGP) and not os.environ.get('NUMBERS621_NO_TG') else {}
+ATASK = {}   # study -> list of analysis-task numbers (1-based) parallel to TASKS[f]
+TG_STALE = []
+for f in STUDIES:
+    n = len(TASKS[f]); g = TG.get(f)
+    if g and g.get('key') == hashlib.sha256(json.dumps(TASKV[f]).encode()).hexdigest()[:16]:
+        m = {i: k + 1 for k, grp in enumerate(g['groups']) for i in grp}; ATASK[f] = [m[i + 1] for i in range(n)]
+    else:
+        ATASK[f] = list(range(1, n + 1))
+        if n > 1: TG_STALE.append(f)
 G = {f: sorted({d for d, _ in TASKS[f]}) for f in STUDIES}
 pending_design = [f for f in STUDIES if BY[f].get('task.design', {}).get('class') == 'pending']
+
+
+def atask_of(f, unit):
+    """(design, analysis-task number) of the coded task whose label best matches a performance-row task label, or None."""
+    if not TASKS[f]: return None
+    if len(TASKS[f]) == 1: return TASKS[f][0][0], ATASK[f][0]
+    u = toks(unit); sc = [(len(u & toks(tu)) / (len(u | toks(tu)) or 1), k) for k, (d, tu) in enumerate(TASKS[f])]
+    m = max(sc)[0]; ks = [k for j, k in sc if j == m and j > 0]
+    if not ks: return None
+    ids = {(TASKS[f][k][0], ATASK[f][k]) for k in ks}
+    return ids.pop() if len(ids) == 1 else None
 
 
 def groups_of(f, unit):
@@ -546,11 +574,12 @@ def main():
         if d.get('class') == 'pending': return 'pending'
         if F9.get(f) == 'design_unresolved': return 'coders differ'
         vals = [(t.get('value') or '').lower() for t in d.get('task_values', [])]
+        if any('coders differ' in v for v in vals): return 'coders differ'   # round 11: per-task disagreement
         if any('other structure' in v for v in vals): return 'other structure'
         return 'missing'
     N['unclassified_reason'] = dict(collections.Counter(why(f) for f in STUDIES if not G[f]))
     N['unclassified_reason_tasks'] = dict(collections.Counter(
-        'other structure' if 'other structure' in (t.get('value') or '').lower() else 'missing' if 'missing' in (t.get('value') or '').lower() else 'other'
+        'coders differ' if 'coders differ' in (t.get('value') or '').lower() else 'other structure' if 'other structure' in (t.get('value') or '').lower() else 'missing' if 'missing' in (t.get('value') or '').lower() else 'other'
         for f in STUDIES for t in BY[f].get('task.design', {}).get('task_values', []) if first_cat(t['value'], DES + ('unclassified',)) == 'unclassified'))
     # years, databases, venue
     yrs = {f: int(meta.get(IDS[f]['record_id'], {}).get('year') or 0) for f in STUDIES}
@@ -645,6 +674,8 @@ def main():
     N['deep_vs_other'] = dict(pairs=LR['deep']['studies'], deep_higher=LR['deep']['deep_higher'])
     # sensitivity analyses (v11 review, 2026-11-27): family median per cell instead of the largest value; pairs restricted to
     # the same death definition, internal evaluation type and database; per-task median of all families for Fig 4A
+    N['auroc_by_design_study'] = {d: dict(n=len(v), median=round(st.median(v), 3), q1=round(float(np.percentile(v, 25)), 3), q3=round(float(np.percentile(v, 75)), 3)) for d, v in LR['by_design_study'].items()}
+    N['auroc_by_design_iqr'] = {d: dict(q1=round(float(np.percentile(v, 25)), 3), q3=round(float(np.percentile(v, 75)), 3)) for d, v in LR['by_design'].items()}
     N['auroc_by_design_median_of_families'] = {d: dict(n=len(v), median=round(st.median(v), 3)) for d, v in LR['by_design_median'].items()}
     N['ladder_sensitivity'] = {}
     for name, kw in (('family_median', dict(agg='median')), ('same_outcome', dict(restrict=('outcome',))),
@@ -655,7 +686,7 @@ def main():
     for name, kw in (('main', {}), ('same_outcome', dict(restrict=('outcome',))), ('same_outcome_evaltype', dict(restrict=('outcome', 'evaltype'))),
                      ('same_outcome_evaltype_db', dict(restrict=('outcome', 'evaltype', 'db')))):
         N['ladder_sensitivity_paired'][name] = LD.compute(paired=True, **kw)['ladder']
-    json.dump(dict(by_design={d: v for d, v in LR['by_design'].items()}, L1=LR['L1'], L2=random.Random(2).sample(LR['L2'], min(len(LR['L2']), 20000)),
+    json.dump(dict(by_design={d: v for d, v in LR['by_design'].items()}, by_design_study={d: v for d, v in LR['by_design_study'].items()}, L1=LR['L1'], L2=random.Random(2).sample(LR['L2'], min(len(LR['L2']), 20000)),
                    L3=random.Random(3).sample(LR['L3'], min(len(LR['L3']), 20000)), L2_n=len(LR['L2']), L3_n=len(LR['L3'])), open(os.path.join(OUTD, 'auroc621.json'), 'w'))
     N['mixed_scope'] = dict(groups_checked=len(MS), studies_checked=len({r['paper_id'] for r in MS}), groups_dropped=sorted(map(list, GROUP_DROP)), values_dropped=MS_DROPPED,
                             values_checked=sum(r['n_values'] for r in MS))
@@ -663,9 +694,30 @@ def main():
     _es = {f: v for f, v in ES.items() if f in G and 'end_anchored' in G[f]}
     N['end_subtype'] = dict(studies=len(_es), coders_differ=sum(not v['agree'] for v in _es.values()),
                             combos=dict(collections.Counter(' + '.join(v['subtypes']) for v in _es.values() if v['agree'])),
-                            any={t: sum(v['agree'] and t in v['subtypes'] for v in _es.values()) for t in ('fixed_history', 'whole_stay', 'end_dependent_other')},
+                            any={t: sum(v['agree'] and t in v['subtypes'] for v in _es.values()) for t in ('fixed_history', 'whole_stay')},
                             end=dict(collections.Counter(v['end'] for v in _es.values())),
                             not_checked=sorted(f for f in G if 'end_anchored' in G[f] and f not in ES))
+    # round 11 item 1: post-prediction input (post_info.py), per task value tag '[post-prediction input: ...]'
+    PIRE = re.compile(r'\[post-prediction input: ([^\]]+)\]')
+    pi_t = [(f, first_cat(t['value'], DES + ('unclassified',)), PIRE.search(t['value']).group(1)) for f in STUDIES
+            for t in BY[f].get('task.design', {}).get('task_values', []) if PIRE.search(t['value'] or '')]
+    N['post_info'] = dict(tasks=len(pi_t), studies=len({f for f, _, _ in pi_t}),
+                          studies_by_design={d: len({f for f, c, x in pi_t if c == d and x != 'coders differ'}) for d in DES + ('unclassified',)},
+                          coders_differ_tasks=sum(x == 'coders differ' for _, _, x in pi_t),
+                          items=dict(collections.Counter(i.strip() for _, _, x in pi_t if x != 'coders differ' for i in x.split(','))),
+                          item_studies={k: len({f for f, _, x in pi_t if k in x}) for k in ('total length of stay', 'discharge diagnoses', 'events during the stay', 'measurement or image at the end', 'discharge note', 'post-discharge information', 'other end information')},
+                          studies_list=sorted({f for f, _, _ in pi_t}))
+    PIJ = os.path.join(OUTD, 'post_info.json')
+    if os.path.exists(PIJ):
+        pj = json.load(open(PIJ)); allt = [t for v in pj.values() for t in v]
+        N['post_info']['checked'] = dict(studies=len(pj), tasks=len(allt), window=dict(collections.Counter(t['window'] for t in allt)))
+    # round 11 item 3: analysis prediction tasks
+    at = {(f, TASKS[f][k][0], ATASK[f][k]) for f in STUDIES for k in range(len(TASKS[f]))}
+    N['analysis_tasks'] = dict(total=len(at), by_design=dict(collections.Counter(d for _, d, _ in at)), stale=TG_STALE,
+                               coded_tasks=sum(len(TASKS[f]) for f in STUDIES),
+                               max_per_study=max(len({a for a in ATASK[f]}) for f in STUDIES),
+                               top5_share=round(sum(sorted((len(set(ATASK[f])) for f in STUDIES), reverse=True)[:5]) / len(at), 3) if at else None,
+                               studies_grouped=sum(len(set(ATASK[f])) < len(TASKS[f]) for f in STUDIES))
     N['end_record_check'] = {k: dict(collections.Counter(' + '.join(v[k]['cats']) if v[k]['agree'] else 'coders differ' for v in ER.values())) for k in ('evaluation', 'training')}
     N['scope_dropped_values'] = dict(SCOPE_DROPPED); N['scope_studies_with_drops'] = len([f for f in DROP if DROP[f]])
     N['keyword_only_studies'] = {it: {d: dict(c) for d, c in v.items()} for it, v in FALLBACK.items()}

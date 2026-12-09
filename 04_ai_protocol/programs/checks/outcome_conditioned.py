@@ -44,6 +44,8 @@ DEC = {
                    survivors='random window in the stay; training used a random window for every patient',
                    passages=['random time window during their ICU stay was used', 'before mortality']),
 }
+# round 11: FT0074, FT0686, FT0690, FT0892, FT0936 left the end-anchored group (post-prediction input, post_info.py) and are
+# no longer candidates
 NOT = {'FT0116': 'decedents and survivors both placed within the hour before death or discharge (evaluation); training random for all',
        'FT0154': 'both placed before death or discharge', 'FT0379': 'both placed before the end',
        'FT0398': 'both placed before the end', 'FT0636': 'both placed before death or discharge', 'FT0667': 'both placed before death or discharge',
@@ -52,15 +54,10 @@ NOT = {'FT0116': 'decedents and survivors both placed within the hour before dea
        # the evaluation count) and is not counted: decedents and survivors both enter with their full history to the end of the stay
        'FT0647': 'full history up to death or discharge for every patient (evaluation and training)',
        # v10 (2026-12-09): new candidates with one placement rule for every patient (end dependence from inputs only)
-       'FT0074': 'one admission-level record for every patient (end dependence from total length of stay)',
        'FT0224': 'admission-level records with discharge notes for every patient',
        'FT0232': 'whole-stay aggregate (TabNet) and sliding windows (fusion) for every patient',
        'FT0551': 'full-episode summary for every patient',
-       'FT0686': 'first-6-h record for every patient (end dependence from length of stay or discharge summaries)',
-       'FT0690': 'one ICU-stay case for every patient (procedures during the stay, post-discharge medications)',
-       'FT0788': 'first-24-h record plus ICU length of stay for every patient',
-       'FT0892': 'first-4-h record for every patient (adjustment for a discharge code)',
-       'FT0936': 'admission and 24-h variables plus ICU length of stay for every patient'}
+       'FT0788': 'first-24-h record plus ICU length of stay for every patient',}
 
 
 def main():
