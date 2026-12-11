@@ -1,19 +1,19 @@
 {
  "studies": 621,
- "tasks_classified": 1077,
+ "tasks_classified": 1080,
  "tasks_by_design": {
-  "single_time_point": 777,
+  "single_time_point": 780,
   "repeated": 120,
   "end_anchored": 180
  },
  "studies_by_design": {
-  "single_time_point": 385,
+  "single_time_point": 388,
   "repeated": 60,
   "end_anchored": 64
  },
  "studies_design_combo": {
-  "single_time_point": 360,
-  "none classified": 143,
+  "single_time_point": 363,
+  "none classified": 140,
   "repeated": 41,
   "repeated + single_time_point": 13,
   "end_anchored + single_time_point": 10,
@@ -23,7 +23,7 @@
  },
  "tasks_per_study_by_design": {
   "single_time_point": {
-   "median": 1,
+   "median": 1.0,
    "max": 84
   },
   "repeated": {
@@ -35,24 +35,28 @@
    "max": 12
   }
  },
- "studies_no_classified_design": 143,
+ "studies_no_classified_design": 140,
  "design_pending_studies": 0,
  "studies_multi_design": 29,
- "tasks_unclassified": 316,
- "studies_only_unclassified": 143,
+ "tasks_unclassified": 313,
+ "studies_only_unclassified": 140,
  "tasks_per_study": {
-  "1": 330,
+  "1": 333,
   "2": 51,
   "3": 97
  },
  "unclassified_reason": {
-  "missing": 139,
-  "coders differ": 3,
+  "missing": 137,
+  "coders differ": 2,
   "other structure": 1
  },
+ "unclassified_missing_split": {
+  "no timing information": 103,
+  "timing partly described": 34
+ },
  "unclassified_reason_tasks": {
-  "missing": 282,
-  "coders differ": 21,
+  "missing": 280,
+  "coders differ": 20,
   "other structure": 13
  },
  "period_studies": {
@@ -111,9 +115,9 @@
  "panels": {
   "A": {
    "single_time_point": {
-    "Not stated": 177,
+    "Not stated": 180,
     "Alive and in the ICU at the prediction time": 140,
-    "Selected by information after the prediction time": 130,
+    "Selected by information after the prediction time": 131,
     "Another rule": 70,
     "Coders differ (not classified)": 11,
     "Selected relative to the end of the stay": 4
@@ -137,7 +141,7 @@
   },
   "A_minstay": {
    "single_time_point": {
-    "__none": 343,
+    "__none": 346,
     "minimum ICU stay >=24 h": 18,
     "minimum ICU stay >=48 h": 12,
     "minimum ICU stay >=30 h": 6,
@@ -175,7 +179,7 @@
   },
   "A_maxstay": {
    "single_time_point": {
-    "__none": 361,
+    "__none": 364,
     "maximum ICU stay <=240 h": 5,
     "Coders differ (not classified)": 5,
     "maximum ICU stay <=72 h": 4,
@@ -215,8 +219,8 @@
     "Another time origin": 17,
     "72 h after ICU admission": 12,
     "Several times or a range": 12,
+    "Not stated": 12,
     "12 h after ICU admission": 11,
-    "Not stated": 9,
     "36 h after ICU admission": 6,
     "6 h after ICU admission": 6,
     "4 h after ICU admission": 5,
@@ -234,38 +238,38 @@
     "25 h after ICU admission": 2,
     "168 h after ICU admission": 2,
     "10 h after ICU admission": 2,
-    "44 h after ICU admission": 2,
-    "46 h after ICU admission": 2,
-    "22 h after ICU admission": 2,
-    "28 h after ICU admission": 2,
-    "34 h after ICU admission": 2,
-    "30 h after ICU admission": 2,
-    "26 h after ICU admission": 2,
     "38 h after ICU admission": 2,
     "42 h after ICU admission": 2,
+    "46 h after ICU admission": 2,
+    "44 h after ICU admission": 2,
     "14 h after ICU admission": 2,
+    "30 h after ICU admission": 2,
+    "26 h after ICU admission": 2,
+    "34 h after ICU admission": 2,
+    "22 h after ICU admission": 2,
+    "28 h after ICU admission": 2,
     "96 h after ICU admission": 1,
-    "17 h after ICU admission": 1,
-    "3 h after ICU admission": 1,
-    "43 h after ICU admission": 1,
-    "27 h after ICU admission": 1,
-    "5 h after ICU admission": 1,
-    "31 h after ICU admission": 1,
-    "21 h after ICU admission": 1,
-    "35 h after ICU admission": 1,
+    "37 h after ICU admission": 1,
     "47 h after ICU admission": 1,
-    "2 h after ICU admission": 1,
     "19 h after ICU admission": 1,
+    "5 h after ICU admission": 1,
+    "35 h after ICU admission": 1,
+    "31 h after ICU admission": 1,
+    "33 h after ICU admission": 1,
+    "45 h after ICU admission": 1,
+    "15 h after ICU admission": 1,
     "39 h after ICU admission": 1,
     "41 h after ICU admission": 1,
-    "15 h after ICU admission": 1,
-    "29 h after ICU admission": 1,
-    "23 h after ICU admission": 1,
-    "45 h after ICU admission": 1,
-    "37 h after ICU admission": 1,
-    "33 h after ICU admission": 1,
     "9 h after ICU admission": 1,
-    "11 h after ICU admission": 1
+    "23 h after ICU admission": 1,
+    "27 h after ICU admission": 1,
+    "29 h after ICU admission": 1,
+    "3 h after ICU admission": 1,
+    "43 h after ICU admission": 1,
+    "17 h after ICU admission": 1,
+    "11 h after ICU admission": 1,
+    "2 h after ICU admission": 1,
+    "21 h after ICU admission": 1
    },
    "repeated": {
     "every 1 h": 23,
@@ -298,8 +302,8 @@
     "72 h before the end of the ICU stay": 3,
     "144 h before the end of the ICU stay": 2,
     "Coders differ (not classified)": 2,
-    "96 h before the end of the ICU stay": 2,
     "120 h before the end of the ICU stay": 2,
+    "96 h before the end of the ICU stay": 2,
     "3 h before the end of the ICU stay": 2,
     "312 h before the end of the ICU stay": 1,
     "36 h before the end of the ICU stay": 1,
@@ -311,13 +315,13 @@
   },
   "C": {
    "single_time_point": {
-    "24 h": 223,
+    "24 h": 224,
     "48 h": 139,
     "Another stated history": 24,
     "Coders differ (not classified)": 18,
     "12 h": 15,
-    "Not stated": 14,
-    "Data from before ICU admission": 12,
+    "Not stated": 15,
+    "Data from before ICU admission": 13,
     "72 h": 10,
     "6 h": 8,
     "36 h": 6,
@@ -330,27 +334,27 @@
     "8 h": 3,
     "120 h": 2,
     "10 h": 2,
-    "16 h": 2,
     "32 h": 2,
+    "16 h": 2,
     "96 h": 1,
     "3 h": 1,
     "576 h": 1,
-    "30 h": 1,
     "42 h": 1,
-    "3600 h": 1,
+    "30 h": 1,
     "552 h": 1,
+    "3600 h": 1,
     "40 h": 1,
     "240 h": 1,
     "20 h": 1,
-    "21900 h": 1,
-    "720 h": 1,
-    "2160 h": 1,
-    "87600 h": 1,
     "65700 h": 1,
+    "87600 h": 1,
+    "2160 h": 1,
+    "720 h": 1,
+    "201480 h": 1,
+    "4320 h": 1,
+    "21900 h": 1,
     "8760 h": 1,
     "43800 h": 1,
-    "4320 h": 1,
-    "201480 h": 1,
     "5 h": 1,
     "2 h": 1,
     "28 h": 1
@@ -365,18 +369,18 @@
     "Coders differ (not classified)": 3,
     "12 h": 2,
     "6 h": 2,
-    "Data from before ICU admission": 2,
     "168 h": 2,
+    "Data from before ICU admission": 2,
     "320 h": 1,
     "96 h": 1,
-    "36 h": 1,
     "18 h": 1,
+    "36 h": 1,
     "8 h": 1,
     "4 h": 1,
     "0.5 h": 1,
     "120 h": 1,
-    "300 h": 1,
-    "100 h": 1
+    "100 h": 1,
+    "300 h": 1
    },
    "end_anchored": {
     "Everything since ICU admission": 28,
@@ -386,8 +390,8 @@
     "Another stated history": 5,
     "Coders differ (not classified)": 4,
     "12 h": 4,
-    "8 h": 3,
     "16 h": 3,
+    "8 h": 3,
     "72 h": 3,
     "3 h": 2,
     "1 h": 2,
@@ -397,16 +401,16 @@
     "Not stated": 1,
     "120 h": 1,
     "2 h": 1,
+    "9 h": 1,
     "10 h": 1,
     "7 h": 1,
-    "9 h": 1,
     "168 h": 1,
     "28 h": 1
    }
   },
   "D": {
    "single_time_point": {
-    "Before hospital discharge": 235,
+    "Before hospital discharge": 238,
     "Before ICU discharge": 106,
     "Within a fixed number of days": 38,
     "Not stated": 21,
@@ -443,9 +447,9 @@
   },
   "E": {
    "single_time_point": {
-    "One record per ICU stay": 378,
-    "Another stated selection": 30,
-    "Not stated": 4,
+    "One record per ICU stay": 379,
+    "Another stated selection": 31,
+    "Not stated": 6,
     "Coders differ (not classified)": 4,
     "Pending": 2,
     "Selected prediction times": 1
@@ -457,8 +461,8 @@
     "Another stated selection": 8,
     "Coders differ (not classified)": 8,
     "One summary per patient": 7,
-    "Only the record before the end of the stay": 4,
-    "One record per ICU stay": 4
+    "One record per ICU stay": 4,
+    "Only the record before the end of the stay": 4
    },
    "end_anchored": {
     "Only the record before the end of the stay": 48,
@@ -469,7 +473,7 @@
   },
   "E_train": {
    "single_time_point": {
-    "__none": 373,
+    "__none": 376,
     "Pending": 8,
     "Records selected relative to the end of the ICU stay": 3,
     "Coders differ (not classified)": 1
@@ -489,7 +493,7 @@
   "F": {
    "single_time_point": {
     "ICU admission": 215,
-    "Not stated": 137,
+    "Not stated": 140,
     "Pending": 11,
     "Coders differ (not classified)": 10,
     "Another stated anchor": 10,
@@ -515,7 +519,7 @@
   },
   "repr_grid": {
    "single_time_point": {
-    "Not stated": 262,
+    "Not stated": 265,
     "1 h grid": 86,
     "2 h grid": 11,
     "24 h grid": 9,
@@ -563,11 +567,11 @@
   "repr_fill": {
    "single_time_point": {
     "mean or median": 136,
-    "Not stated": 99,
-    "complete-case exclusion": 93,
+    "Not stated": 100,
+    "complete-case exclusion": 95,
     "model-based imputation": 90,
     "carry forward": 84,
-    "normal value": 33,
+    "normal value": 34,
     "interpolation": 27
    },
    "repeated": {
@@ -591,7 +595,7 @@
   }
  },
  "group_n": {
-  "single_time_point": 385,
+  "single_time_point": 388,
   "repeated": 60,
   "end_anchored": 64
  },
@@ -662,10 +666,10 @@
  },
  "metrics_by_design": {
   "single_time_point": {
-   "n": 385,
-   "auroc": 335,
+   "n": 388,
+   "auroc": 338,
    "auprc_prev": 59,
-   "calibration": 123
+   "calibration": 125
   },
   "repeated": {
    "n": 60,
@@ -1274,14 +1278,14 @@
   }
  },
  "analysis_tasks": {
-  "total": 870,
+  "total": 873,
   "by_design": {
-   "single_time_point": 624,
-   "end_anchored": 139,
-   "repeated": 107
+   "single_time_point": 627,
+   "repeated": 107,
+   "end_anchored": 139
   },
   "stale": [],
-  "coded_tasks": 1077,
+  "coded_tasks": 1080,
   "max_per_study": 24,
   "top5_share": 0.116,
   "studies_grouped": 44
@@ -1411,14 +1415,14 @@
     "0.8 h grid": 1,
     "0.333333 h grid": 1,
     "2 h grid": 2,
-    "0.5 h grid": 4,
     "0.166667 h grid": 2,
+    "0.5 h grid": 4,
     "3 h grid": 1
    },
    "end_anchored": {
     "0.5 h grid": 1,
-    "1 h grid": 17,
     "8 h grid": 2,
+    "1 h grid": 17,
     "0.25 h grid": 2,
     "6 h grid": 1,
     "0.0166667 h grid": 1,
@@ -1433,14 +1437,14 @@
     "model-based imputation": 90,
     "carry forward": 84,
     "mean or median": 136,
-    "complete-case exclusion": 93,
+    "complete-case exclusion": 95,
     "interpolation": 27,
-    "normal value": 33
+    "normal value": 34
    },
    "repeated": {
     "mean or median": 20,
-    "carry forward": 30,
     "complete-case exclusion": 9,
+    "carry forward": 30,
     "interpolation": 8,
     "normal value": 8,
     "model-based imputation": 6
@@ -1456,24 +1460,24 @@
   }
  },
  "value_category_source": {
-  "outcome.event_scope|classified": 614,
+  "outcome.event_scope|classified": 617,
   "outcome.event_scope|classified with the report (round 3)": 35,
   "outcome.event_scope|coders differ": 8,
-  "outcome.horizon|classified": 781,
+  "outcome.horizon|classified": 784,
   "outcome.horizon|classified with the report (round 3)": 168,
   "outcome.horizon|coders differ": 7,
   "predictors.grid_width|not classified": 507,
-  "processing.missing_values|not classified": 1335,
+  "processing.missing_values|not classified": 1339,
   "task.end_gap|classified": 155,
   "task.end_gap|classified with the report (round 3)": 4,
   "task.end_gap|coders differ": 5,
-  "task.evaluation_records|classified": 1032,
+  "task.evaluation_records|classified": 1037,
   "task.evaluation_records|classified with the report (round 3)": 69,
   "task.evaluation_records|coders differ": 29,
-  "task.history|classified": 1018,
-  "task.history|classified with the report (round 3)": 36,
+  "task.history|classified": 1020,
+  "task.history|classified with the report (round 3)": 37,
   "task.history|coders differ": 28,
-  "task.later_event_selection|classified": 1542,
+  "task.later_event_selection|classified": 1545,
   "task.later_event_selection|classified with the report (round 3)": 85,
   "task.later_event_selection|coders differ": 47,
   "task.prediction_time|classified": 1091,
@@ -1488,7 +1492,7 @@
   "task.schedule|classified": 863,
   "task.schedule|classified with the report (round 3)": 7,
   "task.schedule|coders differ": 1,
-  "task.training_records|classified": 969,
+  "task.training_records|classified": 971,
   "task.training_records|classified with the report (round 3)": 9,
   "task.training_records|coders differ": 1
  },

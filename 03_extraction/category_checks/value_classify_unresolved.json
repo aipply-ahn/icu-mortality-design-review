@@ -2,140 +2,48 @@
 {
 "item": "task.history",
 "design": "single_time_point",
-"value": "\"Time series features are extracted for every hour of the ICU stay, from 24h before the ICU visit and up to the discharge time\"; per-prediction history duration and geometry: not_reported",
+"value": "values at ICU admission plus pre-ICU characteristics (LOS before ICU admission, steroid use for more than one month, comorbidities, BMI measured at hospital admission); duration not stated",
 "claude": {
 "id": "V2",
 "cats": [
-"everything_since_icu_admission",
+"data_before_icu_admission",
+"other_history"
+],
+"hours": null,
+"min_stay_h": null,
+"max_stay_h": null,
+"note": "Values taken at ICU admission (a single time point) plus pre-ICU characteristics. Duration not stated."
+},
+"codex": {
+"id": "V2",
+"cats": [
 "data_before_icu_admission"
 ],
 "hours": null,
 "min_stay_h": null,
 "max_stay_h": null,
-"note": "Hourly features run from 24 h before ICU admission up to discharge. The history used for each prediction is not reported; this reading assumes the history keeps growing."
-},
-"codex": {
-"id": "V2",
-"cats": [
-"data_before_icu_admission",
-"not_stated"
-],
-"hours": null,
-"min_stay_h": null,
-"max_stay_h": null,
-"note": "Data extend to 24 hours before ICU admission, but per-prediction history is not reported."
+"note": "Admission values plus pre-ICU characteristics; no defined history duration."
 },
 "claude2": {
 "id": "V0",
 "cats": [
-"everything_since_icu_admission",
+"data_before_icu_admission",
+"other_history"
+],
+"hours": null,
+"min_stay_h": null,
+"max_stay_h": null,
+"note": "ICU data are a single snapshot of values at ICU admission, with no window length stated. Pre-ICU variables (LOS before ICU, steroid use, comorbidities, BMI at hospital admission) are also used."
+},
+"codex2": {
+"id": "V0",
+"cats": [
 "data_before_icu_admission"
 ],
 "hours": null,
 "min_stay_h": null,
 "max_stay_h": null,
-"note": "Uses data from 24 h before ICU admission through to discharge, so the history is the whole ICU stay plus a 24 h window before admission."
-},
-"codex2": {
-"id": "V0",
-"cats": [
-"data_before_icu_admission",
-"not_stated"
-],
-"hours": null,
-"min_stay_h": null,
-"max_stay_h": null,
-"note": "Extraction includes pre-ICU data, but the history used for each prediction is unspecified; the extraction span does not establish cumulative history."
-}
-},
-{
-"item": "task.training_records",
-"design": "end_anchored",
-"value": "One patient record per considered admission (structural), combining admission- and discharge-relative feature summaries; \"patient with multiple admissions\" is treated as \"multiple ‘‘patients’’\".",
-"claude": {
-"id": "V0",
-"cats": [
-"relative_to_end_of_stay"
-],
-"hours": null,
-"min_stay_h": null,
-"max_stay_h": null,
-"note": "One record per admission that includes discharge-relative feature summaries, so the record is anchored to the end of the stay. No hour offset is given."
-},
-"codex": {
-"id": "V0",
-"cats": [
-"not_relative_to_end"
-],
-"hours": null,
-"min_stay_h": null,
-"max_stay_h": null,
-"note": "One record per admission is structural; discharge-relative features do not establish end-relative record selection."
-},
-"claude2": {
-"id": "V0",
-"cats": [
-"relative_to_end_of_stay"
-],
-"hours": null,
-"min_stay_h": null,
-"max_stay_h": null,
-"note": "One record per admission, and some of its features are summarised relative to discharge, so the record reaches the end of the stay. This fits the end_anchored design group. No offset in hours is given."
-},
-"codex2": {
-"id": "V0",
-"cats": [
-"not_relative_to_end"
-],
-"hours": null,
-"min_stay_h": null,
-"max_stay_h": null,
-"note": "One record per admission is structural; discharge-relative feature summaries do not establish end-relative record selection."
-}
-},
-{
-"item": "task.training_records",
-"design": "end_anchored",
-"value": "Training record's prediction/output occasion: not_reported",
-"claude": {
-"id": "V1",
-"cats": [
-"relative_to_end_of_stay"
-],
-"hours": null,
-"min_stay_h": null,
-"max_stay_h": null,
-"note": "The prediction occasion is not reported. The category is taken from the end_anchored design group only and is not directly stated."
-},
-"codex": {
-"id": "V1",
-"cats": [
-"not_relative_to_end"
-],
-"hours": null,
-"min_stay_h": null,
-"max_stay_h": null,
-"note": "Prediction occasion is unreported; end-relative selection is not established."
-},
-"claude2": {
-"id": "V1",
-"cats": [
-"relative_to_end_of_stay"
-],
-"hours": null,
-"min_stay_h": null,
-"max_stay_h": null,
-"note": "The prediction occasion is not reported, so the end_anchored design group decides it. Nothing supports not_relative_to_end. No hours are given."
-},
-"codex2": {
-"id": "V1",
-"cats": [
-"not_relative_to_end"
-],
-"hours": null,
-"min_stay_h": null,
-"max_stay_h": null,
-"note": "Prediction timing is not reported, so end-relative record selection is not established."
+"note": ""
 }
 }
 ]

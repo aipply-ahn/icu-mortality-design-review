@@ -84,7 +84,7 @@ model_outputs/task_scope_calls,7. Experiment scope,claude,claude-opus-5-5,medium
 model_outputs/task_scope_calls,7. Experiment scope,codex,gpt-6.1-sol,high,177
 model_outputs/unclassified_audit_calls,6d. Counterexample audit,claude,claude-opus-5-5,medium,177
 model_outputs/unclassified_audit_calls,6d. Counterexample audit,codex,gpt-6.1-sol,high,174
-model_outputs/value_classify_calls,8. Answer categories,claude,claude-opus-5-5,medium,754
-model_outputs/value_classify_calls,8. Answer categories,codex,gpt-6.1-sol,high,754
-model_outputs/value_source_check_calls,8. Answer categories,claude,claude-opus-5-5,medium,824
-model_outputs/value_source_check_calls,8. Answer categories,codex,gpt-6.1-sol,high,824
+model_outputs/value_classify_calls,8. Answer categories,claude,claude-opus-5-5,medium,761
+model_outputs/value_classify_calls,8. Answer categories,codex,gpt-6.1-sol,high,761
+model_outputs/value_source_check_calls,8. Answer categories,claude,claude-opus-5-5,medium,825
+model_outputs/value_source_check_calls,8. Answer categories,codex,gpt-6.1-sol,high,825

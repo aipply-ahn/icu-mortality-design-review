@@ -85,24 +85,24 @@
   ]
  },
  "values": {
-  "round3_value_uses": 1818,
+  "round3_value_uses": 1819,
   "round3_status": {
    "not used by a panel": 490,
    "agreed in round 3": 1014,
    "still differ in at least one panel": 193,
-   "same figure labels (all panels)": 121
+   "same figure labels (all panels)": 122
   },
   "evaluations_all_panels": {
-   "round3": 620,
-   "classified": 9876,
+   "round3": 621,
+   "classified": 9894,
    "differ": 244,
-   "not classified": 1842
+   "not classified": 1846
   },
   "unique_value_use_x_classifier": {
-   "round3": 540,
-   "classified": 8221,
+   "round3": 541,
+   "classified": 8239,
    "differ": 219,
-   "not classified": 1826
+   "not classified": 1830
   },
   "note": "value_category_source counts evaluations: per_group is called once per panel component and classifier, so a value use read by several components (e.g. later-event selection for 3A, minimum and maximum stay) is counted once per component."
  },
@@ -111,7 +111,7 @@
    "item": "task.risk_set",
    "classifier": "risk",
    "design": "single_time_point",
-   "group_n": 385,
+   "group_n": 388,
    "studies_with_differ": 11,
    "differ_only": 2,
    "differ_with_other": 9,
@@ -174,15 +174,15 @@
    "item": "task.later_event_selection",
    "classifier": "later",
    "design": "single_time_point",
-   "group_n": 385,
+   "group_n": 388,
    "studies_with_differ": 9,
    "differ_only": 3,
    "differ_with_other": 6,
    "leading": [
     {
      "category": "Selected by information after the prediction time",
-     "n": 130,
-     "bound_if_all_differ_only_belonged": 133
+     "n": 131,
+     "bound_if_all_differ_only_belonged": 134
     }
    ]
   },
@@ -222,7 +222,7 @@
    "item": "task.later_event_selection",
    "classifier": "min_stay",
    "design": "single_time_point",
-   "group_n": 385,
+   "group_n": 388,
    "studies_with_differ": 5,
    "differ_only": 3,
    "differ_with_other": 2,
@@ -285,7 +285,7 @@
    "item": "task.later_event_selection",
    "classifier": "max_stay",
    "design": "single_time_point",
-   "group_n": 385,
+   "group_n": 388,
    "studies_with_differ": 5,
    "differ_only": 4,
    "differ_with_other": 1,
@@ -348,7 +348,7 @@
    "item": "task.prediction_time",
    "classifier": "ptime_item",
    "design": "single_time_point",
-   "group_n": 385,
+   "group_n": 388,
    "studies_with_differ": 27,
    "differ_only": 18,
    "differ_with_other": 9,
@@ -432,15 +432,15 @@
    "item": "task.history",
    "classifier": "hist",
    "design": "single_time_point",
-   "group_n": 385,
+   "group_n": 388,
    "studies_with_differ": 18,
    "differ_only": 3,
    "differ_with_other": 15,
    "leading": [
     {
      "category": "24 h",
-     "n": 223,
-     "bound_if_all_differ_only_belonged": 226
+     "n": 224,
+     "bound_if_all_differ_only_belonged": 227
     },
     {
      "category": "48 h",
@@ -495,15 +495,15 @@
    "item": "outcome.event_scope",
    "classifier": "death",
    "design": "single_time_point",
-   "group_n": 385,
+   "group_n": 388,
    "studies_with_differ": 4,
    "differ_only": 1,
    "differ_with_other": 3,
    "leading": [
     {
      "category": "Before hospital discharge",
-     "n": 235,
-     "bound_if_all_differ_only_belonged": 236
+     "n": 238,
+     "bound_if_all_differ_only_belonged": 239
     },
     {
      "category": "Before ICU discharge",
@@ -516,7 +516,7 @@
    "item": "outcome.horizon",
    "classifier": "horizon",
    "design": "single_time_point",
-   "group_n": 385,
+   "group_n": 388,
    "studies_with_differ": 1,
    "differ_only": 0,
    "differ_with_other": 1,
@@ -579,20 +579,20 @@
    "item": "task.evaluation_records",
    "classifier": "evalrec",
    "design": "single_time_point",
-   "group_n": 385,
+   "group_n": 388,
    "studies_with_differ": 4,
    "differ_only": 0,
    "differ_with_other": 4,
    "leading": [
     {
      "category": "One record per ICU stay",
-     "n": 378,
-     "bound_if_all_differ_only_belonged": 378
+     "n": 379,
+     "bound_if_all_differ_only_belonged": 379
     },
     {
      "category": "Another stated selection",
-     "n": 30,
-     "bound_if_all_differ_only_belonged": 30
+     "n": 31,
+     "bound_if_all_differ_only_belonged": 31
     }
    ]
   },
@@ -642,7 +642,7 @@
    "item": "task.training_records",
    "classifier": "train_end",
    "design": "single_time_point",
-   "group_n": 385,
+   "group_n": 388,
    "studies_with_differ": 1,
    "differ_only": 1,
    "differ_with_other": 0,
@@ -679,7 +679,7 @@
    "item": "task.record_clock_time",
    "classifier": "clock",
    "design": "single_time_point",
-   "group_n": 385,
+   "group_n": 388,
    "studies_with_differ": 10,
    "differ_only": 10,
    "differ_with_other": 0,

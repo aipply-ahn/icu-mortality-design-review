@@ -1,0 +1,1592 @@
+{
+ "FT0039": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "ICU mortality (Alive/Expired at ICU discharge), all diagnosis and medication codes plus diagnosis/medication strings of the ICU admission (encounters lasting <24 h)",
+    "design": "end_anchored_whole_stay",
+    "quotes": [
+     "For ICU admissions, visit-level patient records including the medical codes and unstructured clinical notes are considered.",
+     "The medical codes in an ICU admission can be organized as a multi-view graph",
+     "we extract clinical texts from the field ‘diagnosis string’ and ‘medication string’ from the diagnosis table and medication table in the eICU-CRD database and then concatenate them as a whole.",
+     "we define the label as either Alive or Expired, based on the discharge status of the patient from the ICU.",
+     "Following [20], we only consider encounters that last less than 24 h and filter out samples with missing labels."
+    ],
+    "evidence_ids": [
+     "P0020",
+     "P0021",
+     "P0022",
+     "P0042",
+     "T01-R04C01",
+     "T01-R05C01"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are present and concern the evaluated mortality task: P0020–P0022 define its admission-level inputs, and P0042 describes extraction and mortality labels. However, the report never establishes that inputs cover admission through observed ICU discharge/death. 'Concatenate them as a whole' describes combining text fields, not temporal coverage. Encounters lasting <24 h is a cohort restriction, not an input-window definition. Absence of a stated cutoff does not establish whole-stay extraction."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0064": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "ICU mortality, binary PRLI criteria derived from clinical data spanning before admission through discharge",
+    "design": "end_anchored_whole_stay",
+    "quotes": [
+     "Specifically, data related to the clinical information of patients who were hospitalized in the critical care unit from the time prior to admission until discharge were used.",
+     "Predictive variables were obtained based on the synthetic criteria defined by the Philip R. Lee Institute for Health Policy Studies (PRLI criteria) based on Lombardozi's assessments [17].",
+     "The selected criteria indicated in Table 1 represent the relevant information for the assessment of patients using a reduced number of values, all of them of binary type and obtained in an automated way from heterogeneous data sources.",
+     "it was necessary to use natural language processing techniques and an analysis of clinical episodes to delimit the values of the parameters and data on stays in the intensive care unit.",
+     "Two learning processes were carried out to obtain two different models: one to predict patient survival during their stay in the ICU and the other to predict the length of stay in the ICU."
+    ],
+    "evidence_ids": [
+     "P0021",
+     "P0024",
+     "P0056",
+     "P0057",
+     "P0083",
+     "P0104"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real and they do concern the ICU-survival task (P0083, P0104), but they don't show where on the stay's time axis the model input was taken. P0021 describes what the dataset covers: clinical information for ICU patients \"from the time prior to admission until discharge\" and episodes from 1999–2023. It does not say that each predictor was summarised over admission to discharge. The predictors are 15 binary PRLI criteria (Table 1): deep coma, HR >150, SBP <90, chronic kidney failure, cirrhosis, cancer, acute kidney failure, severe arrhythmia, stroke, GI bleeding, intracranial mass lesion, age thresholds, CPR needed, mechanical ventilation needed and emergency admission. They were extracted from the EHR, notes and monitor data using NLP and episode analysis (P0057, P0058, P0078). The report never says when these were measured: at or before admission, at any time during the stay, or as a worst value up to discharge. It also gives no aggregation rule or reference point for the vital-sign thresholds. Saying the variables are episode-level and the data cover the whole stay does not place the input window, so the design is not identifiable."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0101": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "in-hospital mortality, prediction at the last 8-hour time step of the patient's ICU sequence (MIMIC-III and eICU)",
+    "design": "end_anchored_whole_stay",
+    "quotes": [
+     "We use the abnormal laboratory tests and the medications collected during the ICU stays of the patients as clinical features.",
+     "we extract adult patients having 20 to 100 time steps, and accumulate features recorded during every consecutive eight hours as one time step",
+     "$T_n$ is the number of time steps of the $n$-th patient",
+     "For the mortality prediction, patients are associated with the binary labels at the end of their observation windows. So we take the prediction at the last time step as the ﬁnal prediction",
+     "We use the records within the observation window to train the models and predict the in-hospital mortality."
+    ],
+    "evidence_ids": [
+     "P0117",
+     "P0022",
+     "P0081",
+     "P0083",
+     "P0224",
+     "P0029",
+     "P0042"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are present in the report. P0081/P0083 and P0224 explicitly concern the evaluated mortality task; P0117 describes shared dataset preparation, while P0022, P0029 and P0042 describe the general model. They establish eight-hour bins and one final mortality prediction at the sequence's last step, but do not establish that the mortality observation window extends from ICU admission to ICU discharge/death. Features collected 'during the ICU stays' need not cover the entire stay, and T_n identifies the sequence length without locating its boundaries. Variable sequence lengths and positional encoding do not establish whole-stay coverage."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0161": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "in-hospital mortality, classification tree (RPA) on admission-day variables (first 24 h of ICU admission)",
+    "design": "single_time_point",
+    "quotes": [
+     "the urine production during the first 24 hours is more than 1.25 liters, THEN the risk to die before hospital discharge is 11.8%",
+     "admitted to the ICU after planned surgery, and with urine production over the first 24 hours of more than 1.25 liters",
+     "mechanical ventilation within 24 hours after admission (n = 0)",
+     "Mech. ventilation at 24 h after admission (n=576) 50%"
+    ],
+    "evidence_ids": [
+     "P0012",
+     "P0022",
+     "P0010",
+     "F01-B6",
+     "F01-B7",
+     "F01-B16",
+     "F01-B17",
+     "F01",
+     "T03"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are present and concern the evaluated in-hospital mortality tree: P0022 describes its actual rules, F01 shows its predictors, and P0018/T03 establish validation. However, the first-24-hour placement applies explicitly to urine output, and the 24-hour time point to ventilation. Neither establishes a common input window or prediction time for the entire model."
+   },
+   {
+    "by": "codex",
+    "label": "In-hospital mortality, classification tree using first-24-hour urine production and ventilation at 24 h after admission",
+    "design": "single_time_point",
+    "quotes": [
+     "all patients with a GCS score of more than 6, admitted to the ICU after planned surgery, and with urine production over the first 24 hours of more than 1.25 liters had a risk to die before hospital discharge of 11.8%.",
+     "No mech. ventilation at 24 h after admission",
+     "Mech. ventilation at 24 h after admission",
+     "The resulting pruned tree was then validated by measuring its predictive performance on the validation set"
+    ],
+    "evidence_ids": [
+     "P0012",
+     "P0018",
+     "P0022",
+     "F01-B16",
+     "F01-B17"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "I checked each quote against the report and they are exact. P0012 and P0022 give the example rule with \"urine production during/over the first 24 hours\". Boxes F01-B16 and F01-B17 read \"(No) Mech. ventilation at 24 h after admission\". P0018 says the pruned tree was tested on the separate validation set. All of these refer to the evaluated classification tree for in-hospital mortality, whose results are in Tables 3 and 4. They do not come from a descriptive analysis or from another experiment.\n\nP0010 adds support: it lists the tree's inputs as \"urine production within 24 hours\" and \"mechanical ventilation within 24 hours after admission\", plus lowest bicarbonate, urea, lowest systolic blood pressure and lowest pH. Each is a single value per admission. The two inputs whose timing is stated are tied to admission: the first 24 hours, and the status at 24 h after admission. This means the tree is applied once per stay, about 24 h after admission, using data collected up to that point. That fits single_time_point, with in-hospital mortality as the outcome."
+   }
+  ],
+  "eligible_experiment": "yes",
+  "design_established": true,
+  "final": "classified by the author: single_time_point"
+ },
+ "FT0177": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "Mortality prediction, whole sample, hourly patient-state inputs",
+    "design": "repeated",
+    "quotes": [
+     "We assume that each patient state (normally, the collection of data about a patient at a particular time) is associated with a set of data elements",
+     "Each patient’s ICU stay is represented as multiple chart events or data records at an hourly time interval.",
+     "Therefore, we investigate the potential clinical value of our new abstractions by studying the performance of logistic regression (LR) classifiers built from these values compared to more traditional classifiers built from the original clinical data.",
+     "Figure 5 shows that both our new classifiers achieve surprisingly high Area under the ROC Curve (AUC) of 0.89.",
+     "Our algorithm achieves a similar AUC to that of Hug’s best classifier, but without incorporating specialized predictive variables representing summaries of an observation over time."
+    ],
+    "evidence_ids": [
+     "P0064",
+     "P0090",
+     "P0116",
+     "P0117"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are from the report, but they do not show how the input to the evaluated LR mortality classifier was built in time. P0064 and P0090 describe the patient-state abstraction and the dataset: hourly chart-event records per ICU stay. They describe the data source and the unsupervised clustering, not how evaluation records were made. P0116 and P0117 say LR was trained on RDF Layer 1 values (Step 1a/1b) plus qualitative information, with a 70/30 split and cross-validation, and with about 12% expired patients in each part. That split is stated at the patient level. The report never says whether each hourly state was scored as a separate prediction instance, whether states were combined per stay, or whether one state per stay was chosen (for example the first or last). No prediction time, window, or update schedule is given. The 'real-time' heading (S24) and the 'real time' wording in the abstract describe what the system could do; they do not describe how the evaluation was set up. P0117 even calls dynamic models of patient-state transitions 'future work'. Hourly records existing in the dataset therefore do not establish repeated prediction. Where the input sits on the stay's time axis is not stated."
+   },
+   {
+    "by": "codex",
+    "label": "Mortality prediction, high severity patients, hourly RDF focus-severity inputs",
+    "design": "repeated",
+    "quotes": [
+     "Each patient’s ICU stay is represented as multiple chart events or data records at an hourly time interval.",
+     "We evaluated the performance of two of the above classifiers using a similar strategy as above.",
+     "We compared LR trained on the RDF Layer 1 (Step 1b), the focus severities, with that of an approximate SAPS II model",
+     "In comparison, LR trained on focus severities (RDF Layer 1 Step 1b) achieved an AUC of 0.91."
+    ],
+    "evidence_ids": [
+     "P0090",
+     "P0116",
+     "P0120",
+     "P0121",
+     "P0122"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are accurate, but they don't show how the evaluated input was built along the time axis. P0090 describes the preprocessed dataset: each stay is stored as hourly chart-event records. It doesn't say how the logistic regression input for mortality prediction was formed from those records. P0116, P0117, P0121 and P0122 name the feature sets (the Step 1b focus severities plus qualitative information). They describe the split (70/30, about 12% of patients expired, five-fold cross-validation repeated five times), and P0122 gives the AUC (0.91 vs 0.77). None of them says whether the model was scored on every hourly patient state, at several times during the stay, on one state per patient (at admission, at a fixed hour, or the last one), or on a per-patient summary of the whole stay. The split and the reported proportion of expired patients are at the patient level. 'Similar strategy as above' points back to Hug et al. [9], whose input window isn't described in this report, so the window can't be borrowed from there. The words 'real-time' in the section title and the per-hour severity trajectories in Figs 2 and 3 describe visualisation and intended use. They aren't the evaluated input construction. Day-one pseudo-SAPS II only decides who enters the high-severity subgroup, as the claim itself says, so it doesn't place the RDF input either. The report doesn't establish where in the stay the evaluated input was taken."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0183": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "in-hospital mortality, first 24 h of ICU stay (multimodal X-MMP: tabular time series + waveform vital signs + clinical notes; also the single- and bi-modal comparisons in Table II)",
+    "design": "single_time_point",
+    "quotes": [
+     "We predict in-hospital mortality within the first 24 hours of ICU stay using MIMIC-III and its Waveform Subset.",
+     "Patients under 18, ICU stays shorter than 24 hours, or unknown durations were excluded.",
+     "Approximately 10 hours after ICU admission, the respiratory rate rapidly increased from 20/min to 50/min.",
+     "Bedside monitors recorded abnormal peaks approximately 18.3 hours after the patient's ICU admission"
+    ],
+    "evidence_ids": [
+     "P0029",
+     "P0009",
+     "P0036",
+     "F03-AX1",
+     "F03-TL1",
+     "F03-TL3",
+     "P0008"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are genuine. P0029 concerns the evaluated mortality task, and P0036/F03 explain predictions from that task. However, predicting mortality 'within the first 24 hours' does not explicitly define a fixed prediction time or restrict model inputs to admission–24 h. Excluding stays shorter than 24 h (P0009) and showing selected observations at 10 and 18.3 h do not establish the complete input window for Table II."
+   },
+   {
+    "by": "codex",
+    "label": "In-hospital mortality, prediction within the first 24 h of ICU stay; tabular, vital-sign and clinical-note inputs, singly and in combinations",
+    "design": "single_time_point",
+    "quotes": [
+     "We predict in-hospital mortality within the first 24 hours of ICU stay using MIMIC-III and its Waveform Subset.",
+     "Approximately 10 hours after ICU admission, the respiratory rate rapidly increased from 20/min to 50/min.",
+     "Bedside monitors recorded abnormal peaks approximately 18.3 hours after the patient's ICU admission, with a heart rate nearing 160/min, which exceeds the normal physiological range.",
+     "The ablation study shows that bimodal models outperform single-modal ones, while trimodal models achieve the best results."
+    ],
+    "evidence_ids": [
+     "P0009",
+     "P0029",
+     "P0032",
+     "P0034",
+     "P0036",
+     "XT02"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "All four quotes appear word for word in the report. P0029 is in the Experiments/Datasets section and describes the evaluated task: \"We predict in-hospital mortality within the first 24 hours of ICU stay.\" This fixes when the prediction is made, measured from ICU admission. Other parts of the report support this. P0009 excludes ICU stays shorter than 24 hours, which only makes sense if each stay needs a full first 24 h of data. The 10.2% mortality rate fits in-hospital mortality, not death within 24 h, so \"within the first 24 hours\" describes when the prediction is made, not the outcome horizon. In Fig. 3, the observation-time axes run from 0 to about 20 h after ICU admission, and the case features fall about 10 h and 18.3 h after admission. That is consistent with one input window at the start of the stay. Table II (XT02) reports single-, bi- and tri-modal configurations under this same task. The report never mentions sliding windows, updated risk scores or a window anchored to discharge or death. So this is single_time_point: one window per stay, from ICU admission to 24 h."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task by the author: prediction timing described ('within the first 24 hours of ICU stay') but the evaluated input construction not established"
+ },
+ "FT0305": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "ICU mortality (survived or passed away in the ICU), MIMIC-II lab tests averaged over all of the patient's recorded tests (Adult/Senior, Binary flag F / Numeric value V)",
+    "design": "end_anchored_whole_stay",
+    "quotes": [
+     "for each patient, the test results were extracted for each feature from the given patient's records",
+     "if a test was administered multiple times, the average (last) was considered for the MIMIC-II (MIMIC-III) data",
+     "whether the patient survived or passed away in the ICU, was considered",
+     "a patient may undergo the same test multiple times"
+    ],
+    "evidence_ids": [
+     "P0024",
+     "P0020",
+     "P0005",
+     "P0072"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quoted wording occurs in P0024, P0020 and P0005. P0024 describes the evaluated task’s feature extraction and confirms averaging repeated MIMIC-II tests; P0020 establishes the ICU mortality outcome. However, neither establishes the lab records’ temporal boundaries or ties them to admission through death/discharge of a particular stay. Averaging patient records once does not establish whole-stay coverage. P0005 discusses longitudinal measurements generally, and P0072 proposes future longitudinal treatment; neither supplies temporal placement. The claim’s 'every recorded result' and 'no time restriction' overstate what is explicitly established."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0322": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "In-hospital mortality, XGBoost vs logistic regression (5-fold CV; AUC 0.874 vs 0.854) using baseline/ICU-admission inputs (first invasive PP after ICU admission, ICU-admission-day interventions, vitals, severity scores)",
+    "design": "single_time_point",
+    "quotes": [
+     "Baseline PP was defined as the first recorded value after admission.",
+     "Baseline arterial blood pressure was defined as the first measurement recorded upon ICU admission.",
+     "We collected data on the use of vasopressors prior to ICU admission and ICU admission day interventions: vasopressor administration and invasive mechanical ventilation.",
+     "Vasopressors: vasopressors use on the ICU admission day.",
+     "we restricted inclusion to patients with complete hospital records available within 24 h of ICU admission",
+     "model development and validation were performed using a fivefold cross-validation framework. The XGBoost model was compared with the logistic regression model in terms of discrimination and calibration",
+     "In comparing the XGBoost and logistic regression models for outcome prediction, XGBoost demonstrated superior performance in terms of both AUC and Brier score"
+    ],
+    "evidence_ids": [
+     "P0001",
+     "P0011",
+     "P0012",
+     "P0018",
+     "P0032",
+     "P0053",
+     "T01-N1",
+     "SUP1.P202",
+     "RS01",
+     "RS01-N1",
+     "RS02"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are present in the report. P0018, P0032 and RS01 identify the evaluated fivefold-CV mortality comparison and its AUCs. P0012/P0053 explicitly place PP at ICU admission, and P0011 places interventions on the admission day. However, these statements do not establish the temporal construction of the complete evaluated input. P0053’s requirement for complete records available within 24 h is an inclusion criterion, not an explicit restriction of all model features to that window. Admission placement of PP alone cannot establish single_time_point for the multivariable models."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0373": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "in-hospital mortality, eICU-CRD, mean of first 24 h after admission plus mean of last 24 h before discharge (or penultimate 24 h)",
+    "design": "end_anchored_fixed_history",
+    "quotes": [
+     "for features at the time of discharge, we extract the mean if the data within the last 24-hour before patient's discharge exists, otherwise we backtrack to penultimate 24-hour and calculate the mean",
+     "for features upon admission, the mean of each continuous physiological parameter within the first 24-hour monitoring period after patient's admission is extracted",
+     "with mortality status selected as the classification label and ICU LoS (day) as the regression label",
+     "For mortality prediction with respect to the patient's in-hospital survival status, label ''0'' represents ''alive'', while ''1'' represents ''expired''."
+    ],
+    "evidence_ids": [
+     "P0106",
+     "P0036"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "The quotes are present in P0106 and P0036 and concern the evaluated eICU mortality task. P0106 specifies admission-first-24-hour means and discharge-last-24-hour means, falling back to the penultimate 24 hours, then identifies mortality as the classification label. P0129 and Table 3 confirm evaluation of that task. The explicitly discharge-anchored physiological window establishes end_anchored_fixed_history alongside admission features; separate evaluations at admission and discharge are not reported."
+   },
+   {
+    "by": "codex",
+    "label": "in-hospital mortality, first-24-hour and discharge-relative 24-hour summaries | eICU-CRD",
+    "design": "end_anchored_fixed_history",
+    "quotes": [
+     "For mortality prediction with respect to the patient’s in-hospital survival status, label ‘‘0’’ represents ‘‘alive’’, while ‘‘1’’ represents ‘‘expired’’.",
+     "for features upon admission, the mean of each continuous physiological parameter within the first 24-hour monitoring period after patient's admission is extracted",
+     "for features at the time of discharge, we extract the mean if the data within the last 24-hour before patient's discharge exists, otherwise we backtrack to penultimate 24-hour and calculate the mean.",
+     "As a result, a total of 9102 patients were included in our experiments, with mortality status selected as the classification label and ICU LoS (day) as the regression label.",
+     "Comparison with baseline models on the eICU-CRD dataset for mortality prediction."
+    ],
+    "evidence_ids": [
+     "P0036",
+     "P0106",
+     "T04"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "The quotes are accurate and are about the evaluated eICU-CRD task. P0106 describes how the eICU-CRD cohort used for both eICU tasks was prepared, with \"mortality status selected as the classification label.\" Table 3 (T04) reports this mortality task. P0036 defines the label as in-hospital survival status. P0106 gives two hourly time-series summaries: (1) the mean over the first 24 h after admission, and (2) \"for features at the time of discharge,\" the mean over the last 24 h before discharge, or the penultimate 24 h if the last window has no data. The fallback window is also placed relative to discharge. So part of the measured input is a fixed 24 h window anchored to the end of the stay, and the input reaches up to discharge. That is end_anchored_fixed_history; the first-24 h features are an added admission window. The input does not cover or summarise the whole stay, so it is not end_anchored_whole_stay. Only one input is built per stay and nothing is updated over time, so it is not repeated. The task is in-hospital mortality, but 'discharge' is never defined as ICU or hospital discharge, so the end point is not stated. The baselines (Table 3), ablations (Table 8) and variants (Figs. 9–11, Table 9) all use this same input. The CECMed tasks are severity and length of stay, not mortality."
+   }
+  ],
+  "eligible_experiment": "yes",
+  "design_established": true,
+  "final": "classified (counterexample confirmed, no rejection)"
+ },
+ "FT0414": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "In-ICU mortality, PhysioNet, first 48 h after admission (37 time series)",
+    "design": "single_time_point",
+    "quotes": [
+     "Only data from the first 48 hours after admission is available.",
+     "For each admission, 37 physiological time series data are used as model input."
+    ],
+    "evidence_ids": [
+     "P0105",
+     "XT01",
+     "XT02"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "Both quotes appear verbatim in P0105, which describes the evaluated PhysioNet mortality dataset: the available data cover the first 48 hours after admission, and the 37 physiological time series per admission are the model inputs. P0103 and P0106–P0108, together with XT01–XT02, connect these inputs to the evaluated mortality task. This establishes a fixed admission-anchored input window ending at 48 hours."
+   }
+  ],
+  "eligible_experiment": "no (step 7)",
+  "design_established": false,
+  "final": "counterexample confirmed, but its experiment was found ineligible in step 7"
+ },
+ "FT0423": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "ICU mortality, three latest SOFA scores",
+    "design": "end_anchored_fixed_history",
+    "quotes": [
+     "using the 3 latest SOFA scores of a patient, we reached a level of overall accuracy",
+     "the majority of these cases were such that the last 3 SOFA scores were rising, implying a worsening in patient condition, even though that patient survived",
+     "we tested the efficacy of using a patient's latest SOFA scores to represent the change in condition throughout ICU stay for the purpose of predicting ICU mortality",
+     "The score is calculated daily by summing 13 variables’ values",
+     "a time factor representing the origin of the SOFA score (a value of 2 for the first of the three, 1 for the middle and 0 for last score)",
+     "the input per patient compiled the three latest SOFA scores, REE, Vomitus, bowel movement and Zb values, used to predict ICU stay morality"
+    ],
+    "evidence_ids": [
+     "P0026",
+     "P0027",
+     "P0005",
+     "SUP2.P7",
+     "SUP2.P28",
+     "P0010"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quoted wording appears in the report and concerns this mortality analysis, although the final input-vector quote is SUP2.P28, not P0010. The report establishes three consecutive SOFA scores described as 'latest' or 'last', but never places them relative to ICU discharge/death or a specified prediction time. Survivors having rising scores does not establish an end-of-stay anchor."
+   },
+   {
+    "by": "claude",
+    "label": "ICU mortality, three latest SOFA scores + Zb penalty",
+    "design": "end_anchored_fixed_history",
+    "quotes": [
+     "We looked at the three latest SOFA scores only, three latest SOFA scores with Zb value (SOFA + Zb)",
+     "the last 3 SOFA scores were rising, implying a worsening in patient condition, even though that patient survived",
+     "a parameter indicating the relationship between the predicted outcome of the best performing model so far (ensemble of logistic and linear regression) and the actual outcomes",
+     "We used a penalty function to correct the SOFA score when the actual outcome did not accord with the score."
+    ],
+    "evidence_ids": [
+     "P0026",
+     "SUP2.P3",
+     "SUP2.P5",
+     "SUP2.P7",
+     "SUP2.P8",
+     "SUP2.P10",
+     "SUP2.P11",
+     "SUP2.P12",
+     "SUP2.P13",
+     "SUP2.P27"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are present and concern this evaluated mortality task: P0026 explicitly evaluates three latest SOFA scores plus Zb, also reported in Table 6. However, “latest” and “last 3” have no stated reference point. The report never establishes that these are the final three scores before ICU death or discharge. The claim adds “of the ICU stay” as an endpoint without sufficient textual support. Actual-outcome-dependent penalty information is post_prediction_input and cannot establish the measured-input window."
+   },
+   {
+    "by": "claude",
+    "label": "ICU mortality, three latest SOFA scores + GI scores (REE balance, vomiting/GRV, bowel movements) + Zb",
+    "design": "end_anchored_fixed_history",
+    "quotes": [
+     "found the combination of the latest three SOFA scores, the addition of the GI failure tool as well as the penalty function (Zb) to yield the best results (AUC = 0.9146)",
+     "the input per patient compiled the three latest SOFA scores, REE, Vomitus, bowel movement and Zb values, used to predict ICU stay morality",
+     "using the following available input: each SOFA, REE, vomitus and bowel movement of each individual ICU stay"
+    ],
+    "evidence_ids": [
+     "P0026",
+     "SUP2.P14",
+     "SUP2.P28",
+     "SUP2.P5",
+     "T03-N1",
+     "P0018"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quoted passages are present. P0026 and SUP2.P28 concern the evaluated combined ICU-mortality task. However, “latest” or “last three” SOFA scores are never explicitly anchored to ICU discharge/death or a defined prediction time. Calling them the final three scores of the ICU stay adds an unstated reference point. The timing of the evaluated GI measurements is also unspecified. SUP2.P14 describes training the descriptive correction tree, so it does not establish the evaluated input window."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0460": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "28-day postoperative mortality, most recent preoperative clinical/laboratory records (full 58-variable XGBoost and 10-variable XGBoost select model; benchmark models), MIMIC-IV internal validation",
+    "design": "single_time_point",
+    "quotes": [
+     "Data extraction focused on clinical, demographic, and laboratory variables from the most recent preoperative records, allowing for accurate baseline assessments prior to surgery.",
+     "When variables had multiple recorded values, averages were calculated to ensure representative data points.",
+     "The primary endpoint of this study was 28-day postoperative mortality, defined as any death occurring within 28 days after the surgical procedure.",
+     "The predictive outcome of our model is patient 28-day postoperative mortality probability."
+    ],
+    "evidence_ids": [
+     "P0012",
+     "P0013",
+     "P0016",
+     "P0017",
+     "P0022",
+     "P0030",
+     "T02",
+     "T01"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "The four quotations are verbatim and concern this evaluated task. P0012 explicitly places clinical/laboratory extraction at the most recent preoperative records, establishing one assessment relative to surgery. P0016–P0017 and P0024 connect these variables to the evaluated full, selected and benchmark models; P0022/P0030 establish the outcome. Averaging multiple values does not establish repeated evaluation."
+   },
+   {
+    "by": "claude",
+    "label": "in-hospital mortality (secondary outcome), same preoperative-record input, XGBoost and XGBoost select models, assessed through risk-group survival analysis",
+    "design": "single_time_point",
+    "quotes": [
+     "Data extraction focused on clinical, demographic, and laboratory variables from the most recent preoperative records, allowing for accurate baseline assessments prior to surgery.",
+     "Secondary endpoints was in-hospital mortality.",
+     "The secondary predictive outcome in this study was in-hospital mortality."
+    ],
+    "evidence_ids": [
+     "P0012",
+     "P0013",
+     "P0022",
+     "P0031",
+     "F07"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "The quotes are authentic. P0012 places measured inputs in the “most recent preoperative records,” establishing a single assessment relative to surgery, although the averaging lookback is unspecified. This collection method applies to the evaluated models: P0022 identifies their secondary in-hospital mortality prediction, and P0031/F07 explicitly evaluate that outcome through risk groups from both XGBoost variants."
+   },
+   {
+    "by": "codex",
+    "label": "28-day postoperative mortality, most recent preoperative records with postoperative event indicators",
+    "design": "single_time_point",
+    "quotes": [
+     "Data extraction focused on clinical, demographic, and laboratory variables from the most recent preoperative records, allowing for accurate baseline assessments prior to surgery.",
+     "When variables had multiple recorded values, averages were calculated to ensure representative data points.",
+     "The predictive outcome of our model is patient 28-day postoperative mortality probability."
+    ],
+    "evidence_ids": [
+     "P0012",
+     "P0013",
+     "P0017",
+     "P0024",
+     "P0030",
+     "P0034"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real, and they do refer to the evaluated 28-day postoperative mortality models (P0012, P0013, P0030). But they do not place the full model input on the time axis of the stay. P0012 says only \"the most recent preoperative records\". It gives no window and no reference time. It then says that \"when variables had multiple recorded values, averages were calculated\", but never says over what period. So the measured window has no stated start and no stated length. Two other kinds of input are not covered by the preoperative statement. First, the report gives no timing for the SOFA and SAPS-II scores (\"computed based on a combination of clinical and laboratory findings\"). Second, the strongest features (ARDS, sepsis, mechanical ventilation, AKI, CRRT, vasopressors; P0012, P0024) are recorded postoperative complications whose collection window is not stated. They may cover the rest of the stay. As a result, the evaluated input mixes preoperative values averaged over an unstated window with postoperative event indicators of unstated timing. The report does not support a single fixed time point anchored to surgery. Placement is not established."
+   },
+   {
+    "by": "codex",
+    "label": "In-hospital mortality, most recent preoperative records with postoperative event indicators",
+    "design": "single_time_point",
+    "quotes": [
+     "Data extraction focused on clinical, demographic, and laboratory variables from the most recent preoperative records, allowing for accurate baseline assessments prior to surgery.",
+     "The models primarily predict the 28-day postoperative mortality of patients, with secondary predictions of in-hospital mortality.",
+     "Kaplan-Meier survival curves demonstrated a clear separation between high- and low-risk groups in both the XGBoost selection model (Fig. 7A, log-rank test, p = 0.0001) and the full XGBoost model (Fig. 7B, log-rank test, p = 0.0005)."
+    ],
+    "evidence_ids": [
+     "P0012",
+     "P0022",
+     "P0024",
+     "P0031",
+     "F07",
+     "P0034"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real, and the in-hospital mortality task is evaluated: P0031 and F07 apply the same full and compact XGBoost models with the same Youden cutoffs (0.209 / 0.347) as Kaplan-Meier risk groups. However, the report does not show that the evaluated input comes from one fixed point in time.\n(1) P0012 says the measured variables come from the \"most recent preoperative records\", with averages \"when variables had multiple recorded values\". The report never says how far back that averaging window reaches, or how it relates to ICU or hospital admission.\n(2) The same paragraph says SAPS-II and SOFA were \"computed based on a combination of clinical and laboratory findings\", but gives no time window. Both are among the top-10 features (P0024).\n(3) The model also uses postoperative events as inputs: sepsis, ARDS, AKI, wound infection, mechanical ventilation, CRRT and vasopressor use (\"Major postoperative complications were recorded\", P0012). Four of these (ARDS, MV, sepsis, SOFA-related organ failure) are among the most important features (P0024, F03). No window is given for when these events were captured. They could have occurred any time up to discharge, so the input is not a preoperative snapshot.\n(4) T01 shows \"Surgery during ICU\" in 73.4% of patients. The placement of \"preoperative\" relative to the ICU stay therefore differs between patients and is not described.\nThe claim names a single preoperative point, but the report places only part of the measured inputs. The inputs that carry the most weight have no stated timing. Where the input sits on the stay's time axis is therefore not established."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task by the author: eligibility confirmed earlier (mixed surgical ICU cohort); window of the averaged preoperative records not stated, and inputs such as ARDS complications are undated"
+ },
+ "FT0631": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "in-hospital mortality, ICU admission data (age, SAPS3adj, PS, CCI, steroid use, pre-ICU LOS, admission temperature, sepsis at admission, BMI) | GBM",
+    "design": "single_time_point",
+    "quotes": [
+     "The GBM model considered age, SAPS3adj, PS, CCI, previous steroid use, LOS before ICU admission, temperature at admission, diagnosis of sepsis at admission and BMI.",
+     "was measured as present or absent at the time of ICU admission",
+     "the length of stay in the hospital (LOS) before ICU admission and the temperature at ICU admission",
+     "Patient height and weight are routinely measured at hospital admission",
+     "The model had a high discriminative capability with an area under the receiver operator characteristic (ROC) curve of 0.91."
+    ],
+    "evidence_ids": [
+     "P0011",
+     "P0012",
+     "P0013",
+     "P0017",
+     "T01-R26C00",
+     "T01-R09C00"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are authentic and concern the evaluated hospital-mortality GBM (P0013, P0017). Temperature, sepsis and pre-ICU LOS have explicit admission anchors, but the report does not establish a fixed temporal cutoff for all evaluated inputs. The ROC result establishes discrimination, not input timing. The claim that every input was obtained at or before ICU admission is unsupported."
+   },
+   {
+    "by": "codex",
+    "label": "in-hospital mortality, hospital/ICU admission measurements and baseline history | GBM",
+    "design": "single_time_point",
+    "quotes": [
+     "All data were collected during ICU admission using an integrated database (Epimed Monitor®, Epimed, Rio de Janeiro, Brazil).",
+     "Patient height and weight are routinely measured at hospital admission using a standard method (i.e., a scale and measuring tape).",
+     "We also removed the points for age, the length of stay in the hospital (LOS) before ICU admission and the temperature at ICU admission, because we planned to add them independently to the model.",
+     "Sepsis, regardless of its severity, was defined as proposed by the Surviving Sepsis Guidelines([17]) and was measured as present or absent at the time of ICU admission.",
+     "The GBM model considered age, SAPS3adj, PS, CCI, previous steroid use, LOS before ICU admission, temperature at admission, diagnosis of sepsis at admission and BMI.",
+     "The model had a high discriminative capability with an area under the receiver operator characteristic (ROC) curve of 0.91.",
+     "Figure S5 - Partial dependence plot of the influence of the admission temperature on patient outcome."
+    ],
+    "evidence_ids": [
+     "P0009",
+     "P0011",
+     "P0012",
+     "P0013",
+     "P0017",
+     "P0026",
+     "SUP1.P12",
+     "SUP1.P13"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "All the quotes appear word for word in the report (P0009, P0011, P0012, P0013, P0017, SUP1.P12, SUP1.P13). They concern the evaluated GBM for hospital mortality, which was validated with ten-fold cross-validation and reached an ROC AUC of 0.91. The model's inputs are age, SAPS3adj, PS, CCI, previous steroid use, LOS before ICU admission, temperature at admission, sepsis at admission and BMI. Each input is fixed at or before ICU admission. Temperature and sepsis are stated as 'at ICU admission'. LOS before ICU admission ends at ICU admission. CCI, PS and previous steroid use are baseline history. BMI uses height and weight measured at hospital admission, or the first weight in the ICU bed for emergency patients who could not stand. SAPS3adj is the SAPS3 admission score with the points for age, comorbidity, pre-ICU LOS and ICU-admission temperature removed. Removing the 'temperature at ICU admission' points shows the score is tied to admission. This gives one admission-anchored input per stay, which is a single_time_point design. The other analyses are not separate mortality prediction tasks: the BMI-category odds ratios in Table 2 are unadjusted and illustrative, Figures S1–S12 are plots of the same GBM, and the linear regression in P0014 predicts length of stay. Table 1 includes hospital LOS, but it is only descriptive and is not a model input."
+   }
+  ],
+  "eligible_experiment": "yes",
+  "design_established": true,
+  "final": "classified by the author: single_time_point"
+ },
+ "FT0637": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "Mortality, admission vital signs plus demographic, comorbidity and laboratory features",
+    "design": "single_time_point",
+    "quotes": [
+     "These variables include demographic information such as age, gender, and BMI; binary indicators of comorbidities like hypertension, diabetes, coronary heart disease, renal failure, COPD, and depression; and vital signs at admission, including heart rate, blood pressure, respiratory rate, temperature, and oxygen saturation.",
+     "the outcome variable, which is a binary indicator of patient mortality",
+     "They also help assess and compare the predictive performance of Graph Neural Networks (GNNs) and XGBoost when trained on GAIN-imputed data, determining whether GNNs improve mortality prediction."
+    ],
+    "evidence_ids": [
+     "P0021",
+     "P0028",
+     "P0025"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real and do describe the dataset used for the evaluated mortality classifiers (XGBoost and GNN on statistically or GAIN-imputed data). But the only timing in the report is 'vital signs at admission' (P0021), which covers one group of the 51 variables. Most of the inputs have no stated time. These include the complete blood counts, coagulation (PT, INR), creatinine, urea nitrogen, glucose, electrolytes, pH, lactic acid, PCO2, NT-proBNP, creatine kinase, ejection fraction and urine output. Urine output in particular is normally a quantity collected over a period, and no period is given. The report never says the whole feature vector is an admission snapshot. It also gives no prediction time and no window from ICU or hospital admission. Comorbidity indicators could just as well come from diagnoses coded at discharge. So the report places only part of the input on the stay's time axis, and the evaluated input as a whole cannot be called a single admission time point. The design is not identifiable."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0638": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "24-h in-hospital mortality, eICU, ICU-stay data up to 24 h into the stay",
+    "design": "single_time_point",
+    "quotes": [
+     "one prediction will be made each hour, and we report the mortality prediction once per ICU stay (i.e., at 24h or 48h into the stay)",
+     "Time series features are extracted for every hour of the ICU stay, from 24h before the ICU visit and up to the discharge time",
+     "Any data recorded before the ICU admission will be removed after forward-filling is complete"
+    ],
+    "evidence_ids": [
+     "P0060",
+     "P0059",
+     "T01",
+     "P0066"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "The quotes are present in P0060 and P0059 and concern the evaluated eICU mortality task. P0060 explicitly fixes the reported prediction at 24 h into the ICU stay for this task; T01 confirms its evaluation. This establishes a fixed admission-relative prediction time. Hourly prediction generation does not establish repeated evaluation, because P0060 specifies reporting once per stay."
+   },
+   {
+    "by": "claude",
+    "label": "48-h in-hospital mortality, eICU, ICU-stay data up to 48 h into the stay",
+    "design": "single_time_point",
+    "quotes": [
+     "one prediction will be made each hour, and we report the mortality prediction once per ICU stay (i.e., at 24h or 48h into the stay)",
+     "Any data recorded before the ICU admission will be removed after forward-filling is complete"
+    ],
+    "evidence_ids": [
+     "P0060",
+     "P0059",
+     "T02"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "Both quotes are genuine (P0060, P0059) and concern the evaluated eICU mortality tasks. P0060 explicitly fixes the reported prediction at 48 h into the ICU stay; T02 and P0074 confirm evaluation of that task. P0066 describes causal temporal processing. This establishes a fixed admission-relative evaluation point for in-hospital mortality."
+   },
+   {
+    "by": "claude",
+    "label": "24-h in-hospital mortality, MIMIC-IV, data up to 24 h into the ICU stay",
+    "design": "single_time_point",
+    "quotes": [
+     "The tasks performed on this dataset, as well as the sensitive attribute analyzed, are consistent with those used in the eICU dataset",
+     "The missing data is filled in the same way as in eICU",
+     "we report the mortality prediction once per ICU stay (i.e., at 24h or 48h into the stay)"
+    ],
+    "evidence_ids": [
+     "P0065",
+     "P0063",
+     "P0060",
+     "T03"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "The quotes are authentic: P0065 states both that MIMIC-IV uses the same missing-data procedure and that its tasks are consistent with eICU. P0060 explicitly places the reported mortality prediction at 24 or 48 hours into the ICU stay. T03 and P0075 identify the evaluated MIMIC-IV 24-hour task. This explicit cross-reference establishes a fixed admission-relative evaluation time for the hospital-mortality outcome."
+   },
+   {
+    "by": "claude",
+    "label": "48-h in-hospital mortality, MIMIC-IV, data up to 48 h into the ICU stay",
+    "design": "single_time_point",
+    "quotes": [
+     "The tasks performed on this dataset, as well as the sensitive attribute analyzed, are consistent with those used in the eICU dataset",
+     "we report the mortality prediction once per ICU stay (i.e., at 24h or 48h into the stay)"
+    ],
+    "evidence_ids": [
+     "P0065",
+     "P0063",
+     "P0060",
+     "T04"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "Both quotes are authentic (P0065, P0060). P0065 explicitly applies the eICU tasks to MIMIC-IV; P0060 fixes the reported prediction at 48 h into the ICU stay, once per stay for this task. T04 confirms evaluation of that MIMIC-IV mortality task. This establishes a fixed admission-relative evaluation point, rather than merely a 48-h outcome horizon."
+   },
+   {
+    "by": "codex",
+    "label": "In-hospital mortality at 24 h into the ICU stay, eICU and MIMIC-IV",
+    "design": "single_time_point",
+    "quotes": [
+     "Specifically, one prediction will be made each hour, and we report the mortality prediction once per ICU stay (i.e., at 24h or 48h into the stay).",
+     "Any data recorded before the ICU admission will be removed after forward-ﬁlling is complete.",
+     "This model combines temporal convolutional layers that capture causal dependencies in the time domain",
+     "The tasks performed on this dataset, as well as the sensitive attribute analyzed, are consistent with those used in the eICU dataset."
+    ],
+    "evidence_ids": [
+     "P0059",
+     "P0060",
+     "P0065",
+     "P0066",
+     "T01",
+     "T03"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "All quotes are accurate, and they describe the evaluated mortality task, not a descriptive analysis. P0060 says that one prediction is made each hour, but the reported (evaluated) mortality prediction is made \"once per ICU stay (i.e., at 24h or 48h into the stay)\". This sets a fixed prediction time from ICU admission. P0059 places the input start at ICU admission: hourly time series are forward-filled, and any data from before ICU admission is then removed. P0066 says the TPC model uses causal temporal convolutions, so the prediction at 24 h uses data only up to 24 h. That is one fixed admission-relative point per stay, which is single_time_point. The hourly outputs are not evaluated as a repeated task; the reported metrics in T01 and T03 come from the single 24 h prediction. P0065 says the MIMIC-IV tasks are \"consistent with those used in the eICU dataset\", which carries the 24 h landmark over to T03."
+   },
+   {
+    "by": "codex",
+    "label": "In-hospital mortality at 48 h into the ICU stay, eICU and MIMIC-IV",
+    "design": "single_time_point",
+    "quotes": [
+     "Specifically, one prediction will be made each hour, and we report the mortality prediction once per ICU stay (i.e., at 24h or 48h into the stay).",
+     "Any data recorded before the ICU admission will be removed after forward-ﬁlling is complete.",
+     "This model combines temporal convolutional layers that capture causal dependencies in the time domain",
+     "The tasks performed on this dataset, as well as the sensitive attribute analyzed, are consistent with those used in the eICU dataset."
+    ],
+    "evidence_ids": [
+     "P0059",
+     "P0060",
+     "P0065",
+     "P0066",
+     "T02",
+     "T04"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "All the quoted passages appear in the report and refer to the evaluated in-hospital mortality task. P0060 says that \"one prediction will be made each hour, and we report the mortality prediction once per ICU stay (i.e., at 24h or 48h into the stay)\". So the evaluated output is a single prediction per stay, fixed 48 h after ICU admission. P0059 places the input on the stay's time axis. Time-series data are taken hourly from 24 h before the ICU visit, and any pre-admission data are removed after forward-filling, so the input starts at ICU admission. P0066 describes the TPC model's temporal convolutions as causal, so a prediction at hour 48 uses data only up to 48 h. P0065 says MIMIC-IV uses the same tasks and the same missing-data handling, and P0067 says the Transformer implementation follows [60]. Tables 2 and 4 report the 48 h results for eICU and MIMIC-IV. Hourly predictions are generated, but only the 48 h landmark is evaluated, so this is single_time_point and not repeated."
+   }
+  ],
+  "eligible_experiment": "yes",
+  "design_established": true,
+  "final": "classified (counterexample confirmed, no rejection)"
+ },
+ "FT0655": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "Mortality (endpoint unspecified), overlapping 20-step physiological windows; LightGBM TSTR evaluation using HMM-GAN, TimEHR and TimeGAN synthetic training data",
+    "design": "repeated",
+    "quotes": [
+     "Creating overlapping sequences of fixed length (20 timesteps) using sliding window processing provides a consistent input format for sequential models, enabling them to capture short-term temporal dynamics effectively.",
+     "We adapt their open-source implementations by constraining inputs to our six clinical features and 20-step window, thereby facilitating a one-to-one comparison of generated patient trajectories.",
+     "A LightGBM classifier is trained solely on synthetic data and then tested on held-out real data.",
+     "Using the TSTR protocol ([Table 4]), we train a LightGBM mortality predictor on each synthetic dataset."
+    ],
+    "evidence_ids": [
+     "P0026",
+     "P0070",
+     "P0074",
+     "P0078"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are accurate, but they don't show how the evaluated mortality input was built in time. The sliding-window sentence in P0026 belongs to the DataProcessor step that prepares sequences for training the generator, the dHMM and the LSTM history tracker. P0070 and P0074 apply the 20-step format to the baseline generators and describe the TSTR protocol. P0078 says only that a LightGBM mortality predictor is trained on each synthetic dataset. The report never says what the LightGBM input is: overlapping windows, one window per stay, or a flattened or summarised sequence. It also never says whether the held-out real test records are multiple windows per stay scored at several points in the stay, or how the mortality label is attached to windows. The stride, the start and end of each window relative to ICU admission or the end of the stay, the time-step length and the mortality endpoint are all unstated. Overlapping windows used to make training data for a generative model do not show that the evaluated model gives risk at several times during the stay. Where the evaluated input sits on the stay's time axis is therefore not established."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0700": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "in-hospital mortality (hospital_death), WiDS 2020 features from the first hour / first 24 h of the stay (stacking MLP ensemble)",
+    "design": "single_time_point",
+    "quotes": [
+     "categorical features, like if the patient suffered acute kidney damage within the initial 24 hours of their stay",
+     "the readings of d1_heart_min reflect lower heartbeats during the initial hour, and h1_heart_min specifies the same for the initial 24 hours of the stay, respectively",
+     "These values may also show the same pattern for the initial 24 hours.",
+     "goal was to build a framework that could predict the possibility of mortality in the ICU"
+    ],
+    "evidence_ids": [
+     "P0019",
+     "P0040",
+     "P0015",
+     "T01-R28C01",
+     "P0102"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotations are present: the feature examples occur in P0019/P0040, and the dataset-goal quotation occurs in P0015. They concern this study’s dataset and preprocessing, rather than another experiment. However, they place only example features in the initial hour/24 hours; they do not establish the temporal window of the evaluated model’s complete input. T01-R28C01 establishes hospital_death as the outcome, not input timing. P0102’s call for prediction as soon as possible supplies no fixed prediction time."
+   },
+   {
+    "by": "codex",
+    "label": "In-hospital mortality, initial-hour and initial-24-hour features",
+    "design": "single_time_point",
+    "quotes": [
+     "For instance, the readings of d1_heart_min reflect lower heartbeats during the initial hour, and h1_heart_min specifies the same for the initial 24 hours of the stay, respectively.",
+     "Then our dataset contains two distinct types of characteristics: categorical features, like if the patient suffered acute kidney damage within the initial 24 hours of their stay, and continuous features, like recordings of body temperature over time.",
+     "Our study utilizes five - fold cross validation, where it splits the dataset into five subsets.",
+     "Our work also uses the hold-out method by splitting the work into a training set of 80% and a test set of 20%."
+    ],
+    "evidence_ids": [
+     "P0019",
+     "P0040",
+     "T01-R28C01",
+     "P0094",
+     "P0095"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real, but they don't place the evaluated model input. P0040 cites d1_heart_min/h1_heart_min only as an example of collinearity among the original 186 dataset columns, before the genetic-algorithm wrapper selection. P0019 gives acute kidney injury within the initial 24 h as one example of a categorical feature. The features the model actually uses are listed in Table 1 as 'Selected features' (age, gender, BMI, temperature, respiratory rate, heartrate, meanbp, labs, comorbidities) with no time reference. The report never says which time-windowed version (d1_/h1_), summary or value was kept. P0019 describes continuous features as 'recordings of body temperature over time' with no placement. P0094 and P0095 describe the validation splits, which don't decide the design, and T01-R28C01 only sets the outcome. Concluding that all inputs are first-hour or first-24-h values would rely on knowing the WiDS dataset, which is not allowed."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0704": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "ICU mortality, non-sepsis mixed ICU cohort, APACHE IV/IVa comparators using initial 24-hour measurements",
+    "design": "single_time_point",
+    "quotes": [
+     "The APACHE scoring system generates a point score based on worst values of 12 variables during the initial 24 h after ICU admission.",
+     "APACHE IV and IVa are the latest versions",
+     "predicted ICU and in-hospital mortality using the APACHE IV or IVa were used as benchmarks against our model",
+     "Then, we compared the performance of the four models, namely our model, APACHE IV, APACHE IVa, and the model based on the imputation approach"
+    ],
+    "evidence_ids": [
+     "P0041",
+     "P0042",
+     "P0043",
+     "P0059",
+     "P0098",
+     "P0213"
+    ],
+    "quote_found": false,
+    "other_model_check": "not checked (quotations not found)",
+    "other_model_reason": ""
+   },
+   {
+    "by": "codex",
+    "label": "In-hospital mortality, non-sepsis mixed ICU cohort, APACHE IV/IVa comparators using initial 24-hour measurements",
+    "design": "single_time_point",
+    "quotes": [
+     "The APACHE scoring system generates a point score based on worst values of 12 variables during the initial 24 h after ICU admission.",
+     "APACHE IV and IVa are the latest versions",
+     "predicted ICU and in-hospital mortality using the APACHE IV or IVa were used as benchmarks against our model",
+     "Then, we compared the performance of the four models, namely our model, APACHE IV, APACHE IVa, and the model based on the imputation approach"
+    ],
+    "evidence_ids": [
+     "P0041",
+     "P0042",
+     "P0043",
+     "P0059",
+     "P0098",
+     "P0213"
+    ],
+    "quote_found": false,
+    "other_model_check": "not checked (quotations not found)",
+    "other_model_reason": ""
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: quotations not found"
+ },
+ "FT0820": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "in-hospital mortality, U (temporal clinical notes only, first 24 h of ICU admission)",
+    "design": "single_time_point",
+    "quotes": [
+     "only clinical notes taken within 24 h of each patient's admission to the ICU are extracted to provide early prediction of the patient's hospitalization outcome",
+     "Table 2 displays F1, AUROC, and AUPRC metrics for each model in three different input scenarios: U, T þ S, and U þ T þ S",
+     "we use U, T, and S to represent temporal clinical notes, temporal time signals, and static information"
+    ],
+    "evidence_ids": [
+     "P0033",
+     "P0078",
+     "T02-R18C02",
+     "T02-R12C02",
+     "T05-R03C00",
+     "T05-R04C00",
+     "P0075"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "The quotes appear in P0033 and P0078 and concern the evaluated mortality task. P0033 explicitly restricts extracted clinical notes to the first 24 h after ICU admission. P0078 defines U as those notes, and Tables 2 and 5 report U-only mortality evaluations. P0075 establishes hospital mortality as the outcome. Thus the measured input has a fixed admission-anchored window."
+   },
+   {
+    "by": "codex",
+    "label": "in-hospital mortality, U only, first 24 h after ICU admission",
+    "design": "single_time_point",
+    "quotes": [
+     "However, only clinical notes taken within 24 h of each patient’s admission to the ICU are extracted to provide early prediction of the patient’s hospitalization outcome.",
+     "In this experiment, we use U, T, and S to represent temporal clinical notes, temporal time signals, and static information.",
+     "Table 2 displays F1, AUROC, and AUPRC metrics for each model in three different input scenarios: U, T þ S, and U þ T þ S, respectively.",
+     "We executed both models ﬁve times using datasets with different data splits under three different input scenarios and calculated the average results."
+    ],
+    "evidence_ids": [
+     "P0033",
+     "P0078",
+     "P0093",
+     "T02-R12C02",
+     "T02-R18C02",
+     "T02-R18C04",
+     "T05-R03C00",
+     "T05-R04C00"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "The quotes are verbatim and concern the evaluated in-hospital mortality comparison and ablation experiments. P0033 states that only clinical notes taken within 24 h of each patient's ICU admission are extracted 'to provide early prediction of the patient's hospitalization outcome'. P0078 defines U as the temporal clinical notes and lists U as an evaluated input scenario. U-only results are reported for Fusion-transformer and Clinicalbert (T02-R12C02, T02-R18C02/C04) and in the ablation (T05-R03C00, T05-R04C00). Because the notes are the only input in the U task, the input is one fixed window per stay anchored at ICU admission (first 24 h), which is single_time_point. The restriction is stated only for the notes, so this does not settle the design of the T+S or U+T+S tasks."
+   }
+  ],
+  "eligible_experiment": "no (step 7)",
+  "design_established": false,
+  "final": "counterexample confirmed, but its experiment was found ineligible in step 7"
+ },
+ "FT0839": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "hospital mortality in ICU patients aged 80 years and older (TM80+ classification tree, temporal validation; inputs: admission type, GCS, 24 h urine production, ventilation 24 h after admission, urea, bicarbonate, pH, systolic ABP)",
+    "design": "single_time_point",
+    "quotes": [
+     "no mechanical ventilation 24 h after adm",
+     "mechanical ventilation 24 h after adm AND bicarbonate ⩾ 22.6 mmol/L",
+     "adm = admission; GCS = Glascow Coma Scale",
+     "GCS>6, planned surgery, 24h urine production<1.25 liter and bicarbonate<16.7mmol per liter",
+     "designed to predict mortality in patients aged 80years and older admitted to the Intensive Care Unit (ICU)"
+    ],
+    "evidence_ids": [
+     "T03-R05C01",
+     "T03-R06C01",
+     "T03-R07C01",
+     "T03-N1",
+     "P0022",
+     "P0007",
+     "P0027"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quoted wording appears in the report and concerns the evaluated TM80+ mortality model. P0027 establishes hospital mortality as the outcome. However, T03-R05C01–R07C01 anchor only mechanical ventilation to 24 h after admission; they do not establish a prediction time or a common admission-to-24-h input window. Admission type and one timed predictor cannot establish the temporal construction of the full evaluated input."
+   },
+   {
+    "by": "codex",
+    "label": "hospital mortality in ICU patients aged 80 years and older, TM80+ including ventilation status 24 h after admission",
+    "design": "single_time_point",
+    "quotes": [
+     "GCS > 6 AND urgent surgery AND 24 h urine ⩾ 750 ml AND urea ⩾ 10.8 mmol/L AND no mechanical ventilation 24 h after adm",
+     "GCS > 6 AND urgent surgery AND 24 h urine ⩾ 750 ml AND urea < 10.8 mmol/L AND mechanical ventilation 24 h after adm AND bicarbonate < 22.6 mmol/L",
+     "ABP = Arterial blood pressure; adm = admission; GCS = Glascow Coma Scale.",
+     "the performance of the tree-model in predicting hospital mortality in ICU patients aged 80years and older is stable over time"
+    ],
+    "evidence_ids": [
+     "T03-R05C01",
+     "T03-R07C01",
+     "T03-N1",
+     "P0027"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "The quotes are verbatim from the report. Table 3 leaf descriptions (T03-R05C01, T03-R07C01; 'adm = admission' in T03-N1) define the TM80+ tree, the model whose hospital-mortality predictions were evaluated in the 2004–2009 validation set (P0024, P0027). One required input, mechanical ventilation status '24 h after adm', is placed at a fixed time from admission. So the input is built once per stay with a reference point at admission, which fits single_time_point (stated prediction time fixed from admission). The 20 SPC groups are calendar-time batches of about 607 consecutive patients each (P0021, Fig. 1 legend), not repeated predictions within a stay. Nothing places the input relative to death or discharge or summarises the whole stay."
+   }
+  ],
+  "eligible_experiment": "yes",
+  "design_established": true,
+  "final": "classified by the author: single_time_point"
+ },
+ "FT0842": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "Mortality in each of the next 12 hours (hourly horizons 0-1 h to 11-12 h), from the 24 h of hourly vital signs, labs and demographics before prediction time t (plus ED chief complaint for bi-modal models)",
+    "design": "repeated",
+    "quotes": [
+     "t refers to the time when the prediction is made.",
+     "The input time length varies from 3 to 24 hours to 1) challenge the prediction for patients shortly after admission and 2) simulate varying ED environments",
+     "We used zero-padding to fix the input data length as 24 hours and only considered patients who had ICU stays of 15 to 1440 hours.",
+     "All four models map time-series numeric data (vital-signs, lab tests, demographics) $x_{\\leq t} \\in \\mathbb{R}^{18\\times T_i}$, ($T_i$ = 24 in our study) into a context vector $c_t \\in \\mathbb{R}^{256}$, which is then mapped to 12 probabilities for our 12-hour fine-grained time prediction.",
+     "Note that, the encoder for the past numeric x≤t encodes 12 distinct future numeric x>t to z>t as well.",
+     "In this study, therefore, we aim to 1) make an hourly prediction over the future 12 hours"
+    ],
+    "evidence_ids": [
+     "P0009",
+     "P0012",
+     "P0013",
+     "P0015",
+     "P0022",
+     "F03-TX14",
+     "F03-TX16",
+     "F03-TX17",
+     "F03-TX19",
+     "F03-AX1",
+     "P0006",
+     "T02-R01C01",
+     "T02-R01C12"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are present and the general input description applies to the evaluated mortality task (P0009, P0012–P0015; F03). They establish 3–24 hours of numeric history ending at prediction time t, padded to 24 hours. However, the report never establishes how t is selected within a stay or that multiple input windows per stay are evaluated. The 12 hourly outputs are future prediction horizons, not evidence of repeated prediction times. Variable input lengths and the 15-hour minimum stay do not establish sliding windows."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0850": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "in-hospital mortality, data within 7 days before the end of the critical condition",
+    "design": "end_anchored_fixed_history",
+    "quotes": [
+     "We extracted data from the ICM data set for all patients within 7 days before the end time of \"critical\" condition.",
+     "extracted the data of each sample within 7 days before the end of critical illness, thus obtained a sample set with 2297-dimensional features",
+     "The end time of the \"critical\" condition",
+     "If there was no any record within 7 days, normal value would be used."
+    ],
+    "evidence_ids": [
+     "P0029",
+     "P0030",
+     "P0031",
+     "XT02-R10C01",
+     "XT01-R01C01",
+     "P0036",
+     "XT01-N1"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are genuine and concern the evaluated in-hospital mortality model (P0028–P0033). They establish a seven-day window before ENDTIME-C. However, end_anchored_fixed_history requires placement relative to death or discharge under the supplied definitions. The report never establishes how the end of the critical condition relates to those events; the claim therefore exceeds the stated anchor."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0876": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "in-ICU mortality, sliding windows of T past observations",
+    "design": "repeated",
+    "quotes": [
+     "The proposed approach uses advanced DL techniques for predicting in-ICU mortality.",
+     "For each time step, the input consists of a window of past observations, with the sliding window size set to T .",
+     "Finally, a fully connected layer is utilized to output the predicted probability of mortality at time t + 1.",
+     "5. Train and Evaluate the Model."
+    ],
+    "evidence_ids": [
+     "P0013",
+     "P0044",
+     "P0045",
+     "P0049",
+     "P0055",
+     "P0056",
+     "P0065",
+     "P0019"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real, but they don't show a repeated design for the evaluated model. P0044–P0045 and P0049 (\"for each time step… sliding window size set to T\", \"probability of mortality at time t + 1\") are a generic description of the architecture. The report never says where these windows fall in the ICU stay. It never says how often a prediction is made, at which times it is evaluated, or whether windows are taken at several points per stay and scored. P0013 and P0065 only say that in-ICU mortality is predicted and that the model is trained and evaluated; they say nothing about timing. P0019 mentions 'time-series data over a 48-hour window' only as a description of MIMIC-III, and it is not placed relative to admission or the end of the stay. The implementation and the shown data point the other way. Algorithm 2 (P0055–P0056) reshapes the data to (samples, 1, features), which is a single time step per sample with no window of T observations. Figs 2 and 4 show one row per patient ID with an outcome, age, gender, BMI and hypertensive flag. That looks like a per-patient tabular dataset, and the report never states when the features were measured or how they were summarised. The baseline models in Table III (RF, DT, XGBoost) also fit one static row per patient. Because the report does not place the measured input on the stay's time axis, the design cannot be identified."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0884": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "in-ICU mortality, SAPS II score alone using admission or first-24-hour parameters",
+    "design": "single_time_point",
+    "quotes": [
+     "score that aims to predict mortality based on parameters upon ICU admission or during the first 24 hours of ICU stay, for example, the Simplified Acute Physiology Score (SAPS II)",
+     "Patients without these scores were removed from the dataset to allow comparison between the performance in mortality prediction between SOFA, SAPS II and the algorithm developed in this study.",
+     "The AUC of the SAPS II score, the SOFA score and the chosen ML score are shown in figure 3.",
+     "the opposite is seen when considering the ICU predictive scoring scores in isolation."
+    ],
+    "evidence_ids": [
+     "P0017",
+     "P0024",
+     "P0027",
+     "P0043",
+     "F01-LE2"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real, but the only one that gives timing (P0017) is general background from the Introduction. It describes a category of scores ('parameters upon ICU admission or during the first 24 hours of ICU stay, for example ... SAPS II'). It does not say how SAPS II was recorded or computed in this study's Malaysian ICU database. The Methods (P0024–P0026) say only that patients needed 'existence of values for SOFA and SAPS II scores'. They never say when the SAPS II value was taken during the stay or which window it covers. P0043 and F01-LE2 report the SAPS II-alone AUC (0.8240) against in-ICU mortality but give no timing. The claim's own wording ('admission or first 24 h') is an either/or taken from the background, not a placement stated for this task. Inferring the window from the score's standard definition would mean deducing it from the score's name, which the rules do not allow. The report therefore does not show where on the stay's time axis the evaluated SAPS II input was taken."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0940": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "Mortality, 6-hour pre-outcome dynamic observation window",
+    "design": "end_anchored_fixed_history",
+    "quotes": [
+     "Improvement in AUROC as longer dynamic observation windows are included.",
+     "Prediction window before outcome (hours)",
+     "Table 6 shows that the AUROC increased progressively from 0.82 at 6 hours to 0.93 at 48 hours"
+    ],
+    "evidence_ids": [
+     "F05",
+     "F05-AX1",
+     "T06-R01C00",
+     "P0019"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real and concern the evaluated Mortali temporal-window analysis (Table 6, Fig. 5). However, the only placement evidence is the Figure 5 axis label 'Prediction window before outcome (hours)'. The caption and table use conflicting terms: the caption says 'dynamic observation windows' and Table 6 says 'Prediction window'. The report never says whether 6–48 h is an input length or a lead time/horizon, and horizon does not decide the design. Methods describe no input window, prediction time, anchor or survivor rule. The ICU vs hospital endpoint and the survivor anchoring rule are not stated, as the claim itself concedes. So the position of the 6 h input on the stay's time axis is not established."
+   },
+   {
+    "by": "codex",
+    "label": "Mortality, 12-hour pre-outcome dynamic observation window",
+    "design": "end_anchored_fixed_history",
+    "quotes": [
+     "Improvement in AUROC as longer dynamic observation windows are included.",
+     "Prediction window before outcome (hours)",
+     "Fig. 5 shows that most of the improvement in AUROC was seen after the trends in the lab and patterns of treatment escalation were available."
+    ],
+    "evidence_ids": [
+     "F05",
+     "F05-AX1",
+     "T06-R02C00",
+     "P0019"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real and refer to the evaluated Mortali temporal-window analysis (Table 6 row \"12 hours\", AUROC 0.86; Fig. 5). They still don't place the input on the stay's time axis. The only phrase tied to the outcome is the Fig. 5 axis label, \"Prediction window before outcome (hours)\". That label can just as well describe a prediction horizon (lead time before the outcome) as an input window ending at the outcome. Table 6 calls the same quantity a \"Prediction window\" and gives no anchor. The Fig. 5 caption calls it \"longer dynamic observation windows\", and P0019 says the improvement came \"after the trends in the lab and patterns of treatment escalation were available\". Both point to accumulating observation time, which is more naturally counted from the start of the stay, but the report never says so. The Methods (P0014–P0018) give no window definition, prediction time, anchor, or survivor-placement rule. The report labels the 12 h quantity three ways that don't fit together and never fixes its start or end, so it is not established as a 12 h history ending at death or discharge. The design is not identifiable."
+   },
+   {
+    "by": "codex",
+    "label": "Mortality, 24-hour pre-outcome dynamic observation window",
+    "design": "end_anchored_fixed_history",
+    "quotes": [
+     "Improvement in AUROC as longer dynamic observation windows are included.",
+     "Prediction window before outcome (hours)",
+     "Fig. 5 shows that most of the improvement in AUROC was seen after the trends in the lab and patterns of treatment escalation were available."
+    ],
+    "evidence_ids": [
+     "F05",
+     "F05-AX1",
+     "T06-R03C00",
+     "P0019"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are accurate, and they do concern the evaluated temporal-window experiment (Table 6 and Fig. 5). They still do not establish where the input sits on the stay's time axis. The only wording tied to the outcome is the Fig. 5 axis label, \"Prediction window before outcome (hours)\". A \"prediction window\" before the outcome normally means a lead time or horizon, and the rules say the horizon does not decide the design. The caption calls the same quantity a \"dynamic observation window\" whose length grows. Table 6 only says \"Prediction window\". The text says AUROC rose \"from 0.82 at 6 hours to 0.93 at 48 hours\", and that the gain came once lab trends and treatment escalation \"were available\". That reads like data building up from admission, not a window fixed before death or discharge. The Methodology says nothing about how the windows were built, what the 24 h window starts or ends at, what anchors survivors, or when the prediction is made. The label \"before outcome\" conflicts with the caption and the text, so the placement of the 24 h input is not established."
+   },
+   {
+    "by": "codex",
+    "label": "Mortality, 36-hour pre-outcome dynamic observation window",
+    "design": "end_anchored_fixed_history",
+    "quotes": [
+     "Improvement in AUROC as longer dynamic observation windows are included.",
+     "Prediction window before outcome (hours)",
+     "Fig. 5 shows that most of the improvement in AUROC was seen after the trends in the lab and patterns of treatment escalation were available."
+    ],
+    "evidence_ids": [
+     "F05",
+     "F05-AX1",
+     "T06-R04C00",
+     "P0019"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real and they do concern the evaluated Mortali temporal-window task: the F05 caption, the F05-AX1 axis label, T06-R04C00 ('36 hours') and the P0019 Results sentence. But the only text that places the window relative to the outcome is one axis label, 'Prediction window before outcome (hours)'. The report never says how the model input was built. The Methodology (P0014–P0018) describes Gaussian-process imputation and attention. It gives no observation window, no anchor (admission, death or discharge), no prediction time and no rule for placing survivors. The axis label also mixes up a prediction window, which could be a lead time or horizon, with an observation window. The caption says 'longer dynamic observation windows are included', and Table 6 says only 'Prediction window'. The report does not establish what '36 hours' means on the stay's time axis or where it starts and ends, so the design cannot be identified."
+   },
+   {
+    "by": "codex",
+    "label": "Mortality, 48-hour pre-outcome dynamic observation window",
+    "design": "end_anchored_fixed_history",
+    "quotes": [
+     "Improvement in AUROC as longer dynamic observation windows are included.",
+     "Prediction window before outcome (hours)",
+     "Table 6 shows that the AUROC increased progressively from 0.82 at 6 hours to 0.93 at 48 hours"
+    ],
+    "evidence_ids": [
+     "F05",
+     "F05-AX1",
+     "T06-R05C00",
+     "P0019"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are accurate and refer to the evaluated Mortali temporal-window analysis (F05, F05-AX1, T06-R05C00, P0019). They still do not establish where the 48-hour input sits on the time axis of the stay. The Fig. 5 axis label, \"Prediction window before outcome (hours)\", uses the term \"prediction window\". That term usually means the lead time or horizon before the outcome, not the input history. The caption, \"longer dynamic observation windows are included\", calls the same quantity an observation window but does not anchor it. Table 6 labels it only \"Prediction window\". P0019 says only \"at 6 hours … at 48 hours\" with no reference point. The Methods (S14) never define an observation window, an anchor, a prediction time, or how survivors' windows are placed; no outcome end is stated either. Under the rules, 'N hours of data' without placement is not_identifiable. A single axis label that mixes horizon and observation-window wording is not enough to place the input before death or discharge, and the report gives no survivor rule. So the report does not establish end_anchored_fixed_history."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT0948": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "ICU mortality, hospital-admission DIAGNOSIS text only",
+    "design": "single_time_point",
+    "quotes": [
+     "A preliminary, free text diagnosis for the patient upon hospital admission.",
+     "Moreover, we intended to show that the proposed method can work well with different textual data i.e. DESCRIPTION, DIAGNOSIS, and PRESCRIPTION.",
+     "The experiments were conducted using logistic regression as a classifier.",
+     "Table 3 reports 10-fold cross validation on train set and test set evaluation on three textual variables",
+     "predicting death status in the ICU."
+    ],
+    "evidence_ids": [
+     "P0046",
+     "P0068",
+     "P0080",
+     "T03-R21C01",
+     "P0103"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "All the quoted passages appear in the report, and they concern the evaluated mortality task. P0068 describes the first experiment: logistic regression trained on one textual variable at a time (DESCRIPTION, DIAGNOSIS or PRESCRIPTION), with 10-fold cross-validation on the train set plus a test-set evaluation. Table 3 (T03-R21C01, 'DIAGNOSIS Test set') and P0080 report accuracies for DIAGNOSIS-only models, and the outcome is death status in the ICU (P0103, P0007). For this task, the only measured input is the DIAGNOSIS field. P0046 defines it as 'a preliminary, free text diagnosis for the patient upon hospital admission', usually assigned by the admitting clinician. That fixes the input at one point, hospital admission, which is a start event. Under the definitions, 'values at admission' counts as single_time_point. The different indexing methods (BoW, BoB, BoE, Doc2vec) and PCA variance thresholds only change how the same admission text is represented. They do not change when the input was taken."
+   }
+  ],
+  "eligible_experiment": "no (step 7)",
+  "design_established": false,
+  "final": "counterexample confirmed, but its experiment was found ineligible in step 7"
+ },
+ "FT0962": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "Hospital mortality (hospital_death; called 'ICU mortality' in the text), GOSSIS features from the first 24 h of the ICU stay (d1_*/h1_*/APACHE first-day variables); MTX-stacking and comparators (APACHE IV, deep learning, H2O AutoML, XGBoost/stacking variants)",
+    "design": "single_time_point",
+    "quotes": [
+     "\"d1_bun_max\", which means the highest blood urea nitrogen concentration of the patient in their serum or plasma during the first 24 hours of their unit stay",
+     "The \"d1_spo2_min\" and \"d1_sysbp_min\" indicate the patient's lowest peripheral oxygen saturation during the first 24 hours of their unit stay",
+     "the patient's lowest systolic blood pressure during the first 24 hours of their unit stay, either non-invasively or invasively measured respectively",
+     "Figure 9 displays the top twenty features with the highest shapley values on the MTX-stacking model",
+     "indicating whether the patient is invasively ventilated at the time of the highest scoring arterial blood gas using the oxygenation scoring algorithm"
+    ],
+    "evidence_ids": [
+     "P0116",
+     "P0118",
+     "P0117",
+     "F09",
+     "F09-TL2",
+     "F06-AX1",
+     "F06-AX2",
+     "F05",
+     "F05-AX1",
+     "P0084",
+     "P0086",
+     "P0119",
+     "P0120"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are present and concern the evaluated MTX-stacking mortality model: P0107 and P0114–P0118 explicitly connect the SHAP analysis to its inputs. P0116 and P0118 establish first-24-hour windows for d1_bun_max, d1_spo2_min and d1_sysbp_min. However, these definitions do not establish the temporal construction of the complete 80-feature input (P0086). The report supplies neither an overall admission-based cutoff nor timing for all other measured inputs. Extending these three definitions to every d1_*, h1_* and APACHE variable, and to all comparators, requires assumptions."
+   },
+   {
+    "by": "codex",
+    "label": "Mortality (hospital_death), first-24-hour unit-stay summaries",
+    "design": "single_time_point",
+    "quotes": [
+     "Figure 9 displays the top twenty features with the highest shapley values on the MTX-stacking model.",
+     "The second-rank feature with high significance is \"d1_bun_max\", which means the highest blood urea nitrogen concentration of the patient in their serum or plasma during the first 24 hours of their unit stay.",
+     "The \"d1_spo2_min\" and \"d1_sysbp_min\" indicate the patient's lowest peripheral oxygen saturation during the first 24 hours of their unit stay and the patient's lowest systolic blood pressure during the first 24 hours of their unit stay, either non-invasively or invasively measured respectively."
+    ],
+    "evidence_ids": [
+     "P0114",
+     "P0116",
+     "P0118",
+     "F09"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "The quotes match the report word for word (P0114, P0116, P0118, F09), and they describe the evaluated MTX-stacking model. They come from the SHAP explanation of the final model whose AUCs are 0.912 and 0.909 (P0106, T03). They are not about pre-training or a descriptive analysis. The report defines the model's input features d1_bun_max, d1_spo2_min and d1_sysbp_min as values summarised over 'the first 24 hours of their unit stay'. Figure 9 shows that many of the most important inputs use the same d1_ window (heart rate, temperature, respiratory rate, lactate, platelets, HCO3 and arterial PO2). Other inputs are also tied to ICU admission: pre_icu_los_days, age, and the APACHE-derived GCS, ventilation and urine output variables. Figure 6 uses h1_sysbp_max, which by its naming convention is a first-hour value. This gives one fixed window per stay, starting at unit admission and lasting 24 h, built once. That matches single_time_point. The input does not end at death or discharge, so the end anchor is not applicable."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task by the author: complete input list (80 features) not given; only the top features are dated (first 24 h or first hour)"
+ },
+ "FT1016": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "in-ICU mortality, SAPS II score alone using admission or first-24-hour parameters",
+    "design": "single_time_point",
+    "quotes": [
+     "score that aims to predict mortality based on parameters upon ICU admission or during the first 24 hours of ICU stay, for example, the Simplified Acute Physiology Score (SAPS II)",
+     "The AUC of the SAPS II score, the SOFA score and the chosen ML score are shown in figure 3.",
+     "the opposite is seen when considering the ICU predictive scoring scores in isolation.",
+     "The gold standard used in this study was the in-ICU mortality."
+    ],
+    "evidence_ids": [
+     "P0017",
+     "P0027",
+     "P0043",
+     "F01-LE2"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real, but the only timing quote (P0017) comes from the Introduction. It describes SAPS II in general, citing the original 1993 paper [6], as a type of score that uses \"parameters upon ICU admission or during the first 24 hours\". It says nothing about how the SAPS II values in this Malaysian dataset were recorded or calculated. The Methods (P0024–P0026) only say that patients needed \"the existence of values for SOFA and SAPS II scores\". They never say when those values were taken, which window was used, or whether worst or admission values were used. P0043 and F01-LE2 do show that SAPS II alone was evaluated against in-ICU mortality (AUC 0.8240), and P0027 gives the outcome. None of them places the input on the stay's time axis. Treating the generic definition of the score as this study's input window is like inferring a window from a benchmark or score name. The rules do not allow that. Even the claim admits that the \"exact alternative\" is unresolved: the report only paraphrases the literature, so it never fixes the window for this task."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT1019": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "in-hospital mortality, prediction made after the first 24 h of the ICU stay (eICU, time-series + static data)",
+    "design": "single_time_point",
+    "quotes": [
+     "The mortality prediction task predicts the mortality risk after the first 24 hours of the patient's stay in the ICU",
+     "ICU length of stay of at least 24 hours are selected, leading to 102,250 ICU stays",
+     "validate the effectiveness of the proposed GRU-AFMN for in-hospital mortality prediction"
+    ],
+    "evidence_ids": [
+     "P0049",
+     "P0051",
+     "P0050",
+     "S08.02"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are present in P0049–P0051 and concern the evaluated eICU in-hospital mortality task. However, P0049’s 'mortality risk after the first 24 hours' does not unambiguously establish prediction exactly at hour 24 using data up to that time. P0051 establishes minimum stay eligibility, not a first-24-hour input window. The measured input’s placement therefore remains unstated."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task by the author: prediction timing described ('after the first 24 hours') but the evaluated input construction not established"
+ },
+ "FT1039": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "in-hospital mortality, LightGBM using SAPS; first 24 h of ICU admission",
+    "design": "single_time_point",
+    "quotes": [
+     "clinicians use scores like Acute Physiology Score (APS), Sequential Organ Failure Assessment (SOFA), Logistic Organ Dysfunction System (LODS), and Simpliﬁed Acute Physiology Score (SAPS).",
+     "These scores are derived from clinical data gathered within the ﬁrst 24 h of ICU admission",
+     "SAPS, APACHE, and SOFA represent LightGBM models in which the corresponding clinical scoring system was used as the model input"
+    ],
+    "evidence_ids": [
+     "P0007",
+     "P0056",
+     "T05",
+     "T05-R01C00"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are accurate, but they don't show how the evaluated SAPS (LightGBM) input was built. P0007 is in the Introduction. It describes, in general terms, how clinicians' severity scores (APS, SOFA, LODS, SAPS) are usually derived: from the first 24 h of ICU admission. It does not describe how this study computed or extracted SAPS. T05 and P0056 say only that the SAPS, APACHE and SOFA LightGBM models used \"the corresponding clinical scoring system\" as input. They never say when the score was computed, which version was used, where it came from (for example a precomputed MIMIC-III table or the authors' own calculation), or which time window it covers. The Methods (3.1.2) describe how the raw cohort features were made but never mention the scores at all. Assuming the window from a score's textbook definition is the same as assuming it from a dataset or benchmark name, which the rules do not allow. The report never places this input on the stay's time axis."
+   },
+   {
+    "by": "codex",
+    "label": "in-hospital mortality, LightGBM using SOFA; first 24 h of ICU admission",
+    "design": "single_time_point",
+    "quotes": [
+     "clinicians use scores like Acute Physiology Score (APS), Sequential Organ Failure Assessment (SOFA), Logistic Organ Dysfunction System (LODS), and Simpliﬁed Acute Physiology Score (SAPS).",
+     "These scores are derived from clinical data gathered within the ﬁrst 24 h of ICU admission",
+     "SAPS, APACHE, and SOFA represent LightGBM models in which the corresponding clinical scoring system was used as the model input"
+    ],
+    "evidence_ids": [
+     "P0007",
+     "P0056",
+     "T05",
+     "T05-R03C00"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quote placing SOFA in the first 24 h of ICU admission (P0007) is a general Introduction statement about how clinical scores are conventionally derived. It does not describe how this study built the SOFA input for its LightGBM model. Table 5 (T05, T05-R03C00) and P0056 only say that SOFA was used as the model input. The Methods (3.1.2) describe only the raw features and give no extraction source, time window or reference point for SOFA. Assuming a first-day SOFA from MIMIC-III conventions would mean inferring the window from the dataset, which the rules don't allow. So the report does not establish where on the stay's time axis the SOFA input was taken."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT1040": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "In-hospital mortality, admission diagnosis alone",
+    "design": "single_time_point",
+    "quotes": [
+     "CoAI outperforms qSOFA using only a single feature (admission diagnosis, AU-ROC 0.75) and outperforms APACHE IVa using less than one-third as many features (7).",
+     "The outcome in this data was in-hospital mortality."
+    ],
+    "evidence_ids": [
+     "P0352",
+     "P0486"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "P0352 reports an evaluated ICU in-hospital mortality model (outcome per P0486) whose only input is 'admission diagnosis' (AU-ROC 0.75; a scored point on the Fig. 3b cost–performance curve). The input is one categorical value per stay, anchored by definition to admission; P0476 also calls diagnosis 'baseline information'. That is a single fixed input point defined from admission, i.e. single_time_point ending at the hospital stay. The quotes are accurate and concern the evaluated mortality task, not pre-training or a descriptive analysis. Selecting the feature by whole-dataset SAGE importance does not change the input's timing."
+   }
+  ],
+  "eligible_experiment": "yes",
+  "design_established": true,
+  "final": "classified (counterexample confirmed, no rejection)"
+ },
+ "FT1113": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "in-hospital mortality (hospital_death), Random Forest (plus LR, GNB, DT comparators) on first-24 h / first-hour ICU unit-stay features and APACHE IVa probabilities",
+    "design": "single_time_point",
+    "quotes": [
+     "The patient's highest heart rate during the first 24 hours of their unit stay",
+     "The patient's highest respiratory rate during the first hour of their unit stay",
+     "The heart rate measured during the first 24 hours which results in the highest APACHE III score",
+     "The patient's lowest peripheral oxygen saturation during the first 24 hours of their unit stay;",
+     "The patient's lowest systolic blood pressure during the first 24 hours of their unit stay;",
+     "The APACHE III-J sub-diagnosis code which best describes the reason for the ICU admission;",
+     "The patient's highest core temperature during the first 24 hours of their unit stay, invasively measured."
+    ],
+    "evidence_ids": [
+     "P0015",
+     "P0016",
+     "P0017",
+     "P0018",
+     "P0021",
+     "P0023",
+     "P0024",
+     "P0025",
+     "P0026",
+     "P0027",
+     "P0028",
+     "P0029",
+     "P0030",
+     "T01-R03C01",
+     "T01-R04C01",
+     "T01-R05C01",
+     "T01-R06C01",
+     "T01-R10C01",
+     "F01-TX1",
+     "F01-TX2"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are authentic. P0023–P0030 and Table 1 connect several admission/first-24-hour features to the evaluated mortality model; P0015–P0018 describe features in EDA. However, these establish timing for only part of the input, not a first-24-hour window for the complete evaluated model. Figure 1 identifies hospital_death but supplies no input timing."
+   },
+   {
+    "by": "codex",
+    "label": "In-hospital mortality using first-24-hour unit-stay measurements, admission variables and APACHE predictors",
+    "design": "single_time_point",
+    "quotes": [
+     "The Random Forests model performs 100.00% on training set and tests 92.81% accuracy on the test set, as shown in Figure 3 and Figure 4.",
+     "As shown in Table 1, 'apache_4a_hospital_death_prob' and 'apache_4a_icu_death_prob' indicates that the APACHE IVa probabilistic prediction of in-hospital and ICU mortality for the patient which utilizes the APACHE III score and other covariates.",
+     "The patient's lowest peripheral oxygen saturation during the first 24 hours of their unit stay;",
+     "The patient's lowest heart rate during the first 24 hours of their unit stay;",
+     "The APACHE III-J sub-diagnosis code which best describes the reason for the ICU admission;",
+     "The temperature measured during the first 24 hours which results in the highest APACHE III score;",
+     "In order to verify the reliability and the superiority of the Random Forest model, we used several other models for training and validation."
+    ],
+    "evidence_ids": [
+     "P0012",
+     "P0020",
+     "P0021",
+     "P0023",
+     "P0025",
+     "P0027",
+     "P0029",
+     "P0031",
+     "T01-R03C01",
+     "T01-R05C01",
+     "T01-R07C01",
+     "T01-R09C01",
+     "F01-TX1",
+     "F01-TX2"
+    ],
+    "quote_found": true,
+    "other_model_check": "confirmed",
+    "other_model_reason": "All the quotes appear word for word in the report, and they concern the evaluated in-hospital mortality model. Table 1 (T01) ranks the feature importances of the trained Random Forest. The cited features are d1_spo2_min, d1_heartrate_min and temp_apache, which P0023, P0025 and P0029 define as values from \"the first 24 hours of their unit stay\" (or \"the first 24 hours\"). apache_3j_diagnosis is the reason for ICU admission (P0027). The outcome is hospital_death (F01-TX1/TX2), with 51651 survivors and 4843 deaths (P0012). Every input whose timing the report states is placed in a fixed window that starts at unit admission: the first 24 h, or the first hour for h1_resprate_max in P0016. There is one window per stay. No input is placed relative to death or discharge, and nothing suggests repeated or sliding windows. The comparison models (P0031, Table 2) use the same task and data. The APACHE IVa hospital and ICU death probabilities are input features, not extra evaluated outcomes. Single_time_point, with the outcome at the end of the hospital stay, is supported."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task by the author: complete input list (77 columns) not given; only the top features are dated (first 24 h, APACHE)"
+ },
+ "FT1140": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "in-hospital mortality, aggregated time-stamped ICU measurements (first/last/min/max/median/SD; window implied as first 48 h of ICU stay)",
+    "design": "single_time_point",
+    "quotes": [
+     "Data for 4,000 patients who stayed at least 48 hours in the ICU were extracted from the dataset.",
+     "The outcome of interest was inhospital mortality.",
+     "the ﬁrst indicated whether the patient was ventilated within the ﬁrst 4 hours of ICU admission, the second indicated whether the patient was ventilated between hours 44 and 48",
+     "For static measurements (such as gender), the admission value was used."
+    ],
+    "evidence_ids": [
+     "P0005",
+     "P0017",
+     "F01",
+     "F02"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotations are present in P0005 and P0017 and concern the evaluated in-hospital mortality task. However, staying at least 48 hours is an eligibility criterion, not an input cutoff. The ventilation flags establish timing for specific features, but do not establish that all model inputs stop at hour 48. F01/F02 report performance without specifying input timing. Neither a common input window nor a fixed prediction time is established."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ },
+ "FT1156": {
+  "candidates": [
+   {
+    "by": "codex",
+    "label": "In-hospital mortality, first 48 h after ICU admission",
+    "design": "single_time_point",
+    "quotes": [
+     "Each record maintains the 36 variables measurement at least once during the ﬁrst 48 h after admission to the ICU.",
+     "Each patient has a result variable: In-hospital death is a binary value (0: survivor, or 1: died in-hospital).",
+     "To be more speciﬁc, we divide each patient’s record into equal length window and the length of the window can be 2 h, 5 h, 10 h, etc.",
+     "We split the 4000 data samples into the training group and testing group.",
+     "Fig. 1. The loss of the RNN: epoch = 100, learning rate = 0.01, batch size = 800, window size = 10 h."
+    ],
+    "evidence_ids": [
+     "P0012",
+     "P0013",
+     "P0057",
+     "P0064",
+     "P0050"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotes are real and they concern the evaluated in-hospital mortality task. They still don't show where on the stay's time axis the model input was taken. P0012 says each record has every variable measured \"at least once during the first 48 h after admission to the ICU\". That describes what the dataset records contain, which works like an inclusion property. It doesn't say the model input was cut to the first 48 h. P0013 and P0064 describe dividing \"each patient's record\" into 2, 5 or 10 h windows, but they never state the full span of the record that was divided. P0057 gives only the split and sample counts, which don't decide the design. P0050 then says \"each patient record contains the information more than 48 h in ICU\", which contradicts a first-48-h input. Without a clear statement of the input span, the placement can't be determined. Assuming the 48-h window from knowing the PhysioNet 2012 challenge would mean inferring it from the dataset name, which the rules don't allow."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task by the author: the report says records contain the first 48 h (P0012) and more than 48 h (P0050); the input window of the evaluated LSTM is not established"
+ },
+ "FT1168": {
+  "candidates": [
+   {
+    "by": "claude",
+    "label": "ICU mortality (death state, EXPIRE FLAG), summary of the ICU stay (LOS, total MV input amount, average blood/urine lab values, chart value, weight), raw and clustered models (LR, LDA, SVM)",
+    "design": "end_anchored_whole_stay",
+    "quotes": [
+     "MVAMOUNT: is the amount of a drug or substance administered to the patient within the ICU stay.",
+     "A ChartEvent record which contains all charted data for all patients for their ICU stay was structured as,",
+     "I am considering the measurements after admission to the ICU as independent variables in my models.",
+     "I used average values for analysis in blood and urine measurement when patients have more than one tests.",
+     "MIMIC III has removed all the dates and times for each table including patient ages.",
+     "LOS: is the length of stay for the patient for the given ICU stay, which may include one or more ICU units.",
+     "model ← glm (Expireflag~LOS+MVAmount+Patientweight+BLOOD+URINE+chartvalue, family=binomial,data=trainset)"
+    ],
+    "evidence_ids": [
+     "P0043",
+     "P0037",
+     "P0116",
+     "P0117",
+     "E04",
+     "E05",
+     "P0050",
+     "P0025"
+    ],
+    "quote_found": true,
+    "other_model_check": "rejected",
+    "other_model_reason": "The quotations are present and concern this mortality analysis or its source tables, but they do not establish admission-to-end inputs. P0043 describes an amount administered 'within the ICU stay', not a total accumulated through its end. P0037 describes the source ChartEvent table, not which records entered the evaluated model. P0117 confirms averaging multiple blood/urine tests without establishing their temporal coverage. P0116 places measurements after ICU admission but gives no endpoint. Neither an unstated cutoff nor the reported absence of timestamps proves whole-stay construction. E04/E05 identify predictors, not their windows. LOS is post_prediction_input (P0025), which cannot determine the measured-input design."
+   }
+  ],
+  "eligible_experiment": "not reached",
+  "design_established": false,
+  "final": "kept without a classified task: the other model rejected the counterexample and no specific contrary evidence was found by the author"
+ }
+}

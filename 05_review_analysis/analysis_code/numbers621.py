@@ -578,6 +578,20 @@ def main():
         if any('other structure' in v for v in vals): return 'other structure'
         return 'missing'
     N['unclassified_reason'] = dict(collections.Counter(why(f) for f in STUDIES if not G[f]))
+    # round 12b (author request 2026-12-12): among studies whose input placement could not be established ('missing'),
+    # separate those where at least one model, in its independent counterexample search (unclassified_audit.py), reported
+    # a timing statement for an input or proposed a design ('timing partly described, input construction not established')
+    # from those with no timing information at all
+    _UA = os.path.join(OUTD, 'unclassified_audit.json')
+    if os.path.exists(_UA):
+        ua = json.load(open(_UA)); NS = re.compile(r'^\s*(not stated|not reported|none|n/?a|unknown|unclear|not specified|not given)', re.I)
+        def partly(f):
+            for w in ('claude', 'codex'):
+                for t in ((ua.get(f) or {}).get(w) or {}).get('tasks', []):
+                    if t['design'] != 'not_identifiable' or not NS.match(t['input_start'] or '') or not NS.match(t['input_end'] or ''): return True
+            return False
+        N['unclassified_missing_split'] = dict(collections.Counter('timing partly described' if partly(f) else 'no timing information'
+                                                                   for f in STUDIES if not G[f] and why(f) == 'missing'))
     N['unclassified_reason_tasks'] = dict(collections.Counter(
         'coders differ' if 'coders differ' in (t.get('value') or '').lower() else 'other structure' if 'other structure' in (t.get('value') or '').lower() else 'missing' if 'missing' in (t.get('value') or '').lower() else 'other'
         for f in STUDIES for t in BY[f].get('task.design', {}).get('task_values', []) if first_cat(t['value'], DES + ('unclassified',)) == 'unclassified'))
