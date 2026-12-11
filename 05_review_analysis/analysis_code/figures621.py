@@ -2,7 +2,7 @@
 keeping the layout and colors of the previous version (tools/build_prompt94_figures.py: PAL). Figure 1 (schematic) and
 Figure 6 (MIMIC-IV analysis) do not depend on the review counts and are reused unchanged.
 Output: paper/src/figures621/fig2_prisma.pdf, fig3_design.pdf, fig4_auroc.pdf, fig5_reporting.pdf (+ png)."""
-import json, os
+import collections, json, os
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Rectangle
@@ -63,8 +63,8 @@ def fig2():
         y -= hl + GA
     pos['included'] = y; y -= hh['included']
     flow_h = -min(y, rbot)
-    top = 1.45 + flow_h; Hf = top + 1.62
-    f = plt.figure(figsize=(6.4, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 6.4); ax.set_ylim(-1.52, top + .1); ax.axis('off')
+    top = 1.45 + flow_h; Hf = top + 2.15
+    f = plt.figure(figsize=(6.4, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 6.4); ax.set_ylim(-2.05, top + .1); ax.axis('off')
     def arrow(x0, y0, x1, y1): ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='-|>', lw=.9, color=INK, mutation_scale=8, shrinkA=0, shrinkB=0))
     for name, col, title, body in BX:
         x, w = (XL, WL) if col == 'L' else (XR, WR); y1 = top + pos[name]; h = hh[name]
@@ -79,31 +79,41 @@ def fig2():
     for a_, b_ in (('identified', 'dedup'), ('dedup', 'screened'), ('screened', 'fulltext'), ('fulltext', 'sought'), ('sought', 'assessed'), ('assessed', 'included')):
         arrow(xc, bot(a_), xc, top + pos[b_])
     for l_, r_ in pairs: arrow(XL + WL, top + ya[l_], XR, top + ya[l_])
-    # bottom: designs
-    ax.add_patch(Rectangle((.1, -1.42), 6.2, 2.62, facecolor='white', edgecolor='#4A5560', lw=.9))
+    # bottom: designs (round 12: (A) studies, the main unit, mutually exclusive groups; (B) analysis prediction tasks, one design each)
+    ax.add_patch(Rectangle((.1, -1.95), 6.2, 3.15, facecolor='white', edgecolor='#4A5560', lw=.9))
     cb = N['studies_design_combo']; multi = sum(v for k, v in cb.items() if '+' in k)
     ax.text(.25, 1.05, f"{N['studies']} included studies by the designs of their prediction tasks", fontsize=9, weight='bold', va='center')
-    ax.text(.25, .83, f"Study counts (main unit); {multi} studies have tasks of two or more designs", fontsize=6.8, color=PAL['muted'], va='center')
+    ax.text(.25, .83, f"(A) Studies (main unit; each study counted once)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
     x = .25; wtot = 5.9; tot = N['studies']
     segs = [(d, cb.get(d, 0), GN[d].replace(chr(10), ' ') + ' only') for d in DES] + [('multi', multi, 'Two or more designs'), ('unclassified', cb.get('none classified', 0), 'No classified task')]
     colr = dict(PAL, multi='#8A9BB0')
     for i, (d, n, lab) in enumerate(segs):
-        w = wtot * n / tot; ax.add_patch(Rectangle((x, .2), w - .02, .3, facecolor=colr[d], edgecolor='none'))
-        if w > .5: ax.text(x + w / 2, .35, f"{n}", ha='center', va='center', fontsize=7, color='white', weight='bold')
+        w = wtot * n / tot; ax.add_patch(Rectangle((x, .4), w - .02, .26, facecolor=colr[d], edgecolor='none'))
+        if w > .2: ax.text(x + w / 2, .53, f"{n}", ha='center', va='center', fontsize=7, color='white', weight='bold')
         x += w
     for i, (d, n, lab) in enumerate(segs):   # legend: three items in the first row, two in the second
-        lx = .25 + (i % 3) * 2.0; ly = .02 if i < 3 else -.2
+        lx = .25 + (i % 3) * 2.0; ly = .24 if i < 3 else .06
         ax.add_patch(Rectangle((lx, ly - .05), .1, .1, facecolor=colr[d], edgecolor='none'))
         ax.text(lx + .15, ly, f"{lab} ({n})", fontsize=6.6, va='center', color=PAL['text'] if 'text' in PAL else '#2B3036')
-    tb = N['tasks_by_design']; nm = lambda d: GN[d].replace(chr(10), ' ').lower()
-    ax.text(.25, -.5, "Studies with each design (a study can count in more than one): " + ', '.join(f"{nm(d)} {N['studies_by_design'][d]}" for d in DES[:2]) + ',', fontsize=6.4, color=PAL['muted'])
-    ax.text(.25, -.66, f"{nm(DES[2])} {N['studies_by_design'][DES[2]]}.", fontsize=6.4, color=PAL['muted'])
+    nm = lambda d: GN[d].replace(chr(10), ' ').lower()
+    nmul = collections.Counter(k.count('+') + 1 for k in cb if '+' in k for _ in range(cb[k]))
+    ax.text(.25, -.14, "Studies with each design (overlapping): " + ', '.join(f"{nm(d)} {N['studies_by_design'][d]}" for d in DES) + '.', fontsize=6.4, color=PAL['muted'])
+    ax.text(.25, -.3, f"Two or more designs: {nmul.get(2, 0)} studies with two and {nmul.get(3, 0)} with three designs.", fontsize=6.4, color=PAL['muted'])
+    ur = N['unclassified_reason']   # why a study has no classified task
+    ax.text(.25, -.46, f"No classified task ({cb.get('none classified', 0)}): time placement of the input not reported {ur.get('missing', 0)}, coders differed {ur.get('coders differ', 0)}, input built another way {ur.get('other structure', 0)}.", fontsize=6.4, color=PAL['muted'])
     at = N['analysis_tasks']; ab = at['by_design']
-    ax.text(.25, -.86, f"Analysis prediction tasks ({at['total']:,}): " + ', '.join(f"{nm(d)} {ab.get(d, 0)}" for d in DES) + ';', fontsize=6.4, color=PAL['muted'])
-    ax.text(.25, -1.02, f"coded task entries {N['tasks_classified'] + N['tasks_unclassified']:,} (classified {N['tasks_classified']:,}, unclassified {N['tasks_unclassified']}).", fontsize=6.4, color=PAL['muted'])
-    ur = N['unclassified_reason']   # v9 re-review: why a study has no classified task
-    ax.text(.25, -1.22, f"No classified task ({cb.get('none classified', 0)}): time placement of the input not reported {ur.get('missing', 0)}, input built another way", fontsize=6.4, color=PAL['muted'])
-    ax.text(.25, -1.38, f"(e.g., one random-time window) {ur.get('other structure', 0)}, coders differed {ur.get('coders differ', 0)}, coding unresolved {ur.get('pending', 0)}.", fontsize=6.4, color=PAL['muted'])
+    ax.text(.25, -.74, f"(B) Analysis prediction tasks ({at['total']:,} classified; each task has one design)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
+    x = .25
+    for d in DES:
+        n = ab.get(d, 0); w = wtot * n / at['total']; ax.add_patch(Rectangle((x, -1.18), w - .02, .26, facecolor=colr[d], edgecolor='none'))
+        if w > .3: ax.text(x + w / 2, -1.05, f"{n}", ha='center', va='center', fontsize=7, color='white', weight='bold')
+        x += w
+    for i, d in enumerate(DES):
+        lx = .25 + i * 2.05; ly = -1.34; n = ab.get(d, 0)
+        ax.add_patch(Rectangle((lx, ly - .05), .1, .1, facecolor=colr[d], edgecolor='none'))
+        ax.text(lx + .15, ly, f"{GN[d].replace(chr(10), ' ').replace(' prognosis', '').replace(' prediction', '')} ({n}; {100 * n / at['total']:.1f}%)", fontsize=6.6, va='center', color=PAL['text'] if 'text' in PAL else '#2B3036')
+    ax.text(.25, -1.6, f"Coded task entries {N['tasks_classified'] + N['tasks_unclassified']:,}: classified {N['tasks_classified']:,}, grouped into the {at['total']:,} analysis tasks;", fontsize=6.4, color=PAL['muted'])
+    ax.text(.25, -1.76, f"unclassified {N['tasks_unclassified']}. Coded tasks that differ only in input variables, algorithm, dataset or split form one analysis task.", fontsize=6.4, color=PAL['muted'])
     save(f, 'fig2_prisma')
 
 

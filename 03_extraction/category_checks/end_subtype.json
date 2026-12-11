@@ -464,6 +464,27 @@
    "quote": "S05.01, P0043: interventions received “once or more than once” were encoded as 1, otherwise 0. P0045: “all the features associated with the patient that were available 1 day before the day he or she was discharged from the ICU.” This describes cumulative history through an ICU-end-relative cutoff, not a fixed-length window."
   }
  },
+ "FT0373": {
+  "agree": true,
+  "subtypes": [
+   "fixed_history"
+  ],
+  "end": "not_stated",
+  "claude": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "not_stated",
+   "quote": "Sec. 4.1 (eICU-CRD): \"for features at the time of discharge, we extract the mean if the data within the last 24-hour before patient's discharge exists, otherwise we backtrack to penultimate 24-hour and calculate the mean.\" (discharge type, ICU vs hospital, not specified)"
+  },
+  "codex": {
+   "subtypes": [
+    "fixed_history"
+   ],
+   "end": "not_stated",
+   "quote": "Section 4.1 (P0106): “for features at the time of discharge, we extract the mean if the data within the last 24-hour before patient's discharge exists, otherwise we backtrack to penultimate 24-hour and calculate the mean.” These are fixed 24-hour end-relative windows; no whole-stay input is described. The report does not specify whether this discharge is ICU or hospital discharge."
+  }
+ },
  "FT0378": {
   "agree": true,
   "subtypes": [

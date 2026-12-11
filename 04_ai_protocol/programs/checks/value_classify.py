@@ -64,7 +64,7 @@ def ask(it, chunk, n):
     vals = '\n'.join(f"V{i} [{d}] {v}" for i, (d, v) in enumerate(chunk))
     SCH = FRM.obj(dict(values={'type': 'array', 'items': FRM.obj(dict(id=S, cats={'type': 'array', 'items': {'type': 'string', 'enum': cats}}, hours=NUM, min_stay_h=NUM, max_stay_h=NUM, note=S))}))
     p = P.format(item=it, guide=guide, cats=', '.join(cats), vals=vals)
-    res = {w: FRM.ask(w, p, SCH, f'{it}@vc{n}') for w in ('claude', 'codex')}
+    res = {w: FRM.ask(w, p, SCH, f'{it}@vc{n}') for w in ('claude', 'codex')}   # n: chunk number ('n0', 'n1'... for new values under --keep)
     return {w: {r['id'].lstrip('V'): r for r in (res[w] or {}).get('values', [])} for w in res}
 
 
@@ -75,12 +75,24 @@ def key(r):
 
 
 def main():
-    T = triples(); jobs = []
+    # round 12 (2026-12-12): --keep reuses the categories already assigned to an (item, design, value) and asks only the new
+    # values (in their own chunks), so that adding values does not re-ask, and possibly re-answer, every shifted chunk;
+    # values left unresolved earlier keep their earlier rounds; only the new unresolved values go to --reconcile.
+    keep = '--keep' in sys.argv
+    PREV = json.load(open(os.path.join(M.OUTD, 'value_cats.json'))) if keep else {}
+    T = triples(); jobs = []; reused = collections.defaultdict(dict)
     for it, xs in T.items():
-        for n in range(0, len(xs), 60): jobs.append((it, xs[n:n + 60], n // 60))
+        if keep:
+            old = [(d, v) for d, v in xs if v in PREV.get(it, {}).get(d, {})]
+            for d, v in old: reused[it][(d, v)] = PREV[it][d][v]
+            xs = [x for x in xs if x not in reused[it]]
+        for n in range(0, len(xs), 60): jobs.append((it, xs[n:n + 60], ('n' if keep else '') + str(n // 60)))
+    print('reused', sum(map(len, reused.values())), flush=True)
     print('values', sum(map(len, T.values())), 'calls', len(jobs), flush=True)
     with cf.ThreadPoolExecutor(8) as ex: res = list(ex.map(lambda j: ask(*j), jobs))
     out = collections.defaultdict(lambda: collections.defaultdict(dict)); unres = []; agree = collections.Counter()
+    for it, m in reused.items():
+        for (d, v), r in m.items(): out[it][d][v] = r
     for (it, chunk, n), r in zip(jobs, res):
         for i, (d, v) in enumerate(chunk):
             a, b = r['claude'].get(str(i)), r['codex'].get(str(i))

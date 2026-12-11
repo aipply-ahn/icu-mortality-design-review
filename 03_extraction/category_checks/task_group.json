@@ -4020,6 +4020,32 @@
   ],
   "agree": true
  },
+ "FT0373": {
+  "key": "d4343e8057d55dbe",
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "agree": true,
+  "claude": {
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "codex": {
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ]
+  }
+ },
  "FT0375": {
   "key": "a587fb5ed8419c88",
   "groups": [
@@ -6863,6 +6889,38 @@
    ]
   }
  },
+ "FT0638": {
+  "key": "ef813114cd86a87c",
+  "groups": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "agree": true,
+  "claude": {
+   "groups": [
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  "codex": {
+   "groups": [
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ]
+  }
+ },
  "FT0644": {
   "key": "2d4166a9a8db29d2",
   "groups": [
@@ -9347,6 +9405,15 @@
  },
  "FT1038": {
   "key": "652d0280d7194813",
+  "groups": [
+   [
+    1
+   ]
+  ],
+  "agree": true
+ },
+ "FT1040": {
+  "key": "a059b9e3f758e615",
   "groups": [
    [
     1

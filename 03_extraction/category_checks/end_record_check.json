@@ -916,6 +916,48 @@
    }
   }
  },
+ "FT0373": {
+  "evaluation": {
+   "agree": true,
+   "cats": [
+    "single_record_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "S06.01 (eICU-CRD): one tabular record per patient/admission ('patient with multiple admissions as multiple patients', S05.01). It combines admission features ('mean ... within the first 24-hour monitoring period after patient's admission') with discharge features ('we extract the mean if the data within the last 24-hour before patient's discharge exists, otherwise we backtrack to penultimate 24-hour'). The record's latest data therefore sits in the final 24 h (or the 24–48 h) before discharge. The 80/20 random split is evaluated on these single records."
+   },
+   "codex": {
+    "cats": [
+     "single_record_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "§4.1 [P0106]: “for features at the time of discharge, we extract the mean if the data within the last 24-hour before patient's discharge exists, otherwise we backtrack to penultimate 24-hour and calculate the mean.” §3.1 [P0029–P0035] defines one feature record per patient, treating multiple admissions as separate patients. Admission and discharge features belong to that single record; they are not separate evaluated records."
+   }
+  },
+  "training": {
+   "agree": true,
+   "cats": [
+    "only_records_placed_before_end"
+   ],
+   "claude": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "structural",
+    "quote": "S04.2.2: 'we randomly split it into training and test sets in a 0.8:0.2 ratio'. Training records are built with the same feature extraction as test records (S06.01: admission 24-h means plus 'last 24-hour before patient's discharge' means). So each stay gives one training record that ends at discharge. The report has no separate statement about training records, so this placement is inferred from the shared preprocessing."
+   },
+   "codex": {
+    "cats": [
+     "only_records_placed_before_end"
+    ],
+    "basis": "explicit",
+    "quote": "The same discharge-relative extraction applies to the dataset [P0106]. §4.2.2 [P0115]: “For each dataset, we randomly split it into training and test sets in a 0.8:0.2 ratio”. Thus training also uses one tabular record per admission containing last-24-hour discharge features, with penultimate-24-hour fallback. Admission features within these records do not constitute additional training records."
+   }
+  }
+ },
  "FT0378": {
   "evaluation": {
    "agree": true,
