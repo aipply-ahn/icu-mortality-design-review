@@ -143,7 +143,7 @@ def fig3():
             if c not in top and len(top) < k: top.append(c)
         if L in ('A', 'E'): rows.append(('group', 'The prediction task' if L == 'A' else 'The evaluation records', None))
         rows.append(('title', f'({L}) {title}', None)); [rows.append(('cat', c, key)) for c in top]; rows.append(('cat', 'Not stated', key))
-        if any(P[d].get('Coders differ (not classified)', 0) for d in DES): rows.append(('cat', 'Coders differ (not classified)', key))
+        if any(P[d].get('Coders differ (not classified)', 0) + P[d].get('Pending', 0) for d in DES): rows.append(('cat', 'Coders differ (not classified)', key))
     H = .19 * len(rows) + 1.75; f = plt.figure(figsize=(7.2, H)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 7.2); ax.set_ylim(0, H); ax.axis('off')
     X0, CW = 2.75, 1.45; y = H - .2
     ax.text(.05, y, f"What differs between the three designs (studies; a study is counted in each design it has)", fontsize=8.5, weight='bold', va='top'); y -= .3
@@ -157,12 +157,13 @@ def fig3():
             y -= .06; ax.plot([.05, 7.15], [y + .1, y + .1], color=PAL['rule'], lw=.7); ax.text(.05, y, txt, fontsize=7.4, weight='bold', va='center'); y -= .19; continue
         ax.text(.18, y, txt[:1].upper() + txt[1:], fontsize=6.8, va='center', color=PAL['muted'] if txt in ('Not stated', 'Coders differ (not classified)') else PAL['ink'])
         for j, d in enumerate(DES):
-            n = N['panels'][key][d].get(txt, 0) + (N['panels'][key][d].get('Pending', 0) if txt == 'Not stated' else 0); den = N['studies_by_design'][d]
+            # round 18: 'Pending' = a field the two coders left unresolved; shown with coders differ, not with not stated
+            n = N['panels'][key][d].get(txt, 0) + (N['panels'][key][d].get('Pending', 0) if txt == 'Coders differ (not classified)' else 0); den = N['studies_by_design'][d]
             w = .62 * n / den if den else 0; x = X0 + j * CW
             ax.add_patch(Rectangle((x, y - .055), max(w, .004), .11, facecolor=PAL['unclassified'] if txt == 'Not stated' else 'white' if txt == 'Coders differ (not classified)' else PAL[d], hatch='////' if txt == 'Not stated' else '....' if txt == 'Coders differ (not classified)' else None, edgecolor='#8B96A0' if txt in ('Not stated', 'Coders differ (not classified)') else 'white', lw=.3 if txt in ('Not stated', 'Coders differ (not classified)') else .0))
             ax.text(x + .66, y, f"{n} ({100 * n / den:.0f}%)" if n else '–', fontsize=6.4, va='center', color=PAL['muted'])
         y -= .19
-    ax.text(.05, .12, 'Shares are of the studies in each design; answers are counted separately and can coexist within a study. Hatched, not stated; dotted, the two coders differed after reading the report.', fontsize=6.2, color=PAL['muted'])
+    ax.text(.05, .12, 'Shares are of the studies in each design; answers are counted separately and can coexist within a study. Hatched, not stated; dotted, the two coders differed after reading the report or left the field unresolved.', fontsize=6.2, color=PAL['muted'])
     save(f, 'fig3_design')
 
 

@@ -395,13 +395,13 @@ def build():
         ('Figure 1 (flow)', 'PRISMA_flow; Fulltext_exclusions (Reason); Not_retrieved; Set_aside_records', 'Counts as listed; exclusion reasons = rows of Fulltext_exclusions by Reason.',
          f"identified {FLOW['identified']}; screened {FLOW['screened']}; assessed {FLOW['assessed']}; excluded {FLOW['ft_excluded']} ({fmt(FLOW['ft_excluded_codes'])}); not retrieved {FLOW['not_retrieved']}; included {FLOW['included']}"),
         ('Figure 1 (designs)', 'Studies: Design combination, Design groups; Tasks: Design group, Counted in Figure 1, Unclassified task',
-         'Studies per design = rows of Studies whose Design groups contain the design. Exclusive combinations = Design combination. Tasks = rows of Tasks with Counted in Figure 1 = yes by Design group; unclassified = Unclassified task = yes.',
-         f"studies {fmt(sd)}; combinations {fmt(N['studies_design_combo'])}; tasks {fmt(tb)}; unclassified tasks {N['tasks_unclassified']}"),
+         'Studies per design = rows of Studies whose Design groups contain the design. Exclusive combinations = Design combination. Figure 1B (analysis tasks) = number of distinct Analysis task ID values by Design group, among rows of Tasks with Counted in Figure 1 = yes. Classified coded tasks (before grouping) = rows of Tasks with Counted in Figure 1 = yes by Design group; unclassified = Unclassified task = yes.',
+         f"studies {fmt(sd)}; combinations {fmt(N['studies_design_combo'])}; Figure 1B analysis tasks {fmt(N['analysis_tasks']['by_design'])}; classified coded tasks {fmt(tb)}; unclassified tasks {N['tasks_unclassified']}"),
         ('Results text (studies)', 'Studies', 'Count rows by Period, Publication type, MIMIC, eICU, Own data only, Strongest validation route, Internal hold-out method, Deep learning.',
          f"periods {fmt(N['period_studies'])}; conference {N['conference']}, journal {N['journal']}; MIMIC {N['mimic']}; eICU {N['eicu']}; own data only {N['own_data_only']}; routes {fmt(N['route_strongest'])}; hold-out {fmt(N['holdout_method'])}; deep learning {N['deep_learning_studies']}"),
         ('Figure 3 A-F', 'Figure3_studies (counted unit); Task_values (values behind each study)',
-         "For each component and design, count the rows of Figure3_studies whose Categories contain the category (a study counts once per category). Denominator = studies in the design. Figure shows 'Not stated' + 'Pending'. "
-         "Panel A = A_risk, with 'Selected by information after the prediction time' = max(A_risk count, A_later count). Panel B: single-time-point = B_time; repeated = B_schedule; end-anchored = B_endgap plus the B_time categories that never occur in B_endgap (except Not stated). "
+         "For each component and design, count the rows of Figure3_studies whose Categories contain the category (a study counts once per category). Denominator = studies in the design. Figure shows 'Coders differ (not classified)' + 'Pending' (a field the two coders left unresolved) in the dotted bar, and 'Not stated' alone in the hatched bar. "
+         "Panel A = A_risk, with 'Selected by information after the prediction time' = the studies whose A_risk or A_later categories contain it (union by Study ID), except the end-anchored studies FT0108, FT0284 and FT0496 (their only such entry is a minimum stay that the evaluated history itself requires, or landmark survival at 48 h). Panel B: single-time-point = B_time; repeated = B_schedule; end-anchored = B_endgap plus the B_time categories that never occur in B_endgap (except Not stated). "
          "Panel C = C_history; D = D_scope, plus for repeated the 'Within ... h of the prediction' categories of D_horizon; E = E_eval; F = F_clock. "
          "Categories come from the two-AI classification of each coded value; values the AIs classified differently even after reading the report are 'Coders differ (not classified)'; values the AIs did not classify use the keyword rules of numbers621.py.",
          f"E end-anchored: Only the record before the end of the stay {P['E']['end_anchored'].get('Only the record before the end of the stay')}; E repeated: Every prediction time {P['E']['repeated'].get('Every prediction time')}; E single: One record per ICU stay {P['E']['single_time_point'].get('One record per ICU stay')}; "
@@ -483,6 +483,7 @@ def verify():
     chk('tasks by design', dict(collections.Counter(NG[t['Design group']] for t in T if t['Counted in Figure 1'] == 'yes')), N['tasks_by_design'])
     chk('tasks unclassified', sum(t['Unclassified task'] == 'yes' for t in T), N['tasks_unclassified'])
     chk('analysis tasks', len({t['Analysis task ID'] for t in T if t['Analysis task ID']}), N['analysis_tasks']['total'])
+    chk('analysis tasks by design (Figure 1B)', dict(collections.Counter(NG[t['Design group']] for t in {t['Analysis task ID']: t for t in T if t['Analysis task ID']}.values())), N['analysis_tasks']['by_design'])
     chk('design combinations', dict(collections.Counter(s['Design combination'] for s in S)), N['studies_design_combo'])
     chk('conference', sum(s['Publication type'] != 'Journal article' for s in S), N['conference'])
     chk('mimic', sum(s['MIMIC'] == 'yes' for s in S), N['mimic']); chk('own data only', sum(s["Own data only"] == 'yes' for s in S), N['own_data_only'])
@@ -501,7 +502,8 @@ def verify():
     P = {}
     for d in DES:
         a = collections.Counter(cnt['A_risk'][d]); k = 'Selected by information after the prediction time'
-        a[k] = max(a.get(k, 0), cnt['A_later'][d].get(k, 0)); P.setdefault('A', {})[d] = a
+        a[k] = len({r['Study ID'] for r in F3 if r['Component'] in ('A_risk', 'A_later') and NG[r['Design group']] == d and k in (r['Categories'] or '').split('; ')}
+                   - ({'FT0108', 'FT0284', 'FT0496'} if d == 'end_anchored' else set())); P.setdefault('A', {})[d] = a  # round 18: union by study, 3 decided exclusions
         P.setdefault('A_minstay', {})[d] = cnt['A_minstay'][d]; P.setdefault('A_maxstay', {})[d] = cnt['A_maxstay'][d]
         if d == 'single_time_point': b = cnt['B_time'][d]
         elif d == 'repeated': b = cnt['B_schedule'][d]

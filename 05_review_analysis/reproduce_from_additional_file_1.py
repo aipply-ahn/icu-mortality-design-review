@@ -25,6 +25,7 @@ def verify():
     chk('tasks by design', dict(collections.Counter(NG[t['Design group']] for t in T if t['Counted in Figure 1'] == 'yes')), N['tasks_by_design'])
     chk('tasks unclassified', sum(t['Unclassified task'] == 'yes' for t in T), N['tasks_unclassified'])
     chk('analysis tasks', len({t['Analysis task ID'] for t in T if t['Analysis task ID']}), N['analysis_tasks']['total'])
+    chk('analysis tasks by design (Figure 1B)', dict(collections.Counter(NG[t['Design group']] for t in {t['Analysis task ID']: t for t in T if t['Analysis task ID']}.values())), N['analysis_tasks']['by_design'])
     chk('design combinations', dict(collections.Counter(s['Design combination'] for s in S)), N['studies_design_combo'])
     chk('conference', sum(s['Publication type'] != 'Journal article' for s in S), N['conference'])
     chk('mimic', sum(s['MIMIC'] == 'yes' for s in S), N['mimic']); chk('own data only', sum(s["Own data only"] == 'yes' for s in S), N['own_data_only'])
@@ -43,7 +44,8 @@ def verify():
     P = {}
     for d in DES:
         a = collections.Counter(cnt['A_risk'][d]); k = 'Selected by information after the prediction time'
-        a[k] = max(a.get(k, 0), cnt['A_later'][d].get(k, 0)); P.setdefault('A', {})[d] = a
+        a[k] = len({r['Study ID'] for r in F3 if r['Component'] in ('A_risk', 'A_later') and NG[r['Design group']] == d and k in (r['Categories'] or '').split('; ')}
+                   - ({'FT0108', 'FT0284', 'FT0496'} if d == 'end_anchored' else set())); P.setdefault('A', {})[d] = a  # round 18: union by study, 3 decided exclusions
         P.setdefault('A_minstay', {})[d] = cnt['A_minstay'][d]; P.setdefault('A_maxstay', {})[d] = cnt['A_maxstay'][d]
         if d == 'single_time_point': b = cnt['B_time'][d]
         elif d == 'repeated': b = cnt['B_schedule'][d]

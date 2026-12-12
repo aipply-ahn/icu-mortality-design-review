@@ -282,12 +282,24 @@ def later(v, d):
     return ['Selected by information after the prediction time']
 
 
+# Round 18 (2026-12-12): 'Selected by information after the prediction time' = studies in which either task.risk_set or
+# task.later_event_selection carries the category (union by study; it was max(count A_risk, count A_later) before). Of the
+# 8 studies counted only through task.risk_set, these 3 end-anchored studies were decided not to select on later information:
+# their only such entry is a minimum stay that the evaluated history itself requires (completed-history eligibility) or
+# landmark survival (FT0108, FT0284: stay >= 48 h for a 48 h window before the end; FT0496: alive and in hospital at 48 h).
+A_AFTER_EXCLUDE = {('end_anchored', 'FT0108'), ('end_anchored', 'FT0284'), ('end_anchored', 'FT0496')}
+A_AFTER_STUDIES = {}
+
+
 def risk_combined():
     a = per_group('task.risk_set', risk); b = per_group('task.later_event_selection', later, notstated='__none')
+    L = 'Selected by information after the prediction time'
+    SR = STUDY_SETS[('task.risk_set', 'risk')]; SL = STUDY_SETS[('task.later_event_selection', 'later')]
     out = {}
     for d in DES:
-        c = collections.Counter({k: v for k, v in a[d].items()})
-        c['Selected by information after the prediction time'] = max(c.get('Selected by information after the prediction time', 0), b[d].get('Selected by information after the prediction time', 0))
+        u = {f for (f, dd), x in SR.items() if dd == d and L in x} | {f for (f, dd), x in SL.items() if dd == d and L in x}
+        u = {f for f in u if (d, f) not in A_AFTER_EXCLUDE}; A_AFTER_STUDIES[d] = sorted(u)
+        c = collections.Counter({k: v for k, v in a[d].items()}); c[L] = len(u)
         out[d] = c
     return out
 

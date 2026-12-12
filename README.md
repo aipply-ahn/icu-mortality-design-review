@@ -2,8 +2,8 @@
 
 Data, code and review records for the manuscript
 
-> Ahn H. Design before algorithm: a methodological systematic review of experimental designs for ICU mortality prediction
-> from longitudinal electronic health record data. Submitted to the Journal of the American Medical Informatics Association (JAMIA).
+> Ahn H. Design before algorithm: a systematic methodological review of temporal designs for ICU mortality prediction
+> using longitudinal electronic health records. Submitted to the Journal of the American Medical Informatics Association (JAMIA).
 
 Hongryul Ahn, University of Suwon.
 
