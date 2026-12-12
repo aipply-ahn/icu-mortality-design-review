@@ -226,50 +226,50 @@
     "4 h after ICU admission": 5,
     "16 h after ICU admission": 5,
     "32 h after ICU admission": 4,
-    "40 h after ICU admission": 4,
     "8 h after ICU admission": 4,
+    "40 h after ICU admission": 4,
     "18 h after ICU admission": 4,
     "1 h after ICU admission": 4,
     "120 h after ICU admission": 3,
     "Pending": 3,
     "20 h after ICU admission": 3,
-    "13 h after ICU admission": 2,
-    "7 h after ICU admission": 2,
     "25 h after ICU admission": 2,
+    "7 h after ICU admission": 2,
+    "13 h after ICU admission": 2,
     "168 h after ICU admission": 2,
     "10 h after ICU admission": 2,
-    "42 h after ICU admission": 2,
-    "26 h after ICU admission": 2,
-    "28 h after ICU admission": 2,
-    "14 h after ICU admission": 2,
-    "46 h after ICU admission": 2,
-    "30 h after ICU admission": 2,
     "34 h after ICU admission": 2,
-    "44 h after ICU admission": 2,
-    "22 h after ICU admission": 2,
     "38 h after ICU admission": 2,
+    "44 h after ICU admission": 2,
+    "14 h after ICU admission": 2,
+    "42 h after ICU admission": 2,
+    "22 h after ICU admission": 2,
+    "30 h after ICU admission": 2,
+    "46 h after ICU admission": 2,
+    "28 h after ICU admission": 2,
+    "26 h after ICU admission": 2,
     "96 h after ICU admission": 1,
     "11 h after ICU admission": 1,
-    "31 h after ICU admission": 1,
+    "37 h after ICU admission": 1,
     "41 h after ICU admission": 1,
+    "19 h after ICU admission": 1,
+    "3 h after ICU admission": 1,
+    "43 h after ICU admission": 1,
+    "35 h after ICU admission": 1,
+    "5 h after ICU admission": 1,
+    "15 h after ICU admission": 1,
+    "23 h after ICU admission": 1,
+    "45 h after ICU admission": 1,
     "9 h after ICU admission": 1,
     "27 h after ICU admission": 1,
-    "23 h after ICU admission": 1,
-    "17 h after ICU admission": 1,
-    "19 h after ICU admission": 1,
-    "35 h after ICU admission": 1,
-    "45 h after ICU admission": 1,
-    "47 h after ICU admission": 1,
-    "21 h after ICU admission": 1,
-    "2 h after ICU admission": 1,
-    "43 h after ICU admission": 1,
-    "37 h after ICU admission": 1,
-    "29 h after ICU admission": 1,
-    "15 h after ICU admission": 1,
-    "3 h after ICU admission": 1,
+    "39 h after ICU admission": 1,
     "33 h after ICU admission": 1,
-    "5 h after ICU admission": 1,
-    "39 h after ICU admission": 1
+    "21 h after ICU admission": 1,
+    "17 h after ICU admission": 1,
+    "29 h after ICU admission": 1,
+    "2 h after ICU admission": 1,
+    "47 h after ICU admission": 1,
+    "31 h after ICU admission": 1
    },
    "repeated": {
     "every 1 h": 23,
@@ -302,8 +302,8 @@
     "72 h before the end of the ICU stay": 3,
     "144 h before the end of the ICU stay": 2,
     "Coders differ (not classified)": 2,
-    "96 h before the end of the ICU stay": 2,
     "120 h before the end of the ICU stay": 2,
+    "96 h before the end of the ICU stay": 2,
     "3 h before the end of the ICU stay": 2,
     "312 h before the end of the ICU stay": 1,
     "36 h before the end of the ICU stay": 1,
@@ -326,8 +326,8 @@
     "6 h": 8,
     "36 h": 6,
     "1 h": 6,
-    "4 h": 5,
     "168 h": 5,
+    "4 h": 5,
     "Everything since ICU admission": 3,
     "0 h": 3,
     "18 h": 3,
@@ -346,15 +346,15 @@
     "40 h": 1,
     "240 h": 1,
     "20 h": 1,
-    "43800 h": 1,
-    "4320 h": 1,
-    "65700 h": 1,
     "720 h": 1,
-    "8760 h": 1,
-    "2160 h": 1,
-    "21900 h": 1,
-    "201480 h": 1,
     "87600 h": 1,
+    "2160 h": 1,
+    "65700 h": 1,
+    "8760 h": 1,
+    "4320 h": 1,
+    "43800 h": 1,
+    "201480 h": 1,
+    "21900 h": 1,
     "5 h": 1,
     "2 h": 1,
     "28 h": 1
@@ -369,8 +369,8 @@
     "Coders differ (not classified)": 3,
     "12 h": 2,
     "6 h": 2,
-    "168 h": 2,
     "Data from before ICU admission": 2,
+    "168 h": 2,
     "320 h": 1,
     "96 h": 1,
     "18 h": 1,
@@ -390,8 +390,8 @@
     "Another stated history": 5,
     "Coders differ (not classified)": 4,
     "12 h": 4,
-    "8 h": 3,
     "16 h": 3,
+    "8 h": 3,
     "72 h": 3,
     "3 h": 2,
     "1 h": 2,
@@ -434,8 +434,8 @@
     "Within 4 h of the prediction": 2,
     "Within 1 h of the prediction": 2,
     "Within 36 h of the prediction": 1,
-    "Within 3 h of the prediction": 1,
-    "Within 5 h of the prediction": 1
+    "Within 5 h of the prediction": 1,
+    "Within 3 h of the prediction": 1
    },
    "end_anchored": {
     "Before hospital discharge": 33,
@@ -461,8 +461,8 @@
     "Another stated selection": 8,
     "Coders differ (not classified)": 8,
     "One summary per patient": 7,
-    "One record per ICU stay": 4,
-    "Only the record before the end of the stay": 4
+    "Only the record before the end of the stay": 4,
+    "One record per ICU stay": 4
    },
    "end_anchored": {
     "Only the record before the end of the stay": 48,
@@ -931,6 +931,1224 @@
      "yes": 522,
      "no": 92,
      "not stated": 7
+    }
+   }
+  }
+ },
+ "tripod": {
+  "items": [
+   {
+    "code": "1",
+    "name": "Title",
+    "subs": []
+   },
+   {
+    "code": "2",
+    "name": "Abstract",
+    "subs": []
+   },
+   {
+    "code": "3a",
+    "name": "Healthcare context and rationale",
+    "subs": []
+   },
+   {
+    "code": "3b",
+    "name": "Target population and intended purpose",
+    "subs": [
+     {
+      "label": "Target population",
+      "field": "participants.population"
+     },
+     {
+      "label": "Intended use of the model",
+      "field": "use.intended_use"
+     },
+     {
+      "label": "Purpose of the prediction timing",
+      "field": "task.design_purpose"
+     }
+    ]
+   },
+   {
+    "code": "3c",
+    "name": "Health inequalities",
+    "subs": []
+   },
+   {
+    "code": "4",
+    "name": "Objectives",
+    "subs": []
+   },
+   {
+    "code": "5a",
+    "name": "Data sources",
+    "subs": [
+     {
+      "label": "Source database",
+      "field": "data_source.databases"
+     },
+     {
+      "label": "Type of data source",
+      "field": "data_source.type"
+     }
+    ]
+   },
+   {
+    "code": "5b",
+    "name": "Dates of data",
+    "subs": [
+     {
+      "label": "Data period",
+      "field": "data_source.period"
+     }
+    ]
+   },
+   {
+    "code": "6a",
+    "name": "Setting",
+    "subs": [
+     {
+      "label": "Number of centres",
+      "field": "data_source.centres"
+     },
+     {
+      "label": "Location",
+      "field": "data_source.geography"
+     }
+    ]
+   },
+   {
+    "code": "6b",
+    "name": "Eligibility criteria",
+    "subs": [
+     {
+      "label": "Eligibility criteria",
+      "field": "participants.eligibility"
+     },
+     {
+      "label": "Patient eligibility at the prediction time",
+      "field": "task.risk_set"
+     }
+    ]
+   },
+   {
+    "code": "6c",
+    "name": "Treatments",
+    "subs": []
+   },
+   {
+    "code": "7",
+    "name": "Data preprocessing",
+    "subs": [
+     {
+      "label": "Form of the EHR data",
+      "field": "predictors.representation"
+     },
+     {
+      "label": "Preprocessing fitted on training data only",
+      "field": "processing.fit_scope"
+     }
+    ]
+   },
+   {
+    "code": "8a",
+    "name": "Outcome and time horizon",
+    "subs": [
+     {
+      "label": "Mortality outcome",
+      "field": "outcome.event_scope"
+     },
+     {
+      "label": "Outcome horizon",
+      "field": "outcome.horizon"
+     },
+     {
+      "label": "Source of the outcome",
+      "field": "outcome.definition_source"
+     }
+    ]
+   },
+   {
+    "code": "8b",
+    "name": "Qualifications of outcome assessors",
+    "subs": []
+   },
+   {
+    "code": "8c",
+    "name": "Blinding of outcome assessment",
+    "subs": []
+   },
+   {
+    "code": "9a",
+    "name": "Choice of initial predictors",
+    "subs": [
+     {
+      "label": "Number of candidate inputs",
+      "field": "predictors.count"
+     },
+     {
+      "label": "Data-driven input selection",
+      "field": "predictors.selection"
+     }
+    ]
+   },
+   {
+    "code": "9b",
+    "name": "Predictor definition and timing",
+    "subs": [
+     {
+      "label": "Prediction time",
+      "field": "task.prediction_time"
+     },
+     {
+      "label": "Observation history",
+      "field": "task.history"
+     },
+     {
+      "label": "Input availability at the prediction time",
+      "field": "processing.availability_at_prediction"
+     }
+    ]
+   },
+   {
+    "code": "9c",
+    "name": "Qualifications of predictor assessors",
+    "subs": []
+   },
+   {
+    "code": "10",
+    "name": "Sample size",
+    "subs": []
+   },
+   {
+    "code": "11",
+    "name": "Missing data",
+    "subs": [
+     {
+      "label": "Handling of missing values",
+      "field": "processing.missing_values"
+     }
+    ]
+   },
+   {
+    "code": "12a",
+    "name": "Use of data for development and evaluation",
+    "subs": [
+     {
+      "label": "Data split",
+      "field": "validation.split"
+     },
+     {
+      "label": "Validation route",
+      "field": "validation.route"
+     },
+     {
+      "label": "Evaluation records",
+      "field": "task.evaluation_records"
+     }
+    ]
+   },
+   {
+    "code": "12b",
+    "name": "Handling of predictors",
+    "subs": [
+     {
+      "label": "Scaling and coding",
+      "field": "processing.scaling_coding"
+     }
+    ]
+   },
+   {
+    "code": "12c",
+    "name": "Model type, building and internal validation",
+    "subs": [
+     {
+      "label": "Algorithms",
+      "field": "model.algorithms"
+     },
+     {
+      "label": "Hyperparameter tuning",
+      "field": "model.tuning"
+     }
+    ]
+   },
+   {
+    "code": "12d",
+    "name": "Heterogeneity",
+    "subs": []
+   },
+   {
+    "code": "12e",
+    "name": "Performance measures",
+    "subs": [
+     {
+      "label": "AUROC",
+      "field": "performance.auroc"
+     },
+     {
+      "label": "AUPRC with the death rate",
+      "field": "performance.auprc_prevalence"
+     },
+     {
+      "label": "Calibration",
+      "field": "performance.calibration"
+     },
+     {
+      "label": "Brier score",
+      "field": "performance.brier"
+     }
+    ]
+   },
+   {
+    "code": "12f",
+    "name": "Model updating",
+    "subs": [
+     {
+      "label": "Recalibration or refitting",
+      "field": "validation.recalibration"
+     }
+    ]
+   },
+   {
+    "code": "12g",
+    "name": "Calculation of predictions in evaluation",
+    "subs": []
+   },
+   {
+    "code": "13",
+    "name": "Class imbalance",
+    "subs": [
+     {
+      "label": "Class-imbalance handling",
+      "field": "processing.class_imbalance"
+     }
+    ]
+   },
+   {
+    "code": "14",
+    "name": "Fairness",
+    "subs": []
+   },
+   {
+    "code": "15",
+    "name": "Model output",
+    "subs": [
+     {
+      "label": "Output form",
+      "field": "outcome.output_form"
+     }
+    ]
+   },
+   {
+    "code": "16",
+    "name": "Development versus evaluation data",
+    "subs": [
+     {
+      "label": "External evaluation data described",
+      "field": "validation.external_detail"
+     }
+    ]
+   },
+   {
+    "code": "17",
+    "name": "Ethical approval",
+    "subs": []
+   },
+   {
+    "code": "18a",
+    "name": "Funding",
+    "subs": []
+   },
+   {
+    "code": "18b",
+    "name": "Conflicts of interest",
+    "subs": []
+   },
+   {
+    "code": "18c",
+    "name": "Protocol",
+    "subs": []
+   },
+   {
+    "code": "18d",
+    "name": "Registration",
+    "subs": []
+   },
+   {
+    "code": "18e",
+    "name": "Data sharing",
+    "subs": [
+     {
+      "label": "Data availability",
+      "field": "reporting.data_availability"
+     }
+    ]
+   },
+   {
+    "code": "18f",
+    "name": "Code sharing",
+    "subs": [
+     {
+      "label": "Code availability",
+      "field": "reporting.code_availability"
+     }
+    ]
+   },
+   {
+    "code": "19",
+    "name": "Patient and public involvement",
+    "subs": []
+   },
+   {
+    "code": "20a",
+    "name": "Participant flow",
+    "subs": [
+     {
+      "label": "Participant flow",
+      "field": "participants.flow"
+     }
+    ]
+   },
+   {
+    "code": "20b",
+    "name": "Participant characteristics",
+    "subs": []
+   },
+   {
+    "code": "20c",
+    "name": "Comparison with development data",
+    "subs": []
+   },
+   {
+    "code": "21",
+    "name": "Participants and events in each analysis",
+    "subs": [
+     {
+      "label": "Number of patients or stays",
+      "field": "sample_size.cohort"
+     },
+     {
+      "label": "Number of deaths",
+      "field": "sample_size.deaths"
+     },
+     {
+      "label": "Size of each split",
+      "field": "sample_size.splits"
+     }
+    ]
+   },
+   {
+    "code": "22",
+    "name": "Full model",
+    "subs": []
+   },
+   {
+    "code": "23a",
+    "name": "Performance with confidence intervals",
+    "subs": [
+     {
+      "label": "Uncertainty of performance",
+      "field": "performance.uncertainty"
+     },
+     {
+      "label": "Test or CI of model differences",
+      "field": "performance.comparison_test"
+     },
+     {
+      "label": "Subgroup performance",
+      "field": "performance.subgroups"
+     }
+    ]
+   },
+   {
+    "code": "23b",
+    "name": "Heterogeneity in performance",
+    "subs": []
+   },
+   {
+    "code": "24",
+    "name": "Model updating results",
+    "subs": []
+   },
+   {
+    "code": "25",
+    "name": "Interpretation",
+    "subs": []
+   },
+   {
+    "code": "26",
+    "name": "Limitations",
+    "subs": [
+     {
+      "label": "Limitations about temporal design",
+      "field": "interpretation.limitations_timing"
+     }
+    ]
+   },
+   {
+    "code": "27a",
+    "name": "Handling of poor or unavailable input data",
+    "subs": []
+   },
+   {
+    "code": "27b",
+    "name": "User interaction and expertise",
+    "subs": []
+   },
+   {
+    "code": "27c",
+    "name": "Future research",
+    "subs": []
+   }
+  ],
+  "by_design": {
+   "all": {
+    "n": 621,
+    "items": {
+     "participants.population": {
+      "stated": 618,
+      "not stated": 3
+     },
+     "use.intended_use": {
+      "stated": 510,
+      "not stated": 110,
+      "pending": 1
+     },
+     "task.design_purpose": {
+      "stated": 261,
+      "not stated": 360
+     },
+     "data_source.databases": {
+      "stated": 618,
+      "not stated": 3
+     },
+     "data_source.type": {
+      "stated": 605,
+      "not stated": 16
+     },
+     "data_source.period": {
+      "stated": 369,
+      "not stated": 252
+     },
+     "data_source.centres": {
+      "stated": 429,
+      "not stated": 192
+     },
+     "data_source.geography": {
+      "not stated": 340,
+      "stated": 281
+     },
+     "participants.eligibility": {
+      "stated": 504,
+      "not stated": 117
+     },
+     "task.risk_set": {
+      "not stated": 302,
+      "stated": 319
+     },
+     "predictors.representation": {
+      "stated": 579,
+      "not stated": 42
+     },
+     "processing.fit_scope": {
+      "at least one step on training data only": 135,
+      "not stated": 360,
+      "a step fitted on data outside the training set": 102,
+      "pending": 13,
+      "every step on training data only": 11
+     },
+     "outcome.event_scope": {
+      "stated": 586,
+      "not stated": 35
+     },
+     "outcome.horizon": {
+      "stated": 575,
+      "not stated": 46
+     },
+     "outcome.definition_source": {
+      "not stated": 473,
+      "stated": 148
+     },
+     "predictors.count": {
+      "not stated": 142,
+      "stated": 479
+     },
+     "predictors.selection": {
+      "not stated": 221,
+      "stated": 400
+     },
+     "task.prediction_time": {
+      "stated": 464,
+      "not stated": 154,
+      "pending": 3
+     },
+     "task.history": {
+      "stated": 519,
+      "not stated": 102
+     },
+     "processing.availability_at_prediction": {
+      "not stated": 553,
+      "stated": 68
+     },
+     "processing.missing_values": {
+      "stated": 521,
+      "not stated": 100
+     },
+     "validation.split": {
+      "stated": 578,
+      "not stated": 43
+     },
+     "validation.route": {
+      "stated": 542,
+      "not stated": 68,
+      "pending": 11
+     },
+     "task.evaluation_records": {
+      "stated": 494,
+      "not stated": 125,
+      "pending": 2
+     },
+     "processing.scaling_coding": {
+      "stated": 488,
+      "not stated": 133
+     },
+     "model.algorithms": {
+      "stated": 617,
+      "not stated": 4
+     },
+     "model.tuning": {
+      "stated": 414,
+      "not stated": 207
+     },
+     "performance.auroc": {
+      "stated": 522,
+      "not stated": 99
+     },
+     "performance.auprc_prevalence": {
+      "stated": 84,
+      "not stated": 537
+     },
+     "performance.calibration": {
+      "stated": 174,
+      "not stated": 447
+     },
+     "performance.brier": {
+      "not stated": 505,
+      "stated": 116
+     },
+     "validation.recalibration": {
+      "stated": 72,
+      "not stated": 549
+     },
+     "processing.class_imbalance": {
+      "not stated": 356,
+      "stated": 265
+     },
+     "outcome.output_form": {
+      "stated": 620,
+      "not stated": 1
+     },
+     "validation.external_detail": {
+      "stated": 133,
+      "not stated": 488
+     },
+     "reporting.data_availability": {
+      "stated": 434,
+      "not stated": 187
+     },
+     "reporting.code_availability": {
+      "not stated": 422,
+      "stated": 199
+     },
+     "participants.flow": {
+      "stated": 247,
+      "not stated": 374
+     },
+     "sample_size.cohort": {
+      "stated": 589,
+      "not stated": 32
+     },
+     "sample_size.deaths": {
+      "stated": 473,
+      "not stated": 148
+     },
+     "sample_size.splits": {
+      "stated": 487,
+      "not stated": 134
+     },
+     "performance.uncertainty": {
+      "stated": 381,
+      "not stated": 240
+     },
+     "performance.comparison_test": {
+      "not stated": 443,
+      "stated": 178
+     },
+     "performance.subgroups": {
+      "stated": 149,
+      "not stated": 472
+     },
+     "interpretation.limitations_timing": {
+      "stated": 184,
+      "not stated": 437
+     }
+    }
+   },
+   "single_time_point": {
+    "n": 388,
+    "items": {
+     "participants.population": {
+      "stated": 387,
+      "not stated": 1
+     },
+     "use.intended_use": {
+      "stated": 321,
+      "not stated": 66,
+      "pending": 1
+     },
+     "task.design_purpose": {
+      "stated": 169,
+      "not stated": 219
+     },
+     "data_source.databases": {
+      "stated": 388
+     },
+     "data_source.type": {
+      "stated": 383,
+      "not stated": 5
+     },
+     "data_source.period": {
+      "stated": 251,
+      "not stated": 137
+     },
+     "data_source.centres": {
+      "stated": 287,
+      "not stated": 101
+     },
+     "data_source.geography": {
+      "not stated": 189,
+      "stated": 199
+     },
+     "participants.eligibility": {
+      "stated": 331,
+      "not stated": 57
+     },
+     "task.risk_set": {
+      "not stated": 177,
+      "stated": 211
+     },
+     "predictors.representation": {
+      "stated": 374,
+      "not stated": 14
+     },
+     "processing.fit_scope": {
+      "at least one step on training data only": 92,
+      "not stated": 216,
+      "a step fitted on data outside the training set": 65,
+      "pending": 8,
+      "every step on training data only": 7
+     },
+     "outcome.event_scope": {
+      "stated": 371,
+      "not stated": 17
+     },
+     "outcome.horizon": {
+      "stated": 366,
+      "not stated": 22
+     },
+     "outcome.definition_source": {
+      "not stated": 293,
+      "stated": 95
+     },
+     "predictors.count": {
+      "not stated": 72,
+      "stated": 316
+     },
+     "predictors.selection": {
+      "not stated": 110,
+      "stated": 278
+     },
+     "task.prediction_time": {
+      "stated": 376,
+      "not stated": 9,
+      "pending": 3
+     },
+     "task.history": {
+      "stated": 381,
+      "not stated": 7
+     },
+     "processing.availability_at_prediction": {
+      "not stated": 344,
+      "stated": 44
+     },
+     "processing.missing_values": {
+      "stated": 332,
+      "not stated": 56
+     },
+     "validation.split": {
+      "stated": 369,
+      "not stated": 19
+     },
+     "validation.route": {
+      "stated": 341,
+      "not stated": 42,
+      "pending": 5
+     },
+     "task.evaluation_records": {
+      "stated": 382,
+      "pending": 2,
+      "not stated": 4
+     },
+     "processing.scaling_coding": {
+      "stated": 310,
+      "not stated": 78
+     },
+     "model.algorithms": {
+      "stated": 387,
+      "not stated": 1
+     },
+     "model.tuning": {
+      "stated": 274,
+      "not stated": 114
+     },
+     "performance.auroc": {
+      "stated": 338,
+      "not stated": 50
+     },
+     "performance.auprc_prevalence": {
+      "stated": 59,
+      "not stated": 329
+     },
+     "performance.calibration": {
+      "stated": 125,
+      "not stated": 263
+     },
+     "performance.brier": {
+      "not stated": 302,
+      "stated": 86
+     },
+     "validation.recalibration": {
+      "stated": 53,
+      "not stated": 335
+     },
+     "processing.class_imbalance": {
+      "not stated": 217,
+      "stated": 171
+     },
+     "outcome.output_form": {
+      "stated": 388
+     },
+     "validation.external_detail": {
+      "stated": 92,
+      "not stated": 296
+     },
+     "reporting.data_availability": {
+      "stated": 284,
+      "not stated": 104
+     },
+     "reporting.code_availability": {
+      "not stated": 243,
+      "stated": 145
+     },
+     "participants.flow": {
+      "stated": 171,
+      "not stated": 217
+     },
+     "sample_size.cohort": {
+      "stated": 378,
+      "not stated": 10
+     },
+     "sample_size.deaths": {
+      "stated": 314,
+      "not stated": 74
+     },
+     "sample_size.splits": {
+      "stated": 315,
+      "not stated": 73
+     },
+     "performance.uncertainty": {
+      "stated": 264,
+      "not stated": 124
+     },
+     "performance.comparison_test": {
+      "not stated": 258,
+      "stated": 130
+     },
+     "performance.subgroups": {
+      "stated": 101,
+      "not stated": 287
+     },
+     "interpretation.limitations_timing": {
+      "stated": 128,
+      "not stated": 260
+     }
+    }
+   },
+   "repeated": {
+    "n": 60,
+    "items": {
+     "participants.population": {
+      "stated": 60
+     },
+     "use.intended_use": {
+      "not stated": 2,
+      "stated": 58
+     },
+     "task.design_purpose": {
+      "not stated": 4,
+      "stated": 56
+     },
+     "data_source.databases": {
+      "stated": 60
+     },
+     "data_source.type": {
+      "stated": 59,
+      "not stated": 1
+     },
+     "data_source.period": {
+      "stated": 42,
+      "not stated": 18
+     },
+     "data_source.centres": {
+      "stated": 46,
+      "not stated": 14
+     },
+     "data_source.geography": {
+      "stated": 29,
+      "not stated": 31
+     },
+     "participants.eligibility": {
+      "stated": 51,
+      "not stated": 9
+     },
+     "task.risk_set": {
+      "stated": 51,
+      "not stated": 9
+     },
+     "predictors.representation": {
+      "stated": 59,
+      "not stated": 1
+     },
+     "processing.fit_scope": {
+      "not stated": 29,
+      "at least one step on training data only": 17,
+      "a step fitted on data outside the training set": 11,
+      "pending": 2,
+      "every step on training data only": 1
+     },
+     "outcome.event_scope": {
+      "stated": 58,
+      "not stated": 2
+     },
+     "outcome.horizon": {
+      "stated": 56,
+      "not stated": 4
+     },
+     "outcome.definition_source": {
+      "not stated": 43,
+      "stated": 17
+     },
+     "predictors.count": {
+      "stated": 48,
+      "not stated": 12
+     },
+     "predictors.selection": {
+      "not stated": 20,
+      "stated": 40
+     },
+     "task.prediction_time": {
+      "not stated": 2,
+      "stated": 58
+     },
+     "task.history": {
+      "stated": 54,
+      "not stated": 6
+     },
+     "processing.availability_at_prediction": {
+      "not stated": 47,
+      "stated": 13
+     },
+     "processing.missing_values": {
+      "stated": 56,
+      "not stated": 4
+     },
+     "validation.split": {
+      "stated": 57,
+      "not stated": 3
+     },
+     "validation.route": {
+      "stated": 56,
+      "not stated": 4
+     },
+     "task.evaluation_records": {
+      "stated": 47,
+      "not stated": 13
+     },
+     "processing.scaling_coding": {
+      "stated": 51,
+      "not stated": 9
+     },
+     "model.algorithms": {
+      "stated": 59,
+      "not stated": 1
+     },
+     "model.tuning": {
+      "not stated": 16,
+      "stated": 44
+     },
+     "performance.auroc": {
+      "stated": 55,
+      "not stated": 5
+     },
+     "performance.auprc_prevalence": {
+      "not stated": 49,
+      "stated": 11
+     },
+     "performance.calibration": {
+      "not stated": 37,
+      "stated": 23
+     },
+     "performance.brier": {
+      "not stated": 50,
+      "stated": 10
+     },
+     "validation.recalibration": {
+      "not stated": 49,
+      "stated": 11
+     },
+     "processing.class_imbalance": {
+      "not stated": 33,
+      "stated": 27
+     },
+     "outcome.output_form": {
+      "stated": 60
+     },
+     "validation.external_detail": {
+      "not stated": 40,
+      "stated": 20
+     },
+     "reporting.data_availability": {
+      "stated": 44,
+      "not stated": 16
+     },
+     "reporting.code_availability": {
+      "not stated": 36,
+      "stated": 24
+     },
+     "participants.flow": {
+      "stated": 34,
+      "not stated": 26
+     },
+     "sample_size.cohort": {
+      "stated": 59,
+      "not stated": 1
+     },
+     "sample_size.deaths": {
+      "stated": 50,
+      "not stated": 10
+     },
+     "sample_size.splits": {
+      "not stated": 6,
+      "stated": 54
+     },
+     "performance.uncertainty": {
+      "stated": 40,
+      "not stated": 20
+     },
+     "performance.comparison_test": {
+      "stated": 25,
+      "not stated": 35
+     },
+     "performance.subgroups": {
+      "not stated": 34,
+      "stated": 26
+     },
+     "interpretation.limitations_timing": {
+      "not stated": 34,
+      "stated": 26
+     }
+    }
+   },
+   "end_anchored": {
+    "n": 64,
+    "items": {
+     "participants.population": {
+      "stated": 64
+     },
+     "use.intended_use": {
+      "stated": 50,
+      "not stated": 14
+     },
+     "task.design_purpose": {
+      "stated": 36,
+      "not stated": 28
+     },
+     "data_source.databases": {
+      "stated": 64
+     },
+     "data_source.type": {
+      "stated": 64
+     },
+     "data_source.period": {
+      "stated": 39,
+      "not stated": 25
+     },
+     "data_source.centres": {
+      "not stated": 18,
+      "stated": 46
+     },
+     "data_source.geography": {
+      "not stated": 31,
+      "stated": 33
+     },
+     "participants.eligibility": {
+      "stated": 62,
+      "not stated": 2
+     },
+     "task.risk_set": {
+      "not stated": 11,
+      "stated": 53
+     },
+     "predictors.representation": {
+      "not stated": 1,
+      "stated": 63
+     },
+     "processing.fit_scope": {
+      "at least one step on training data only": 16,
+      "not stated": 35,
+      "a step fitted on data outside the training set": 11,
+      "pending": 2
+     },
+     "outcome.event_scope": {
+      "stated": 62,
+      "not stated": 2
+     },
+     "outcome.horizon": {
+      "stated": 63,
+      "not stated": 1
+     },
+     "outcome.definition_source": {
+      "not stated": 44,
+      "stated": 20
+     },
+     "predictors.count": {
+      "not stated": 18,
+      "stated": 46
+     },
+     "predictors.selection": {
+      "not stated": 23,
+      "stated": 41
+     },
+     "task.prediction_time": {
+      "stated": 36,
+      "not stated": 28
+     },
+     "task.history": {
+      "stated": 63,
+      "not stated": 1
+     },
+     "processing.availability_at_prediction": {
+      "stated": 14,
+      "not stated": 50
+     },
+     "processing.missing_values": {
+      "stated": 57,
+      "not stated": 7
+     },
+     "validation.split": {
+      "stated": 62,
+      "not stated": 2
+     },
+     "validation.route": {
+      "stated": 62,
+      "not stated": 2
+     },
+     "task.evaluation_records": {
+      "stated": 51,
+      "not stated": 13
+     },
+     "processing.scaling_coding": {
+      "stated": 55,
+      "not stated": 9
+     },
+     "model.algorithms": {
+      "stated": 64
+     },
+     "model.tuning": {
+      "not stated": 21,
+      "stated": 43
+     },
+     "performance.auroc": {
+      "stated": 58,
+      "not stated": 6
+     },
+     "performance.auprc_prevalence": {
+      "not stated": 50,
+      "stated": 14
+     },
+     "performance.calibration": {
+      "not stated": 47,
+      "stated": 17
+     },
+     "performance.brier": {
+      "stated": 13,
+      "not stated": 51
+     },
+     "validation.recalibration": {
+      "not stated": 60,
+      "stated": 4
+     },
+     "processing.class_imbalance": {
+      "stated": 34,
+      "not stated": 30
+     },
+     "outcome.output_form": {
+      "stated": 64
+     },
+     "validation.external_detail": {
+      "not stated": 51,
+      "stated": 13
+     },
+     "reporting.data_availability": {
+      "not stated": 17,
+      "stated": 47
+     },
+     "reporting.code_availability": {
+      "stated": 21,
+      "not stated": 43
+     },
+     "participants.flow": {
+      "not stated": 31,
+      "stated": 33
+     },
+     "sample_size.cohort": {
+      "stated": 64
+     },
+     "sample_size.deaths": {
+      "stated": 52,
+      "not stated": 12
+     },
+     "sample_size.splits": {
+      "not stated": 21,
+      "stated": 43
+     },
+     "performance.uncertainty": {
+      "stated": 39,
+      "not stated": 25
+     },
+     "performance.comparison_test": {
+      "not stated": 51,
+      "stated": 13
+     },
+     "performance.subgroups": {
+      "stated": 13,
+      "not stated": 51
+     },
+     "interpretation.limitations_timing": {
+      "stated": 31,
+      "not stated": 33
+     }
     }
    }
   }
@@ -1552,8 +2770,8 @@
  "analysis_tasks": {
   "total": 877,
   "by_design": {
-   "end_anchored": 139,
    "single_time_point": 631,
+   "end_anchored": 139,
    "repeated": 107
   },
   "stale": [],
@@ -1706,8 +2924,8 @@
   },
   "processing.missing_values": {
    "single_time_point": {
-    "model-based imputation": 90,
     "carry forward": 84,
+    "model-based imputation": 90,
     "mean or median": 136,
     "complete-case exclusion": 95,
     "interpolation": 27,
@@ -1910,22 +3128,22 @@
     "studies": 55,
     "evaluation_records": {
      "Selected prediction times": 11,
-     "Another stated selection": 7,
      "Every prediction time": 17,
+     "Another stated selection": 7,
      "Coders differ (not classified)": 8,
      "Not stated": 17,
      "One summary per patient": 7,
-     "One record per ICU stay": 3,
-     "Only the record before the end of the stay": 4
+     "Only the record before the end of the stay": 4,
+     "One record per ICU stay": 3
     },
     "selected_by_later_information": 35
    },
    "placed_before_end": {
     "studies": 1,
     "evaluation_records": {
-     "Another stated selection": 1,
+     "Only the record before the end of the stay": 1,
      "Selected prediction times": 1,
-     "Only the record before the end of the stay": 1
+     "Another stated selection": 1
     },
     "selected_by_later_information": 1
    }

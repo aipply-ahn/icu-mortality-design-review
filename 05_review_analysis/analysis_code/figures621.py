@@ -223,55 +223,64 @@ def fig4():
 
 
 def fig5():
-    """Round 25 (프롬프트 2026-12-13): reporting by TRIPOD+AI item (original item numbers) and sub-item, in the layout of the KNHANES
-    review's reporting figure; bars per design (studies with that design) and for all included studies."""
-    RB = N['reporting_by_design']
-    EL = [('3b', 'Intended purpose', [('Purpose of the prediction timing', 'purpose')]),
-          ('6b', 'Eligibility criteria', [('Patient eligibility at the prediction time', 'risk_set')]),
-          ('7', 'Data preprocessing', [('Preprocessing fitted on training data only', 'fit_scope')]),
-          ('8a', 'Outcome and time horizon', [('Mortality outcome', 'death')]),
-          ('9b', 'Predictors: how and when measured', [('Prediction time', 'prediction_time'), ('Observation history', 'history'),
-                                                       ('Form of the EHR data', 'representation'), ('Input availability at the prediction time', 'availability')]),
-          ('12a', 'Use of data for development and evaluation', [('Validation route', 'route'), ('Evaluation records', 'evaluation_records')]),
-          ('12e', 'Performance measures', [('AUROC', 'auroc'), ('AUPRC with the death rate', 'auprc_prev'), ('Calibration', 'calibration')]),
-          ('23a', 'Performance estimates with uncertainty', [('Test or CI of model differences', 'comparison_test')])]
-    HL = {'single_time_point': 'Single-time-point\nprognosis', 'repeated': 'Repeated\nprediction', 'end_anchored': 'End-anchored\nprediction'}
-    COLS = [('all', f"All\nstudies\n(n = {RB['all']['n']})", '#5F6B76')] + [(d, HL[d] + f"\n(n = {RB[d]['n']})", PAL[d]) for d in DES]
-    nrow = sum(len(e[2]) for e in EL); RH = .25
-    H = 1.05 + RH * nrow + .27 * len(EL) + .2; W = 7.2
+    """Round 25b (user 2026-12-13): every TRIPOD+AI item (1-27c) in order, as in the KNHANES review's reporting figure. Items with a
+    corresponding codebook field show study-level reporting for all studies and for each design; consecutive items not coded in this
+    review share one grey row so that every item number appears."""
+    import textwrap
+    T = N['tripod']; B = T['by_design']; cols = ['all'] + list(DES)
+    HL = {'all': f"All\nstudies\n(n = {B['all']['n']})", 'single_time_point': f"Single-time-\npoint prognosis\n(n = {B['single_time_point']['n']})",
+          'repeated': f"Repeated\nprediction\n(n = {B['repeated']['n']})", 'end_anchored': f"End-anchored\nprediction\n(n = {B['end_anchored']['n']})"}
+    SHORT = {'Patient eligibility at the prediction time': 'Eligibility at the prediction time', 'Preprocessing fitted on training data only': 'Preprocessing fit to training data',
+             'Input availability at the prediction time': 'Input availability at prediction time', 'External evaluation data described': 'External evaluation data described'}
+    CC = {'all': '#5F6B76', **{d: PAL[d] for d in DES}}
+    blocks, run = [], []
+    for it in T['items']:
+        if it['subs']:
+            if run: blocks.append(('none', run)); run = []
+            blocks.append(('item', it))
+        else: run.append(it)
+    if run: blocks.append(('none', run))
+    RH = .138; NW = 28
+    def nrows(b):
+        if b[0] == 'none': return len(textwrap.wrap('; '.join(f"{x['code']} {x['name']}" for x in b[1]), 112))
+        return max(len(b[1]['subs']), len(textwrap.wrap(b[1]['name'], NW)))
+    H = .95 + RH * sum(nrows(b) for b in blocks) + .045 * len(blocks) + .38; W = 7.2
     f = plt.figure(figsize=(W, H)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis('off')
-    X0, GW, BW = 3.15, 1.02, .52
-    y = H - .12
-    ax.text(.05, y, 'TRIPOD+AI item and reported design item', fontsize=8.4, weight='bold', va='top')
-    for c, (d, lab, col) in enumerate(COLS):
-        ax.text(X0 + c * GW, y, lab, fontsize=7.0, weight='bold', color=col, va='top', linespacing=1.1)
-    y -= .62
-    for c in range(len(COLS)):
-        for v in (0, 50, 100): ax.text(X0 + c * GW + BW * v / 100, y + .02, str(v), fontsize=6.2, color=PAL['muted'], ha='center', va='bottom')
-    y -= .08
-    def parts(cnt, k):
-        if k == 'fit_scope': return cnt.get('every step on training data only', 0), cnt.get('at least one step on training data only', 0)
-        if k in ('calibration', 'comparison_test', 'auroc'): return cnt.get('yes', 0), 0
-        if k == 'auprc_prev': return cnt.get('AUPRC with prevalence', 0), 0
+    X0, GW, BW, XL = 3.72, .87, .45, 1.98
+    y = H - .1
+    ax.text(.05, y, 'TRIPOD+AI item', fontsize=7.4, weight='bold', va='top'); ax.text(XL, y, 'Reported item (codebook)', fontsize=7.4, weight='bold', va='top')
+    for c, d in enumerate(cols): ax.text(X0 + c * GW, y, HL[d], fontsize=6.3, weight='bold', color=CC[d], va='top', linespacing=1.05)
+    y -= .55
+    for c in range(len(cols)):
+        for v in (0, 50, 100): ax.text(X0 + c * GW + BW * v / 100, y, str(v), fontsize=5.6, color=PAL['muted'], ha='center', va='bottom')
+    y -= .06
+    def parts(cnt, fld):
+        if fld == 'processing.fit_scope': return cnt.get('every step on training data only', 0), cnt.get('at least one step on training data only', 0)
         return cnt.get('stated', 0), 0
-    for code, name, subs in EL:
-        ax.plot([.05, W - .05], [y + .02, y + .02], color=PAL['rule'], lw=.7); y -= .16
-        ax.text(.05, y, code, fontsize=7.8, weight='bold', va='center', color=PAL['ink']); ax.text(.45, y, name, fontsize=7.8, weight='bold', va='center', color=PAL['ink'])
-        y -= .1
-        for lab, k in subs:
-            yc = y - RH / 2 + .07
-            ax.text(.45, yc, lab, fontsize=7.4, va='center', color=PAL['ink'])
-            for c, (d, _, col) in enumerate(COLS):
-                cnt = RB[d]['items'][k]; S = RB[d]['n']; n, n2 = parts(cnt, k); pu = cnt.get('pending', 0); x = X0 + c * GW
-                ax.add_patch(Rectangle((x, yc - .07), BW * n / S, .14, facecolor=col, edgecolor='none'))
-                if n2: ax.add_patch(Rectangle((x + BW * n / S, yc - .07), BW * n2 / S, .14, facecolor=col, alpha=.35, edgecolor='none'))
-                if pu: ax.add_patch(Rectangle((x + BW * (n + n2) / S, yc - .07), BW * pu / S, .14, facecolor='white', edgecolor='#8B96A0', hatch='....', lw=.3))
-                ax.add_patch(Rectangle((x + BW * (n + n2 + pu) / S, yc - .07), BW * (1 - (n + n2 + pu) / S), .14, facecolor='white', edgecolor='#8B96A0', hatch='////', lw=.3))
-                ax.text(x + BW + .05, yc, f"{100 * n / S:.0f}" + (f"+{100 * n2 / S:.0f}" if n2 else ''), fontsize=6.8, va='center', color=PAL['muted'])
-            y -= RH
-    ax.text(.05, .2, 'Bars give the percentage of studies in each column that stated the item in at least one eligible task. Dark, stated; light, stated for at least one',
-            fontsize=6.6, color=PAL['muted'])
-    ax.text(.05, .06, 'preprocessing step (second number); dotted, unresolved after the two coders differed; hatched, not stated. Item numbers follow TRIPOD+AI.', fontsize=6.6, color=PAL['muted'])
+    for kind, b in blocks:
+        ax.plot([.05, W - .05], [y, y], color=PAL['rule'], lw=.6); y -= .045
+        if kind == 'none':
+            for li, ln in enumerate(textwrap.wrap('; '.join(f"{x['code']} {x['name']}" for x in b), 112)):
+                ax.text(.05, y - RH * (li + .5), ln + (' — not coded in this review' if li == nrows((kind, b)) - 1 else ''), fontsize=6.2, color='#9AA3AC', style='italic', va='center')
+            y -= RH * nrows((kind, b)); continue
+        ax.text(.05, y - RH * .5, b['code'], fontsize=6.6, weight='bold', va='center', color=PAL['ink'])
+        for li, ln in enumerate(textwrap.wrap(b['name'], NW)): ax.text(.36, y - RH * (li + .5), ln, fontsize=6.4, va='center', color=PAL['ink'])
+        for si, sb in enumerate(b['subs']):
+            yc = y - RH * (si + .5); fld = sb['field']
+            ax.text(XL, yc, SHORT.get(sb['label'], sb['label']), fontsize=6.2, va='center', color=PAL['ink'])
+            for c, d in enumerate(cols):
+                cnt = B[d]['items'][fld]; S = B[d]['n']; n, n2 = parts(cnt, fld); pu = cnt.get('pending', 0); x = X0 + c * GW; col = CC[d]
+                ax.add_patch(Rectangle((x, yc - .045), BW * n / S, .09, facecolor=col, edgecolor='none'))
+                if n2: ax.add_patch(Rectangle((x + BW * n / S, yc - .045), BW * n2 / S, .09, facecolor=col, alpha=.35, edgecolor='none'))
+                if pu: ax.add_patch(Rectangle((x + BW * (n + n2) / S, yc - .045), BW * pu / S, .09, facecolor='white', edgecolor='#8B96A0', hatch='....', lw=.25))
+                ax.add_patch(Rectangle((x + BW * (n + n2 + pu) / S, yc - .045), BW * (1 - (n + n2 + pu) / S), .09, facecolor='white', edgecolor='#8B96A0', hatch='//////', lw=.25))
+                ax.text(x + BW + .04, yc, f"{100 * n / S:.0f}" + (f"+{100 * n2 / S:.0f}" if n2 else ''), fontsize=5.8, va='center', color=PAL['muted'])
+        y -= RH * nrows((kind, b))
+    ax.text(.05, .24, 'Bars give the percentage of studies in each column that stated the item in at least one eligible task (not done, when stated, counts as reported). Dark, stated;',
+            fontsize=5.8, color=PAL['muted'])
+    ax.text(.05, .13, 'light, stated for at least one preprocessing step (second number); dotted, unresolved after the two coders differed; hatched, not stated. Grey italic rows list',
+            fontsize=5.8, color=PAL['muted'])
+    ax.text(.05, .02, 'TRIPOD+AI items without a corresponding item in the codebook of this review.', fontsize=5.8, color=PAL['muted'])
     save(f, 'fig5_reporting')
 
 

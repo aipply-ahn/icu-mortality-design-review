@@ -716,6 +716,59 @@ def main():
         RB[d] = dict(n=len(SS), items=r)
     assert all(RB['all']['items'][k] == rep[k] for k in rep), 'reporting_by_design all != reporting'
     N['reporting_by_design'] = RB
+    # round 25b (user 2026-12-13): every TRIPOD+AI item (1-27c) as a row of Figure 5; items with a corresponding codebook field get
+    # study-level reporting by design, the others are listed as not coded in this review. 'not done (stated)' counts as reported.
+    NOTREP = re.compile(r'\s*(none_stated|not_reported|not reported|not stated|not_stated|unclear)\b')
+    def stated_any(vs): return 'stated' if vs and not NOTREP.match(vs) else 'not stated'
+    def yes(vs): return 'stated' if re.match(r'\s*(yes|tripod)', vs) else 'not stated'
+    TRI = [('1', 'Title', []), ('2', 'Abstract', []), ('3a', 'Healthcare context and rationale', []),
+           ('3b', 'Target population and intended purpose', [('Target population', 'participants.population', None), ('Intended use of the model', 'use.intended_use', None), ('Purpose of the prediction timing', 'task.design_purpose', None)]),
+           ('3c', 'Health inequalities', []), ('4', 'Objectives', []),
+           ('5a', 'Data sources', [('Source database', 'data_source.databases', None), ('Type of data source', 'data_source.type', None)]),
+           ('5b', 'Dates of data', [('Data period', 'data_source.period', None)]),
+           ('6a', 'Setting', [('Number of centres', 'data_source.centres', None), ('Location', 'data_source.geography', None)]),
+           ('6b', 'Eligibility criteria', [('Eligibility criteria', 'participants.eligibility', None), ('Patient eligibility at the prediction time', 'task.risk_set', None)]),
+           ('6c', 'Treatments', []),
+           ('7', 'Data preprocessing', [('Form of the EHR data', 'predictors.representation', None), ('Preprocessing fitted on training data only', 'processing.fit_scope', 'fit')]),
+           ('8a', 'Outcome and time horizon', [('Mortality outcome', 'outcome.event_scope', None), ('Outcome horizon', 'outcome.horizon', None), ('Source of the outcome', 'outcome.definition_source', None)]),
+           ('8b', 'Qualifications of outcome assessors', []), ('8c', 'Blinding of outcome assessment', []),
+           ('9a', 'Choice of initial predictors', [('Number of candidate inputs', 'predictors.count', None), ('Data-driven input selection', 'predictors.selection', None)]),
+           ('9b', 'Predictor definition and timing', [('Prediction time', 'task.prediction_time', None), ('Observation history', 'task.history', None), ('Input availability at the prediction time', 'processing.availability_at_prediction', None)]),
+           ('9c', 'Qualifications of predictor assessors', []), ('10', 'Sample size', []),
+           ('11', 'Missing data', [('Handling of missing values', 'processing.missing_values', None)]),
+           ('12a', 'Use of data for development and evaluation', [('Data split', 'validation.split', None), ('Validation route', 'validation.route', None), ('Evaluation records', 'task.evaluation_records', None)]),
+           ('12b', 'Handling of predictors', [('Scaling and coding', 'processing.scaling_coding', None)]),
+           ('12c', 'Model type, building and internal validation', [('Algorithms', 'model.algorithms', None), ('Hyperparameter tuning', 'model.tuning', None)]),
+           ('12d', 'Heterogeneity', []),
+           ('12e', 'Performance measures', [('AUROC', 'performance.auroc', 'yn'), ('AUPRC with the death rate', 'performance.auprc_prevalence', 'auprc'), ('Calibration', 'performance.calibration', 'cal'), ('Brier score', 'performance.brier', 'yn')]),
+           ('12f', 'Model updating', [('Recalibration or refitting', 'validation.recalibration', None)]),
+           ('12g', 'Calculation of predictions in evaluation', []),
+           ('13', 'Class imbalance', [('Class-imbalance handling', 'processing.class_imbalance', None)]),
+           ('14', 'Fairness', []),
+           ('15', 'Model output', [('Output form', 'outcome.output_form', None)]),
+           ('16', 'Development versus evaluation data', [('External evaluation data described', 'validation.external_detail', None)]),
+           ('17', 'Ethical approval', []), ('18a', 'Funding', []), ('18b', 'Conflicts of interest', []), ('18c', 'Protocol', []), ('18d', 'Registration', []),
+           ('18e', 'Data sharing', [('Data availability', 'reporting.data_availability', None)]),
+           ('18f', 'Code sharing', [('Code availability', 'reporting.code_availability', None)]),
+           ('19', 'Patient and public involvement', []),
+           ('20a', 'Participant flow', [('Participant flow', 'participants.flow', None)]),
+           ('20b', 'Participant characteristics', []), ('20c', 'Comparison with development data', []),
+           ('21', 'Participants and events in each analysis', [('Number of patients or stays', 'sample_size.cohort', None), ('Number of deaths', 'sample_size.deaths', None), ('Size of each split', 'sample_size.splits', None)]),
+           ('22', 'Full model', []),
+           ('23a', 'Performance with confidence intervals', [('Uncertainty of performance', 'performance.uncertainty', None), ('Test or CI of model differences', 'performance.comparison_test', 'yn'), ('Subgroup performance', 'performance.subgroups', None)]),
+           ('23b', 'Heterogeneity in performance', []), ('24', 'Model updating results', []), ('25', 'Interpretation', []),
+           ('26', 'Limitations', [('Limitations about temporal design', 'interpretation.limitations_timing', None)]),
+           ('27a', 'Handling of poor or unavailable input data', []), ('27b', 'User interaction and expertise', []), ('27c', 'Future research', [])]
+    TST = {None: stated_any, 'yn': yes, 'fit': fit_all_train, 'cal': lambda vs: 'not stated' if vs.strip().startswith('no') else 'stated',
+           'auprc': lambda vs: 'stated' if re.search(r'auprc: yes.*prevalence[^;]*: printed', vs) else 'not stated'}
+    TB = {}
+    for d in ('all',) + DES:
+        SS = STUDIES if d == 'all' else [f for f in STUDIES if d in G[f]]
+        ORIG = {'task.risk_set', 'task.prediction_time', 'task.history', 'outcome.event_scope', 'predictors.representation', 'validation.route',
+                'task.evaluation_records', 'processing.availability_at_prediction', 'task.design_purpose'}   # Figure 5 fields: keep the rule behind the text numbers
+        TB[d] = dict(n=len(SS), items={fld: status_share(fld, None if (fld in ORIG and t is None) else TST[t], SS) for _, _, subs in TRI for _, fld, t in subs})
+    for k, fld in [('availability', 'processing.availability_at_prediction'), ('risk_set', 'task.risk_set'), ('route', 'validation.route')]: assert TB['all']['items'][fld] == rep[k], k
+    N['tripod'] = dict(items=[dict(code=c, name=nm, subs=[dict(label=l, field=fld) for l, fld, _ in subs]) for c, nm, subs in TRI], by_design=TB)
     # metrics by design (study level)
     N['metrics_by_design'] = {d: dict(n=N['studies_by_design'][d],
                                       auroc=sum(d in G[f] and 'yes' in ' '.join(t['value'] for t in est(BY[f].get('performance.auroc'))).lower()[:4] for f in STUDIES),
