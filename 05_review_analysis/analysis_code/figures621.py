@@ -47,7 +47,15 @@ def fig2():
           ('assessed', 'L', f"Reports assessed in full text (n = {F['assessed']:,})", []),
           ('excluded', 'R', f"Reports excluded (n = {F['ft_excluded']:,})", [(0, f"{k} {v}") for k, v in ex.items()]),
           ('included', 'L', f"Studies included (n = {N['studies']})", [])]
-    hh = {b[0]: height(b[2], b[3], WL if b[1] == 'L' else WR) for b in BX}; plt.close(tmp)
+    hh = {b[0]: height(b[2], b[3], WL if b[1] == 'L' else WR) for b in BX}
+    # round 17: the design legend is one row; widen the figure if it does not fit, and centre the flow diagram
+    LABS = [(d, GN[d].replace(chr(10), ' ')) for d in DES] + [('multi', 'Two or more designs (A only)'), ('unclassified', 'No classified task (A only)')]
+    def tws(s_):
+        tx = tmp.text(0, 0, s_, fontsize=6.6); w_ = tx.get_window_extent(rr).width / tmp.dpi; tx.remove(); return w_
+    LW = [tws(l_) for _, l_ in LABS]; LGAP = .3
+    need = sum(.15 + w_ for w_ in LW) + LGAP * (len(LW) - 1)
+    FW = max(6.4, need + .5); DX = (FW - 6.4) / 2; XL += DX; XR += DX
+    plt.close(tmp)
     # Layout (author request 2026-12-05, as in the KNHANES review): the left count boxes are taller than one-line side boxes; each
     # exclusion arrow leaves its left box at the lower third, and the side box starts just above that arrow and ends below the left box,
     # so the exclusion reads as the result of applying the step to the left box.
@@ -63,8 +71,8 @@ def fig2():
         y -= hl + GA
     pos['included'] = y; y -= hh['included']
     flow_h = -min(y, rbot)
-    top = 1.45 + flow_h; Hf = top + 1.45
-    f = plt.figure(figsize=(6.4, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 6.4); ax.set_ylim(-1.35, top + .1); ax.axis('off')
+    top = 1.45 + flow_h; Hf = top + 1.2
+    f = plt.figure(figsize=(FW, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, FW); ax.set_ylim(-1.1, top + .1); ax.axis('off')
     def arrow(x0, y0, x1, y1): ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='-|>', lw=.9, color=INK, mutation_scale=8, shrinkA=0, shrinkB=0))
     for name, col, title, body in BX:
         x, w = (XL, WL) if col == 'L' else (XR, WR); y1 = top + pos[name]; h = hh[name]
@@ -81,12 +89,12 @@ def fig2():
     for l_, r_ in pairs: arrow(XL + WL, top + ya[l_], XR, top + ya[l_])
     # bottom: designs. Round 17 (author request 2026-12-12): no explanatory prose lines in the figure; panel B is shown as the
     # analysis tasks of the studies with a classified task, boxed in panel A and joined to panel B by zoom lines.
-    ax.add_patch(Rectangle((.1, -1.25), 6.2, 2.45, facecolor='white', edgecolor='#4A5560', lw=.9))
+    ax.add_patch(Rectangle((.1, -1.0), FW - .2, 2.2, facecolor='white', edgecolor='#4A5560', lw=.9))
     cb = N['studies_design_combo']; multi = sum(v for k, v in cb.items() if '+' in k); ncls = N['studies'] - cb.get('none classified', 0)
     colr = dict(PAL, multi='#8A9BB0'); TXT = '#2B3036'
     ax.text(.25, 1.05, f"{N['studies']} included studies by the designs of their prediction tasks", fontsize=9, weight='bold', va='center')
     ax.text(.25, .83, "(A) Studies (each study counted once)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
-    x = .25; wtot = 5.9; tot = N['studies']; YA, HA = .42, .26
+    x = .25; wtot = FW - .5; tot = N['studies']; YA, HA = .42, .26
     segs = [(d, cb.get(d, 0)) for d in DES] + [('multi', multi), ('unclassified', cb.get('none classified', 0))]
     xcls = None
     for d, n in segs:
@@ -107,11 +115,10 @@ def fig2():
         n = ab.get(d, 0); w = wtot * n / at['total']; ax.add_patch(Rectangle((x, YB), w - .02, HB, facecolor=colr[d], edgecolor='none'))
         ax.text(x + w / 2, YB + HB / 2, f"{n} ({100 * n / at['total']:.0f}%)", ha='center', va='center', fontsize=7, color='white', weight='bold')
         x += w
-    labs = [(d, GN[d].replace(chr(10), ' ')) for d in DES] + [('multi', 'Two or more designs (A only)'), ('unclassified', 'No classified task (A only)')]
-    for i, (d, lab) in enumerate(labs):   # one shared legend: three items in the first row, two in the second
-        lx = .25 + (i % 3) * 2.0; ly = -.72 if i < 3 else -.92
+    lx = .25 + (wtot - need) / 2; ly = -.72   # one shared legend in one row, centred under the bars
+    for (d, lab), w_ in zip(LABS, LW):
         ax.add_patch(Rectangle((lx, ly - .05), .1, .1, facecolor=colr[d], edgecolor='none'))
-        ax.text(lx + .15, ly, lab, fontsize=6.6, va='center', color=TXT)
+        ax.text(lx + .15, ly, lab, fontsize=6.6, va='center', color=TXT); lx += .15 + w_ + LGAP
     save(f, 'fig2_prisma')
 
 
