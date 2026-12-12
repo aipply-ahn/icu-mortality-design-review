@@ -225,8 +225,8 @@
     "6 h after ICU admission": 6,
     "4 h after ICU admission": 5,
     "16 h after ICU admission": 5,
-    "32 h after ICU admission": 4,
     "40 h after ICU admission": 4,
+    "32 h after ICU admission": 4,
     "8 h after ICU admission": 4,
     "18 h after ICU admission": 4,
     "1 h after ICU admission": 4,
@@ -238,38 +238,38 @@
     "7 h after ICU admission": 2,
     "168 h after ICU admission": 2,
     "10 h after ICU admission": 2,
-    "42 h after ICU admission": 2,
     "44 h after ICU admission": 2,
-    "46 h after ICU admission": 2,
-    "22 h after ICU admission": 2,
-    "14 h after ICU admission": 2,
     "28 h after ICU admission": 2,
-    "30 h after ICU admission": 2,
-    "34 h after ICU admission": 2,
     "38 h after ICU admission": 2,
+    "14 h after ICU admission": 2,
+    "30 h after ICU admission": 2,
     "26 h after ICU admission": 2,
+    "46 h after ICU admission": 2,
+    "34 h after ICU admission": 2,
+    "42 h after ICU admission": 2,
+    "22 h after ICU admission": 2,
     "96 h after ICU admission": 1,
-    "9 h after ICU admission": 1,
     "35 h after ICU admission": 1,
-    "11 h after ICU admission": 1,
-    "2 h after ICU admission": 1,
-    "39 h after ICU admission": 1,
-    "15 h after ICU admission": 1,
     "23 h after ICU admission": 1,
-    "19 h after ICU admission": 1,
-    "21 h after ICU admission": 1,
+    "2 h after ICU admission": 1,
     "47 h after ICU admission": 1,
-    "5 h after ICU admission": 1,
-    "3 h after ICU admission": 1,
-    "43 h after ICU admission": 1,
-    "45 h after ICU admission": 1,
-    "31 h after ICU admission": 1,
-    "27 h after ICU admission": 1,
+    "19 h after ICU admission": 1,
     "17 h after ICU admission": 1,
+    "15 h after ICU admission": 1,
     "37 h after ICU admission": 1,
-    "33 h after ICU admission": 1,
+    "5 h after ICU admission": 1,
+    "27 h after ICU admission": 1,
+    "9 h after ICU admission": 1,
     "41 h after ICU admission": 1,
-    "29 h after ICU admission": 1
+    "3 h after ICU admission": 1,
+    "21 h after ICU admission": 1,
+    "29 h after ICU admission": 1,
+    "33 h after ICU admission": 1,
+    "31 h after ICU admission": 1,
+    "39 h after ICU admission": 1,
+    "11 h after ICU admission": 1,
+    "43 h after ICU admission": 1,
+    "45 h after ICU admission": 1
    },
    "repeated": {
     "every 1 h": 23,
@@ -326,8 +326,8 @@
     "6 h": 8,
     "36 h": 6,
     "1 h": 6,
-    "4 h": 5,
     "168 h": 5,
+    "4 h": 5,
     "Everything since ICU admission": 3,
     "0 h": 3,
     "18 h": 3,
@@ -339,22 +339,22 @@
     "96 h": 1,
     "3 h": 1,
     "576 h": 1,
-    "42 h": 1,
     "30 h": 1,
-    "552 h": 1,
+    "42 h": 1,
     "3600 h": 1,
+    "552 h": 1,
     "40 h": 1,
     "240 h": 1,
     "20 h": 1,
     "43800 h": 1,
-    "65700 h": 1,
-    "4320 h": 1,
-    "720 h": 1,
-    "21900 h": 1,
-    "8760 h": 1,
-    "2160 h": 1,
     "87600 h": 1,
+    "2160 h": 1,
     "201480 h": 1,
+    "8760 h": 1,
+    "21900 h": 1,
+    "65700 h": 1,
+    "720 h": 1,
+    "4320 h": 1,
     "5 h": 1,
     "2 h": 1,
     "28 h": 1
@@ -379,8 +379,8 @@
     "4 h": 1,
     "0.5 h": 1,
     "120 h": 1,
-    "300 h": 1,
-    "100 h": 1
+    "100 h": 1,
+    "300 h": 1
    },
    "end_anchored": {
     "Everything since ICU admission": 28,
@@ -390,8 +390,8 @@
     "Another stated history": 5,
     "Coders differ (not classified)": 4,
     "12 h": 4,
-    "16 h": 3,
     "8 h": 3,
+    "16 h": 3,
     "72 h": 3,
     "3 h": 2,
     "1 h": 2,
@@ -401,9 +401,9 @@
     "Not stated": 1,
     "120 h": 1,
     "2 h": 1,
-    "9 h": 1,
-    "7 h": 1,
     "10 h": 1,
+    "7 h": 1,
+    "9 h": 1,
     "168 h": 1,
     "28 h": 1
    }
@@ -461,8 +461,8 @@
     "Another stated selection": 8,
     "Coders differ (not classified)": 8,
     "One summary per patient": 7,
-    "One record per ICU stay": 4,
-    "Only the record before the end of the stay": 4
+    "Only the record before the end of the stay": 4,
+    "One record per ICU stay": 4
    },
    "end_anchored": {
     "Only the record before the end of the stay": 48,
@@ -579,8 +579,8 @@
     "mean or median": 20,
     "Not stated": 17,
     "complete-case exclusion": 9,
-    "normal value": 8,
     "interpolation": 8,
+    "normal value": 8,
     "model-based imputation": 6
    },
    "end_anchored": {
@@ -1422,8 +1422,8 @@
    },
    "end_anchored": {
     "0.5 h grid": 1,
-    "8 h grid": 2,
     "1 h grid": 17,
+    "8 h grid": 2,
     "0.25 h grid": 2,
     "6 h grid": 1,
     "0.0166667 h grid": 1,
@@ -1435,8 +1435,8 @@
   },
   "processing.missing_values": {
    "single_time_point": {
-    "carry forward": 84,
     "model-based imputation": 90,
+    "carry forward": 84,
     "mean or median": 136,
     "complete-case exclusion": 95,
     "interpolation": 27,
@@ -1444,10 +1444,10 @@
    },
    "repeated": {
     "mean or median": 20,
-    "carry forward": 30,
     "complete-case exclusion": 9,
-    "normal value": 8,
+    "carry forward": 30,
     "interpolation": 8,
+    "normal value": 8,
     "model-based imputation": 6
    },
    "end_anchored": {
@@ -1595,5 +1595,95 @@
   }
  },
  "pending_rows": 70,
- "pending_studies": 59
+ "pending_studies": 59,
+ "purpose_alignment": {
+  "single_time_point": {
+   "studies": 388,
+   "with_stated_purpose": 155,
+   "early_prognosis": {
+    "studies": 147,
+    "evaluation_records": {
+     "One record per ICU stay": 146,
+     "Another stated selection": 16,
+     "Not stated": 1,
+     "Coders differ (not classified)": 3
+    },
+    "selected_by_later_information": 75
+   },
+   "repeated_monitoring": {
+    "studies": 11,
+    "evaluation_records": {
+     "One record per ICU stay": 10,
+     "Another stated selection": 1,
+     "Not stated": 1
+    },
+    "selected_by_later_information": 5
+   },
+   "placed_before_end": {
+    "studies": 0,
+    "evaluation_records": {},
+    "selected_by_later_information": 0
+   }
+  },
+  "repeated": {
+   "studies": 60,
+   "with_stated_purpose": 55,
+   "early_prognosis": {
+    "studies": 1,
+    "evaluation_records": {
+     "Another stated selection": 1
+    },
+    "selected_by_later_information": 1
+   },
+   "repeated_monitoring": {
+    "studies": 55,
+    "evaluation_records": {
+     "Selected prediction times": 11,
+     "Another stated selection": 7,
+     "Every prediction time": 17,
+     "Coders differ (not classified)": 8,
+     "Not stated": 17,
+     "One summary per patient": 7,
+     "Only the record before the end of the stay": 4,
+     "One record per ICU stay": 3
+    },
+    "selected_by_later_information": 35
+   },
+   "placed_before_end": {
+    "studies": 1,
+    "evaluation_records": {
+     "Another stated selection": 1,
+     "Only the record before the end of the stay": 1,
+     "Selected prediction times": 1
+    },
+    "selected_by_later_information": 1
+   }
+  },
+  "end_anchored": {
+   "studies": 64,
+   "with_stated_purpose": 31,
+   "early_prognosis": {
+    "studies": 0,
+    "evaluation_records": {},
+    "selected_by_later_information": 0
+   },
+   "repeated_monitoring": {
+    "studies": 9,
+    "evaluation_records": {
+     "Decedents placed before death, survivors otherwise": 3,
+     "Only the record before the end of the stay": 6
+    },
+    "selected_by_later_information": 8
+   },
+   "placed_before_end": {
+    "studies": 24,
+    "evaluation_records": {
+     "Only the record before the end of the stay": 16,
+     "Coders differ (not classified)": 5,
+     "Decedents placed before death, survivors otherwise": 3
+    },
+    "selected_by_later_information": 23
+   }
+  }
+ }
 }

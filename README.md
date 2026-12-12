@@ -2,8 +2,8 @@
 
 Data, code and review records for the manuscript
 
-> Ahn H. Temporal design and evaluation of machine learning models for mortality prediction from longitudinal ICU
-> electronic health records: a systematic methodological review. Submitted to the Journal of the American Medical Informatics Association (JAMIA).
+> Ahn H. Temporal design of mortality prediction datasets and their alignment with intended clinical use: a systematic
+> methodological review of machine learning studies using longitudinal ICU electronic health records. Submitted to the Journal of the American Medical Informatics Association (JAMIA).
 
 Hongryul Ahn, University of Suwon.
 

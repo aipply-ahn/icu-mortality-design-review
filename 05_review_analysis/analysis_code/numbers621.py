@@ -767,6 +767,25 @@ def main():
     N['value_category_source'] = {f'{k[0]}|{k[1]}': v for k, v in sorted(VC_USED.items())}
     N['perf_pairs'] = json.load(open(os.path.join(R2, 'perf_pair_summary.json')))['summary']
     N['pending_rows'] = sum(o['class'] == 'pending' for o in A); N['pending_studies'] = len({o['paper_id'] for o in A if o['class'] == 'pending'})
+    # Round 22 (2026-12-12): purpose the report states for the timing of the prediction (task.design_purpose: early_prognosis,
+    # repeated_monitoring, placed_before_end; coded and reconciled like the other items) against the temporal design of the
+    # dataset, its evaluation records (Figure 3E) and selection on later information (Figure 3A). Study level, per design.
+    PUR = collections.defaultdict(lambda: collections.defaultdict(set))
+    for f in STUDIES:
+        for t in est(BY[f].get('task.design_purpose')):
+            m = re.match(r'\s*([a-z_]+)', t['value'])
+            if m and m.group(1) in ('early_prognosis', 'repeated_monitoring', 'placed_before_end'):
+                for d in groups_of(f, t.get('unit')): PUR[d][f].add(m.group(1))
+    SE = STUDY_SETS[('task.evaluation_records', 'evalrec')]
+    pa = {}
+    for d in DES:
+        pa[d] = {'studies': sum(1 for f in STUDIES if d in G[f]), 'with_stated_purpose': len(PUR[d])}
+        for lab in ('early_prognosis', 'repeated_monitoring', 'placed_before_end'):
+            fs = [f for f, x in PUR[d].items() if lab in x]
+            ev = collections.Counter(c for f in fs for c in (SE.get((f, d)) or {'Not stated'}))
+            pa[d][lab] = {'studies': len(fs), 'evaluation_records': dict(ev),
+                          'selected_by_later_information': sum(1 for f in fs if f in set(A_AFTER_STUDIES.get(d, [])))}
+    N['purpose_alignment'] = pa
     json.dump(N, open(os.path.join(OUTD, 'numbers621.json'), 'w'), indent=1, ensure_ascii=False)
     json.dump({'tasks': {f: TASKS[f] for f in STUDIES}, 'groups': G}, open(os.path.join(OUTD, 'design_groups621.json'), 'w'), ensure_ascii=False)
     print(json.dumps({k: N[k] for k in ('studies', 'tasks_classified', 'tasks_by_design', 'studies_by_design', 'studies_multi_design', 'tasks_unclassified', 'route_strongest', 'auroc_by_design', 'ladder', 'deep_vs_other')}, indent=1))
