@@ -63,8 +63,8 @@ def fig2():
         y -= hl + GA
     pos['included'] = y; y -= hh['included']
     flow_h = -min(y, rbot)
-    top = 1.45 + flow_h; Hf = top + 2.25
-    f = plt.figure(figsize=(6.4, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 6.4); ax.set_ylim(-2.15, top + .1); ax.axis('off')
+    top = 1.45 + flow_h; Hf = top + 1.45
+    f = plt.figure(figsize=(6.4, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 6.4); ax.set_ylim(-1.35, top + .1); ax.axis('off')
     def arrow(x0, y0, x1, y1): ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='-|>', lw=.9, color=INK, mutation_scale=8, shrinkA=0, shrinkB=0))
     for name, col, title, body in BX:
         x, w = (XL, WL) if col == 'L' else (XR, WR); y1 = top + pos[name]; h = hh[name]
@@ -79,43 +79,39 @@ def fig2():
     for a_, b_ in (('identified', 'dedup'), ('dedup', 'screened'), ('screened', 'fulltext'), ('fulltext', 'sought'), ('sought', 'assessed'), ('assessed', 'included')):
         arrow(xc, bot(a_), xc, top + pos[b_])
     for l_, r_ in pairs: arrow(XL + WL, top + ya[l_], XR, top + ya[l_])
-    # bottom: designs (round 12: (A) studies, the main unit, mutually exclusive groups; (B) analysis prediction tasks, one design each)
-    ax.add_patch(Rectangle((.1, -2.05), 6.2, 3.25, facecolor='white', edgecolor='#4A5560', lw=.9))
-    cb = N['studies_design_combo']; multi = sum(v for k, v in cb.items() if '+' in k)
+    # bottom: designs. Round 17 (author request 2026-12-12): no explanatory prose lines in the figure; panel B is shown as the
+    # analysis tasks of the studies with a classified task, boxed in panel A and joined to panel B by zoom lines.
+    ax.add_patch(Rectangle((.1, -1.25), 6.2, 2.45, facecolor='white', edgecolor='#4A5560', lw=.9))
+    cb = N['studies_design_combo']; multi = sum(v for k, v in cb.items() if '+' in k); ncls = N['studies'] - cb.get('none classified', 0)
+    colr = dict(PAL, multi='#8A9BB0'); TXT = '#2B3036'
     ax.text(.25, 1.05, f"{N['studies']} included studies by the designs of their prediction tasks", fontsize=9, weight='bold', va='center')
-    ax.text(.25, .83, f"(A) Studies (main unit; each study counted once)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
-    x = .25; wtot = 5.9; tot = N['studies']
-    segs = [(d, cb.get(d, 0), GN[d].replace(chr(10), ' ') + ' only') for d in DES] + [('multi', multi, 'Two or more designs'), ('unclassified', cb.get('none classified', 0), 'No classified task')]
-    colr = dict(PAL, multi='#8A9BB0')
-    for i, (d, n, lab) in enumerate(segs):
-        w = wtot * n / tot; ax.add_patch(Rectangle((x, .4), w - .02, .26, facecolor=colr[d], edgecolor='none'))
-        if w > .2: ax.text(x + w / 2, .53, f"{n}", ha='center', va='center', fontsize=7, color='white', weight='bold')
+    ax.text(.25, .83, "(A) Studies (each study counted once)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
+    x = .25; wtot = 5.9; tot = N['studies']; YA, HA = .42, .26
+    segs = [(d, cb.get(d, 0)) for d in DES] + [('multi', multi), ('unclassified', cb.get('none classified', 0))]
+    xcls = None
+    for d, n in segs:
+        w = wtot * n / tot; ax.add_patch(Rectangle((x, YA), w - .02, HA, facecolor=colr[d], edgecolor='none'))
+        if w > .2: ax.text(x + w / 2, YA + HA / 2, f"{n}", ha='center', va='center', fontsize=7, color='white', weight='bold')
         x += w
-    for i, (d, n, lab) in enumerate(segs):   # legend: three items in the first row, two in the second
-        lx = .25 + (i % 3) * 2.0; ly = .24 if i < 3 else .06
-        ax.add_patch(Rectangle((lx, ly - .05), .1, .1, facecolor=colr[d], edgecolor='none'))
-        ax.text(lx + .15, ly, f"{lab} ({n})", fontsize=6.6, va='center', color=PAL['text'] if 'text' in PAL else '#2B3036')
-    nm = lambda d: GN[d].replace(chr(10), ' ').lower()
-    nmul = collections.Counter(k.count('+') + 1 for k in cb if '+' in k for _ in range(cb[k]))
-    ax.text(.25, -.14, "Studies with each design (overlapping): " + ', '.join(f"{nm(d)} {N['studies_by_design'][d]}" for d in DES) + '.', fontsize=6.4, color=PAL['muted'])
-    ax.text(.25, -.3, f"Two or more designs: {nmul.get(2, 0)} studies with two and {nmul.get(3, 0)} with three designs.", fontsize=6.4, color=PAL['muted'])
-    ur = N['unclassified_reason']   # why a study has no classified task
-    ms = N.get('unclassified_missing_split', {})
-    ax.text(.25, -.46, f"No classified task ({cb.get('none classified', 0)}): input timing not reported {ms.get('no timing information', 0)}, timing partly described but input not established {ms.get('timing partly described', 0)},", fontsize=6.4, color=PAL['muted'])
-    ax.text(.25, -.6, f"coders differed {ur.get('coders differ', 0)}, input built another way {ur.get('other structure', 0)}.", fontsize=6.4, color=PAL['muted'])
-    at = N['analysis_tasks']; ab = at['by_design']
-    ax.text(.25, -.84, f"(B) Analysis prediction tasks ({at['total']:,} classified; each task has one design)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
+        if d == 'multi': xcls = x - .02
+    # box around the studies with a classified task
+    bx0, by0, by1 = .21, YA - .05, YA + HA + .05
+    ax.add_patch(Rectangle((bx0, by0), xcls + .04 - bx0, by1 - by0, facecolor='none', edgecolor=PAL['ink'], lw=1.0, ls=(0, (3, 2))))
+    ax.text(xcls + .04, by1 + .04, f"{ncls} studies with a classified task", ha='right', va='bottom', fontsize=6.6, color=TXT)
+    at = N['analysis_tasks']; ab = at['by_design']; YB, HB = -.42, .26
+    ax.text(.32, .1, f"(B) Analysis prediction tasks of these {ncls} studies ({at['total']:,}; each task has one design)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
+    ax.plot([bx0, .25], [by0, YB + HB], color=PAL['ink'], lw=.7, ls=(0, (3, 2)))
+    ax.plot([xcls + .04, .25 + wtot - .02], [by0, YB + HB], color=PAL['ink'], lw=.7, ls=(0, (3, 2)))
     x = .25
     for d in DES:
-        n = ab.get(d, 0); w = wtot * n / at['total']; ax.add_patch(Rectangle((x, -1.28), w - .02, .26, facecolor=colr[d], edgecolor='none'))
-        if w > .3: ax.text(x + w / 2, -1.15, f"{n}", ha='center', va='center', fontsize=7, color='white', weight='bold')
+        n = ab.get(d, 0); w = wtot * n / at['total']; ax.add_patch(Rectangle((x, YB), w - .02, HB, facecolor=colr[d], edgecolor='none'))
+        ax.text(x + w / 2, YB + HB / 2, f"{n} ({100 * n / at['total']:.0f}%)", ha='center', va='center', fontsize=7, color='white', weight='bold')
         x += w
-    for i, d in enumerate(DES):
-        lx = .25 + i * 2.05; ly = -1.44; n = ab.get(d, 0)
+    labs = [(d, GN[d].replace(chr(10), ' ')) for d in DES] + [('multi', 'Two or more designs (A only)'), ('unclassified', 'No classified task (A only)')]
+    for i, (d, lab) in enumerate(labs):   # one shared legend: three items in the first row, two in the second
+        lx = .25 + (i % 3) * 2.0; ly = -.72 if i < 3 else -.92
         ax.add_patch(Rectangle((lx, ly - .05), .1, .1, facecolor=colr[d], edgecolor='none'))
-        ax.text(lx + .15, ly, f"{GN[d].replace(chr(10), ' ').replace(' prognosis', '').replace(' prediction', '')} ({n}; {100 * n / at['total']:.1f}%)", fontsize=6.6, va='center', color=PAL['text'] if 'text' in PAL else '#2B3036')
-    ax.text(.25, -1.7, f"Coded task entries {N['tasks_classified'] + N['tasks_unclassified']:,}: classified {N['tasks_classified']:,}, grouped into the {at['total']:,} analysis tasks;", fontsize=6.4, color=PAL['muted'])
-    ax.text(.25, -1.86, f"unclassified {N['tasks_unclassified']}. Coded tasks that differ only in input variables, algorithm, dataset or split form one analysis task.", fontsize=6.4, color=PAL['muted'])
+        ax.text(lx + .15, ly, lab, fontsize=6.6, va='center', color=TXT)
     save(f, 'fig2_prisma')
 
 
