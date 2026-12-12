@@ -716,6 +716,7 @@ def main():
     pi_t = [(f, first_cat(t['value'], DES + ('unclassified',)), PIRE.search(t['value']).group(1)) for f in STUDIES
             for t in BY[f].get('task.design', {}).get('task_values', []) if PIRE.search(t['value'] or '')]
     N['post_info'] = dict(tasks=len(pi_t), studies=len({f for f, _, _ in pi_t}),
+                          studies_both_models=len({f for f, _, x in pi_t if x != 'coders differ'}),  # round 15: confirmed by both models
                           studies_by_design={d: len({f for f, c, x in pi_t if c == d and x != 'coders differ'}) for d in DES + ('unclassified',)},
                           coders_differ_tasks=sum(x == 'coders differ' for _, _, x in pi_t),
                           items=dict(collections.Counter(i.strip() for _, _, x in pi_t if x != 'coders differ' for i in x.split(','))),

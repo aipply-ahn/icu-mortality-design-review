@@ -42,6 +42,7 @@ files remain in the git history.
 | Supplementary Table S2 (selection, coding and checking steps) | `04_ai_protocol/README.md`, `model_manifest.csv` |
 | Supplementary Table S3 (codebook) | `03_extraction/codebook_items_v2.json` |
 | Supplementary Table S5 (AUROC sensitivity) | Sheet AUROC_records (columns marked S5); `05_review_analysis/` |
+| Supplementary Table S6 (relation of the design questions to CHARMS, TRIPOD+AI and PROBAST+AI) | Text table; no data |
 
 The sheet Reproduce of Additional File 1 describes each calculation; `05_review_analysis/reproduce_from_additional_file_1.py`
 checks the reported values against the workbook (86,418 model answers are in `04_ai_protocol/model_outputs/`).
