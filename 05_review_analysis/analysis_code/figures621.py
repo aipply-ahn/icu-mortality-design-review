@@ -144,26 +144,26 @@ def fig3():
         if L in ('A', 'E'): rows.append(('group', 'The prediction task' if L == 'A' else 'The evaluation records', None))
         rows.append(('title', f'({L}) {title}', None)); [rows.append(('cat', c, key)) for c in top]; rows.append(('cat', 'Not stated', key))
         if any(P[d].get('Coders differ (not classified)', 0) + P[d].get('Pending', 0) for d in DES): rows.append(('cat', 'Coders differ (not classified)', key))
-    H = .19 * len(rows) + 1.75; f = plt.figure(figsize=(7.2, H)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 7.2); ax.set_ylim(0, H); ax.axis('off')
-    X0, CW = 2.75, 1.45; y = H - .2
-    ax.text(.05, y, f"What differs between the three designs (studies; a study is counted in each design it has)", fontsize=8.5, weight='bold', va='top'); y -= .3
+    H = .225 * len(rows) + 2.1; f = plt.figure(figsize=(7.2, H)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 7.2); ax.set_ylim(0, H); ax.axis('off')
+    X0, CW = 3.08, 1.37; y = H - .2
+    ax.text(.05, y, f"What differs between the three designs (studies; a study is counted in each design it has)", fontsize=9.5, weight='bold', va='top'); y -= .34
     for j, d in enumerate(DES):
-        ax.text(X0 + j * CW, y, GN[d] + f"\n{N['studies_by_design'][d]} studies", fontsize=7.2, weight='bold', color=PAL[d], va='top')
-    y -= .42
+        ax.text(X0 + j * CW, y, GN[d] + f"\n{N['studies_by_design'][d]} studies", fontsize=8.2, weight='bold', color=PAL[d], va='top')
+    y -= .5
     for kind, txt, key in rows:
         if kind == 'group':
-            y -= .1; ax.text(.05, y, txt.upper(), fontsize=7.6, weight='bold', color=PAL['muted'], va='center'); y -= .2; continue
+            y -= .12; ax.text(.05, y, txt.upper(), fontsize=8.4, weight='bold', color=PAL['muted'], va='center'); y -= .24; continue
         if kind == 'title':
-            y -= .06; ax.plot([.05, 7.15], [y + .1, y + .1], color=PAL['rule'], lw=.7); ax.text(.05, y, txt, fontsize=7.4, weight='bold', va='center'); y -= .19; continue
-        ax.text(.18, y, txt[:1].upper() + txt[1:], fontsize=6.8, va='center', color=PAL['muted'] if txt in ('Not stated', 'Coders differ (not classified)') else PAL['ink'])
+            y -= .06; ax.plot([.05, 7.15], [y + .1, y + .1], color=PAL['rule'], lw=.7); ax.text(.05, y, txt, fontsize=8.4, weight='bold', va='center'); y -= .23; continue
+        ax.text(.18, y, txt[:1].upper() + txt[1:], fontsize=7.8, va='center', color=PAL['muted'] if txt in ('Not stated', 'Coders differ (not classified)') else PAL['ink'])
         for j, d in enumerate(DES):
             # round 18: 'Pending' = a field the two coders left unresolved; shown with coders differ, not with not stated
             n = N['panels'][key][d].get(txt, 0) + (N['panels'][key][d].get('Pending', 0) if txt == 'Coders differ (not classified)' else 0); den = N['studies_by_design'][d]
             w = .62 * n / den if den else 0; x = X0 + j * CW
-            ax.add_patch(Rectangle((x, y - .055), max(w, .004), .11, facecolor=PAL['unclassified'] if txt == 'Not stated' else 'white' if txt == 'Coders differ (not classified)' else PAL[d], hatch='////' if txt == 'Not stated' else '....' if txt == 'Coders differ (not classified)' else None, edgecolor='#8B96A0' if txt in ('Not stated', 'Coders differ (not classified)') else 'white', lw=.3 if txt in ('Not stated', 'Coders differ (not classified)') else .0))
-            ax.text(x + .66, y, f"{n} ({100 * n / den:.0f}%)" if n else '–', fontsize=6.4, va='center', color=PAL['muted'])
-        y -= .19
-    ax.text(.05, .12, 'Shares are of the studies in each design; answers are counted separately and can coexist within a study. Hatched, not stated; dotted, the two coders differed after reading the report or left the field unresolved.', fontsize=6.2, color=PAL['muted'])
+            ax.add_patch(Rectangle((x, y - .065), max(w, .004), .13, facecolor=PAL['unclassified'] if txt == 'Not stated' else 'white' if txt == 'Coders differ (not classified)' else PAL[d], hatch='////' if txt == 'Not stated' else '....' if txt == 'Coders differ (not classified)' else None, edgecolor='#8B96A0' if txt in ('Not stated', 'Coders differ (not classified)') else 'white', lw=.3 if txt in ('Not stated', 'Coders differ (not classified)') else .0))
+            ax.text(x + .66, y, f"{n} ({100 * n / den:.0f}%)" if n else '–', fontsize=7.4, va='center', color=PAL['muted'])
+        y -= .225
+    ax.text(.05, .16, 'Shares are of the studies in each design; answers are counted separately and can coexist within a study.\nHatched, not stated; dotted, the two coders differed after reading the report or left the field unresolved.', fontsize=7, color=PAL['muted'])
     save(f, 'fig3_design')
 
 
@@ -223,30 +223,55 @@ def fig4():
 
 
 def fig5():
-    R = N['reporting']; S = N['studies']
-    items = [('Design decisions', None), ('Who is included at the prediction time', 'risk_set'), ('When the prediction is made', 'prediction_time'), ('How many hours of history each record uses', 'history'),
-             ('What counts as death', 'death'), ('Which records are used to compute the AUROC', 'evaluation_records'), ('How the EHR data enter the model', None),
-             ('Form of the EHR data (summary, time grid, events)', 'representation'), ('Whether every preprocessing step was fitted on training data only', 'fit_scope'),
-             ('When each value became available', 'availability'), ('How the model was evaluated', None), ('Where the model was validated', 'route'),
-             ('Calibration', 'calibration'), ('AUPRC with the death rate', 'auprc_prev'), ('Test or CI of the difference between two models', 'comparison_test')]
-    f = plt.figure(figsize=(6.6, 4.4)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 6.6); ax.set_ylim(0, 4.4); ax.axis('off'); y = 4.15
-    ax.text(.05, y + .12, f"Whether each design item is stated in the report (n = {S} studies)", weight='bold', fontsize=9, va='center'); y -= .15
-    X0, WB = 3.6, 1.6
-    for lab, k in items:
-        if k is None: y -= .06; ax.text(.05, y, lab, weight='bold', fontsize=7.6, va='center'); y -= .24; continue
-        c = R[k]
-        if k == 'fit_scope': n = c.get('every step on training data only', 0); n2 = c.get('at least one step on training data only', 0)
-        elif k in ('calibration', 'comparison_test'): n = c.get('yes', 0); n2 = 0
-        elif k == 'auprc_prev': n = c.get('AUPRC with prevalence', 0); n2 = 0
-        else: n = c.get('stated', 0); n2 = 0
-        ax.text(3.5, y, lab, ha='right', va='center', fontsize=7)
-        ax.add_patch(Rectangle((X0, y - .07), WB * n / S, .14, facecolor=PAL['single_time_point'], edgecolor='none'))
-        if n2: ax.add_patch(Rectangle((X0 + WB * n / S, y - .07), WB * n2 / S, .14, facecolor='#A9C8E6', edgecolor='none'))
-        pu = c.get('pending', 0)   # round9: unresolved fields shown apart, not counted as not stated
-        if pu: ax.add_patch(Rectangle((X0 + WB * (n + n2) / S, y - .07), WB * pu / S, .14, facecolor='white', edgecolor='#8B96A0', hatch='....', lw=.3))
-        ax.add_patch(Rectangle((X0 + WB * (n + n2 + pu) / S, y - .07), WB * (1 - (n + n2 + pu) / S), .14, facecolor='white', edgecolor='#8B96A0', hatch='////', lw=.3))
-        ax.text(X0 + WB + .08, y, f"{n} ({100 * n / S:.0f}%)" + (f" + {n2} partly" if n2 else '') + (f"; {pu} unresolved" if pu else ''), va='center', fontsize=6.8, color=PAL['muted']); y -= .24
-    ax.text(.05, .08, 'Dark, stated; light, stated for at least one step; dotted, unresolved (the two models differed); hatched, not stated. Counts of stated items are lower bounds.', fontsize=6.2, color=PAL['muted'])
+    """Round 25 (프롬프트 2026-12-13): reporting by TRIPOD+AI item (original item numbers) and sub-item, in the layout of the KNHANES
+    review's reporting figure; bars per design (studies with that design) and for all included studies."""
+    RB = N['reporting_by_design']
+    EL = [('3b', 'Intended purpose', [('Purpose of the prediction timing', 'purpose')]),
+          ('6b', 'Eligibility criteria', [('Patient eligibility at the prediction time', 'risk_set')]),
+          ('7', 'Data preprocessing', [('Preprocessing fitted on training data only', 'fit_scope')]),
+          ('8a', 'Outcome and time horizon', [('Mortality outcome', 'death')]),
+          ('9b', 'Predictors: how and when measured', [('Prediction time', 'prediction_time'), ('Observation history', 'history'),
+                                                       ('Form of the EHR data', 'representation'), ('Input availability at the prediction time', 'availability')]),
+          ('12a', 'Use of data for development and evaluation', [('Validation route', 'route'), ('Evaluation records', 'evaluation_records')]),
+          ('12e', 'Performance measures', [('AUROC', 'auroc'), ('AUPRC with the death rate', 'auprc_prev'), ('Calibration', 'calibration')]),
+          ('23a', 'Performance estimates with uncertainty', [('Test or CI of model differences', 'comparison_test')])]
+    HL = {'single_time_point': 'Single-time-point\nprognosis', 'repeated': 'Repeated\nprediction', 'end_anchored': 'End-anchored\nprediction'}
+    COLS = [('all', f"All\nstudies\n(n = {RB['all']['n']})", '#5F6B76')] + [(d, HL[d] + f"\n(n = {RB[d]['n']})", PAL[d]) for d in DES]
+    nrow = sum(len(e[2]) for e in EL); RH = .25
+    H = 1.05 + RH * nrow + .27 * len(EL) + .2; W = 7.2
+    f = plt.figure(figsize=(W, H)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis('off')
+    X0, GW, BW = 3.15, 1.02, .52
+    y = H - .12
+    ax.text(.05, y, 'TRIPOD+AI item and reported design item', fontsize=8.4, weight='bold', va='top')
+    for c, (d, lab, col) in enumerate(COLS):
+        ax.text(X0 + c * GW, y, lab, fontsize=7.0, weight='bold', color=col, va='top', linespacing=1.1)
+    y -= .62
+    for c in range(len(COLS)):
+        for v in (0, 50, 100): ax.text(X0 + c * GW + BW * v / 100, y + .02, str(v), fontsize=6.2, color=PAL['muted'], ha='center', va='bottom')
+    y -= .08
+    def parts(cnt, k):
+        if k == 'fit_scope': return cnt.get('every step on training data only', 0), cnt.get('at least one step on training data only', 0)
+        if k in ('calibration', 'comparison_test', 'auroc'): return cnt.get('yes', 0), 0
+        if k == 'auprc_prev': return cnt.get('AUPRC with prevalence', 0), 0
+        return cnt.get('stated', 0), 0
+    for code, name, subs in EL:
+        ax.plot([.05, W - .05], [y + .02, y + .02], color=PAL['rule'], lw=.7); y -= .16
+        ax.text(.05, y, code, fontsize=7.8, weight='bold', va='center', color=PAL['ink']); ax.text(.45, y, name, fontsize=7.8, weight='bold', va='center', color=PAL['ink'])
+        y -= .1
+        for lab, k in subs:
+            yc = y - RH / 2 + .07
+            ax.text(.45, yc, lab, fontsize=7.4, va='center', color=PAL['ink'])
+            for c, (d, _, col) in enumerate(COLS):
+                cnt = RB[d]['items'][k]; S = RB[d]['n']; n, n2 = parts(cnt, k); pu = cnt.get('pending', 0); x = X0 + c * GW
+                ax.add_patch(Rectangle((x, yc - .07), BW * n / S, .14, facecolor=col, edgecolor='none'))
+                if n2: ax.add_patch(Rectangle((x + BW * n / S, yc - .07), BW * n2 / S, .14, facecolor=col, alpha=.35, edgecolor='none'))
+                if pu: ax.add_patch(Rectangle((x + BW * (n + n2) / S, yc - .07), BW * pu / S, .14, facecolor='white', edgecolor='#8B96A0', hatch='....', lw=.3))
+                ax.add_patch(Rectangle((x + BW * (n + n2 + pu) / S, yc - .07), BW * (1 - (n + n2 + pu) / S), .14, facecolor='white', edgecolor='#8B96A0', hatch='////', lw=.3))
+                ax.text(x + BW + .05, yc, f"{100 * n / S:.0f}" + (f"+{100 * n2 / S:.0f}" if n2 else ''), fontsize=6.8, va='center', color=PAL['muted'])
+            y -= RH
+    ax.text(.05, .2, 'Bars give the percentage of studies in each column that stated the item in at least one eligible task. Dark, stated; light, stated for at least one',
+            fontsize=6.6, color=PAL['muted'])
+    ax.text(.05, .06, 'preprocessing step (second number); dotted, unresolved after the two coders differed; hatched, not stated. Item numbers follow TRIPOD+AI.', fontsize=6.6, color=PAL['muted'])
     save(f, 'fig5_reporting')
 
 

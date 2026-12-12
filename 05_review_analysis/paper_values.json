@@ -225,8 +225,8 @@
     "6 h after ICU admission": 6,
     "4 h after ICU admission": 5,
     "16 h after ICU admission": 5,
-    "40 h after ICU admission": 4,
     "32 h after ICU admission": 4,
+    "40 h after ICU admission": 4,
     "8 h after ICU admission": 4,
     "18 h after ICU admission": 4,
     "1 h after ICU admission": 4,
@@ -234,42 +234,42 @@
     "Pending": 3,
     "20 h after ICU admission": 3,
     "13 h after ICU admission": 2,
-    "25 h after ICU admission": 2,
     "7 h after ICU admission": 2,
+    "25 h after ICU admission": 2,
     "168 h after ICU admission": 2,
     "10 h after ICU admission": 2,
-    "44 h after ICU admission": 2,
-    "28 h after ICU admission": 2,
-    "38 h after ICU admission": 2,
-    "14 h after ICU admission": 2,
-    "30 h after ICU admission": 2,
-    "26 h after ICU admission": 2,
-    "46 h after ICU admission": 2,
-    "34 h after ICU admission": 2,
     "42 h after ICU admission": 2,
+    "26 h after ICU admission": 2,
+    "28 h after ICU admission": 2,
+    "14 h after ICU admission": 2,
+    "46 h after ICU admission": 2,
+    "30 h after ICU admission": 2,
+    "34 h after ICU admission": 2,
+    "44 h after ICU admission": 2,
     "22 h after ICU admission": 2,
+    "38 h after ICU admission": 2,
     "96 h after ICU admission": 1,
-    "35 h after ICU admission": 1,
-    "23 h after ICU admission": 1,
-    "2 h after ICU admission": 1,
-    "47 h after ICU admission": 1,
-    "19 h after ICU admission": 1,
-    "17 h after ICU admission": 1,
-    "15 h after ICU admission": 1,
-    "37 h after ICU admission": 1,
-    "5 h after ICU admission": 1,
-    "27 h after ICU admission": 1,
-    "9 h after ICU admission": 1,
-    "41 h after ICU admission": 1,
-    "3 h after ICU admission": 1,
-    "21 h after ICU admission": 1,
-    "29 h after ICU admission": 1,
-    "33 h after ICU admission": 1,
-    "31 h after ICU admission": 1,
-    "39 h after ICU admission": 1,
     "11 h after ICU admission": 1,
+    "31 h after ICU admission": 1,
+    "41 h after ICU admission": 1,
+    "9 h after ICU admission": 1,
+    "27 h after ICU admission": 1,
+    "23 h after ICU admission": 1,
+    "17 h after ICU admission": 1,
+    "19 h after ICU admission": 1,
+    "35 h after ICU admission": 1,
+    "45 h after ICU admission": 1,
+    "47 h after ICU admission": 1,
+    "21 h after ICU admission": 1,
+    "2 h after ICU admission": 1,
     "43 h after ICU admission": 1,
-    "45 h after ICU admission": 1
+    "37 h after ICU admission": 1,
+    "29 h after ICU admission": 1,
+    "15 h after ICU admission": 1,
+    "3 h after ICU admission": 1,
+    "33 h after ICU admission": 1,
+    "5 h after ICU admission": 1,
+    "39 h after ICU admission": 1
    },
    "repeated": {
     "every 1 h": 23,
@@ -326,8 +326,8 @@
     "6 h": 8,
     "36 h": 6,
     "1 h": 6,
-    "168 h": 5,
     "4 h": 5,
+    "168 h": 5,
     "Everything since ICU admission": 3,
     "0 h": 3,
     "18 h": 3,
@@ -339,22 +339,22 @@
     "96 h": 1,
     "3 h": 1,
     "576 h": 1,
-    "30 h": 1,
     "42 h": 1,
+    "30 h": 1,
     "3600 h": 1,
     "552 h": 1,
     "40 h": 1,
     "240 h": 1,
     "20 h": 1,
     "43800 h": 1,
-    "87600 h": 1,
-    "2160 h": 1,
-    "201480 h": 1,
-    "8760 h": 1,
-    "21900 h": 1,
+    "4320 h": 1,
     "65700 h": 1,
     "720 h": 1,
-    "4320 h": 1,
+    "8760 h": 1,
+    "2160 h": 1,
+    "21900 h": 1,
+    "201480 h": 1,
+    "87600 h": 1,
     "5 h": 1,
     "2 h": 1,
     "28 h": 1
@@ -401,9 +401,9 @@
     "Not stated": 1,
     "120 h": 1,
     "2 h": 1,
+    "9 h": 1,
     "10 h": 1,
     "7 h": 1,
-    "9 h": 1,
     "168 h": 1,
     "28 h": 1
    }
@@ -434,8 +434,8 @@
     "Within 4 h of the prediction": 2,
     "Within 1 h of the prediction": 2,
     "Within 36 h of the prediction": 1,
-    "Within 5 h of the prediction": 1,
-    "Within 3 h of the prediction": 1
+    "Within 3 h of the prediction": 1,
+    "Within 5 h of the prediction": 1
    },
    "end_anchored": {
     "Before hospital discharge": 33,
@@ -461,8 +461,8 @@
     "Another stated selection": 8,
     "Coders differ (not classified)": 8,
     "One summary per patient": 7,
-    "Only the record before the end of the stay": 4,
-    "One record per ICU stay": 4
+    "One record per ICU stay": 4,
+    "Only the record before the end of the stay": 4
    },
    "end_anchored": {
     "Only the record before the end of the stay": 48,
@@ -662,6 +662,277 @@
    "yes": 522,
    "no": 92,
    "not stated": 7
+  }
+ },
+ "reporting_by_design": {
+  "single_time_point": {
+   "n": 388,
+   "items": {
+    "risk_set": {
+     "not stated": 177,
+     "stated": 211
+    },
+    "prediction_time": {
+     "stated": 376,
+     "not stated": 9,
+     "pending": 3
+    },
+    "history": {
+     "stated": 381,
+     "not stated": 7
+    },
+    "death": {
+     "stated": 371,
+     "not stated": 17
+    },
+    "representation": {
+     "stated": 374,
+     "not stated": 14
+    },
+    "route": {
+     "stated": 341,
+     "not stated": 42,
+     "pending": 5
+    },
+    "evaluation_records": {
+     "stated": 382,
+     "pending": 2,
+     "not stated": 4
+    },
+    "availability": {
+     "not stated": 344,
+     "stated": 44
+    },
+    "purpose": {
+     "stated": 169,
+     "not stated": 219
+    },
+    "fit_scope": {
+     "at least one step on training data only": 92,
+     "not stated": 216,
+     "a step fitted on data outside the training set": 65,
+     "pending": 8,
+     "every step on training data only": 7
+    },
+    "comparison_test": {
+     "no": 258,
+     "yes": 130
+    },
+    "calibration": {
+     "yes": 125,
+     "no": 262,
+     "not stated": 1
+    },
+    "auprc_prev": {
+     "AUPRC with prevalence": 59,
+     "AUPRC without prevalence": 92,
+     "no AUPRC": 237
+    },
+    "auroc": {
+     "yes": 338,
+     "no": 47,
+     "not stated": 3
+    }
+   }
+  },
+  "repeated": {
+   "n": 60,
+   "items": {
+    "risk_set": {
+     "stated": 51,
+     "not stated": 9
+    },
+    "prediction_time": {
+     "not stated": 2,
+     "stated": 58
+    },
+    "history": {
+     "stated": 54,
+     "not stated": 6
+    },
+    "death": {
+     "stated": 58,
+     "not stated": 2
+    },
+    "representation": {
+     "stated": 59,
+     "not stated": 1
+    },
+    "route": {
+     "stated": 56,
+     "not stated": 4
+    },
+    "evaluation_records": {
+     "stated": 47,
+     "not stated": 13
+    },
+    "availability": {
+     "not stated": 47,
+     "stated": 13
+    },
+    "purpose": {
+     "not stated": 4,
+     "stated": 56
+    },
+    "fit_scope": {
+     "not stated": 29,
+     "at least one step on training data only": 17,
+     "a step fitted on data outside the training set": 11,
+     "pending": 2,
+     "every step on training data only": 1
+    },
+    "comparison_test": {
+     "yes": 25,
+     "no": 35
+    },
+    "calibration": {
+     "no": 37,
+     "yes": 23
+    },
+    "auprc_prev": {
+     "AUPRC without prevalence": 21,
+     "no AUPRC": 28,
+     "AUPRC with prevalence": 11
+    },
+    "auroc": {
+     "yes": 55,
+     "no": 5
+    }
+   }
+  },
+  "end_anchored": {
+   "n": 64,
+   "items": {
+    "risk_set": {
+     "not stated": 11,
+     "stated": 53
+    },
+    "prediction_time": {
+     "stated": 36,
+     "not stated": 28
+    },
+    "history": {
+     "stated": 63,
+     "not stated": 1
+    },
+    "death": {
+     "stated": 62,
+     "not stated": 2
+    },
+    "representation": {
+     "not stated": 1,
+     "stated": 63
+    },
+    "route": {
+     "stated": 62,
+     "not stated": 2
+    },
+    "evaluation_records": {
+     "stated": 51,
+     "not stated": 13
+    },
+    "availability": {
+     "stated": 14,
+     "not stated": 50
+    },
+    "purpose": {
+     "stated": 36,
+     "not stated": 28
+    },
+    "fit_scope": {
+     "at least one step on training data only": 16,
+     "not stated": 35,
+     "a step fitted on data outside the training set": 11,
+     "pending": 2
+    },
+    "comparison_test": {
+     "no": 51,
+     "yes": 13
+    },
+    "calibration": {
+     "no": 47,
+     "yes": 17
+    },
+    "auprc_prev": {
+     "no AUPRC": 37,
+     "AUPRC with prevalence": 14,
+     "AUPRC without prevalence": 13
+    },
+    "auroc": {
+     "yes": 58,
+     "no": 6
+    }
+   }
+  },
+  "all": {
+   "n": 621,
+   "items": {
+    "risk_set": {
+     "not stated": 302,
+     "stated": 319
+    },
+    "prediction_time": {
+     "stated": 464,
+     "not stated": 154,
+     "pending": 3
+    },
+    "history": {
+     "stated": 519,
+     "not stated": 102
+    },
+    "death": {
+     "stated": 586,
+     "not stated": 35
+    },
+    "representation": {
+     "stated": 579,
+     "not stated": 42
+    },
+    "route": {
+     "stated": 542,
+     "not stated": 68,
+     "pending": 11
+    },
+    "evaluation_records": {
+     "stated": 494,
+     "not stated": 125,
+     "pending": 2
+    },
+    "availability": {
+     "not stated": 553,
+     "stated": 68
+    },
+    "purpose": {
+     "stated": 261,
+     "not stated": 360
+    },
+    "fit_scope": {
+     "at least one step on training data only": 135,
+     "not stated": 360,
+     "a step fitted on data outside the training set": 102,
+     "pending": 13,
+     "every step on training data only": 11
+    },
+    "comparison_test": {
+     "no": 443,
+     "yes": 178
+    },
+    "calibration": {
+     "yes": 174,
+     "no": 446,
+     "not stated": 1
+    },
+    "auprc_prev": {
+     "AUPRC with prevalence": 84,
+     "AUPRC without prevalence": 150,
+     "no AUPRC": 387
+    },
+    "auroc": {
+     "yes": 522,
+     "no": 92,
+     "not stated": 7
+    }
+   }
   }
  },
  "metrics_by_design": {
@@ -1281,9 +1552,9 @@
  "analysis_tasks": {
   "total": 877,
   "by_design": {
+   "end_anchored": 139,
    "single_time_point": 631,
-   "repeated": 107,
-   "end_anchored": 139
+   "repeated": 107
   },
   "stale": [],
   "coded_tasks": 1080,
@@ -1416,8 +1687,8 @@
     "0.8 h grid": 1,
     "0.333333 h grid": 1,
     "2 h grid": 2,
-    "0.5 h grid": 4,
     "0.166667 h grid": 2,
+    "0.5 h grid": 4,
     "3 h grid": 1
    },
    "end_anchored": {
@@ -1444,8 +1715,8 @@
    },
    "repeated": {
     "mean or median": 20,
-    "complete-case exclusion": 9,
     "carry forward": 30,
+    "complete-case exclusion": 9,
     "interpolation": 8,
     "normal value": 8,
     "model-based imputation": 6
@@ -1644,8 +1915,8 @@
      "Coders differ (not classified)": 8,
      "Not stated": 17,
      "One summary per patient": 7,
-     "Only the record before the end of the stay": 4,
-     "One record per ICU stay": 3
+     "One record per ICU stay": 3,
+     "Only the record before the end of the stay": 4
     },
     "selected_by_later_information": 35
    },
@@ -1653,8 +1924,8 @@
     "studies": 1,
     "evaluation_records": {
      "Another stated selection": 1,
-     "Only the record before the end of the stay": 1,
-     "Selected prediction times": 1
+     "Selected prediction times": 1,
+     "Only the record before the end of the stay": 1
     },
     "selected_by_later_information": 1
    }

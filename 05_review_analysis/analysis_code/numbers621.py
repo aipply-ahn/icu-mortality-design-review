@@ -451,9 +451,9 @@ def reported(item):
     return n
 
 
-def status_share(item, test=None):
+def status_share(item, test=None, studies=None):
     c = collections.Counter()
-    for f in STUDIES:
+    for f in (STUDIES if studies is None else studies):
         o = BY[f].get(item, {}); vs = ' '.join(t['value'] for t in est(o)).lower()
         if o.get('class') == 'pending': c['pending'] += 1
         elif test and vs: c[test(vs)] += 1
@@ -700,6 +700,22 @@ def main():
     rep['auprc_prev'] = status_share('performance.auprc_prevalence', lambda vs: 'AUPRC with prevalence' if re.search(r'auprc: yes.*prevalence[^;]*: printed', vs) else 'AUPRC without prevalence' if 'auprc: yes' in vs else 'no AUPRC')
     rep['auroc'] = status_share('performance.auroc', lambda vs: 'yes' if vs.startswith('yes') else 'no')
     N['reporting'] = rep
+    # round 25 (프롬프트 2026-12-13): Figure 5 as TRIPOD+AI items x design; same study-level rule within the studies of each design
+    # (a study counts as reporting an item when any of its eligible tasks states it), plus the stated purpose of the prediction timing (3b)
+    RB = {}
+    for d in DES + ('all',):
+        SS = STUDIES if d == 'all' else [f for f in STUDIES if d in G[f]]
+        r = {k: status_share(it, studies=SS) for k, it in [('risk_set', 'task.risk_set'), ('prediction_time', 'task.prediction_time'), ('history', 'task.history'),
+             ('death', 'outcome.event_scope'), ('representation', 'predictors.representation'), ('route', 'validation.route'),
+             ('evaluation_records', 'task.evaluation_records'), ('availability', 'processing.availability_at_prediction'), ('purpose', 'task.design_purpose')]}
+        r['fit_scope'] = status_share('processing.fit_scope', fit_all_train, SS)
+        r['comparison_test'] = status_share('performance.comparison_test', lambda vs: 'yes' if vs.startswith('yes') else 'no', SS)
+        r['calibration'] = status_share('performance.calibration', lambda vs: 'no' if vs.strip().startswith('no') else 'yes', SS)
+        r['auprc_prev'] = status_share('performance.auprc_prevalence', lambda vs: 'AUPRC with prevalence' if re.search(r'auprc: yes.*prevalence[^;]*: printed', vs) else 'AUPRC without prevalence' if 'auprc: yes' in vs else 'no AUPRC', SS)
+        r['auroc'] = status_share('performance.auroc', lambda vs: 'yes' if vs.startswith('yes') else 'no', SS)
+        RB[d] = dict(n=len(SS), items=r)
+    assert all(RB['all']['items'][k] == rep[k] for k in rep), 'reporting_by_design all != reporting'
+    N['reporting_by_design'] = RB
     # metrics by design (study level)
     N['metrics_by_design'] = {d: dict(n=N['studies_by_design'][d],
                                       auroc=sum(d in G[f] and 'yes' in ' '.join(t['value'] for t in est(BY[f].get('performance.auroc'))).lower()[:4] for f in STUDIES),
