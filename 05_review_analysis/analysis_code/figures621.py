@@ -189,8 +189,8 @@ def fig4():
     f.text(.02, .985, '(A) Best reported internal AUROC per analysis task, by design (largest over the models tested)', weight='bold', fontsize=8, va='top')
     f.text(.3, .945, 'Open circle, median over tasks; filled diamond and value in parentheses, median with one value per study', fontsize=6.2, color=PAL['muted'], va='top')
     ax2 = f.add_axes([.3, .4, .65, .24]); L = N['ladder']
-    labs = [f"Different algorithm families,\nsame study, task and split\n{L['1']['n']} studies", f"Same algorithm family,\ntwo studies, same setting\n{L['2']['studies']} studies\n({L['2']['n']:,} study pairs)",
-            f"Same algorithm family,\ntwo studies, different settings\n{L['3']['studies']} studies\n({L['3']['n']:,} study pairs)"]
+    labs = [f"Different algorithm families,\nsame study, task and split\n{L['1']['n']} studies", f"Same algorithm family,\ntwo studies, same design group\n{L['2']['studies']} studies\n({L['2']['n']:,} study pairs)",
+            f"Same algorithm family,\ntwo studies, different design groups\n{L['3']['studies']} studies\n({L['3']['n']:,} study pairs)"]
     for j, k in enumerate(('L1', 'L2', 'L3')):
         violin(ax2, AU[k], j); l = L[str(j + 1)]
         ax2.plot([l['lo'], l['hi']], [j, j], color=PAL['ink'], lw=1.4); ax2.plot([l['median']], [j], 'o', ms=6, mfc='white', mec=PAL['ink'], mew=1.2)

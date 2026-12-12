@@ -110,6 +110,22 @@ for f in STUDIES:
     else:
         ATASK[f] = list(range(1, n + 1))
         if n > 1: TG_STALE.append(f)
+# Round 19 (2026-12-12): the analysis-task grouping rule did not include eligibility. Of the 13 analysis tasks whose members had
+# different coded eligibility, 3 combined cohorts with genuinely different selection rules; these members get their own analysis
+# task (Task IDs as in Additional File 1, sheet Tasks). The other 10 differ only in how much of one shared cohort rule was
+# attached to each member, or only in the dataset. Record: rewrite/round19/README.md.
+ATASK_SPLIT = {'FT0686': [['T21', 'T22', 'T23'], ['T25', 'T26', 'T27']],   # alive at hour 6; minimum 24-h stay (vs no minimum stay)
+               'FT1052': [['T12'], ['T10']]}                               # 'no eventual brain death'; 'only one ICU stay'
+for f, groups in ATASK_SPLIT.items():
+    raw = (BY[f].get('task.design') or {}).get('task_values') or []; ests = {id(t) for t in est(BY[f].get('task.design'))}
+    pos = {}; k = 0
+    for n, t in enumerate(raw, 1):
+        if id(t) in ests and first_cat(t['value'], DES) and (f, first_cat(t['value'], DES)) not in GROUP_DROP:
+            pos[f'T{n:02d}'] = k; k += 1
+    assert k == len(TASKS[f]), f
+    for grp in groups:
+        new_id = max(ATASK[f]) + 1
+        for tid in grp: ATASK[f][pos[tid]] = new_id
 G = {f: sorted({d for d, _ in TASKS[f]}) for f in STUDIES}
 pending_design = [f for f in STUDIES if BY[f].get('task.design', {}).get('class') == 'pending']
 
