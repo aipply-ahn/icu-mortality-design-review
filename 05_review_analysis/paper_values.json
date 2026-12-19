@@ -164,8 +164,8 @@
     "minimum ICU stay >=24 h": 4,
     "minimum ICU stay >=17 h": 2,
     "minimum ICU stay >=15 h": 1,
-    "Not stated": 1,
     "minimum ICU stay >=48 h": 1,
+    "Not stated": 1,
     "minimum ICU stay >=2160 h": 1,
     "minimum ICU stay >=240 h": 1,
     "minimum ICU stay >=192 h": 1,
@@ -220,47 +220,47 @@
     "16 h after ICU admission": 4,
     "120 h after ICU admission": 3,
     "Another stated time": 3,
-    "32 h after ICU admission": 3,
-    "40 h after ICU admission": 3,
     "8 h after ICU admission": 3,
+    "40 h after ICU admission": 3,
+    "32 h after ICU admission": 3,
     "20 h after ICU admission": 3,
     "7 h after ICU admission": 2,
     "13 h after ICU admission": 2,
     "25 h after ICU admission": 2,
     "10 h after ICU admission": 2,
-    "38 h after ICU admission": 2,
-    "22 h after ICU admission": 2,
-    "14 h after ICU admission": 2,
-    "42 h after ICU admission": 2,
-    "34 h after ICU admission": 2,
     "26 h after ICU admission": 2,
-    "28 h after ICU admission": 2,
-    "46 h after ICU admission": 2,
-    "44 h after ICU admission": 2,
+    "42 h after ICU admission": 2,
     "30 h after ICU admission": 2,
+    "28 h after ICU admission": 2,
+    "38 h after ICU admission": 2,
+    "14 h after ICU admission": 2,
+    "44 h after ICU admission": 2,
+    "46 h after ICU admission": 2,
+    "34 h after ICU admission": 2,
+    "22 h after ICU admission": 2,
     "96 h after ICU admission": 1,
     "168 h after ICU admission": 1,
-    "39 h after ICU admission": 1,
-    "23 h after ICU admission": 1,
-    "43 h after ICU admission": 1,
-    "17 h after ICU admission": 1,
-    "29 h after ICU admission": 1,
-    "31 h after ICU admission": 1,
-    "45 h after ICU admission": 1,
-    "15 h after ICU admission": 1,
-    "33 h after ICU admission": 1,
-    "11 h after ICU admission": 1,
-    "19 h after ICU admission": 1,
-    "3 h after ICU admission": 1,
-    "5 h after ICU admission": 1,
-    "35 h after ICU admission": 1,
-    "21 h after ICU admission": 1,
+    "47 h after ICU admission": 1,
     "2 h after ICU admission": 1,
     "9 h after ICU admission": 1,
+    "45 h after ICU admission": 1,
+    "21 h after ICU admission": 1,
     "37 h after ICU admission": 1,
-    "47 h after ICU admission": 1,
+    "39 h after ICU admission": 1,
+    "17 h after ICU admission": 1,
+    "11 h after ICU admission": 1,
+    "23 h after ICU admission": 1,
+    "43 h after ICU admission": 1,
+    "31 h after ICU admission": 1,
+    "35 h after ICU admission": 1,
+    "15 h after ICU admission": 1,
+    "41 h after ICU admission": 1,
+    "19 h after ICU admission": 1,
+    "29 h after ICU admission": 1,
     "27 h after ICU admission": 1,
-    "41 h after ICU admission": 1
+    "3 h after ICU admission": 1,
+    "5 h after ICU admission": 1,
+    "33 h after ICU admission": 1
    },
    "repeated": {
     "every 1 h": 19,
@@ -285,8 +285,8 @@
     "4 h before the end of the ICU stay": 7,
     "12 h before the end of the ICU stay": 7,
     "48 h before the end of the ICU stay": 6,
-    "2 h before the end of the ICU stay": 5,
     "8 h before the end of the ICU stay": 5,
+    "2 h before the end of the ICU stay": 5,
     "1 h before the end of the ICU stay": 4,
     "10 h before the end of the ICU stay": 3,
     "72 h before the end of the ICU stay": 3,
@@ -323,24 +323,24 @@
     "3 h": 2,
     "10 h": 2,
     "18 h": 2,
-    "8 h": 2,
     "16 h": 2,
+    "8 h": 2,
     "96 h": 1,
     "576 h": 1,
-    "3600 h": 1,
     "552 h": 1,
+    "3600 h": 1,
     "40 h": 1,
     "32 h": 1,
     "20 h": 1,
-    "2160 h": 1,
-    "21900 h": 1,
-    "201480 h": 1,
-    "8760 h": 1,
     "720 h": 1,
-    "4320 h": 1,
-    "87600 h": 1,
     "65700 h": 1,
+    "201480 h": 1,
+    "4320 h": 1,
+    "8760 h": 1,
     "43800 h": 1,
+    "2160 h": 1,
+    "87600 h": 1,
+    "21900 h": 1,
     "2 h": 1
    },
    "repeated": {
@@ -356,17 +356,17 @@
     "320 h": 1,
     "5 h": 1,
     "96 h": 1,
-    "36 h": 1,
     "18 h": 1,
+    "36 h": 1,
     "Data from before ICU admission": 1,
     "240 h": 1,
     "0.5 h": 1,
     "120 h": 1,
     "6 h": 1,
-    "300 h": 1,
     "100 h": 1,
-    "28 h": 1,
-    "32 h": 1
+    "300 h": 1,
+    "32 h": 1,
+    "28 h": 1
    },
    "end_anchored": {
     "Everything since ICU admission": 22,
@@ -416,8 +416,8 @@
     "Within 4 h of the prediction": 2,
     "Within 1 h of the prediction": 2,
     "Death at any place": 1,
-    "Within 3 h of the prediction": 1,
     "Within 2 h of the prediction": 1,
+    "Within 3 h of the prediction": 1,
     "Within 5 h of the prediction": 1
    },
    "end_anchored": {
@@ -3611,8 +3611,8 @@
  "analysis_tasks": {
   "total": 1074,
   "by_design": {
-   "single_time_point": 709,
    "end_anchored": 233,
+   "single_time_point": 709,
    "repeated": 132
   },
   "stale": [
@@ -3733,8 +3733,8 @@
     "Another rule": 2
    },
    "end_anchored": {
-    "Alive and in the ICU at the prediction time": 4,
     "Selected by information after the prediction time": 6,
+    "Alive and in the ICU at the prediction time": 4,
     "Selected relative to the end of the stay": 7,
     "Another rule": 1
    }
@@ -3759,8 +3759,8 @@
     "Another stated time": 3
    },
    "end_anchored": {
-    "Another stated placement": 11,
     "4 h before the end of the ICU stay": 1,
+    "Another stated placement": 11,
     "24 h before the end of the ICU stay": 2,
     "8 h before the end of the ICU stay": 1,
     "96 h before the end of the ICU stay": 1,
@@ -3788,9 +3788,9 @@
     "24 h": 2,
     "240 h": 1,
     "48 h": 2,
-    "28 h": 1,
     "4 h": 1,
-    "32 h": 1
+    "32 h": 1,
+    "28 h": 1
    },
    "single_time_point": {
     "Another stated history": 6,
@@ -3804,8 +3804,8 @@
    "end_anchored": {
     "Another stated history": 10,
     "8 h": 1,
-    "24 h": 2,
     "Everything since ICU admission": 1,
+    "24 h": 2,
     "48 h": 2
    }
   },
@@ -3848,9 +3848,9 @@
     "One record per ICU stay": 4
    },
    "end_anchored": {
-    "Selected prediction times": 2,
     "Another stated selection": 10,
     "Every prediction time": 4,
+    "Selected prediction times": 2,
     "One record per ICU stay": 2
    }
   },
@@ -3901,15 +3901,15 @@
     "6 h grid": 2,
     "0.8 h grid": 1,
     "0.333333 h grid": 1,
-    "0.166667 h grid": 2,
     "0.5 h grid": 3,
+    "0.166667 h grid": 2,
     "4 h grid": 1,
     "2 h grid": 1
    },
    "end_anchored": {
     "0.5 h grid": 2,
-    "8 h grid": 2,
     "1 h grid": 19,
+    "8 h grid": 2,
     "0.25 h grid": 1,
     "0.8 h grid": 1,
     "0.0166667 h grid": 1,
@@ -3920,8 +3920,8 @@
   },
   "processing.missing_values": {
    "single_time_point": {
-    "carry forward": 79,
     "model-based imputation": 89,
+    "carry forward": 79,
     "mean or median": 133,
     "complete-case exclusion": 85,
     "interpolation": 28,
@@ -3929,8 +3929,8 @@
    },
    "repeated": {
     "mean or median": 17,
-    "carry forward": 22,
     "complete-case exclusion": 10,
+    "carry forward": 22,
     "interpolation": 4,
     "normal value": 7,
     "model-based imputation": 5
@@ -4157,8 +4157,8 @@
     "studies": 39,
     "evaluation_records": {
      "One summary per patient": 8,
-     "Not stated": 17,
      "Every prediction time": 18,
+     "Not stated": 17,
      "Selected prediction times": 3
     },
     "selected_by_later_information": 27
@@ -4197,6 +4197,630 @@
      "One summary per patient": 2
     },
     "selected_by_later_information": 24
+   }
+  }
+ },
+ "purpose_alignment_studies": {
+  "single_time_point": {
+   "early_prognosis": {
+    "FT0001": [
+     "One record per ICU stay"
+    ],
+    "FT0004": [
+     "One record per ICU stay"
+    ],
+    "FT0005": [
+     "One record per ICU stay"
+    ],
+    "FT0007": [
+     "One record per ICU stay"
+    ],
+    "FT0008": [
+     "One record per ICU stay"
+    ],
+    "FT0009": [
+     "One record per ICU stay"
+    ],
+    "FT0022": [
+     "One record per ICU stay"
+    ],
+    "FT0030": [
+     "One record per ICU stay"
+    ],
+    "FT0035": [
+     "One record per ICU stay"
+    ],
+    "FT0048": [
+     "One record per ICU stay"
+    ],
+    "FT0052": [
+     "One record per ICU stay"
+    ],
+    "FT0058": [
+     "One record per ICU stay"
+    ],
+    "FT0059": [
+     "One record per ICU stay"
+    ],
+    "FT0061": [
+     "One record per ICU stay"
+    ],
+    "FT0062": [
+     "One record per ICU stay"
+    ],
+    "FT0068": [
+     "One record per ICU stay"
+    ],
+    "FT0070": [
+     "One record per ICU stay"
+    ],
+    "FT0071": [
+     "One record per ICU stay"
+    ],
+    "FT0072": [
+     "One record per ICU stay"
+    ],
+    "FT0088": [
+     "One record per ICU stay"
+    ],
+    "FT0096": [
+     "One record per ICU stay"
+    ],
+    "FT0097": [
+     "One record per ICU stay"
+    ],
+    "FT0100": [
+     "One record per ICU stay"
+    ],
+    "FT0106": [
+     "One record per ICU stay"
+    ],
+    "FT0111": [
+     "One record per ICU stay"
+    ],
+    "FT0112": [
+     "One record per ICU stay"
+    ],
+    "FT0122": [
+     "One record per ICU stay"
+    ],
+    "FT0128": [
+     "One record per ICU stay"
+    ],
+    "FT0129": [
+     "One record per ICU stay"
+    ],
+    "FT0132": [
+     "One record per ICU stay"
+    ],
+    "FT0136": [
+     "One record per ICU stay"
+    ],
+    "FT0143": [
+     "One record per ICU stay"
+    ],
+    "FT0145": [
+     "One record per ICU stay"
+    ],
+    "FT0153": [
+     "One record per ICU stay"
+    ],
+    "FT0155": [
+     "One record per ICU stay"
+    ],
+    "FT0166": [
+     "One record per ICU stay"
+    ],
+    "FT0167": [
+     "One record per ICU stay"
+    ],
+    "FT0170": [
+     "One record per ICU stay"
+    ],
+    "FT0172": [
+     "One record per ICU stay"
+    ],
+    "FT0181": [
+     "One record per ICU stay"
+    ],
+    "FT0189": [
+     "One record per ICU stay"
+    ],
+    "FT0200": [
+     "One record per ICU stay"
+    ],
+    "FT0207": [
+     "One record per ICU stay"
+    ],
+    "FT0223": [
+     "One record per ICU stay"
+    ],
+    "FT0225": [
+     "Not stated",
+     "One record per ICU stay"
+    ],
+    "FT0233": [
+     "One record per ICU stay"
+    ],
+    "FT0238": [
+     "One record per ICU stay"
+    ],
+    "FT0240": [
+     "One record per ICU stay"
+    ],
+    "FT0246": [
+     "One record per ICU stay"
+    ],
+    "FT0264": [
+     "One record per ICU stay"
+    ],
+    "FT0266": [
+     "One record per ICU stay"
+    ],
+    "FT0275": [
+     "One record per ICU stay"
+    ],
+    "FT0276": [
+     "One record per ICU stay"
+    ],
+    "FT0280": [
+     "One record per ICU stay"
+    ],
+    "FT0282": [
+     "One record per ICU stay"
+    ],
+    "FT0291": [
+     "One record per ICU stay"
+    ],
+    "FT0295": [
+     "One record per ICU stay"
+    ],
+    "FT0303": [
+     "One record per ICU stay"
+    ],
+    "FT0319": [
+     "One record per ICU stay"
+    ],
+    "FT0328": [
+     "One record per ICU stay"
+    ],
+    "FT0338": [
+     "One record per ICU stay"
+    ],
+    "FT0344": [
+     "One record per ICU stay"
+    ],
+    "FT0362": [
+     "One record per ICU stay"
+    ],
+    "FT0367": [
+     "One record per ICU stay"
+    ],
+    "FT0375": [
+     "One record per ICU stay"
+    ],
+    "FT0388": [
+     "One record per ICU stay"
+    ],
+    "FT0394": [
+     "One record per ICU stay"
+    ],
+    "FT0407": [
+     "One record per ICU stay"
+    ],
+    "FT0410": [
+     "One record per ICU stay"
+    ],
+    "FT0412": [
+     "One record per ICU stay"
+    ],
+    "FT0419": [
+     "One record per ICU stay"
+    ],
+    "FT0420": [
+     "One record per ICU stay"
+    ],
+    "FT0433": [
+     "One record per ICU stay"
+    ],
+    "FT0436": [
+     "One record per ICU stay"
+    ],
+    "FT0437": [
+     "One record per ICU stay"
+    ],
+    "FT0443": [
+     "One record per ICU stay"
+    ],
+    "FT0448": [
+     "One record per ICU stay"
+    ],
+    "FT0453": [
+     "One record per ICU stay"
+    ],
+    "FT0470": [
+     "One record per ICU stay"
+    ],
+    "FT0472": [
+     "One record per ICU stay"
+    ],
+    "FT0480": [
+     "One record per ICU stay"
+    ],
+    "FT0489": [
+     "One record per ICU stay"
+    ],
+    "FT0491": [
+     "One record per ICU stay"
+    ],
+    "FT0497": [
+     "One record per ICU stay"
+    ],
+    "FT0521": [
+     "One record per ICU stay"
+    ],
+    "FT0523": [
+     "One record per ICU stay"
+    ],
+    "FT0527": [
+     "One record per ICU stay"
+    ],
+    "FT0545": [
+     "One record per ICU stay"
+    ],
+    "FT0549": [
+     "One record per ICU stay"
+    ],
+    "FT0561": [
+     "One record per ICU stay"
+    ],
+    "FT0563": [
+     "One record per ICU stay"
+    ],
+    "FT0570": [
+     "One record per ICU stay"
+    ],
+    "FT0574": [
+     "One record per ICU stay"
+    ],
+    "FT0585": [
+     "One record per ICU stay"
+    ],
+    "FT0595": [
+     "One record per ICU stay"
+    ],
+    "FT0606": [
+     "One record per ICU stay"
+    ],
+    "FT0609": [
+     "One record per ICU stay"
+    ],
+    "FT0614": [
+     "One record per ICU stay"
+    ],
+    "FT0619": [
+     "One record per ICU stay"
+    ],
+    "FT0627": [
+     "One record per ICU stay"
+    ],
+    "FT0644": [
+     "One record per ICU stay"
+    ],
+    "FT0648": [
+     "One record per ICU stay"
+    ],
+    "FT0654": [
+     "One record per ICU stay"
+    ],
+    "FT0661": [
+     "One record per ICU stay"
+    ],
+    "FT0666": [
+     "One record per ICU stay"
+    ],
+    "FT0668": [
+     "One record per ICU stay"
+    ],
+    "FT0669": [
+     "One record per ICU stay"
+    ],
+    "FT0674": [
+     "One record per ICU stay"
+    ],
+    "FT0686": [
+     "One record per ICU stay"
+    ],
+    "FT0710": [
+     "One record per ICU stay"
+    ],
+    "FT0720": [
+     "One record per ICU stay"
+    ],
+    "FT0745": [
+     "One record per ICU stay"
+    ],
+    "FT0753": [
+     "One record per ICU stay"
+    ],
+    "FT0763": [
+     "One record per ICU stay"
+    ],
+    "FT0782": [
+     "One record per ICU stay"
+    ],
+    "FT0794": [
+     "One record per ICU stay"
+    ],
+    "FT0819": [
+     "One record per ICU stay"
+    ],
+    "FT0820": [
+     "One record per ICU stay"
+    ],
+    "FT0865": [
+     "One record per ICU stay"
+    ],
+    "FT0892": [
+     "One record per ICU stay"
+    ],
+    "FT0923": [
+     "One record per ICU stay"
+    ],
+    "FT0983": [
+     "One record per ICU stay"
+    ],
+    "FT0997": [
+     "One record per ICU stay"
+    ],
+    "FT0998": [
+     "One record per ICU stay"
+    ],
+    "FT1024": [
+     "One record per ICU stay"
+    ],
+    "FT1027": [
+     "One record per ICU stay"
+    ],
+    "FT1062": [
+     "One record per ICU stay"
+    ],
+    "FT1070": [
+     "One record per ICU stay"
+    ],
+    "FT1072": [
+     "One record per ICU stay"
+    ],
+    "FT1073": [
+     "One record per ICU stay"
+    ],
+    "FT1095": [
+     "One record per ICU stay"
+    ],
+    "FT1096": [
+     "One record per ICU stay"
+    ],
+    "FT1111": [
+     "One record per ICU stay"
+    ],
+    "FT1115": [
+     "One record per ICU stay"
+    ],
+    "FT1133": [
+     "One record per ICU stay"
+    ],
+    "FT1164": [
+     "One record per ICU stay"
+    ],
+    "FT1165": [
+     "One record per ICU stay"
+    ],
+    "FT1232": [
+     "One record per ICU stay"
+    ],
+    "FT1266": [
+     "One record per ICU stay"
+    ]
+   },
+   "repeated_monitoring": {
+    "FT0030": [
+     "One record per ICU stay"
+    ],
+    "FT0041": [
+     "One record per ICU stay"
+    ],
+    "FT0139": [
+     "One record per ICU stay"
+    ],
+    "FT0949": [
+     "One record per ICU stay"
+    ]
+   }
+  },
+  "repeated": {
+   "early_prognosis": {
+    "FT0832": [
+     "Every prediction time"
+    ]
+   },
+   "repeated_monitoring": {
+    "FT0053": [
+     "Every prediction time",
+     "Not stated",
+     "One summary per patient"
+    ],
+    "FT0114": [
+     "One summary per patient"
+    ],
+    "FT0128": [
+     "Not stated"
+    ],
+    "FT0156": [
+     "Every prediction time",
+     "One summary per patient",
+     "Selected prediction times"
+    ],
+    "FT0160": [
+     "Every prediction time",
+     "Not stated"
+    ],
+    "FT0197": [
+     "Not stated"
+    ],
+    "FT0254": [
+     "Every prediction time"
+    ],
+    "FT0283": [
+     "Selected prediction times"
+    ],
+    "FT0289": [
+     "Every prediction time"
+    ],
+    "FT0310": [
+     "Not stated"
+    ],
+    "FT0340": [
+     "Not stated"
+    ],
+    "FT0343": [
+     "Every prediction time"
+    ],
+    "FT0365": [
+     "Selected prediction times"
+    ],
+    "FT0403": [
+     "Every prediction time"
+    ],
+    "FT0408": [
+     "Not stated"
+    ],
+    "FT0412": [
+     "Every prediction time"
+    ],
+    "FT0437": [
+     "Not stated"
+    ],
+    "FT0439": [
+     "Every prediction time"
+    ],
+    "FT0447": [
+     "Not stated"
+    ],
+    "FT0496": [
+     "One summary per patient"
+    ],
+    "FT0554": [
+     "Not stated",
+     "One summary per patient"
+    ],
+    "FT0569": [
+     "Not stated"
+    ],
+    "FT0598": [
+     "One summary per patient"
+    ],
+    "FT0603": [
+     "Not stated"
+    ],
+    "FT0632": [
+     "Not stated"
+    ],
+    "FT0646": [
+     "Every prediction time"
+    ],
+    "FT0681": [
+     "Every prediction time"
+    ],
+    "FT0697": [
+     "Every prediction time",
+     "Not stated"
+    ],
+    "FT0702": [
+     "Every prediction time"
+    ],
+    "FT0722": [
+     "Every prediction time"
+    ],
+    "FT0765": [
+     "Not stated"
+    ],
+    "FT0807": [
+     "One summary per patient"
+    ],
+    "FT0817": [
+     "One summary per patient"
+    ],
+    "FT0869": [
+     "Every prediction time"
+    ],
+    "FT0920": [
+     "Not stated"
+    ],
+    "FT1058": [
+     "Every prediction time"
+    ],
+    "FT1151": [
+     "Every prediction time"
+    ],
+    "FT1201": [
+     "Not stated"
+    ],
+    "FT1266": [
+     "Every prediction time"
+    ]
+   }
+  },
+  "end_anchored": {
+   "early_prognosis": {},
+   "repeated_monitoring": {
+    "FT0156": [
+     "Several records placed before the end of the stay"
+    ],
+    "FT0180": [
+     "Decedents placed before death, survivors otherwise"
+    ],
+    "FT0194": [
+     "Decedents placed before death, survivors otherwise"
+    ],
+    "FT0210": [
+     "Decedents placed before death, survivors otherwise"
+    ],
+    "FT0284": [
+     "Decedents placed before death, survivors otherwise"
+    ],
+    "FT0360": [
+     "Decedents placed before death, survivors otherwise"
+    ],
+    "FT0365": [
+     "Several records placed before the end of the stay"
+    ],
+    "FT0494": [
+     "Only the record before the end of the stay"
+    ],
+    "FT0513": [
+     "Decedents placed before death, survivors otherwise"
+    ],
+    "FT0532": [
+     "Only the record before the end of the stay"
+    ],
+    "FT0574": [
+     "Several records placed before the end of the stay"
+    ],
+    "FT0636": [
+     "Only the record before the end of the stay"
+    ],
+    "FT0722": [
+     "Only the record before the end of the stay"
+    ],
+    "FT0771": [
+     "Only the record before the end of the stay"
+    ],
+    "FT0813": [
+     "Several records placed before the end of the stay"
+    ],
+    "FT0890": [
+     "Decedents placed before death, survivors otherwise"
+    ]
    }
   }
  },

@@ -298,7 +298,7 @@ def fig5_core():
     HL = {'all': f"All studies\n(n = {B['all']['n']})", 'single_time_point': f"Start-anchored\n(n = {B['single_time_point']['n']})",
           'repeated': f"Within-stay\n(n = {B['repeated']['n']})", 'end_anchored': f"End-anchored\n(n = {B['end_anchored']['n']})"}
     LAB = {'Patient eligibility at the prediction time': 'Patients eligible at the prediction time', 'Input availability at the prediction time': 'When each input became available',
-           'Preprocessing fitted on training data only': 'All preprocessing fitted on training data', 'Purpose of the prediction timing': 'Purpose of the prediction timing',
+           'Preprocessing fitted on training data only': 'All data-dependent preprocessing\nfitted on training data only', 'Purpose of the prediction timing': 'Purpose of the prediction timing',
            'Observation history': 'Observation history of the inputs', 'Evaluation records': 'Records used for evaluation', 'Data split': 'Evaluation data split'}
     CC = {'all': '#5F6B76', **{d: PAL[d] for d in DES}}
     subs = {sb['label']: (it['code'], sb['field']) for it in T['items'] for sb in it['subs']}

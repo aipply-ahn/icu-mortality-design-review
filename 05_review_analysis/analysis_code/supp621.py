@@ -74,7 +74,7 @@ FIG = {'task.risk_set': '3A', 'task.later_event_selection': '3A', 'task.predicti
 
 def codebook():
     o = [r'{\scriptsize\begin{longtable}{@{}P{0.2\textwidth}P{0.77\textwidth}@{}}',
-         r'\caption{Extraction codebook: the 78 items coded for every report (items/ehr\_items\_v2.json), and the answer categories into which the coded values of the items in Figure 3 and Table 1 were classified. Every item was coded with a status (reported, not reported, unclear, not applicable), the value as printed and the numbered pieces of the report that state it; the unit in brackets is the object the item describes. Item definitions are reproduced as worded in the instructions given to the language models; the historical design rule v11 used in the coding and the current rule v12 are given as separate rows below task.design.}\label{tab:s-codebook}\\',
+         r'\caption{Extraction codebook: the 78 items coded for every report (items/ehr\_items\_v2.json), and the answer categories into which the coded values of the items in Figure 3 and Table 1 were classified. Every item was coded with a status (reported, not reported, unclear, not applicable), the value as printed and the numbered pieces of the report that state it; the unit in brackets is the object the item describes. Item definitions are reproduced as worded in the instructions given to the language models; the historical design rule v11 and the current rule v13 are given as separate rows below task.design.}\label{tab:s-codebook}\\',
          r'\toprule Item & Definition \\ \midrule\endfirsthead', r'\toprule Item & Definition \\ \midrule\endhead\bottomrule\endfoot']
     for g, its in ITEMS['groups'].items():
         o.append(f'\\multicolumn{{2}}{{@{{}}l}}{{\\textit{{{GN.get(g, g)}}}}} \\\\')

@@ -1152,6 +1152,7 @@ def main():
             pa[d][lab] = {'studies': len(fs), 'evaluation_records': dict(ev),
                           'selected_by_later_information': sum(1 for f in fs if f in set(A_AFTER_STUDIES.get(d, [])))}
     N['purpose_alignment'] = pa
+    N['purpose_alignment_studies'] = {d: {lab: {f: sorted(SE.get((f, d)) or {'Not stated'}) for f, x in PUR[d].items() if lab in x} for lab in ('early_prognosis', 'repeated_monitoring')} for d in DES}   # v34: study lists for checking
     # V1 (2026-12-14): record of the task linkage (values and AUROC rows left unlinked, duplicates counted once)
     if LINKAGE in ('v1', 'v3'):   # (no key in v0 mode, so that v0 reproduces the V0 file byte for byte)
         N['linkage'] = dict(mode=LINKAGE, unlinked_value_labels_fig3=dict(collections.Counter(w for (f, u, w) in LINK_LOG)), unlinked_studies=len({f for (f, u, w) in LINK_LOG}),
