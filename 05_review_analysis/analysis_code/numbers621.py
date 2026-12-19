@@ -854,8 +854,9 @@ def main():
             _t = json.loads(_l)
             if _t['status'] == 'evaluated' and not _t['variant']: _raw[_t['study']].append(_t['design'])
         N['unclassified_reason'] = dict(collections.Counter('other structure' if 'Other structure' in _raw[f] else 'missing' for f in STUDIES if not G[f]))
-        N['tasks_unclassified'] = sum(d not in V3D for f in STUDIES for d in _raw[f])
-        N['unclassified_reason_tasks'] = dict(collections.Counter('other structure' if d == 'Other structure' else 'evaluations differ' if d == 'differs by evaluation' else 'missing' for f in STUDIES for d in _raw[f] if d not in V3D))
+        N['tasks_unclassified'] = sum(d not in V3D and d != 'Not an evaluated task' for f in STUDIES for d in _raw[f])   # v33: 5 'not an evaluated task' rows are not tasks
+        N['tasks_evaluated_v3'] = N['tasks_unclassified'] + sum(d in V3D for f in STUDIES for d in _raw[f])
+        N['unclassified_reason_tasks'] = dict(collections.Counter('other structure' if d == 'Other structure' else 'evaluations differ' if d == 'differs by evaluation' else 'missing' for f in STUDIES for d in _raw[f] if d not in V3D and d != 'Not an evaluated task'))
     # round 12b (author request 2026-12-12): among studies whose input placement could not be established ('missing'),
     # separate those where at least one model, in its independent counterexample search (unclassified_audit.py), reported
     # a timing statement for an input or proposed a design ('timing partly described, input construction not established')
@@ -1084,6 +1085,7 @@ def main():
     for name, kw in (('main', {}), ('same_outcome', dict(restrict=('outcome',))), ('same_outcome_evaltype', dict(restrict=('outcome', 'evaltype'))),
                      ('same_outcome_evaltype_db', dict(restrict=('outcome', 'evaltype', 'db')))):
         N['ladder_sensitivity_paired'][name] = LD.compute(paired=True, **kw)['ladder']
+    N['auroc_design_pairs'] = LD.design_pairs()   # v33 review: between-study pairs by the three designs (Supplementary Table S5 part C)
     json.dump(dict(by_design={d: v for d, v in LR['by_design'].items()}, by_design_study={d: v for d, v in LR['by_design_study'].items()}, L1=LR['L1'], L2=random.Random(2).sample(LR['L2'], min(len(LR['L2']), 20000)),
                    L3=random.Random(3).sample(LR['L3'], min(len(LR['L3']), 20000)), L2_n=len(LR['L2']), L3_n=len(LR['L3'])), open(os.path.join(OUTD, 'auroc621.json'), 'w'))
     N['mixed_scope'] = dict(groups_checked=len(MS), studies_checked=len({r['paper_id'] for r in MS}), groups_dropped=sorted(map(list, GROUP_DROP)), values_dropped=MS_DROPPED,

@@ -87,8 +87,8 @@ def build():
             pinfo = j(dict.fromkeys(fl for e in evs for fl in e['flags'] if 'post-prediction' in fl or 'end-dependent input' in fl))
             task_rows.append(dict(f=f, tid=x['tid'], atid=f"{f}-A{x['k'] + 1:02d}" if classified else '', pinfo=pinfo, unit=x['tu'] or '',
                                   value=f"{t['design']} (evaluations: {j(t['evaluation_designs'])})", tclass=t['status'],
-                                  design=GN[x['design']] if classified else 'Unclassified', counted='yes' if classified else 'no',
-                                  uncl='no' if classified else 'yes', ev=j(dict.fromkeys(e['evaluation_id'] for e in evs))))
+                                  design=GN[x['design']] if classified else 'Not counted' if t['design'] == 'Not an evaluated task' else 'Unclassified', counted='yes' if classified else 'no',
+                                  uncl='no' if classified or t['design'] == 'Not an evaluated task' else 'yes', ev=j(dict.fromkeys(e['evaluation_id'] for e in evs))))   # v33: 5 rows are not tasks
     for f in (() if M.LINKAGE == 'v3' else STUDIES):
         o = BY[f].get('task.design') or {}; k = 0; n = 0
         for t in o.get('task_values') or []:

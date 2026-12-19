@@ -9,6 +9,7 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 ROOT = '/data2/project/ahnbi_c2/paper_EHR_survival_review'
 GEN = os.path.join(ROOT, 'paper/src/generated621'); OUT = os.path.join(ROOT, 'paper/src/figures621'); os.makedirs(OUT, exist_ok=True)
 N = json.load(open(os.path.join(GEN, 'numbers621.json'))); AU = json.load(open(os.path.join(GEN, 'auroc621.json')))
+M_LINK = os.environ.get('NUMBERS621_LINKAGE')
 PAL = {'single_time_point': '#355C7D', 'repeated': '#368CA4', 'end_anchored': '#7955A6', 'unclassified': '#B5BBC3', 'ink': '#26313B', 'muted': '#5F6B76', 'rule': '#E3E7EA', 'box': '#E9EFF6', 'boxe': '#AEB9C6'}
 DES = ('single_time_point', 'repeated', 'end_anchored')
 GN = {'single_time_point': 'Start-anchored\nprediction', 'repeated': 'Within-stay\nprediction', 'end_anchored': 'End-anchored\nprediction'}   # round 27: designs by record placement
@@ -39,7 +40,7 @@ def fig2():
           ('dedup', 'L', f"Records after deduplication (n = {F['after_dedup']:,})", []),
           ('type', 'R', f"Removed by the publication-type rule (n = {F['type_rule']:,})", [(0, f"Removed by later type update {F['type_update']:,}")]),
           ('screened', 'L', f"Records screened (n = {F['screened']:,})", []),
-          ('ta', 'R', f"Excluded at title and abstract (n = {F['ta_excluded']:,})", [(0, f"No abstract, set aside {F['no_abstract_set_aside']}")]),
+          ('ta', 'R', f"Not sent to full text (n = {F['ta_excluded'] + F['no_abstract_set_aside']:,})", [(0, f"Excluded at title and abstract {F['ta_excluded']:,}"), (0, f"No abstract, set aside {F['no_abstract_set_aside']}")]),   # v33: the 19 are part of the 28,667 screened
           ('fulltext', 'L', f"Records for full-text retrieval (n = {F['to_fulltext']:,})", []),
           ('rb', 'R', f"Removed before retrieval (n = {F['removed_before_retrieval']})", [(0, f"{k} {v}") for k, v in rb.items()]),
           ('sought', 'L', f"Reports sought (n = {F['sought']:,})", []),
@@ -107,7 +108,8 @@ def fig2():
     ax.add_patch(Rectangle((bx0, by0), xcls + .04 - bx0, by1 - by0, facecolor='none', edgecolor=PAL['ink'], lw=1.0, ls=(0, (3, 2))))
     ax.text(xcls + .04, by1 + .04, f"{ncls} studies with a classified task", ha='right', va='bottom', fontsize=6.6, color=TXT)
     at = N['analysis_tasks']; ab = at['by_design']; YB, HB = -.42, .26
-    ax.text(.32, .1, f"(B) Analysis prediction tasks of these {ncls} studies ({at['total']:,}; each task has one design)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
+    _ev = N.get('tasks_evaluated_v3')
+    ax.text(.32, .1, (f"(B) The {at['total']:,} classified analysis tasks of these {ncls} studies ({_ev:,} evaluated tasks in all 621 studies)" if _ev else f"(B) Analysis prediction tasks of these {ncls} studies ({at['total']:,}; each task has one design)"), fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
     ax.plot([bx0, .25], [by0, YB + HB], color=PAL['ink'], lw=.7, ls=(0, (3, 2)))
     ax.plot([xcls + .04, .25 + wtot - .02], [by0, YB + HB], color=PAL['ink'], lw=.7, ls=(0, (3, 2)))
     x = .25
@@ -161,7 +163,7 @@ def fig3():
             n = N['panels'][key][d].get(txt, 0) + (N['panels'][key][d].get('Pending', 0) if txt == 'Coders differ (not classified)' else 0); den = N['studies_by_design'][d]
             w = .62 * n / den if den else 0; x = X0 + j * CW
             ax.add_patch(Rectangle((x, y - .065), max(w, .004), .13, facecolor=PAL['unclassified'] if txt == 'Not stated' else 'white' if txt == 'Coders differ (not classified)' else PAL[d], hatch='////' if txt == 'Not stated' else '....' if txt == 'Coders differ (not classified)' else None, edgecolor='#8B96A0' if txt in ('Not stated', 'Coders differ (not classified)') else 'white', lw=.3 if txt in ('Not stated', 'Coders differ (not classified)') else .0))
-            ax.text(x + .66, y, f"{n} ({100 * n / den:.0f}%)" if n else '–', fontsize=7.4, va='center', color=PAL['muted'])
+            ax.text(x + .66, y, (f"{n} (<1%)" if 0 < 100 * n / den < 0.5 else f"{n} ({100 * n / den:.0f}%)") if n else '–', fontsize=7.4, va='center', color=PAL['muted'])
         y -= .225
     ax.text(.05, .16, 'Shares are of the studies in each design; answers are counted separately and can coexist within a study.\n' + ('Hatched, not stated (including answers the two coders left different).' if os.environ.get('NUMBERS621_LINKAGE') == 'v3' else 'Hatched, not stated; dotted, the two coders differed after reading the report or left the field unresolved.'), fontsize=7, color=PAL['muted'])
     save(f, 'fig3_design')
@@ -231,7 +233,8 @@ def fig5():
     HL = {'all': f"All\nstudies\n(n = {B['all']['n']})", 'single_time_point': f"Start-anchored\nprediction\n(n = {B['single_time_point']['n']})",
           'repeated': f"Within-stay\nprediction\n(n = {B['repeated']['n']})", 'end_anchored': f"End-anchored\nprediction\n(n = {B['end_anchored']['n']})"}
     SHORT = {'Patient eligibility at the prediction time': 'Eligibility at the prediction time', 'Preprocessing fitted on training data only': 'Preprocessing fit to training data',
-             'Input availability at the prediction time': 'Input availability at prediction time', 'External evaluation data described': 'External evaluation data described'}
+             'Input availability at the prediction time': 'Input availability at prediction time', 'External evaluation data described': 'External evaluation data described',
+             'Differences between development and evaluation data': 'Development vs evaluation data'}
     CC = {'all': '#5F6B76', **{d: PAL[d] for d in DES}}
     blocks, run = [], []
     for it in T['items']:
@@ -269,7 +272,7 @@ def fig5():
             yc = y - RH * (si + .5); fld = sb['field']
             ax.text(XL, yc, '' if sb['field'].startswith('tripod:') and sb['label'] == b['name'] else SHORT.get(sb['label'], sb['label']), fontsize=6.2, va='center', color=PAL['ink'])
             for c, d in enumerate(cols):
-                cnt = B[d]['items'][fld]; S = B[d]['n']; n, n2 = parts(cnt, fld); pu = cnt.get('pending', 0); x = X0 + c * GW; col = CC[d]
+                cnt = B[d]['items'][fld]; S = B[d]['n']; n, n2 = parts(cnt, fld); pu = 0 if M_LINK == 'v3' else cnt.get('pending', 0); x = X0 + c * GW; col = CC[d]   # v33: closed as not stated
                 ax.add_patch(Rectangle((x, yc - .045), BW * n / S, .09, facecolor=col, edgecolor='none'))
                 if n2: ax.add_patch(Rectangle((x + BW * n / S, yc - .045), BW * n2 / S, .09, facecolor=col, alpha=.35, edgecolor='none'))
                 if pu: ax.add_patch(Rectangle((x + BW * (n + n2) / S, yc - .045), BW * pu / S, .09, facecolor='white', edgecolor='#8B96A0', hatch='....', lw=.25))
@@ -280,10 +283,57 @@ def fig5():
         y -= RH * nrows((kind, b))
     for k_, ln in enumerate(['Bars give the percentage of studies in each column that stated the item in at least one eligible task or, for items coded on the whole report, in the report',
                              '(not done, when stated, counts as reported). Dark, stated; light, partly stated (second number; for preprocessing, stated for at least one step); grey, not applicable;',
-                             'dotted, awaiting the final decision after the coders differed; hatched, not stated. ' + 'Items without a codebook item were coded separately against the TRIPOD+AI checklist.']):
+                             ('hatched, not stated (including items the two coders left different). ' if M_LINK == 'v3' else 'dotted, awaiting the final decision after the coders differed; hatched, not stated. ') + 'Items without a codebook item were coded separately against the TRIPOD+AI checklist.']):
         ax.text(.05, .24 - .11 * k_, ln, fontsize=5.8, color=PAL['muted'])
+    save(f, 'figS4_tripod' if M_LINK == 'v3' else 'fig5_reporting')
+
+
+CORE5 = ['Mortality outcome', 'Outcome horizon', 'Data split', 'Observation history', 'Evaluation records', 'Prediction time', 'Patient eligibility at the prediction time',
+         'Purpose of the prediction timing', 'Calibration', 'AUPRC with the death rate', 'Input availability at the prediction time', 'Preprocessing fitted on training data only']
+
+
+def fig5_core():
+    """v33 review (2026-12-20): Figure 5 shows the items of temporal design and evaluation; the full TRIPOD+AI figure is Supplementary Figure S4."""
+    T = N['tripod']; B = T['by_design']; cols = ['all'] + list(DES)
+    HL = {'all': f"All studies\n(n = {B['all']['n']})", 'single_time_point': f"Start-anchored\n(n = {B['single_time_point']['n']})",
+          'repeated': f"Within-stay\n(n = {B['repeated']['n']})", 'end_anchored': f"End-anchored\n(n = {B['end_anchored']['n']})"}
+    LAB = {'Patient eligibility at the prediction time': 'Patients eligible at the prediction time', 'Input availability at the prediction time': 'When each input became available',
+           'Preprocessing fitted on training data only': 'All preprocessing fitted on training data', 'Purpose of the prediction timing': 'Purpose of the prediction timing',
+           'Observation history': 'Observation history of the inputs', 'Evaluation records': 'Records used for evaluation', 'Data split': 'Evaluation data split'}
+    CC = {'all': '#5F6B76', **{d: PAL[d] for d in DES}}
+    subs = {sb['label']: (it['code'], sb['field']) for it in T['items'] for sb in it['subs']}
+    rows = [(lab, *subs[lab]) for lab in CORE5]
+    def parts(cnt, fld):
+        if fld == 'processing.fit_scope': return cnt.get('every step on training data only', 0), cnt.get('at least one step on training data only', 0)
+        return cnt.get('stated', 0), cnt.get('partly', 0)
+    rows.sort(key=lambda r: -sum(parts(B['all']['items'][r[2]], r[2])[:1]))
+    RH = .27; W = 7.2; H = .75 + RH * len(rows) + .35
+    f = plt.figure(figsize=(W, H)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis('off')
+    X0, GW, BW = 3.05, 1.03, .62
+    y = H - .1
+    ax.text(.05, y, 'Item', fontsize=7.6, weight='bold', va='top'); ax.text(2.55, y, 'TRIPOD+AI', fontsize=7.0, weight='bold', va='top', ha='center')
+    for c, d in enumerate(cols): ax.text(X0 + c * GW, y, HL[d], fontsize=6.8, weight='bold', color=CC[d], va='top', linespacing=1.05)
+    y -= .5
+    for c in range(len(cols)):
+        for v in (0, 50, 100): ax.text(X0 + c * GW + BW * v / 100, y, str(v), fontsize=5.8, color=PAL['muted'], ha='center', va='bottom')
+    y -= .06
+    for lab, code, fld in rows:
+        ax.plot([.05, W - .05], [y, y], color=PAL['rule'], lw=.5); yc = y - RH / 2
+        ax.text(.05, yc, LAB.get(lab, lab), fontsize=7.0, va='center', color=PAL['ink']); ax.text(2.55, yc, code, fontsize=6.8, va='center', ha='center', color=PAL['muted'])
+        for c, d in enumerate(cols):
+            cnt = B[d]['items'][fld]; S = B[d]['n']; n, n2 = parts(cnt, fld); x = X0 + c * GW; col = CC[d]
+            ax.add_patch(Rectangle((x, yc - .07), BW * n / S, .14, facecolor=col, edgecolor='none'))
+            if n2: ax.add_patch(Rectangle((x + BW * n / S, yc - .07), BW * n2 / S, .14, facecolor=col, alpha=.35, edgecolor='none'))
+            ax.add_patch(Rectangle((x + BW * (n + n2) / S, yc - .07), BW * (1 - (n + n2) / S), .14, facecolor='white', edgecolor='#8B96A0', hatch='//////', lw=.25))
+            pct = 100 * n / S
+            ax.text(x + BW + .04, yc, (f"{pct:.0f}" if pct >= .5 or n == 0 else '<1') + (f"+{100 * n2 / S:.0f}" if n2 else ''), fontsize=6.2, va='center', color=PAL['muted'])
+        y -= RH
+    ax.plot([.05, W - .05], [y, y], color=PAL['rule'], lw=.5)
+    ax.text(.05, .14, 'Percentage of studies that stated the item for at least one eligible task. Dark, stated; light, stated for some preprocessing steps (second number); hatched, not stated.', fontsize=5.9, color=PAL['muted'])
     save(f, 'fig5_reporting')
 
 
 if __name__ == '__main__':
-    fig2(); fig3(); fig4(); fig5(); print('ok', os.listdir(OUT))
+    fig2(); fig3(); fig4(); fig5()
+    if M_LINK == 'v3': fig5_core()
+    print('ok', os.listdir(OUT))

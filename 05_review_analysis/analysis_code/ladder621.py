@@ -235,6 +235,41 @@ def compute(B=2000, seed=1, agg='max', restrict=None, paired=False):
                 studies=len({f for f, t, sp in C}), tasks=len({(f, t) for f, t, sp in C}), rows=len(rs))
 
 
+
+def design_pairs(B=2000, seed=1):
+    """v33 review (2026-12-20): level-2/3 style comparison by the three designs instead of the two broad groups. Same family,
+    different studies; one value per study, family and design (median over its cells); pair types Start-Start, ..., Within-End.
+    Bootstrap of studies as in compute()."""
+    rs = rows_ok(); C = cells(rs)
+    per = collections.defaultdict(list)
+    for (f, t, sp), fm in C.items():
+        d = M.task_design(f, t)
+        if d is None: continue
+        for fam, (v, i) in fm.items(): per[(f, fam, d)].append(v)
+    byfam = collections.defaultdict(list)
+    for (f, fam, d), v in per.items(): byfam[fam].append((f, d, st.median(v)))
+    studies = sorted({k[0] for k in per}); ix = {f: n for n, f in enumerate(studies)}
+    O = ('single_time_point', 'repeated', 'end_anchored')
+    pa, pb, pd, pt = [], [], [], []
+    for fam, xs in byfam.items():
+        for a in range(len(xs)):
+            for b in range(a + 1, len(xs)):
+                if xs[a][0] == xs[b][0]: continue
+                k = tuple(sorted((xs[a][1], xs[b][1]), key=O.index))
+                pa.append(ix[xs[a][0]]); pb.append(ix[xs[b][0]]); pd.append(abs(xs[a][2] - xs[b][2])); pt.append(k)
+    pa, pb, pd = map(np.array, (pa, pb, pd)); types = sorted(set(pt), key=lambda k: (O.index(k[0]), O.index(k[1])))
+    tix = np.array([types.index(k) for k in pt])
+    rnd = np.random.default_rng(seed); res = collections.defaultdict(list)
+    for _ in range(B):
+        w = np.bincount(rnd.integers(0, len(studies), len(studies)), minlength=len(studies)).astype(float); pw = w[pa] * w[pb]
+        for j, k in enumerate(types): res[k].append(wmedian(pd[tix == j], pw[tix == j]))
+    out = {}
+    for j, k in enumerate(types):
+        m = tix == j
+        out['|'.join(k)] = dict(median=round(float(np.median(pd[m])), 3), lo=round(float(np.nanpercentile(res[k], 2.5)), 3), hi=round(float(np.nanpercentile(res[k], 97.5)), 3),
+                                pairs=int(m.sum()), studies=len({int(x) for x in np.r_[pa[m], pb[m]]}))
+    return out
+
 if __name__ == '__main__':
     r = compute(B=200 if '--quick' in sys.argv else 2000)
     if '--rows' in sys.argv:
