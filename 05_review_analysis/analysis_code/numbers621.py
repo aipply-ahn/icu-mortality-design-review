@@ -52,6 +52,45 @@ if os.path.exists(os.path.join(OUTD, 'value_source_check.jsonl')):
     for _l in open(os.path.join(OUTD, 'value_source_check.jsonl')):
         _o = json.loads(_l); VS[(_o['paper_id'], _o['item'], _o['design'], _o['value'])] = _o
 DIFFER = 'Coders differ (not classified)'
+# 2026-12-13 (differ_resolve.py): the unresolved figure cases (value classification differ, end-anchored record check differ,
+# field-level pending) settled by two AI rounds (both models the same figure labels) or by the author (판독결과_불일치.json ->
+# 'author'; author decisions are read last and win). Cases not in the file keep DIFFER / Pending as before.
+# Also settled the same way (user, 2026-12-13): task designs left 'coders differ' (unclassified), post-prediction input
+# 'coders differ', the post_info input window 'differ', the end_subtype end 'differ', and every field-level pending row.
+RES_V, RES_ER, RES_P, RES_D, RES_PI, RES_W, RES_ES = {}, {}, {}, {}, {}, {}, {}
+_RSP = os.path.join(OUTD, 'differ_resolution.json')
+if os.path.exists(_RSP) and not os.environ.get('NUMBERS621_NO_RESOLVE'):
+    _R = json.load(open(_RSP))
+    for _x in _R.get('ai', []) + _R.get('author', []):
+        if _x['kind'] == 'value': RES_V[(_x['paper_id'], _x['item'], _x['design'], _x['value'])] = _x
+        elif _x['kind'] == 'er': RES_ER[(_x['paper_id'], _x['k'])] = _x
+        elif _x['kind'] == 'design': RES_D[(_x['paper_id'], _x['unit'], _x['value'])] = _x
+        elif _x['kind'] == 'postinfo': RES_PI[(_x['paper_id'], _x['unit'], _x['value'])] = _x
+        elif _x['kind'] == 'window': RES_W[(_x['paper_id'], _x['index'])] = _x
+        elif _x['kind'] == 'endsub': RES_ES[_x['paper_id']] = _x
+        else: RES_P[(_x['paper_id'], _x['item'], _x['design'])] = _x
+RES_DESIGN_STUDIES = {k[0] for k in RES_D}
+for _o in A:   # task design values: the settled design replaces the 'coders differ' text (the earlier text is kept after it)
+    if _o['item'] != 'task.design': continue
+    for _t in _o.get('task_values') or []:
+        _k = (_o['paper_id'], _t.get('unit') or '', _t['value'])
+        if _k in RES_PI:
+            _its = RES_PI[_k]['labels'].get('items') or []
+            _t['value'] = _t['value'].replace('[post-prediction input: coders differ]', f"[post-prediction input: {', '.join(_its)}]" if _its else '[post-prediction input settled: none]')
+        if _k in RES_D:
+            _c = RES_D[_k]['labels']['*'][0]; _old = _t['value'].replace('coders differ', 'coders had differed').replace('other structure', 'other-structure')
+            if _c in ('single_time_point', 'repeated', 'end_anchored'): _t['value'] = f"{_c} [settled 2026-12-13, {RES_D[_k]['stage']}] {_old}"; _t['task_class'] = 'established'
+            elif _c == 'unclassified: other structure': _t['value'] = f"unclassified (other structure; settled 2026-12-13, {RES_D[_k]['stage']}) {_old}"
+            else: _t['value'] = f"unclassified (missing: input placement not established; settled 2026-12-13, {RES_D[_k]['stage']}) {_old}"
+
+
+def pend_res(f, item, test=None):
+    """Reporting class of a pending field settled by differ_resolve.py, or None."""
+    xs = [x for (a, b, _), x in RES_P.items() if a == f and b == item]
+    if not xs: return None
+    labs = [l for x in xs for l in x['labels']['*']]
+    if test is fit_all_train: return labs[0] if labs else 'not stated'
+    return 'stated' if any(l != 'not stated' for l in labs) else 'not stated'
 
 
 def vc(item, v, d, f=None, fn=None):
@@ -64,6 +103,8 @@ def vc(item, v, d, f=None, fn=None):
         if o and (o['agree'] or (o['claude']['cats'] and all(ai_labels(item, g, o['claude'], d) == ai_labels(item, g, o['codex'], d)
                                                              for g in ({fn, 'min_stay', 'max_stay'} if item == 'task.later_event_selection' else {fn})))):
             VC_USED[item, 'classified with the report (round 3)'] += 1; return dict(o['claude'], round=3)
+        x = RES_V.get((f, item, d, v))
+        if x: VC_USED[item, f"resolved ({x['stage']})"] += 1; return dict(cats=[], resolved=x['labels'], round='resolved', how=x['stage'])
         VC_USED[item, 'coders differ'] += 1; return 'differ'
     VC_USED[item, 'classified'] += 1; return r
 BY = collections.defaultdict(dict)
@@ -130,9 +171,115 @@ G = {f: sorted({d for d, _ in TASKS[f]}) for f in STUDIES}
 pending_design = [f for f in STUDIES if BY[f].get('task.design', {}).get('class') == 'pending']
 
 
+# ---------------------------------------------------------------- task linkage (V1 switch, 2026-12-14)
+# Re-adjudication plan step 02 (rewrite/round29/00_strategy, sections 2.2 and 10.2): values and AUROC rows are linked to
+# tasks by their unit label. Up to V0 (v28) the candidates were only the CLASSIFIED tasks, so a value or AUROC row of an
+# unclassified (or not counted) task of the same study was attached to a classified task, and a label that matched no task
+# fell back to every design group of the study.
+#   NUMBERS621_LINKAGE=v0  -> the old behaviour, unchanged (reproduces data version V0)
+#   NUMBERS621_LINKAGE=v1  -> (default) every coded task of the study, classified or not, is a candidate:
+#     - a value stays with the task(s) its label matches best; if that best match includes an unclassified / not-counted
+#       task, or tasks of different designs, or no task at all, the value is NOT linked (recorded in LINK_LOG, not counted);
+#     - explicit study-wide labels apply to every design group: a label with no task-specific word (empty, 'all tasks',
+#       'all models', see toks; unchanged rule) and a label whose task part is 'all tasks' (coders' 'task | model | dataset'
+#       form, e.g. 'all tasks | LSTM | MIMIC-III': in V0 these fell to the label-match fallback; in V1 their model or dataset
+#       words must not link them to one task); in a study whose coded tasks are ALL classified with ONE design, every
+#       value belongs to that design (there is no other task to receive it);
+#     - AUROC rows: same linkage, but a study-wide label is not used to give an AUROC row a design (a performance row is
+#       task-specific); rows linked to an unclassified task or ambiguous get no design (left out of Figure 4A and of
+#       levels 2/3, recorded as unattributed); exact duplicates of one source result are counted once (ladder621.rows_ok).
+LINKAGE = os.environ.get('NUMBERS621_LINKAGE', 'v1').lower()
+assert LINKAGE in ('v0', 'v1', 'v3'), LINKAGE
+ALLT = {}   # study -> every coded task.design entry, in Task-ID order (af1_build621 'Tasks'): tid, design (None if not classified), label, k
+for f in STUDIES:
+    o = BY[f].get('task.design') or {}; ests = {id(t) for t in est(o)}; k = 0; ALLT[f] = []
+    for n, t in enumerate(o.get('task_values') or [], 1):
+        c = first_cat(t['value'], DES); cl = id(t) in ests and c is not None and (f, c) not in GROUP_DROP
+        ALLT[f].append(dict(tid=f'{f}-T{n:02d}', design=c if cl else None, tu=(t.get('unit') or '') + ' ' + t['value'][:80], k=k if cl else None))
+        if cl: k += 1
+    assert k == len(TASKS[f]), f
+LINK_LOG = collections.Counter()   # (study, label, reason) -> calls, for the record (V1 only)
+
+# ---------------------------------------------------------------- data version V3 (2026-12-20, NUMBERS621_LINKAGE=v3)
+# Designs come from the rule-v13 coding (coding_v1/v3/tasks_v3.jsonl: two-AI fact extraction, code-derived designs, author
+# decisions). Every evaluated task is its own analysis task (duplicates are already merged in V3). Values of the temporal
+# items and the Figure 4 AUROC rows are linked to tasks by the V3 reference linkage (v13 labels L*, rows R<idx>); other values
+# keep the label rule of V1 over the V3 task designs.
+V3D = {'Start-anchored': 'single_time_point', 'Within-stay': 'repeated', 'End-anchored': 'end_anchored'}
+if LINKAGE == 'v3': DIFFER = 'Not stated'   # final round 2026-12-20: a coding disagreement left after the AI rounds is closed as not stated
+V3T, V3VL, V3AR, V3TIDX, V3VAR = {}, {}, {}, {}, set()
+if LINKAGE == 'v3':
+    _V3 = os.path.join(CV, 'v3')
+    for _l in open(os.path.join(_V3, 'tasks_v3.jsonl')):
+        _t = json.loads(_l)
+        if _t['status'] == 'evaluated':
+            V3T.setdefault(_t['study'], {})[_t['task']] = V3D.get(_t['design'])
+            if _t['variant']: V3VAR.add((_t['study'], _t['task']))   # sensitivity variants: design kept for linkage, not a task of their own
+    _Z = json.load(open(os.path.join(CV, 'v13_validation', 'results_step7.json')))
+    for _r in _Z['linkage_rows']:
+        if _r['kind'] == 'value label': V3VL[_r['study'], _r['label'].strip()] = (_r['reference_scope'], _r['reference_tasks'])
+    for _l in open(os.path.join(_V3, 'auroc_v3.jsonl')):
+        _r = json.loads(_l); V3AR.setdefault((_r['study'], _r['label'].strip()), set()).update(_r['tasks'] if _r['scope'] in ('one_task', 'several_tasks') else ['?'])
+    del _Z
+    for f in STUDIES:
+        old = {x['tid']: x['tu'] for x in ALLT[f]}; ts = V3T.get(f, {})
+        ALLT[f] = []; TASKS[f] = []; V3TIDX[f] = {}
+        for tid in sorted((t for t in ts if (f, t) not in V3VAR), key=lambda t: (t.startswith('NEW'), t)):
+            d = ts[tid]; k = len(TASKS[f]) if d else None
+            ALLT[f].append(dict(tid=tid if '-' in tid else f'{f}-{tid}', design=d, tu=old.get(tid, ''), k=k))
+            if d: V3TIDX[f][tid] = k; TASKS[f].append((d, old.get(tid, tid)))
+        ATASK[f] = list(range(1, len(TASKS[f]) + 1)); G[f] = sorted({d for d, _ in TASKS[f]})
+
+
+def v3_designs(f, tids):
+    """Designs of V3 tasks; None in the result when a task is not classified or not an evaluated task."""
+    return {V3T.get(f, {}).get(t) for t in tids}
+
+
+
+def best_tasks(f, unit):
+    """V1: coded tasks (all, classified or not) whose label best matches the value label (Jaccard of toks > 0); [] if none."""
+    u = toks(unit); sc = [(len(u & toks(x['tu'])) / (len(u | toks(x['tu'])) or 1), x) for x in ALLT[f]]
+    m = max([j for j, x in sc] or [0])
+    return [x for j, x in sc if j == m and j > 0]
+
+
+def study_wide_label(unit):
+    """V1: explicitly study-wide value label (see the switch comment above)."""
+    return not toks(unit) or bool(re.match(r'\s*all tasks\s*(\||$)', unit or '', re.I))
+
+
+def link_v1(f, unit, study_wide=True):
+    """V1: (design groups, reason). reason in task | single_design_study | study_wide | no_match | unclassified_task | ambiguous."""
+    gs = G[f]
+    if not gs: return [], 'no_classified_task'
+    if len(gs) == 1 and all(x['design'] for x in ALLT[f]): return gs, 'single_design_study'
+    if study_wide_label(unit): return (gs, 'study_wide') if study_wide else ([], 'study_wide_label_not_used')
+    hits = best_tasks(f, unit)
+    if not hits: return [], 'no_match'
+    ds = {x['design'] for x in hits}
+    if ds == {None}: return [], 'unclassified_task'
+    if None in ds or len(ds) > 1: return [], 'ambiguous'
+    return sorted(ds), 'task'
+
+
 def atask_of(f, unit):
     """(design, analysis-task number) of the coded task whose label best matches a performance-row task label, or None."""
     if not TASKS[f]: return None
+    if LINKAGE == 'v3':
+        tids = V3AR.get((f, (unit or '').strip()))
+        if tids is None:
+            if len(ALLT[f]) == 1 and ALLT[f][0]['design']: return TASKS[f][0][0], ATASK[f][0]
+            return None
+        if len(tids) != 1: return None
+        t = next(iter(tids)); d = V3T.get(f, {}).get(t)
+        return (d, V3TIDX[f][t] + 1) if d and t in V3TIDX[f] else None
+    if LINKAGE == 'v1':
+        if len(ALLT[f]) == 1: return TASKS[f][0][0], ATASK[f][0]   # the study's only coded task
+        hits = best_tasks(f, unit)
+        if not hits or any(x['design'] is None for x in hits): return None   # no match, or an unclassified task is (also) the best match
+        ids = {(x['design'], ATASK[f][x['k']]) for x in hits}
+        return ids.pop() if len(ids) == 1 else None
     if len(TASKS[f]) == 1: return TASKS[f][0][0], ATASK[f][0]
     u = toks(unit); sc = [(len(u & toks(tu)) / (len(u | toks(tu)) or 1), k) for k, (d, tu) in enumerate(TASKS[f])]
     m = max(sc)[0]; ks = [k for j, k in sc if j == m and j > 0]
@@ -141,7 +288,23 @@ def atask_of(f, unit):
     return ids.pop() if len(ids) == 1 else None
 
 
-def groups_of(f, unit):
+def groups_of(f, unit, study_wide=True):
+    if LINKAGE == 'v3':
+        k = (f, (unit or '').strip())
+        if k in V3VL:
+            scope, tids = V3VL[k]
+            if scope == 'all_tasks': gs = G[f] if study_wide else []
+            else:
+                ds = v3_designs(f, tids); gs = sorted(ds) if ds and None not in ds else []
+            if not gs and G[f]: LINK_LOG[(f, k[1], 'v3: ' + scope)] += 1
+            return gs
+        gs, why = link_v1(f, unit, study_wide)
+        if not gs and G[f]: LINK_LOG[(f, (unit or '').strip(), why)] += 1
+        return gs
+    if LINKAGE == 'v1':
+        gs, why = link_v1(f, unit, study_wide)
+        if not gs and G[f]: LINK_LOG[(f, (unit or '').strip(), why)] += 1
+        return gs
     gs = G[f]
     if len(gs) <= 1: return gs
     u = toks(unit); best = []
@@ -180,7 +343,9 @@ def er_override(item, f, d):
     if d != 'end_anchored' or item not in ER_LAB or f not in ER: return None
     k, m = ER_LAB[item]; r = ER[f][k]
     if f in OC[k]: return [OC_LAB]   # priority: outcome-conditioned > coders differ > count and placement (one category per study)
-    if not r['agree']: return [DIFFER]
+    if not r['agree']:
+        x = RES_ER.get((f, k))
+        return list(x['labels']['*']) if x else [DIFFER]
     return list(dict.fromkeys(m[c] for c in r['cats'] if c in m))
 
 
@@ -205,17 +370,21 @@ def per_group(item, classify, notstated='Not stated'):
             if eo is not None:
                 for c in eo:
                     if c != 'Not stated': seen[d].add(c); src[d, c].add('ai')
+            px = RES_P.get((f, item, d)) if (o or {}).get('class') == 'pending' else None
+            if px:
+                for c in px['labels']['*']: seen[d].add(c); src[d, c].add('ai')
             STUDY_SETS[(item, classify.__name__)][f, d] = set(seen[d])   # per-study categories (reconcile621.py)
             if seen[d]:
                 for c in seen[d]:
                     out[d][c] += 1
                     if src[d, c] == {'keyword'}: FALLBACK[item][d][c] += 1   # study counted in c only through the keyword rules
-            else: out[d]['Pending' if (o or {}).get('class') == 'pending' else notstated] += 1
+            else: out[d]['Pending' if (o or {}).get('class') == 'pending' and not px else notstated] += 1
     return out
 
 
 def ai_labels(item, fn, r, d):
     """Labels of numbers621 from the AI categories of value_classify.py."""
+    if r.get('resolved') is not None: return list(r['resolved'].get(fn if item == 'task.later_event_selection' else '*', []))
     c = set(r['cats']); h = r.get('hours'); g = lambda x: f'{float(x):g}'
     if item == 'task.risk_set':
         m = {'alive_in_icu_at_prediction': 'Alive and in the ICU at the prediction time', 'selected_by_information_after_prediction': 'Selected by information after the prediction time',
@@ -455,7 +624,9 @@ def status_share(item, test=None, studies=None):
     c = collections.Counter()
     for f in (STUDIES if studies is None else studies):
         o = BY[f].get(item, {}); vs = ' '.join(t['value'] for t in est(o)).lower()
-        if o.get('class') == 'pending': c['pending'] += 1
+        if o.get('class') == 'pending':
+            x = pend_res(f, item, test)
+            c['pending' if x is None else x] += 1
         elif test and vs: c[test(vs)] += 1
         elif vs: c['stated'] += 1
         else: c['not stated'] += 1
@@ -537,7 +708,12 @@ FAMS = {}
 
 
 def task_design(f, task):
-    gs = groups_of(f, task)
+    if LINKAGE == 'v3':
+        tids = V3AR.get((f, (task or '').strip()))
+        if tids is None: return None
+        ds = v3_designs(f, tids)
+        return ds.pop() if len(ds) == 1 else None
+    gs = groups_of(f, task, study_wide=False) if LINKAGE == 'v1' else groups_of(f, task)   # V1: no study-wide design for a performance row
     return gs[0] if len(gs) == 1 else None
 
 
@@ -579,6 +755,72 @@ def ladder(best):
     return (L1, C1), (L2, C2), (L3, C3)
 
 
+def v3_eval_records():
+    """Figure 3E categories per study and design from the V3 evaluations. End-anchored: one category per study in the order
+    outcome-dependent placement > several end-relative records > one record > not stated (as before)."""
+    V = os.path.join(CV, 'v3'); T = {(t['study'], t['task']): t for t in map(json.loads, open(os.path.join(V, 'tasks_v3.jsonl')))}
+    Z = json.load(open(os.path.join(CV, 'v13_validation', 'results_step7.json')))['reference']
+    SUM = ('max', 'mean', 'min', 'median', 'other')
+    sets = collections.defaultdict(set)
+    for e in map(json.loads, open(os.path.join(V, 'evaluations_v3.jsonl'))):
+        t = T[e['study'], e['task']]
+        if t['status'] != 'evaluated' or t['variant'] or t['design'] not in V3D: continue
+        d = V3D[t['design']]; r = Z[e['study']]['records'][f"{e['task']}#{e['n']}"]['record']; sel = r['F08b']['kind']; agg = r['F09']['kind']
+        if sel in ('coverage_not_stated', 'unknown', 'not_reported'): c = 'Not stated'
+        elif d == 'single_time_point': c = 'One summary per patient' if agg in SUM else 'One record per ICU stay' if sel in ('all', 'start_landmark', 'eligibility_restricted') else 'Another stated selection'
+        elif d == 'repeated': c = 'One summary per patient' if agg in SUM else 'Every prediction time' if sel in ('all', 'eligibility_restricted') else 'Selected prediction times' if sel.startswith('subset') else 'Another stated selection'
+        else:
+            c = (OC_LAB if 'outcome-conditioned' in e['flags'] else 'One summary per patient' if agg in SUM
+                 else 'Several records placed before the end of the stay' if sel == 'end_relative_range' else 'Only the record before the end of the stay')
+        sets[e['study'], d].add(c)
+    order = [OC_LAB, 'Several records placed before the end of the stay', 'One summary per patient', 'Only the record before the end of the stay', 'Not stated']
+    for k in list(sets):
+        if k[1] == 'end_anchored': sets[k] = {min(sets[k], key=order.index)}
+    P = {d: collections.Counter() for d in DES}
+    for (f, d), cs in sets.items():
+        for c in cs: P[d][c] += 1
+    return P, dict(sets)
+
+
+def v3_block():
+    """V3 (rule-v13) study-level facts by design: structures, flags (code-derived from the extracted facts of every evaluation),
+    reasons an evaluation stays unclassified, and the PhysioNet 2012 audit. Variant tasks (sensitivity analyses) are left out."""
+    V = os.path.join(CV, 'v3'); T = {(t['study'], t['task']): t for t in map(json.loads, open(os.path.join(V, 'tasks_v3.jsonl')))}
+    E = [e for e in map(json.loads, open(os.path.join(V, 'evaluations_v3.jsonl'))) if T[e['study'], e['task']]['status'] == 'evaluated' and not T[e['study'], e['task']]['variant']]
+    Z = json.load(open(os.path.join(CV, 'v13_validation', 'results_step7.json')))['reference']
+    out = {}
+    for d, key in (('Start-anchored', 'single_time_point'), ('Within-stay', 'repeated'), ('End-anchored', 'end_anchored')):
+        fl, stc = collections.defaultdict(set), collections.defaultdict(set)
+        for e in E:
+            if T[e['study'], e['task']]['design'] != d: continue
+            for x in e['flags']: fl[x].add(e['study'])
+            stc[e['structure'] or 'none'].add(e['study'])
+        out[key] = dict(studies=len({e['study'] for e in E if T[e['study'], e['task']]['design'] == d}),
+                        flags={k: len(v) for k, v in sorted(fl.items())}, structures={k: len(v) for k, v in sorted(stc.items())})
+    allf = collections.defaultdict(set)
+    for e in E:
+        for x in e['flags']: allf[x].add(e['study'])
+    out['all_flags'] = {k: len(v) for k, v in sorted(allf.items())}
+    def why(e):
+        r = Z[e['study']]['records'][f"{e['task']}#{e['n']}"]['record']; ws = r['F05_F06']
+        if r['F03']['operation'] in ('not_reported', 'other'):
+            if not ws: return 'prediction time and input window not reported'
+            if all(w['start']['anchor'] == 'other' and w['end']['anchor'] == 'other' for w in ws): return 'prediction time and window range not reported'
+            return 'prediction time not reported; window stated for some inputs only'
+        return 'placement stated but not supported by a quotation'
+    un = [e for e in E if e['design'] == 'Unclassified (missing)']
+    out['unclassified_evaluations'] = dict(collections.Counter(why(e) for e in un))
+    noc = [f for f in STUDIES if not G[f]]
+    order = ['prediction time and input window not reported', 'prediction time and window range not reported', 'prediction time not reported; window stated for some inputs only', 'placement stated but not supported by a quotation']
+    def swhy(f):   # the most informative reason over the study's unclassified evaluations
+        rs = {why(e) for e in un if e['study'] == f}
+        if not rs: return 'other structure or evaluations differ'
+        return max(rs, key=order.index)
+    out['unclassified_studies'] = dict(collections.Counter(swhy(f) for f in noc))
+    out['studies_with_task'] = sum(bool(G[f]) for f in STUDIES)
+    return out
+
+
 def main():
     N = {}
     # design
@@ -600,12 +842,20 @@ def main():
     def why(f):
         d = BY[f].get('task.design', {})
         if d.get('class') == 'pending': return 'pending'
-        if F9.get(f) == 'design_unresolved': return 'coders differ'
+        if F9.get(f) == 'design_unresolved' and f not in RES_DESIGN_STUDIES: return 'coders differ'
         vals = [(t.get('value') or '').lower() for t in d.get('task_values', [])]
         if any('coders differ' in v for v in vals): return 'coders differ'   # round 11: per-task disagreement
         if any('other structure' in v for v in vals): return 'other structure'
         return 'missing'
     N['unclassified_reason'] = dict(collections.Counter(why(f) for f in STUDIES if not G[f]))
+    if LINKAGE == 'v3':   # V3: reasons from the rule-v13 designs (other structure > missing); no 'coders differ' is left
+        _raw = collections.defaultdict(list)
+        for _l in open(os.path.join(CV, 'v3', 'tasks_v3.jsonl')):
+            _t = json.loads(_l)
+            if _t['status'] == 'evaluated' and not _t['variant']: _raw[_t['study']].append(_t['design'])
+        N['unclassified_reason'] = dict(collections.Counter('other structure' if 'Other structure' in _raw[f] else 'missing' for f in STUDIES if not G[f]))
+        N['tasks_unclassified'] = sum(d not in V3D for f in STUDIES for d in _raw[f])
+        N['unclassified_reason_tasks'] = dict(collections.Counter('other structure' if d == 'Other structure' else 'evaluations differ' if d == 'differs by evaluation' else 'missing' for f in STUDIES for d in _raw[f] if d not in V3D))
     # round 12b (author request 2026-12-12): among studies whose input placement could not be established ('missing'),
     # separate those where at least one model, in its independent counterexample search (unclassified_audit.py), reported
     # a timing statement for an input or proposed a design ('timing partly described, input construction not established')
@@ -644,6 +894,8 @@ def main():
     # validation route (strongest per study)
     route = lambda f: ' '.join(t['value'] for t in est(BY[f].get('validation.route'))).lower()
     def strongest(f):
+        xs = [x for (a, b, _), x in RES_P.items() if a == f and b == 'validation.route']
+        if xs and xs[-1]['labels']['*']: return xs[-1]['labels']['*'][0]
         r = route(f)
         if re.search(r'other_database|geographic_or_other_site', r): return 'another site or database'
         if 'temporal' in r: return 'later period'
@@ -665,6 +917,8 @@ def main():
     P['C'] = per_group('task.history', hist)
     P['D'] = death_combined()
     P['E'] = per_group('task.evaluation_records', evalrec)
+    if LINKAGE == 'v3':   # V3: evaluation records from the rule-v13 facts (F08b selection, F09 summary, outcome-conditioned placement)
+        P['E'], STUDY_SETS[('task.evaluation_records', 'evalrec')] = v3_eval_records()
     P['E_train'] = per_group('task.training_records', train_end, notstated='__none')
     P['F'] = per_group('task.record_clock_time', clock)
     # Table 1 row 'How the EHR data enter the model' (v11, 2026-11-26): grid width and filling method from the coded values
@@ -768,6 +1022,39 @@ def main():
                 'task.evaluation_records', 'processing.availability_at_prediction', 'task.design_purpose'}   # Figure 5 fields: keep the rule behind the text numbers
         TB[d] = dict(n=len(SS), items={fld: status_share(fld, None if (fld in ORIG and t is None) else TST[t], SS) for _, _, subs in TRI for _, fld, t in subs})
     for k, fld in [('availability', 'processing.availability_at_prediction'), ('risk_set', 'task.risk_set'), ('route', 'validation.route')]: assert TB['all']['items'][fld] == rep[k], k
+    # round 25d (user 2026-12-13): TRIPOD+AI items without a codebook item, coded afterwards by two AI systems
+    # (results/derived/search_v3/coding_v1/tripod_extra.py; reported | partial | not_reported | not_applicable | coders differ)
+    _TX = os.path.join(ROOT, 'results/derived/search_v3/coding_v1/tripod_extra/final.json')
+    if os.path.exists(_TX):
+        TX = json.load(open(_TX))['final']
+        # items 1 and 2 by the TRIPOD+AI adherence scoring rules (tripod_abstract.py: title i-iv, abstract i-xviii; Y/N/NA):
+        # title reported when every element is yes; abstract when every element is yes or NA; partly when some are yes
+        _TA = os.path.join(ROOT, 'results/derived/search_v3/coding_v1/tripod_abstract/final.json')
+        if os.path.exists(_TA):
+            TAF = json.load(open(_TA))['final']; N['tripod_abstract_elements'] = collections.Counter()
+            for f, o in TAF.items():
+                if not o or not TX.get(f): continue
+                for code, pre in (('1', 'T'), ('2', 'A')):
+                    els = {k: v['status'] for k, v in o.items() if k.startswith(pre)}
+                    if any(v == 'coders differ' for v in els.values()): st_ = 'coders differ'
+                    elif all(v in ('yes', 'not_applicable') for v in els.values()) and (pre == 'A' or all(v == 'yes' for v in els.values())): st_ = 'reported'
+                    elif any(v == 'yes' for v in els.values()): st_ = 'partial'
+                    else: st_ = 'not_reported'
+                    TX[f][code] = dict(status=st_, how='scoring rules')
+                for k, v in o.items():
+                    if v['status'] == 'yes': N['tripod_abstract_elements'][k] += 1
+        for d in ('all',) + DES:
+            SS = STUDIES if d == 'all' else [f for f in STUDIES if d in G[f]]
+            XC = {c for f in TX if TX[f] for c in TX[f]}
+            for c, nm, subs in TRI:
+                if subs and c not in XC: continue
+                cnt = collections.Counter()
+                for f in SS:
+                    tst = ((TX.get(f) or {}).get(c) or {}).get('status', 'missing')
+                    cnt[{'reported': 'stated', 'partial': 'partly', 'not_reported': 'not stated', 'not_applicable': 'not applicable', 'coders differ': 'pending'}.get(tst, 'missing')] += 1
+                TB[d]['items']['tripod:' + c] = dict(cnt)
+        TRI = [(c, nm, subs if not subs else ([({'16': 'Differences between development and evaluation data', '26': 'Limitations of the study (any)'}.get(c, nm), 'tripod:' + c, None)] + subs if 'tripod:' + c in TB['all']['items'] else subs)) if subs else (c, nm, [(nm, 'tripod:' + c, None)]) for c, nm, subs in TRI]
+        N['tripod_extra_coded'] = True
     N['tripod'] = dict(items=[dict(code=c, name=nm, subs=[dict(label=l, field=fld) for l, fld, _ in subs]) for c, nm, subs in TRI], by_design=TB)
     # metrics by design (study level)
     N['metrics_by_design'] = {d: dict(n=N['studies_by_design'][d],
@@ -806,7 +1093,7 @@ def main():
     N['end_subtype'] = dict(studies=len(_es), coders_differ=sum(not v['agree'] for v in _es.values()),
                             combos=dict(collections.Counter(' + '.join(v['subtypes']) for v in _es.values() if v['agree'])),
                             any={t: sum(v['agree'] and t in v['subtypes'] for v in _es.values()) for t in ('fixed_history', 'whole_stay')},
-                            end=dict(collections.Counter(v['end'] for v in _es.values())),
+                            end=dict(collections.Counter(RES_ES[f]['labels']['*'][0] if v['end'] == 'differ' and f in RES_ES else v['end'] for f, v in _es.items())),
                             not_checked=sorted(f for f in G if 'end_anchored' in G[f] and f not in ES))
     # round 11 item 1: post-prediction input (post_info.py), per task value tag '[post-prediction input: ...]'
     PIRE = re.compile(r'\[post-prediction input: ([^\]]+)\]')
@@ -822,7 +1109,7 @@ def main():
     PIJ = os.path.join(OUTD, 'post_info.json')
     if os.path.exists(PIJ):
         pj = json.load(open(PIJ)); allt = [t for v in pj.values() for t in v]
-        N['post_info']['checked'] = dict(studies=len(pj), tasks=len(allt), window=dict(collections.Counter(t['window'] for t in allt)))
+        N['post_info']['checked'] = dict(studies=len(pj), tasks=len(allt), window=dict(collections.Counter(RES_W[(t['study'], t['index'])]['labels']['*'][0] if t['window'] == 'differ' and (t['study'], t['index']) in RES_W else t['window'] for t in allt)))
     # round 11 item 3: analysis prediction tasks
     at = {(f, TASKS[f][k][0], ATASK[f][k]) for f in STUDIES for k in range(len(TASKS[f]))}
     N['analysis_tasks'] = dict(total=len(at), by_design=dict(collections.Counter(d for _, d, _ in at)), stale=TG_STALE,
@@ -830,12 +1117,20 @@ def main():
                                max_per_study=max(len({a for a in ATASK[f]}) for f in STUDIES),
                                top5_share=round(sum(sorted((len(set(ATASK[f])) for f in STUDIES), reverse=True)[:5]) / len(at), 3) if at else None,
                                studies_grouped=sum(len(set(ATASK[f])) < len(TASKS[f]) for f in STUDIES))
-    N['end_record_check'] = {k: dict(collections.Counter(' + '.join(v[k]['cats']) if v[k]['agree'] else 'coders differ' for v in ER.values())) for k in ('evaluation', 'training')}
+    _ERR = {k: {lab: c for c, lab in m.items()} for k, (_, m) in ((ER_LAB[i][0], ER_LAB[i]) for i in ER_LAB)}
+    _erc = lambda f, k: (' + '.join(_ERR[k].get(l, l) for l in RES_ER[(f, k)]['labels']['*']) or ('not_stated' if k == 'evaluation' else 'records_placed_otherwise')) if (f, k) in RES_ER else 'coders differ'
+    N['end_record_check'] = {k: dict(collections.Counter(' + '.join(v[k]['cats']) if v[k]['agree'] else _erc(f, k) for f, v in ER.items())) for k in ('evaluation', 'training')}
     N['scope_dropped_values'] = dict(SCOPE_DROPPED); N['scope_studies_with_drops'] = len([f for f in DROP if DROP[f]])
     N['keyword_only_studies'] = {it: {d: dict(c) for d, c in v.items()} for it, v in FALLBACK.items()}
     N['value_category_source'] = {f'{k[0]}|{k[1]}': v for k, v in sorted(VC_USED.items())}
     N['perf_pairs'] = json.load(open(os.path.join(R2, 'perf_pair_summary.json')))['summary']
-    N['pending_rows'] = sum(o['class'] == 'pending' for o in A); N['pending_studies'] = len({o['paper_id'] for o in A if o['class'] == 'pending'})
+    _PR = {(a, b) for a, b, _ in RES_P}
+    N['pending_rows_before_resolution'] = sum(o['class'] == 'pending' for o in A); N['pending_studies_before_resolution'] = len({o['paper_id'] for o in A if o['class'] == 'pending'})
+    N['pending_rows'] = sum(o['class'] == 'pending' and (o['paper_id'], o['item']) not in _PR for o in A)
+    N['pending_studies'] = len({o['paper_id'] for o in A if o['class'] == 'pending' and (o['paper_id'], o['item']) not in _PR})
+    _ALLR = [y for x in (RES_V, RES_ER, RES_P, RES_D, RES_PI, RES_W, RES_ES) for y in x.values()]
+    N['differ_resolution'] = dict(ai=sum(y['stage'] != 'author' for y in _ALLR), author=sum(y['stage'] == 'author' for y in _ALLR),
+                                  by_kind=dict(collections.Counter(f"{y['kind']}|{'author' if y['stage'] == 'author' else 'ai'}" for y in _ALLR)))
     # Round 22 (2026-12-12): purpose the report states for the timing of the prediction (task.design_purpose: early_prognosis,
     # repeated_monitoring, placed_before_end; coded and reconciled like the other items) against the temporal design of the
     # dataset, its evaluation records (Figure 3E) and selection on later information (Figure 3A). Study level, per design.
@@ -855,6 +1150,11 @@ def main():
             pa[d][lab] = {'studies': len(fs), 'evaluation_records': dict(ev),
                           'selected_by_later_information': sum(1 for f in fs if f in set(A_AFTER_STUDIES.get(d, [])))}
     N['purpose_alignment'] = pa
+    # V1 (2026-12-14): record of the task linkage (values and AUROC rows left unlinked, duplicates counted once)
+    if LINKAGE in ('v1', 'v3'):   # (no key in v0 mode, so that v0 reproduces the V0 file byte for byte)
+        N['linkage'] = dict(mode=LINKAGE, unlinked_value_labels_fig3=dict(collections.Counter(w for (f, u, w) in LINK_LOG)), unlinked_studies=len({f for (f, u, w) in LINK_LOG}),
+                            auroc_rows_deduplicated=len(LD.DEDUP))
+    if LINKAGE == 'v3': N['v3'] = v3_block()
     json.dump(N, open(os.path.join(OUTD, 'numbers621.json'), 'w'), indent=1, ensure_ascii=False)
     json.dump({'tasks': {f: TASKS[f] for f in STUDIES}, 'groups': G}, open(os.path.join(OUTD, 'design_groups621.json'), 'w'), ensure_ascii=False)
     print(json.dumps({k: N[k] for k in ('studies', 'tasks_classified', 'tasks_by_design', 'studies_by_design', 'studies_multi_design', 'tasks_unclassified', 'route_strongest', 'auroc_by_design', 'ladder', 'deep_vs_other')}, indent=1))

@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "extract_schema_v13.json",
+  "title": "Rule v13 fact-extraction record for one evaluated task",
+  "description": "Facts extracted by an AI system from one report for one evaluated task (task_id + evaluation_id). Fields record time operations and anchors only; the temporal design is derived by code (schema_design_v13.py). Unknown is never coerced to No: use not_reported, unclear or null.",
+  "type": "object",
+  "required": ["study_id", "task_id", "evaluation_id", "F01", "F02", "F03", "F04", "F05_F06", "F07", "F08a", "F08b", "F09", "F10", "F11", "F12", "F13", "F14"],
+  "additionalProperties": false,
+  "properties": {
+    "study_id": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "evaluation_id": {"type": "string", "minLength": 1},
+    "result": {
+      "description": "What the report gives for this evaluation (R01). Optional; absent = not assessed.",
+      "enum": ["numeric", "figure_or_qualitative", "none", "not_reported"]
+    },
+    "note": {"type": ["string", "null"]},
+
+    "F01": {
+      "description": "Start event S (R12).",
+      "type": "object", "additionalProperties": false, "required": ["kind", "label"],
+      "properties": {
+        "kind": {"enum": ["icu_admission", "hospital_admission", "other_event", "kind_not_stated", "not_reported"]},
+        "label": {"type": ["string", "null"]}
+      }
+    },
+    "F02": {
+      "description": "End event T and the source of its time.",
+      "type": "object", "additionalProperties": false, "required": ["kind", "time_source"],
+      "properties": {
+        "kind": {"enum": ["icu_end", "hospital_end", "death", "not_applicable", "not_reported"]},
+        "time_source": {"enum": ["recorded_discharge", "death_time", "other", "not_reported"]}
+      }
+    },
+    "F03": {
+      "description": "Record generation: the operation that places the records and its anchor. Never a design label.",
+      "type": "object", "additionalProperties": false,
+      "required": ["operation", "anchor", "offset_hours", "interval_hours", "clock_time", "clock_period_hours", "sampling_range", "independent_experiments"],
+      "properties": {
+        "operation": {"enum": ["fixed_offset", "first_observation", "observation_count", "random_sampling", "periodic_update", "event_update", "fixed_clock", "whole_period", "other", "not_reported"]},
+        "anchor": {"$ref": "#/$defs/gen_anchor"},
+        "offset_hours": {"$ref": "#/$defs/hours"},
+        "interval_hours": {"$ref": "#/$defs/hours"},
+        "clock_time": {"anyOf": [{"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"}, {"type": "null"}]},
+        "clock_period_hours": {"$ref": "#/$defs/hours"},
+        "sampling_range": {"anyOf": [{"$ref": "#/$defs/range"}, {"type": "null"}]},
+        "independent_experiments": {"type": ["boolean", "null"], "description": "true: separate experiments per landmark; false: one update protocol for the same patients; null: not stated or not applicable."},
+        "outcome_conditioned": {
+          "description": "Decedents and survivors placed by different rules (R10).",
+          "type": "object", "additionalProperties": false, "required": ["applies"],
+          "properties": {
+            "applies": {"$ref": "#/$defs/status"},
+            "decedents": {"type": ["string", "null"]},
+            "survivors": {"type": ["string", "null"]}
+          }
+        },
+        "time_of_day_by_outcome": {"$ref": "#/$defs/status", "description": "Whether the report examined the clock-time distribution of records by outcome."}
+      }
+    },
+    "F04": {
+      "description": "Reported prediction time and acquisition bound, stored apart (R14).",
+      "type": "object", "additionalProperties": false, "required": ["reported_prediction_time", "acquisition_bound_hours"],
+      "properties": {
+        "reported_prediction_time": {
+          "anyOf": [{"type": "null"}, {
+            "type": "object", "additionalProperties": false, "required": ["value_hours", "anchor", "kind", "printed"],
+            "properties": {
+              "value_hours": {"$ref": "#/$defs/hours"},
+              "max_hours": {"$ref": "#/$defs/hours"},
+              "anchor": {"enum": ["S", "T", "other", "not_reported"]},
+              "kind": {"enum": ["exact", "range", "acquisition_bound", "minimum_offset"]},
+              "printed": {"type": "boolean"}
+            }
+          }]
+        },
+        "acquisition_bound_hours": {"$ref": "#/$defs/hours"}
+      }
+    },
+    "F05_F06": {
+      "description": "Observation windows of the record, one per modality or variable range when they differ (R17).",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["modality", "start", "end", "nominal", "truncated_by_end", "task_level"],
+        "properties": {
+          "modality": {"type": "string", "minLength": 1},
+          "start": {"$ref": "#/$defs/win_point"},
+          "end": {"$ref": "#/$defs/win_point"},
+          "nominal": {"type": "boolean"},
+          "truncated_by_end": {"type": "boolean"},
+          "task_level": {"type": "boolean"}
+        }
+      }
+    },
+    "F07": {
+      "description": "Sampling or update rule as stated.",
+      "type": "object", "additionalProperties": false, "required": ["kind", "range", "n_records"],
+      "properties": {
+        "kind": {"enum": ["none", "random", "regular", "event", "fixed_clock", "observation_order", "not_reported"]},
+        "range": {"anyOf": [{"$ref": "#/$defs/range"}, {"type": "null"}]},
+        "n_records": {"anyOf": [{"type": "integer", "minimum": 1}, {"type": "string"}, {"type": "null"}]}
+      }
+    },
+    "F08a": {"$ref": "#/$defs/selection", "description": "Training record selection (R_train)."},
+    "F08b": {"$ref": "#/$defs/selection", "description": "Evaluation record selection (R_eval); decides the design."},
+    "F09": {
+      "description": "Score aggregation over a patient's records. Record selection (last record) belongs to F08, not here.",
+      "type": "object", "additionalProperties": false, "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["none", "max", "mean", "min", "median", "other", "not_reported"]},
+        "label": {"type": ["string", "null"]}
+      }
+    },
+    "F10": {
+      "description": "Outcome window u, v.",
+      "type": "object", "additionalProperties": false, "required": ["start", "end", "scope", "censoring"],
+      "properties": {
+        "start": {"$ref": "#/$defs/out_point"},
+        "end": {"anyOf": [{"$ref": "#/$defs/out_point"}, {"type": "null"}]},
+        "scope": {"enum": ["icu", "hospital", "fixed_days", "other"]},
+        "censoring": {"type": ["string", "null"]},
+        "outcome_type": {"enum": ["binary", "time_to_event", "other", "not_reported"]}
+      }
+    },
+    "F11": {
+      "description": "Eligibility conditions, one item each (R18).",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["quantity", "operator", "value_hours", "anchor", "scope"],
+        "properties": {
+          "quantity": {"enum": ["icu_los", "hospital_los", "ehr_coverage", "age", "alive_at_t", "other"]},
+          "operator": {"enum": [">=", ">", "<=", "<", "="]},
+          "value_hours": {"$ref": "#/$defs/hours"},
+          "anchor": {"enum": ["S", "T", "t", "other", "not_reported"]},
+          "scope": {"enum": ["training", "evaluation", "both", "not_reported"]},
+          "label": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "F12": {
+      "description": "Input availability (R08).",
+      "type": "object", "additionalProperties": false, "required": ["end_dependent_inputs", "post_prediction_processing", "result_time_used"],
+      "properties": {
+        "end_dependent_inputs": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["name", "availability"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "availability": {"enum": ["at_end", "after_end", "unknown"]}
+            }
+          }
+        },
+        "post_prediction_processing": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "result_time_used": {"enum": ["yes", "no", "not_reported"]}
+      }
+    },
+    "F13": {
+      "description": "Evidence quotations with location IDs of the structured full text.",
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["field", "quote", "location_id"],
+        "properties": {
+          "field": {"$ref": "#/$defs/field_name"},
+          "quote": {"type": "string"},
+          "location_id": {"type": "string"}
+        }
+      }
+    },
+    "F14": {
+      "description": "Per field: evidence_type and status, two independent properties (R05, R19).",
+      "type": "object",
+      "required": ["F01", "F02", "F03", "F04", "F05_F06", "F07", "F08a", "F08b", "F09", "F10", "F11", "F12"],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(F01|F02|F03|F04|F05_F06|F07|F08a|F08b|F09|F10|F11|F12)$": {
+          "type": "object", "additionalProperties": false, "required": ["evidence_type", "status"],
+          "properties": {
+            "evidence_type": {"enum": ["explicit", "structural", "protocol", "insufficient"]},
+            "status": {"$ref": "#/$defs/status"}
+          }
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "hours": {"type": ["number", "null"]},
+    "status": {"enum": ["yes", "no", "not_reported", "unclear", "not_applicable", "not_assessed", "coders_differ"]},
+    "gen_anchor": {"enum": ["S", "T", "record", "calendar", "other", "not_reported"]},
+    "point": {
+      "type": "object", "additionalProperties": false, "required": ["anchor", "offset_hours"],
+      "properties": {
+        "anchor": {"enum": ["S", "T", "other", "not_reported"]},
+        "offset_hours": {"$ref": "#/$defs/hours"}
+      }
+    },
+    "range": {
+      "type": "object", "additionalProperties": false, "required": ["from", "to"],
+      "properties": {"from": {"$ref": "#/$defs/point"}, "to": {"$ref": "#/$defs/point"}}
+    },
+    "win_point": {
+      "type": "object", "additionalProperties": false, "required": ["anchor", "offset_hours"],
+      "properties": {
+        "anchor": {"enum": ["S", "T", "t", "other"]},
+        "offset_hours": {"$ref": "#/$defs/hours"}
+      }
+    },
+    "out_point": {
+      "type": "object", "additionalProperties": false, "required": ["anchor", "offset_hours"],
+      "properties": {
+        "anchor": {"enum": ["S", "T", "t", "other", "not_reported"]},
+        "offset_hours": {"$ref": "#/$defs/hours"}
+      }
+    },
+    "selection": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "offset_hours", "exclude_last_hours"],
+      "properties": {
+        "kind": {"enum": ["all", "subset_random", "subset_regular", "start_landmark", "end_relative_last", "end_relative_range", "exclude_last_hours", "eligibility_restricted", "coverage_not_stated", "unknown"]},
+        "offset_hours": {"$ref": "#/$defs/hours", "description": "Landmark (start_landmark, from S) or range length (end_relative_range, before T)."},
+        "exclude_last_hours": {"$ref": "#/$defs/hours"},
+        "label": {"type": ["string", "null"]}
+      }
+    },
+    "field_name": {"enum": ["F01", "F02", "F03", "F04", "F05_F06", "F07", "F08a", "F08b", "F09", "F10", "F11", "F12", "result"]}
+  }
+}

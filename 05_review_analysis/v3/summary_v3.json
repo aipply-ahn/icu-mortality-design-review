@@ -1,0 +1,84 @@
+{
+ "studies": 621,
+ "task_status": {
+  "evaluated": 1498,
+  "duplicate_of_other_task": 69,
+  "open": 4,
+  "not_a_task_of_this_report": 27,
+  "not_evaluated_no_result": 13
+ },
+ "task_design": {
+  "Start-anchored": 709,
+  "Unclassified (missing)": 363,
+  "Within-stay": 132,
+  "End-anchored": 233,
+  "differs by evaluation": 11,
+  "Other structure": 12,
+  "Not an evaluated task": 5
+ },
+ "task_design_with_variants": {
+  "Start-anchored": 741,
+  "Unclassified (missing)": 364,
+  "Within-stay": 132,
+  "End-anchored": 233,
+  "differs by evaluation": 11,
+  "Other structure": 12,
+  "Not an evaluated task": 5
+ },
+ "evaluation_design": {
+  "Start-anchored": 1009,
+  "Unclassified (missing)": 435,
+  "Within-stay": 156,
+  "End-anchored": 273,
+  "Other structure": 15,
+  "Not an evaluated task": 11
+ },
+ "studies_with_design": {
+  "Start-anchored": 377,
+  "Within-stay": 50,
+  "End-anchored": 73,
+  "Unclassified (missing)": 206,
+  "Other structure": 6
+ },
+ "studies_with_open_items": 0,
+ "auroc_rows_by_design": {
+  "Start-anchored": 3924,
+  "Unclassified (missing)": 1025,
+  "Within-stay": 205,
+  "End-anchored": 440,
+  "Other structure": 24,
+  "None": 18,
+  "differs by evaluation": 90,
+  "['End-anchored', 'Unclassified (missing)']": 10
+ },
+ "auroc_rows_design_changed_from_v1": 381,
+ "flags": {
+  "end-dependent input (unclear)": 282,
+  "start window truncated by the end": 120,
+  "no numeric result": 244,
+  "post-prediction input": 163,
+  "end-dependent input": 99,
+  "evaluation coverage not stated": 46,
+  "whole stay": 67,
+  "patient-level score summary": 21,
+  "outcome-conditioned": 61,
+  "mixed window": 30,
+  "mixed window (unclear)": 36
+ },
+ "physionet2012": {
+  "Start-anchored at S+48": 92,
+  "Within-stay": 12,
+  "Unclassified": 29,
+  "Start-anchored, other time": 109,
+  "End-anchored": 33
+ },
+ "checks": {
+  "re-derived design same": 1910,
+  "NEW task with records -> evaluated": 211,
+  "records kept out: task duplicate_of_other_task": 2,
+  "records kept out: task not_a_task_of_this_report": 8,
+  "records kept out: task open": 1,
+  "AUROC rows": 5736
+ },
+ "problems": 0
+}

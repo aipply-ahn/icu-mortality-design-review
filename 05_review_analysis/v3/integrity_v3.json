@@ -1,0 +1,11 @@
+{
+ "checks": {
+  "re-derived design same": 1910,
+  "NEW task with records -> evaluated": 211,
+  "records kept out: task duplicate_of_other_task": 2,
+  "records kept out: task not_a_task_of_this_report": 8,
+  "records kept out: task open": 1,
+  "AUROC rows": 5736
+ },
+ "problems": []
+}

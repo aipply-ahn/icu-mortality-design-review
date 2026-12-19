@@ -31,24 +31,57 @@ R2 = M.R2
 def rows_ok():
     xs = [json.loads(l) for l in open(os.path.join(R2, 'perf_rows_analysis.jsonl'))]
     D = json.load(open(os.path.join(R2, 'task_scope_drop.json'))) if os.path.exists(os.path.join(R2, 'task_scope_drop.json')) else {}
-    bad = set()
+    bad, checked = set(), set()
     for vf in ('ladder_verify.jsonl', 'perf_row_check.jsonl'):   # second file: v11 review check of every used row
         vf = os.path.join(R2, vf)
         if os.path.exists(vf):
             for l in open(vf):
                 o = json.loads(l)
                 if not o['verified']: bad.add(o['idx'])
+                checked.add(o['idx'])
     out = []
     for i, x in enumerate(xs):
         if x.get('dup_drop') or not M.AU(x['metric']) or x['subgroup'] or x['metric_kind'] != 'estimate' or x['analysis'] not in ('main', 'comparator'): continue
         if x['dataset_role'] != 'internal' or i in bad or M.SCORES.search(x['model'] or ''): continue
+        if M.LINKAGE == 'v3' and i not in checked: continue   # V3: only rows that both models checked against the report
         d = set(D.get(x['paper_id'], []))
         if d and (x['task'] in d or x['dataset_or_split'] in d or f"{x['task']} | {x['dataset_or_split']}" in d): continue
         v = M.num(x['estimate'] or x['value'])
         if v is None: continue
         F = M.FAMS.setdefault(x['paper_id'], M.families(x['paper_id'])); fam = M.fam_of(x['model'], F)
         if fam: out.append((i, x, fam, v))
+    if M.LINKAGE in ('v1', 'v3'):   # V1 (2026-12-14): one source result counted once (see same_result)
+        kept = collections.defaultdict(list); keep = []
+        for r in out:
+            k = dedup_key(r[1], r[3])
+            twin = next((j for j, y in kept[k] if same_result(y, r[1])), None) if k else None
+            if twin is None:
+                keep.append(r)
+                if k: kept[k].append((r[0], r[1]))
+            else: DEDUP[r[0]] = twin
+        out = keep
     return out
+
+
+DEDUP = {}   # V1: dropped row index -> kept row index (same source result)
+PAIR = {'claude_only', 'codex_only'}
+
+
+def dedup_key(x, v):
+    """V1: study, evidence ID (table cell or paragraph of the transcribed report), model, AUROC value (numeric, so '0.892' and
+    '0.892 [0.888, 0.897]' are one value); None without an evidence ID (never merged). Every row here is an AUROC estimate
+    (rows_ok), so the metric wording ('AUC', 'AUROC (AUC)') is not part of the key."""
+    if not (x.get('evidence_id') or '').strip(): return None
+    return (x['paper_id'], x['evidence_id'].strip(), ' '.join((x['model'] or '').lower().split()), round(v, 4))
+
+
+def same_result(a, b):
+    """V1: two rows with one dedup_key are one source result when the split text is the same, or when they are the two
+    coders' separate extractions of it (one claude_only, one codex_only row: the split is then the same cell written in
+    other words, e.g. '5-fold CV held-out folds' / 'five-fold cross-validation'). Rows of one coder with different splits
+    (e.g. dataset B and dataset C sharing a value in one paragraph) stay separate."""
+    norm = lambda y: ' '.join((y.get('dataset_or_split') or '').lower().split())
+    return norm(a) == norm(b) or {a.get('source'), b.get('source')} == PAIR
 
 
 def canon(rs):
@@ -206,7 +239,7 @@ if __name__ == '__main__':
     r = compute(B=200 if '--quick' in sys.argv else 2000)
     if '--rows' in sys.argv:
         xs = [json.loads(l) for l in open(os.path.join(R2, 'perf_rows_analysis.jsonl'))]
-        with open(os.path.join(R2, 'ladder_rows.jsonl'), 'w') as fo:
+        with open(os.environ.get('LADDER_ROWS_FILE') or os.path.join(R2, 'ladder_rows.jsonl'), 'w') as fo:   # V1 run: written to the data-version folder
             for i in r['used']: fo.write(json.dumps(dict(idx=i, **{k: xs[i][k] for k in ('paper_id', 'task', 'model', 'dataset_role', 'dataset_or_split', 'metric', 'value', 'ci', 'evidence_id', 'source')}), ensure_ascii=False) + '\n')
     print(json.dumps(dict(ladder=r['ladder'], deep=r['deep'], studies=r['studies'], tasks=r['tasks'], rows=r['rows'], used=len(r['used']),
                           by_design={d: dict(n=len(v), median=round(st.median(v), 3)) for d, v in r['by_design'].items()}), indent=1))

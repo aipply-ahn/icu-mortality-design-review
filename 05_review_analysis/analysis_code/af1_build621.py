@@ -12,7 +12,7 @@ import collections, csv, json, os, re, statistics as st, sys
 os.environ.setdefault('CODING_ITEMS', 'v2')
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ROOT = '/data2/project/ahnbi_c2/paper_EHR_survival_review'
-OUT = os.path.join(ROOT, 'paper/Additional_File_1_studies_and_tasks.xlsx')
+OUT = os.environ.get('AF1_OUT') or os.path.join(ROOT, 'paper/Additional_File_1_studies_and_tasks.xlsx')   # V1 (2026-12-14): AF1_OUT writes a data-version copy elsewhere
 S3 = os.path.join(ROOT, 'results/derived/search_v3')
 GEN = os.path.join(ROOT, 'paper/src/generated621')
 DES = ('single_time_point', 'repeated', 'end_anchored')
@@ -73,7 +73,23 @@ def build():
 
     # ---------------------------------------------------------- tasks (task.design entries) and task IDs
     task_rows = []; TID = {}   # (f, index in TASKS[f]) -> task id
-    for f in STUDIES:
+    if M.LINKAGE == 'v3':   # V3 (final round 2026-12-20): tasks of the rule-v13 re-extraction; each classified task is its own analysis task
+        V3DIR = os.path.join(M.CV, 'v3'); T3 = {}; EV3 = collections.defaultdict(list)
+        for l in open(os.path.join(V3DIR, 'tasks_v3.jsonl')):
+            t = json.loads(l); T3[t['study'], t['task']] = t
+        for l in open(os.path.join(V3DIR, 'evaluations_v3.jsonl')):
+            e = json.loads(l); EV3[e['study'], e['task']].append(e)
+    for f in (STUDIES if M.LINKAGE == 'v3' else ()):
+        for x in M.ALLT[f]:
+            key = next(k for k in ((f, x['tid']), (f, x['tid'].split('-', 1)[1])) if k in T3); t = T3[key]; evs = EV3.get(key, [])
+            classified = x['k'] is not None
+            if classified: TID[(f, x['k'])] = x['tid']
+            pinfo = j(dict.fromkeys(fl for e in evs for fl in e['flags'] if 'post-prediction' in fl or 'end-dependent input' in fl))
+            task_rows.append(dict(f=f, tid=x['tid'], atid=f"{f}-A{x['k'] + 1:02d}" if classified else '', pinfo=pinfo, unit=x['tu'] or '',
+                                  value=f"{t['design']} (evaluations: {j(t['evaluation_designs'])})", tclass=t['status'],
+                                  design=GN[x['design']] if classified else 'Unclassified', counted='yes' if classified else 'no',
+                                  uncl='no' if classified else 'yes', ev=j(dict.fromkeys(e['evaluation_id'] for e in evs))))
+    for f in (() if M.LINKAGE == 'v3' else STUDIES):
         o = BY[f].get('task.design') or {}; k = 0; n = 0
         for t in o.get('task_values') or []:
             n += 1; tid = f'{f}-T{n:02d}'
@@ -90,12 +106,16 @@ def build():
 
     def matched_tasks(f, unit, d):
         """Task IDs of design d whose label best matches the value label (the Jaccard rule of numbers621.groups_of)."""
+        if M.LINKAGE in ('v1', 'v3'):   # V1: candidates are all coded tasks; groups_of has already left out unclassified / ambiguous matches
+            ids = [] if M.study_wide_label(unit) else [x['tid'] for x in M.best_tasks(f, unit) if x['design'] == d]
+            return ids or [x['tid'] for x in M.ALLT[f] if x['design'] == d]   # study-wide label or single-design study
         u = M.toks(unit); best = [(len(u & M.toks(tu)) / (len(u | M.toks(tu)) or 1), i) for i, (dd, tu) in enumerate(TASKS[f])]
         m = max(best)[0] if best else 0
         ids = [TID[(f, i)] for jj, i in best if (jj == m and jj > 0) and TASKS[f][i][0] == d]
         return ids or [TID[(f, i)] for i, (dd, tu) in enumerate(TASKS[f]) if dd == d]
 
     # ---------------------------------------------------------- per-value and per-study categories (mirrors numbers621.per_group)
+    V3E = M.v3_eval_records()[1] if M.LINKAGE == 'v3' else {}   # V3 Figure 3E sets by (study, design)
     val_rows = []; stud = {}   # (comp, f, d) -> (cats list, {cat: sources})
     task_cat = collections.defaultdict(lambda: collections.defaultdict(list))   # (tid, item) -> lists
     for comp, panel, item, cls, ns in COMP:
@@ -104,6 +124,10 @@ def build():
             seen = collections.defaultdict(list); src = collections.defaultdict(set)
             o = BY[f].get(item)
             for t in est(o):
+                if M.LINKAGE in ('v1', 'v3') and not M.groups_of(f, t.get('unit')):   # V1: value not linked to a classified task -> recorded, not counted
+                    why = M.link_v1(f, t.get('unit'))[1]
+                    val_rows.append(dict(f=f, comp=comp, panel=panel, item=item, unit=t.get('unit') or '', value=t['value'], d='Not linked (not counted)',
+                                         cats='(not counted)', how='not linked: ' + why.replace('_', ' '), tasks=j(x['tid'] for x in M.best_tasks(f, t.get('unit') or '')), ev=j(o.get('evidence_ids') or [])))
                 for d in M.groups_of(f, t.get('unit')):
                     if M.er_override(item, f, d) is not None: continue
                     r = M.vc(item, t['value'], d, f, cls.__name__)
@@ -127,9 +151,16 @@ def build():
                         src[d, c].add('coders differ (end-anchored record check)' if c == M.DIFFER else 'outcome-conditioned selection (outcome_conditioned.json, source check of both coders\' quotes)' if c == M.OC_LAB else 'end-anchored record check')
                     val_rows.append(dict(f=f, comp=comp, panel=panel, item=item, unit='(study, end-anchored tasks)', value='end_record_check.json: ' + json.dumps({w: M.ER[f][M.ER_LAB[item][0]][w]['cats'] for w in ('claude', 'codex')}),
                                          d=GN[d], cats=j(eo) if eo else '(no category)', how='end-anchored record check', tasks=j(matched_tasks(f, '', d)), ev=''))
+                px = M.RES_P.get((f, item, d)) if (o or {}).get('class') == 'pending' else None   # pending field resolved by the AI rounds (numbers621.per_group)
+                if px:
+                    for c in px['labels']['*']:
+                        if c not in seen[d]: seen[d].append(c)
+                        src[d, c].add('pending field resolved (both AIs, from the report)')
+                if M.LINKAGE == 'v3' and comp == 'E_eval':   # V3: Figure 3E from the rule-v13 facts of the evaluations (numbers621.v3_eval_records)
+                    seen[d] = sorted(V3E.get((f, d), set())); src = collections.defaultdict(set, {(d, c): {'final extraction (rule v13, data version V3)'} for c in seen[d]})
                 if seen[d]: stud[(comp, f, d)] = (seen[d], {c: j(sorted(src[d, c])) for c in seen[d]})
                 else:
-                    c = 'Pending' if (o or {}).get('class') == 'pending' else ns
+                    c = 'Pending' if (o or {}).get('class') == 'pending' and not px else ns
                     stud[(comp, f, d)] = ([c], {c: 'pending' if c == 'Pending' else 'not stated' if c == 'Not stated' else ''})
 
     # ---------------------------------------------------------- study-level values (rules of numbers621.main)
@@ -142,6 +173,8 @@ def build():
     route = lambda f: ' '.join(t['value'] for t in est(BY[f].get('validation.route'))).lower()
 
     def strongest(f):
+        xs = [x for (a, b, _), x in M.RES_P.items() if a == f and b == 'validation.route']   # pending field settled (numbers621.strongest)
+        if xs and xs[-1]['labels']['*']: return xs[-1]['labels']['*'][0]
         r = route(f)
         if re.search(r'other_database|geographic_or_other_site', r): return 'another site or database'
         if 'temporal' in r: return 'later period'
@@ -152,7 +185,9 @@ def build():
 
     def status(f, item, test=None):
         o = BY[f].get(item, {}); vs = ' '.join(t['value'] for t in est(o)).lower()
-        if o.get('class') == 'pending': return 'pending'
+        if o.get('class') == 'pending':
+            x = M.pend_res(f, item, test)   # pending field settled (numbers621.status_share)
+            return 'pending' if x is None else x
         if test and vs: return test(vs)
         return 'stated' if vs else 'not stated'
     REP = [('risk_set', 'task.risk_set', None), ('prediction_time', 'task.prediction_time', None), ('history', 'task.history', None), ('death', 'outcome.event_scope', None),
@@ -172,19 +207,20 @@ def build():
     IX = {i: (x, fam, v) for i, x, fam, v in rs}
     RC = {o['idx']: o for o in map(json.loads, open(os.path.join(M.R2, 'perf_row_check.jsonl')))}
     LV = {o['idx']: o for o in map(json.loads, open(os.path.join(M.R2, 'ladder_verify.jsonl')))}
-    used_file = [json.loads(l)['idx'] for l in open(os.path.join(M.R2, 'ladder_rows.jsonl'))]
+    used_file = [json.loads(l)['idx'] for l in open(os.environ.get('LADDER_ROWS_FILE') or os.path.join(M.R2, 'ladder_rows.jsonl'))]   # V1 run: the V1 rows file
     au_rows = []; cell_id = {}
     for (f, t, sp), fm in sorted(C.items()):
         cid = cell_id.setdefault((f, t, sp), f'C{len(cell_id) + 1:04d}')
         d = M.task_design(f, t); s = LD.setting(f, t)
         _a = M.atask_of(f, t); at = f'{f}-A{_a[1]:02d}' if _a else f'{f} | {t}'; ad = _a[0] if _a else d
+        _nd = 'No single classified design' if M.LINKAGE == 'v0' or not M.G[f] else 'Not attributed: ' + M.link_v1(f, t, study_wide=False)[1].replace('_', ' ')   # V1 record
         for fam, (v, i) in sorted(fm.items()):
             x = IX[i][0]; rc = RC.get(i); lv = LV.get(i)
-            au_rows.append(dict(idx=i, f=f, task=x['task'], at=at, ad=GN[ad] if ad else 'No single classified design', split=x['dataset_or_split'], cell=cid, model=x['model'], fam=fam, deep='yes' if fam in M.DEEP else 'no',
+            au_rows.append(dict(idx=i, f=f, task=x['task'], at=at, ad=GN[ad] if ad else _nd, split=x['dataset_or_split'], cell=cid, model=x['model'], fam=fam, deep='yes' if fam in M.DEEP else 'no',
                                 metric=x['metric'], printed=x['estimate'] or x['value'], ci=x.get('ci') or '', v=round(v, 6), ev=x.get('evidence_id') or '', src=x.get('source') or '',
                                 rc=('verified' if rc['verified'] else 'failed') + f" ({rc['source']})" if rc else 'not checked',
                                 lv=('verified' if lv['verified'] else 'failed') if lv else 'not in this check',
-                                d=GN[d] if d else 'No single classified design', s={'single': 'single-time-point', 'monitoring': 'monitoring-oriented'}.get(s, 'not assigned'),
+                                d=GN[d] if d else _nd, s={'single': 'single-time-point', 'monitoring': 'monitoring-oriented'}.get(s, 'not assigned'),
                                 ncell=len(fm), o=LD.outcome_of(t) or '', et=LD.evaltype_of(sp) or '', db=LD.db_of(sp, t) or ''))
     assert sorted(r['idx'] for r in au_rows) == sorted(used_file), 'AUROC rows differ from ladder_rows.jsonl'
 
@@ -272,12 +308,12 @@ def build():
 
     cols = [('Study ID', 'Study'), ('Component', 'Analysis component (see Reproduce): A_risk, A_later, A_minstay, A_maxstay, B_time, B_schedule, B_endgap, C_history, D_scope, D_horizon, E_eval, E_train, F_clock, T1_grid, T1_fill'),
             ('Panel', 'Figure 3 panel or Table 1 row fed by the component'), ('Item', 'Coded field'), ('Unit label', 'Label of the coded value (task, model or dataset as written by the coders)'),
-            ('Coded value', 'Coded value (contains the quoted report text)'), ('Design group', 'Design group the value is assigned to (the group whose task label matches best; all groups of the study when none matches)'),
+            ('Coded value', 'Coded value (contains the quoted report text)'), ('Design group', 'Design group the value is assigned to (the group whose task label matches best; all groups of the study when none matches)' if M.LINKAGE == 'v0' else "Design group the value is assigned to: the design of the coded task(s), classified or not, whose label matches best; all groups of the study for a study-wide label (no task-specific word) or when all of the study's coded tasks have one design; 'Not linked (not counted)' when the best match is an unclassified or not-counted task, tasks of different designs, or no task (V1 linkage, 2026-12-14)"),
             ('Categories', "Categories assigned (several possible); '(no category)' = value gives no category in this component"),
             ('Category source', 'classified (both AIs, from the coded text) / classified with the report (round 3, both AIs after reading the report) / end-anchored record check (evaluation and training records of end-anchored tasks, both AIs after reading the report, count and placement judged separately; end_record_check.py) / outcome-conditioned selection (end-anchored studies whose decedents\' evaluation records are placed before death and survivors\' by another rule; candidates from the record check, quotes confirmed in the report; outcome_conditioned.py) / coders differ (shown as not classified) / keyword rule (regular expressions of numbers621, used when the AIs gave no category)'),
             ('Matched task IDs', 'Tasks of that design whose label best matches the value label (display only)'), ('Evidence IDs', 'IDs of the report pieces cited for the field')]
     rows = [[r['f'], r['comp'], r['panel'], r['item'], r['unit'], r['value'], r['d'], r['cats'], r['how'], r['tasks'], r['ev']] for r in val_rows]
-    sheets.append(('Task_values', 'Every coded value that enters Figure 3 and the Table 1 rows, for the 420 studies with a classified design.', cols, rows))
+    sheets.append(('Task_values', f'Every coded value that enters Figure 3 and the Table 1 rows, for the {sum(bool(G[f]) for f in STUDIES)} studies with a classified design.', cols, rows))
 
     cols = [('Study ID', 'Study'), ('Design group', 'Design group (a study with tasks of two designs has rows for both)'), ('Component', 'As in Task_values'), ('Panel', 'As in Task_values'),
             ('Categories', f"Categories of the study in this design and component (union over its values). 'Not stated' = no categorized value; 'Pending' = field unresolved; '{NONE}' = component counts only stated categories"),
@@ -436,6 +472,25 @@ def build():
          '; '.join(f"{REPLAB[k]}: {R[k].get('stated', R[k].get('yes', R[k].get('AUPRC with prevalence', R[k].get('every step on training data only'))))}" for k, _, _ in REP))]
     sheets.append(('Reproduce', 'How each figure and table is recomputed from this workbook; expected values are those of the manuscript analysis (numbers621.json).',
                    [('Result', 'Figure or table'), ('Sheets and columns', 'Where the data are'), ('Rule', 'How to recompute'), ('Expected values', 'Numbers the rule reproduces')], [list(x) for x in repro]))
+    if M.LINKAGE == 'v3':   # V3 (2026-12-20): the final extraction under rule v13, one row per evaluation and per linked AUROC row
+        cols = [('Study ID', 'Study'), ('Task ID', 'Task'), ('Evaluation ID', 'Evaluation of the task (one per evaluated set of records)'), ('Evaluation', 'Evaluation as the report describes it'),
+                ('Design', 'Design derived by the program from the extracted facts (Supplementary Table S9)'), ('Structure', 'Structure within the design'),
+                ('Flags', 'Flags derived from the facts (end-dependent or post-prediction input, outcome-conditioned placement, truncation)'),
+                ('Prediction time', 'Anchor and offset of the prediction time (S = start event, E = end event; hours)'), ('Time source', 'Where the prediction time comes from'),
+                ('Records per stay', 'Records evaluated per stay'), ('History (h)', 'Hours of history of each record'), ('Evidence', 'Kind of evidence for the placement'),
+                ('Open fields', 'Facts left unsettled after the last round (counted as not stated)'), ('Settled by', 'Agreement, program rule or author decision')]
+        rows = [[e['study'], e['task'], e['evaluation_id'], e.get('evaluation_label') or '', str(e['design'] or ''), str(e['structure'] or ''), j(e['flags']),
+                 ' '.join(str(x) for x in e['t_design']) if e.get('t_design') else '', e.get('t_source') or '', str(e.get('records_per_stay') or ''),
+                 '' if e.get('history') is None else str(e['history']), e.get('evidence') or '', j(e.get('open_fields') or []), e.get('source') or '']
+                for e in map(json.loads, open(os.path.join(V3DIR, 'evaluations_v3.jsonl')))]
+        sheets.append(('V3_evaluations', 'Final extraction (rule v13, data version V3): one row per evaluation of every evaluated task. Task designs in Tasks come from these rows.', cols, rows))
+        cols = [('Study ID', 'Study'), ('Row', 'Performance row ID'), ('Label', 'Task label of the row as coded'), ('Model', 'Model'), ('AUROC', 'Printed AUROC'),
+                ('Location', 'Table cell or paragraph of the transcribed report'), ('Scope', 'one_task / several_tasks / study_wide / not linked'), ('Tasks', 'Tasks the row belongs to'),
+                ('Design', 'Design of the linked task(s)'), ('Sensitivity variant', 'yes when the row belongs to a sensitivity analysis of a task'),
+                ('Earlier design (V1)', 'Design the row had in data version V1'), ('Design changed', 'yes when V3 differs from V1')]
+        rows = [[r['study'], r['row'], r['label'], r['model'], r['auroc'], r['location'], r['scope'], j(r['tasks']), (j(r['design']) if isinstance(r['design'], list) else r['design'] or ''), yn(r['variant']),
+                 (j(r['v1_design']) if isinstance(r['v1_design'], list) else r['v1_design'] or ''), yn(r['design_changed_from_v1'])] for r in map(json.loads, open(os.path.join(V3DIR, 'auroc_v3.jsonl')))]
+        sheets.append(('V3_AUROC_linkage', 'Every coded AUROC row with its V3 task linkage; Figure 4 uses the internal rows in AUROC_records.', cols, rows))
     return sheets, N
 
 
