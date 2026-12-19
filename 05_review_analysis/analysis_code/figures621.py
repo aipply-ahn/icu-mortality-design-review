@@ -233,7 +233,7 @@ def fig5():
     HL = {'all': f"All\nstudies\n(n = {B['all']['n']})", 'single_time_point': f"Start-anchored\nprediction\n(n = {B['single_time_point']['n']})",
           'repeated': f"Within-stay\nprediction\n(n = {B['repeated']['n']})", 'end_anchored': f"End-anchored\nprediction\n(n = {B['end_anchored']['n']})"}
     SHORT = {'Patient eligibility at the prediction time': 'Eligibility at the prediction time', 'Preprocessing fitted on training data only': 'Preprocessing fit to training data',
-             'Input availability at the prediction time': 'Input availability at prediction time', 'External evaluation data described': 'External evaluation data described',
+             'Input availability at the prediction time': 'Input availability at prediction', 'External evaluation data described': 'External evaluation data described',
              'Differences between development and evaluation data': 'Development vs evaluation data'}
     CC = {'all': '#5F6B76', **{d: PAL[d] for d in DES}}
     blocks, run = [], []
@@ -247,7 +247,8 @@ def fig5():
     def nrows(b):
         if b[0] == 'none': return len(textwrap.wrap('; '.join(f"{x['code']} {x['name']}" for x in b[1]), 112))
         return max(len(b[1]['subs']), len(textwrap.wrap(b[1]['name'], NW)))
-    H = .95 + RH * sum(nrows(b) for b in blocks) + .045 * len(blocks) + .38; W = 7.2
+    H = .95 + RH * sum(nrows(b) for b in blocks) + .045 * len(blocks) + .06; W = 7.2   # v35: legend moved to the caption
+    CORE = {'Patient eligibility at the prediction time', 'Prediction time', 'Observation history', 'Input availability at the prediction time', 'Preprocessing fitted on training data only', 'Evaluation records'}   # v35: temporal-design items in bold
     f = plt.figure(figsize=(W, H)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis('off')
     X0, GW, BW, XL = 3.72, .87, .45, 1.98
     y = H - .1
@@ -270,7 +271,7 @@ def fig5():
         for li, ln in enumerate(textwrap.wrap(b['name'], NW)): ax.text(.36, y - RH * (li + .5), ln, fontsize=6.4, va='center', color=PAL['ink'])
         for si, sb in enumerate(b['subs']):
             yc = y - RH * (si + .5); fld = sb['field']
-            ax.text(XL, yc, '' if sb['field'].startswith('tripod:') and sb['label'] == b['name'] else SHORT.get(sb['label'], sb['label']), fontsize=6.2, va='center', color=PAL['ink'])
+            ax.text(XL, yc, '' if sb['field'].startswith('tripod:') and sb['label'] == b['name'] else SHORT.get(sb['label'], sb['label']), fontsize=6.2, va='center', color=PAL['ink'], weight='bold' if sb['label'] in CORE else 'normal')
             for c, d in enumerate(cols):
                 cnt = B[d]['items'][fld]; S = B[d]['n']; n, n2 = parts(cnt, fld); pu = 0 if M_LINK == 'v3' else cnt.get('pending', 0); x = X0 + c * GW; col = CC[d]   # v33: closed as not stated
                 ax.add_patch(Rectangle((x, yc - .045), BW * n / S, .09, facecolor=col, edgecolor='none'))
@@ -284,7 +285,7 @@ def fig5():
     for k_, ln in enumerate(['Bars give the percentage of studies in each column that stated the item in at least one eligible task or, for items coded on the whole report, in the report',
                              '(not done, when stated, counts as reported). Dark, stated; light, partly stated (second number; for preprocessing, stated for at least one step); grey, not applicable;',
                              ('hatched, not stated (including items the two coders left different). ' if M_LINK == 'v3' else 'dotted, awaiting the final decision after the coders differed; hatched, not stated. ') + 'Items without a codebook item were coded separately against the TRIPOD+AI checklist.']):
-        ax.text(.05, .24 - .11 * k_, ln, fontsize=5.8, color=PAL['muted'])
+        pass   # v35: the legend text is in the caption
     save(f, 'fig5_reporting')   # v34b (author): main Figure 5 shows every TRIPOD+AI item again
 
 
