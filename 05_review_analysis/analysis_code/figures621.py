@@ -285,7 +285,7 @@ def fig5():
                              '(not done, when stated, counts as reported). Dark, stated; light, partly stated (second number; for preprocessing, stated for at least one step); grey, not applicable;',
                              ('hatched, not stated (including items the two coders left different). ' if M_LINK == 'v3' else 'dotted, awaiting the final decision after the coders differed; hatched, not stated. ') + 'Items without a codebook item were coded separately against the TRIPOD+AI checklist.']):
         ax.text(.05, .24 - .11 * k_, ln, fontsize=5.8, color=PAL['muted'])
-    save(f, 'figS4_tripod' if M_LINK == 'v3' else 'fig5_reporting')
+    save(f, 'fig5_reporting')   # v34b (author): main Figure 5 shows every TRIPOD+AI item again
 
 
 CORE5 = ['Mortality outcome', 'Outcome horizon', 'Data split', 'Observation history', 'Evaluation records', 'Prediction time', 'Patient eligibility at the prediction time',
@@ -335,5 +335,5 @@ def fig5_core():
 
 if __name__ == '__main__':
     fig2(); fig3(); fig4(); fig5()
-    if M_LINK == 'v3': fig5_core()
+    pass   # fig5_core() (12 core items, v33) withdrawn by the author 2026-12-20
     print('ok', os.listdir(OUT))
