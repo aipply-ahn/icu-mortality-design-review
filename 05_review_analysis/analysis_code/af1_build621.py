@@ -29,6 +29,7 @@ def _f5(cnt, fld):
     return cnt.get('stated', 0), cnt.get('partly', 0), cnt.get('not applicable', 0)
 
 
+VAR_EXPECTED = {'A2-i': (560, 304), 'A2-ii': (27, 11), 'A2-o': (106, 67), 'B1-i': (3, 1), 'B1-ii': (0, 0), 'B2-i': (78, 19), 'B2-ii': (51, 32), 'C1-i': (121, 35), 'C1-ii': (0, 0), 'C1-o': (70, 32)}   # round 37: variants of Figure 2A (tasks, studies; variants_v3.py)
 S7_EXPECTED = {'A1': (16, 13), 'A2': (693, 367), 'B1': (3, 1), 'B2': (129, 49), 'C1': (191, 61), 'C2': (42, 16)}   # Supplementary Table S7 (tasks, studies)
 
 
@@ -268,9 +269,9 @@ def build():
             ("Hospital's own data", 'yes if the coded databases mention a hospital, institution, private, local, university, medical center or centre source'),
             ("Own data only", "Hospital's own data and no public database (MIMIC, eICU, HiRID, AmsterdamUMCdb, SICdb, PIC, PhysioNet, Zigong)"),
             ('Design groups', 'Designs of the study\'s classified tasks (a study is in every group it has a task of)'),
-            ('Design combination', "Exclusive combination of design groups (Figure 1A bar): Start-anchored, Within-stay, End-anchored joined by ' + '; 'none classified' when no task has a classified design"),
+            ('Design combination', "Exclusive combination of design groups (Figure 2B, studies): Start-anchored, Within-stay, End-anchored joined by ' + '; 'none classified' when no task has a classified design"),
             ('Start-anchored tasks', 'Number of classified start-anchored prediction tasks'), ('Within-stay tasks', 'Number of classified within-stay prediction tasks'),
-            ('End-anchored tasks', 'Number of classified end-anchored prediction tasks'), ('Classified analysis tasks', 'Sum of the three columns before (column total 1,074; Figure 1B)'),
+            ('End-anchored tasks', 'Number of classified end-anchored prediction tasks'), ('Classified analysis tasks', 'Sum of the three columns before (column total 1,074; Figure 2B)'),
             ('Unclassified tasks', 'Evaluated tasks without a classified design (column total 386)'),
             ('Evaluated tasks', 'All evaluated analysis tasks of the study = classified + unclassified (column total 1,460)'),
             ('Not-evaluated task entries', "Task entries kept for audit whose task was not evaluated (Tasks: Task class = 'not evaluated'; column total 5)"),
@@ -304,7 +305,8 @@ def build():
             ('Task class', "evaluated = an analysis task evaluated in the report (1,460: classified or unclassified); not evaluated = task entry kept for audit whose task was not evaluated (5; counted nowhere)"),
             ('Design group', "Start-anchored / Within-stay / End-anchored prediction for classified tasks; 'Unclassified' for evaluated tasks without one classified design; 'Not counted' for task entries not evaluated"),
             ('Structure', 'Representative structure of a classified task (Supplementary Table S7): A1 At the start, A2 Start-relative, B1 Sampled time(s), B2 Repeated risk updates, C1 End-relative, C2 Whole stay; from the structure of its evaluations (sheet V3_evaluations); blank for tasks not classified'),
-            ('Counted in Figure 1', 'yes for classified tasks (Figure 1B; 1,074)'),
+            ('Variant', 'Illustrative variant of Figure 2A read from the extracted facts of the task\'s evaluations by a program rule (variants_v3.py): A2-i window from the start (prediction offset = history length), A2-ii delayed window (offset > history), A2-o other or not stated; B1-i random sampling, B1-ii periodic sampling; B2-i moving window (fixed history length), B2-ii cumulative window or history not stated (the facts do not separate the two); C1-i exact gap (stated offset from the end), C1-ii fixed clock (not identified), C1-o other or not stated. Blank for A1, C2 and tasks not classified'),
+            ('Counted in Figure 2B', 'yes for classified tasks (Figure 2B; 1,074)'),
             ('Unclassified task', 'yes for evaluated tasks without a classified design (386)'),
             ('Evaluation IDs', 'Evaluations of the task (sheet V3_evaluations)'),
             ('Analysis task ID', 'Study ID + A## for classified tasks (each classified task is one analysis task; the unit of Figure 4 in AUROC_records); blank for tasks not classified'),
@@ -313,14 +315,16 @@ def build():
         cols += [(f'{lab}: coded value', f'Coded {it} value(s) attached to this task (label match, see Task_values); display only'),
                  (f'{lab}: category', f'Figure 3 / Table 1 category assigned to those value(s) for the task\'s design (numbers621 rules)'),
                  (f'{lab}: category source', 'classified (both AIs, from the coded text) / classified with the report (both AIs after reading the report) / coders differ / keyword rule; blank = no value attached')]
+    import variants_v3 as VV
+    VAR_ = {PID(f_, t_): f"{v_} {VV.VNAMES[v_]}" for (f_, t_), (s_, v_) in VV.task_variants().items() if v_}
     rows = []
     for r in task_rows:
-        row = [r['f'], r['tid'], r['unit'], r['value'], r['tclass'], r['design'], r.get('structure', ''), r['counted'], r['uncl'], r['ev'], r['atid'], r['pinfo']]
+        row = [r['f'], r['tid'], r['unit'], r['value'], r['tclass'], r['design'], r.get('structure', ''), VAR_.get(r['tid'], ''), r['counted'], r['uncl'], r['ev'], r['atid'], r['pinfo']]
         for it, lab in IT13:
             tc = task_cat.get((r['tid'], it), {})
             row += [j(dict.fromkeys(tc.get('value', []))), j(dict.fromkeys(tc.get('cat', []))), j(dict.fromkeys(tc.get('how', [])))]
         rows.append(row)
-    sheets.append(('Tasks', 'One row per task entry of the final extraction: 1,460 evaluated tasks (1,074 classified, 386 unclassified) and 5 entries not evaluated. The 33 sensitivity-analysis variants are listed in Task_entries. Figure 3 counts are per study and are recomputed from Figure3_studies or Task_values, not from this sheet: coded values are recorded per item with their own labels and are attached to tasks here by label similarity.', cols, rows))
+    sheets.append(('Tasks', 'One row per task entry of the final extraction: 1,460 evaluated tasks (1,074 classified, 386 unclassified) and 5 entries not evaluated. The 33 other entries (31 sensitivity analyses, 2 standalone comparators) are listed in Task_entries. Figure 3 counts are per study and are recomputed from Figure3_studies or Task_values, not from this sheet: coded values are recorded per item with their own labels and are attached to tasks here by label similarity.', cols, rows))
 
     cols = [('Study ID', 'Study'), ('Component', 'Analysis component (see Reproduce): A_risk, A_later, A_minstay, A_maxstay, B_time, B_schedule, B_endgap, C_history, D_scope, D_horizon, E_eval, E_train, F_clock, T1_grid, T1_fill'),
             ('Panel', 'Figure 3 panel or Table 1 row fed by the component'), ('Item', 'Coded field'), ('Unit label', 'Label of the coded value (task, model or dataset as written by the coders)'),
@@ -496,9 +500,9 @@ def build():
     repro = [
         ('Figure 1 (flow)', 'PRISMA_flow; Fulltext_exclusions (Reason); Not_retrieved; Set_aside_records', 'Counts as listed; exclusion reasons = rows of Fulltext_exclusions by Reason.',
          f"identified {FLOW['identified']}; screened {FLOW['screened']}; assessed {FLOW['assessed']}; excluded {FLOW['ft_excluded']} ({fmt(FLOW['ft_excluded_codes'])}); not retrieved {FLOW['not_retrieved']}; included {FLOW['included']}"),
-        ('Figure 1 (designs)', 'Studies: Design combination, Design groups; Tasks: Design group, Counted in Figure 1, Unclassified task',
-         'Studies per design = rows of Studies whose Design groups contain the design. Exclusive combinations = Design combination. Figure 1B (analysis tasks) = number of distinct Analysis task ID values by Design group, among rows of Tasks with Counted in Figure 1 = yes. Classified tasks = rows of Tasks with Counted in Figure 1 = yes by Design group; unclassified = Unclassified task = yes; evaluated = Task class = evaluated. Tasks has 1,465 rows: 1,074 classified, 386 unclassified and 5 entries not evaluated (Task class = not evaluated). With the 33 sensitivity-analysis variants these are the 1,498 task entries of Task_entries.',
-         f"studies {fmt(sd)}; combinations {fmt(N['studies_design_combo'])}; Figure 1B analysis tasks {fmt(N['analysis_tasks']['by_design'])}; classified coded tasks {fmt(tb)}; unclassified tasks {N['tasks_unclassified']}"),
+        ('Figure 2B (studies and tasks by design)', 'Studies: Design combination, Design groups; Tasks: Design group, Counted in Figure 2B, Unclassified task',
+         'Studies per design = rows of Studies whose Design groups contain the design. Exclusive combinations = Design combination. Figure 2B tasks = number of distinct Analysis task ID values by Design group, among rows of Tasks with Counted in Figure 2B = yes. Classified tasks = rows of Tasks with Counted in Figure 2B = yes by Design group; unclassified = Unclassified task = yes; evaluated = Task class = evaluated. Tasks has 1,465 rows: 1,074 classified, 386 unclassified and 5 entries not evaluated (Task class = not evaluated). With the 33 sensitivity-analysis variants these are the 1,498 task entries of Task_entries.',
+         f"studies {fmt(sd)}; combinations {fmt(N['studies_design_combo'])}; Figure 2B tasks {fmt(N['analysis_tasks']['by_design'])}; classified coded tasks {fmt(tb)}; unclassified tasks {N['tasks_unclassified']}"),
         ('Results text (studies)', 'Studies', 'Count rows by Period, Publication type, MIMIC, eICU, Own data only, Strongest validation route, Internal hold-out method, Deep learning.',
          f"periods {fmt(N['period_studies'])}; conference {N['conference']}, journal {N['journal']}; MIMIC {N['mimic']}; eICU {N['eicu']}; own data only {N['own_data_only']}; routes {fmt(N['route_strongest'])}; hold-out {fmt(N['holdout_method'])}; deep learning {N['deep_learning_studies']}"),
         ('Figure 3 A-F', 'Figure3_studies (counted unit); Task_values (values behind each study)',
@@ -515,9 +519,12 @@ def build():
          'Most common categories per design as in Figure 3; minimum stay = A_minstay; training records = E_train; grid and filling = T1_grid, T1_fill; metrics = Studies rows of the design with AUROC reported / AUPRC with the death rate / Calibration reported (Table 1) = yes.',
          f"start-anchored: 24 h after ICU admission {P['B']['single_time_point'].get('24 h after ICU admission')}, history 24 h {P['C']['single_time_point'].get('24 h')}, before hospital discharge {P['D']['single_time_point'].get('Before hospital discharge')}; "
          f"end-anchored training relative to end {P['E_train']['end_anchored'].get('Records selected relative to the end of the ICU stay')}; metrics {json.dumps({CN[k]: v for k, v in N['metrics_by_design'].items()})}"),
-        ('Supplementary Table S7 (structures)', 'Tasks: Structure, Counted in Figure 1, Study ID',
-         'Classified tasks (Counted in Figure 1 = yes) by Structure; studies = distinct Study ID per Structure (a study with tasks of several structures counts once in each).',
+        ('Figure 2B structures; Supplementary Table S7', 'Tasks: Structure, Counted in Figure 2B, Study ID',
+         'Classified tasks (Counted in Figure 2B = yes) by Structure; studies = distinct Study ID per Structure (a study with tasks of several structures counts once in each).',
          '; '.join(f"{k}: {v['tasks']} tasks ({v['studies']} studies)" for k, v in S7.items())),
+        ('Figure 2A variants; Supplementary Table S7', 'Tasks: Variant, Study ID',
+         'Classified tasks by the variant code at the start of Variant (blank for A1, C2); studies = distinct Study ID per variant. The variant is read from the extracted facts by the program rule in the Variant column definition; B2-ii cannot be separated from a history that was not stated, and fixed-clock selection (C1-ii) was not identified.',
+         '; '.join(f"{k}: {v[0]} tasks ({v[1]} studies)" for k, v in VAR_EXPECTED.items())),
         ('Figure 4A', 'AUROC_records: Analysis task (Figure 4 unit), AUROC used, Analysis task design (Figure 4A); study-level sensitivity: largest per Study ID and design',
          'Per study x task, the largest AUROC used over all its cells and families; median per Task design (tasks without a single classified design are left out).',
          '; '.join(f"{GN[d]} median {ab[d]['median']} ({ab[d]['n']} tasks)" for d in DES)),
@@ -566,17 +573,17 @@ def build():
         # v36: every task entry of the final extraction with its status (1,498 = 1,460 evaluated + 33 sensitivity variants + 5 not evaluated)
         tclass = {r['tid']: r for r in task_rows}
         cols = [('Study ID', 'Study'), ('Original task ID', 'Task entry of the final extraction (same ID form as Tasks and V3_evaluations)'),
-                ('Final analysis task ID', 'Task ID in Tasks under which the entry is counted (the entry itself for evaluated tasks); blank for sensitivity variants and entries not evaluated'),
-                ('Entry status', "evaluated (in Tasks, counted among the 1,460 evaluated tasks) / sensitivity variant (a sensitivity analysis or standalone comparator of another task in the same report, not a task of its own and counted nowhere) / not evaluated (in Tasks with Task class = not evaluated)"),
-                ('Note', "For sensitivity variants: the extraction note with its report location. The extraction did not record which task of the report each variant belongs to, so the representative task is not given")]
+                ('Final task ID', 'Task ID in Tasks under which the entry is counted (the entry itself for evaluated tasks); blank for entries not counted as analysis tasks'),
+                ('Entry status', "evaluated (in Tasks, counted among the 1,460 evaluated tasks) / sensitivity analysis (31: a sensitivity analysis of another task in the same report, FT0686; not a task of its own) / standalone comparator (2: ROC of a single score used as a comparator, SAPS and RDW, FT0726; not an ML task) / not evaluated (5: in Tasks with Task class = not evaluated). Entries of the last three kinds are counted nowhere"),
+                ('Note', "For sensitivity analyses and standalone comparators: the extraction note with its report location. The extraction did not record which task of the report a sensitivity analysis belongs to, so no representative task is given")]
         rows = []
         for t in map(json.loads, open(os.path.join(V3DIR, 'tasks_v3.jsonl'))):
             if t['status'] != 'evaluated': continue
             tid = PID(t['study'], t['task'])
-            if t['variant']: rows.append([t['study'], tid, '', 'sensitivity variant', t['variant']]); continue
+            if t['variant']: rows.append([t['study'], tid, '', 'standalone comparator' if 'standalone comparator' in t['variant'] else 'sensitivity analysis', t['variant']]); continue
             r = tclass[tid]; rows.append([t['study'], tid, tid if r['tclass'] == 'evaluated' else '', r['tclass'], ''])
-        assert collections.Counter(r[3] for r in rows) == {'evaluated': 1460, 'sensitivity variant': 33, 'not evaluated': 5}, collections.Counter(r[3] for r in rows)
-        sheets.append(('Task_entries', 'Every task entry of the final extraction (1,498): 1,460 evaluated tasks, 33 sensitivity variants and 5 entries not evaluated.', cols, rows))
+        assert collections.Counter(r[3] for r in rows) == {'evaluated': 1460, 'sensitivity analysis': 31, 'standalone comparator': 2, 'not evaluated': 5}, collections.Counter(r[3] for r in rows)
+        sheets.append(('Task_entries', 'Every task entry of the final extraction (1,498): 1,460 evaluated tasks, 31 sensitivity analyses, 2 standalone comparator entries and 5 entries not evaluated.', cols, rows))
     return sheets, N
 
 
@@ -624,10 +631,10 @@ def verify():
     S = sh('Studies'); T = sh('Tasks'); F3 = sh('Figure3_studies'); RP = sh('Reporting'); AR = sh('AUROC_records'); AP = sh('AUROC_pairs')
     chk('studies', len(S), N['studies'])
     for d in DES: chk(f'studies {d}', sum(GN[d] in (s['Design groups'] or '') for s in S), N['studies_by_design'][d])
-    chk('tasks by design', dict(collections.Counter(NG[t['Design group']] for t in T if t['Counted in Figure 1'] == 'yes')), N['tasks_by_design'])
+    chk('tasks by design', dict(collections.Counter(NG[t['Design group']] for t in T if t['Counted in Figure 2B'] == 'yes')), N['tasks_by_design'])
     chk('tasks unclassified', sum(t['Unclassified task'] == 'yes' for t in T), N['tasks_unclassified'])
     chk('analysis tasks', len({t['Analysis task ID'] for t in T if t['Analysis task ID']}), N['analysis_tasks']['total'])
-    chk('analysis tasks by design (Figure 1B)', dict(collections.Counter(NG[t['Design group']] for t in {t['Analysis task ID']: t for t in T if t['Analysis task ID']}.values())), N['analysis_tasks']['by_design'])
+    chk('analysis tasks by design (Figure 2B)', dict(collections.Counter(NG[t['Design group']] for t in {t['Analysis task ID']: t for t in T if t['Analysis task ID']}.values())), N['analysis_tasks']['by_design'])
     chk('design combinations', dict(collections.Counter(s['Design combination'] for s in S)), {(' + '.join(CN[x] for x in k.split(' + ')) if k != 'none classified' else k): v for k, v in N['studies_design_combo'].items()})
     chk('conference', sum(s['Publication type'] != 'Journal article' for s in S), N['conference'])
     chk('mimic', sum(s['MIMIC'] == 'yes' for s in S), N['mimic']); chk('own data only', sum(s["Own data only"] == 'yes' for s in S), N['own_data_only'])
@@ -683,8 +690,8 @@ def verify():
     # Tasks status, IDs and structures (v36)
     TE = sh('Task_entries'); EV = sh('V3_evaluations'); AL = sh('V3_AUROC_linkage')
     chk('Tasks: Task class', dict(collections.Counter(t['Task class'] for t in T)), {'evaluated': 1460, 'not evaluated': 5})
-    chk('Tasks: evaluated = classified + unclassified', sum(t['Task class'] == 'evaluated' for t in T), sum(t['Counted in Figure 1'] == 'yes' for t in T) + sum(t['Unclassified task'] == 'yes' for t in T))
-    chk('Task_entries status', dict(collections.Counter(r['Entry status'] for r in TE)), {'evaluated': 1460, 'sensitivity variant': 33, 'not evaluated': 5})
+    chk('Tasks: evaluated = classified + unclassified', sum(t['Task class'] == 'evaluated' for t in T), sum(t['Counted in Figure 2B'] == 'yes' for t in T) + sum(t['Unclassified task'] == 'yes' for t in T))
+    chk('Task_entries status', dict(collections.Counter(r['Entry status'] for r in TE)), {'evaluated': 1460, 'sensitivity analysis': 31, 'standalone comparator': 2, 'not evaluated': 5})
     tids = {t['Task ID'] for t in T}; eids = {e['Task ID'] for e in EV}
     chk('ID join: every Tasks row has evaluations in V3_evaluations', len(tids - eids), 0)
     chk('ID join: every V3_evaluations task is in Task_entries', len(eids - {r['Original task ID'] for r in TE}), 0)
@@ -692,8 +699,12 @@ def verify():
     chk('ID form: Study ID prefix', sum(not str(x[1]).startswith(x[0] + '-') for x in [(t['Study ID'], t['Task ID']) for t in T] + [(e['Study ID'], e['Task ID']) for e in EV] + [(e['Study ID'], e['Evaluation ID']) for e in EV]), 0)
     s7 = {}
     for t in T:
-        if t['Counted in Figure 1'] == 'yes': s7.setdefault(t['Structure'].split()[0], []).append(t['Study ID'])
+        if t['Counted in Figure 2B'] == 'yes': s7.setdefault(t['Structure'].split()[0], []).append(t['Study ID'])
     chk('Supplementary Table S7 structures (tasks, studies)', {k: (len(v), len(set(v))) for k, v in sorted(s7.items())}, S7_EXPECTED)
+    vr = {k: [] for k in VAR_EXPECTED}
+    for t in T:
+        if t['Counted in Figure 2B'] == 'yes' and t['Variant']: vr[t['Variant'].split()[0]].append(t['Study ID'])
+    chk('Figure 2A variants (tasks, studies)', {k: (len(v), len(set(v))) for k, v in vr.items()}, VAR_EXPECTED)
     chk('Studies: Classified / Evaluated / Not-evaluated task columns', (sum(s['Classified analysis tasks'] for s in S), sum(s['Evaluated tasks'] for s in S), sum(s['Not-evaluated task entries'] for s in S)), (1074, 1460, 5))
     # Figure 4A
     bt = collections.defaultdict(float); des = {}

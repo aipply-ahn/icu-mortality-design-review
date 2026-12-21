@@ -64,7 +64,7 @@ def fig2():
           ('included', 'L', f"Studies included (n = {N['studies']})", [])]
     hh = {b[0]: height(b[2], b[3], WL if b[1] == 'L' else WR) for b in BX}
     # round 17: the design legend is one row; widen the figure if it does not fit, and centre the flow diagram
-    LABS = [(d, GN[d].replace(chr(10), ' ')) for d in DES] + [('multi', 'Two or more designs (A only)'), ('unclassified', 'No classified task (A only)')]
+    LABS = [(d, GN[d].replace(chr(10), ' ')) for d in DES] + [('multi', 'Two or more designs (studies only)' if M_LINK == 'v3' else 'Two or more designs (A only)'), ('unclassified', 'No classified task (studies only)' if M_LINK == 'v3' else 'No classified task (A only)')]
     def tws(s_):
         tx = tmp.text(0, 0, s_, fontsize=6.6); w_ = tx.get_window_extent(rr).width / tmp.dpi; tx.remove(); return w_
     LW = [tws(l_) for _, l_ in LABS]; LGAP = .3
@@ -87,8 +87,12 @@ def fig2():
     pos['included'] = y; y -= hh['included']
     flow_h = -min(y, rbot)
     CH = 1.0 if M_LINK == 'v3' else 0   # v36: room for panel C (six representative structures)
+    SPLIT = M_LINK == 'v3'   # v37 (author request 2026-12-22): Figure 1 = flow only; the design distribution becomes Figure 2B
     top = 1.45 + flow_h; Hf = top + 1.2 + CH
-    f = plt.figure(figsize=(FW, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, FW); ax.set_ylim(-1.1 - CH, top + .1); ax.axis('off')
+    if SPLIT:
+        f = plt.figure(figsize=(FW, (top + .1 - 1.3) * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, FW); ax.set_ylim(1.3, top + .1); ax.axis('off')
+    else:
+        f = plt.figure(figsize=(FW, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, FW); ax.set_ylim(-1.1 - CH, top + .1); ax.axis('off')
     def arrow(x0, y0, x1, y1): ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='-|>', lw=.9, color=INK, mutation_scale=8, shrinkA=0, shrinkB=0))
     for name, col, title, body in BX:
         x, w = (XL, WL) if col == 'L' else (XR, WR); y1 = top + pos[name]; h = hh[name]
@@ -105,11 +109,15 @@ def fig2():
     for l_, r_ in pairs: arrow(XL + WL, top + ya[l_], XR, top + ya[l_])
     # bottom: designs. Round 17 (author request 2026-12-12): no explanatory prose lines in the figure; panel B is shown as the
     # analysis tasks of the studies with a classified task, boxed in panel A and joined to panel B by zoom lines.
-    ax.add_patch(Rectangle((.1, -1.0 - CH), FW - .2, 2.2 + CH, facecolor='white', edgecolor='#4A5560', lw=.9))
+    if SPLIT:
+        save(f, 'fig2_prisma')
+        f = plt.figure(figsize=(FW, (2.4 + CH) * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, FW); ax.set_ylim(-1.1 - CH, 1.3); ax.axis('off')
+    else:
+        ax.add_patch(Rectangle((.1, -1.0 - CH), FW - .2, 2.2 + CH, facecolor='white', edgecolor='#4A5560', lw=.9))
     cb = N['studies_design_combo']; multi = sum(v for k, v in cb.items() if '+' in k); ncls = N['studies'] - cb.get('none classified', 0)
     colr = dict(PAL, multi='#8A9BB0'); TXT = '#2B3036'
-    ax.text(.25, 1.05, f"{N['studies']} included studies by the designs of their prediction tasks", fontsize=9, weight='bold', va='center')
-    ax.text(.25, .83, "(A) Studies (each study counted once)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
+    ax.text(.25 if not SPLIT else .05, 1.05, f"{N['studies']} included studies by the designs of their prediction tasks" if not SPLIT else f"(B) The {N['studies']} included studies and their classified tasks by temporal design", fontsize=9, weight='bold', va='center')
+    ax.text(.25, .83, "(A) Studies (each study counted once)" if not SPLIT else "Studies (each study counted once)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
     x = .25; wtot = FW - .5; tot = N['studies']; YA, HA = .42, .26
     segs = [(d, cb.get(d, 0)) for d in DES] + [('multi', multi), ('unclassified', cb.get('none classified', 0))]
     xcls = None
@@ -124,7 +132,7 @@ def fig2():
     ax.text(xcls + .04, by1 + .04, f"{ncls} studies with a classified task", ha='right', va='bottom', fontsize=6.6, color=TXT)
     at = N['analysis_tasks']; ab = at['by_design']; YB, HB = -.42, .26
     _ev = N.get('tasks_evaluated_v3')
-    ax.text(.32, .1, (f"(B) The {at['total']:,} classified analysis tasks of these {ncls} studies ({_ev:,} evaluated tasks in all 621 studies)" if _ev else f"(B) Analysis prediction tasks of these {ncls} studies ({at['total']:,}; each task has one design)"), fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
+    ax.text(.32, .1, (f"{'' if SPLIT else '(B) '}The {at['total']:,} classified analysis tasks of these {ncls} studies ({_ev:,} evaluated tasks in all 621 studies)" if _ev else f"(B) Analysis prediction tasks of these {ncls} studies ({at['total']:,}; each task has one design)"), fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
     ax.plot([bx0, .25], [by0, YB + HB], color=PAL['ink'], lw=.7, ls=(0, (3, 2)))
     ax.plot([xcls + .04, .25 + wtot - .02], [by0, YB + HB], color=PAL['ink'], lw=.7, ls=(0, (3, 2)))
     x = .25
@@ -134,7 +142,7 @@ def fig2():
         x += w
     if CH:   # v36 (author request 2026-12-22): panel C splits each design into its representative structures (Figure 2, Supplementary Table S7)
         SC = structure_counts(); YC, HC = -1.32, .26
-        ax.text(.32, YB - .22, "(C) The same tasks by representative structure (Figure 2)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
+        ax.text(.32, YB - .22, "The same tasks by representative structure (panel A)" if SPLIT else "(C) The same tasks by representative structure (Figure 2)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
         SN = {'A1': 'At the start', 'A2': 'Start-relative', 'B1': 'Sampled time(s)', 'B2': 'Repeated risk updates', 'C1': 'End-relative', 'C2': 'Whole stay'}
         x = .25; rr_ = f.canvas.get_renderer()
         def fits(txt, w):
@@ -156,7 +164,7 @@ def fig2():
     for (d, lab), w_ in zip(LABS, LW):
         ax.add_patch(Rectangle((lx, ly - .05), .1, .1, facecolor=colr[d], edgecolor='none'))
         ax.text(lx + .15, ly, lab, fontsize=6.6, va='center', color=TXT); lx += .15 + w_ + LGAP
-    save(f, 'fig2_prisma')
+    save(f, 'fig2b_distribution' if SPLIT else 'fig2_prisma')
 
 
 PANELS = [('A', 'Who is included at the prediction time', 'A', 6), ('B', 'When the prediction is made', 'B', 6), ('C', 'How many hours of history each record uses', 'C', 5),

@@ -17,6 +17,7 @@ def _f5(cnt, fld):
     return cnt.get('stated', 0), cnt.get('partly', 0), cnt.get('not applicable', 0)
 
 
+VAR_EXPECTED = {'A2-i': (560, 304), 'A2-ii': (27, 11), 'A2-o': (106, 67), 'B1-i': (3, 1), 'B1-ii': (0, 0), 'B2-i': (78, 19), 'B2-ii': (51, 32), 'C1-i': (121, 35), 'C1-ii': (0, 0), 'C1-o': (70, 32)}   # round 37: variants of Figure 2A (tasks, studies; variants_v3.py)
 S7_EXPECTED = {'A1': (16, 13), 'A2': (693, 367), 'B1': (3, 1), 'B2': (129, 49), 'C1': (191, 61), 'C2': (42, 16)}   # Supplementary Table S7 (tasks, studies)
 NG = {v: k for k, v in GN.items()}
 NONE = 'No value (not counted)'
@@ -32,10 +33,10 @@ def verify():
     S = sh('Studies'); T = sh('Tasks'); F3 = sh('Figure3_studies'); RP = sh('Reporting'); AR = sh('AUROC_records'); AP = sh('AUROC_pairs')
     chk('studies', len(S), N['studies'])
     for d in DES: chk(f'studies {d}', sum(GN[d] in (s['Design groups'] or '') for s in S), N['studies_by_design'][d])
-    chk('tasks by design', dict(collections.Counter(NG[t['Design group']] for t in T if t['Counted in Figure 1'] == 'yes')), N['tasks_by_design'])
+    chk('tasks by design', dict(collections.Counter(NG[t['Design group']] for t in T if t['Counted in Figure 2B'] == 'yes')), N['tasks_by_design'])
     chk('tasks unclassified', sum(t['Unclassified task'] == 'yes' for t in T), N['tasks_unclassified'])
     chk('analysis tasks', len({t['Analysis task ID'] for t in T if t['Analysis task ID']}), N['analysis_tasks']['total'])
-    chk('analysis tasks by design (Figure 1B)', dict(collections.Counter(NG[t['Design group']] for t in {t['Analysis task ID']: t for t in T if t['Analysis task ID']}.values())), N['analysis_tasks']['by_design'])
+    chk('analysis tasks by design (Figure 2B)', dict(collections.Counter(NG[t['Design group']] for t in {t['Analysis task ID']: t for t in T if t['Analysis task ID']}.values())), N['analysis_tasks']['by_design'])
     chk('design combinations', dict(collections.Counter(s['Design combination'] for s in S)), {(' + '.join(CN[x] for x in k.split(' + ')) if k != 'none classified' else k): v for k, v in N['studies_design_combo'].items()})
     chk('conference', sum(s['Publication type'] != 'Journal article' for s in S), N['conference'])
     chk('mimic', sum(s['MIMIC'] == 'yes' for s in S), N['mimic']); chk('own data only', sum(s["Own data only"] == 'yes' for s in S), N['own_data_only'])
@@ -91,8 +92,8 @@ def verify():
     # Tasks status, IDs and structures (v36)
     TE = sh('Task_entries'); EV = sh('V3_evaluations'); AL = sh('V3_AUROC_linkage')
     chk('Tasks: Task class', dict(collections.Counter(t['Task class'] for t in T)), {'evaluated': 1460, 'not evaluated': 5})
-    chk('Tasks: evaluated = classified + unclassified', sum(t['Task class'] == 'evaluated' for t in T), sum(t['Counted in Figure 1'] == 'yes' for t in T) + sum(t['Unclassified task'] == 'yes' for t in T))
-    chk('Task_entries status', dict(collections.Counter(r['Entry status'] for r in TE)), {'evaluated': 1460, 'sensitivity variant': 33, 'not evaluated': 5})
+    chk('Tasks: evaluated = classified + unclassified', sum(t['Task class'] == 'evaluated' for t in T), sum(t['Counted in Figure 2B'] == 'yes' for t in T) + sum(t['Unclassified task'] == 'yes' for t in T))
+    chk('Task_entries status', dict(collections.Counter(r['Entry status'] for r in TE)), {'evaluated': 1460, 'sensitivity analysis': 31, 'standalone comparator': 2, 'not evaluated': 5})
     tids = {t['Task ID'] for t in T}; eids = {e['Task ID'] for e in EV}
     chk('ID join: every Tasks row has evaluations in V3_evaluations', len(tids - eids), 0)
     chk('ID join: every V3_evaluations task is in Task_entries', len(eids - {r['Original task ID'] for r in TE}), 0)
@@ -100,8 +101,12 @@ def verify():
     chk('ID form: Study ID prefix', sum(not str(x[1]).startswith(x[0] + '-') for x in [(t['Study ID'], t['Task ID']) for t in T] + [(e['Study ID'], e['Task ID']) for e in EV] + [(e['Study ID'], e['Evaluation ID']) for e in EV]), 0)
     s7 = {}
     for t in T:
-        if t['Counted in Figure 1'] == 'yes': s7.setdefault(t['Structure'].split()[0], []).append(t['Study ID'])
+        if t['Counted in Figure 2B'] == 'yes': s7.setdefault(t['Structure'].split()[0], []).append(t['Study ID'])
     chk('Supplementary Table S7 structures (tasks, studies)', {k: (len(v), len(set(v))) for k, v in sorted(s7.items())}, S7_EXPECTED)
+    vr = {k: [] for k in VAR_EXPECTED}
+    for t in T:
+        if t['Counted in Figure 2B'] == 'yes' and t['Variant']: vr[t['Variant'].split()[0]].append(t['Study ID'])
+    chk('Figure 2A variants (tasks, studies)', {k: (len(v), len(set(v))) for k, v in vr.items()}, VAR_EXPECTED)
     chk('Studies: Classified / Evaluated / Not-evaluated task columns', (sum(s['Classified analysis tasks'] for s in S), sum(s['Evaluated tasks'] for s in S), sum(s['Not-evaluated task entries'] for s in S)), (1074, 1460, 5))
     # Figure 4A
     bt = collections.defaultdict(float); des = {}
