@@ -31,11 +31,11 @@ files remain in the git history.
 
 | Manuscript item | Source |
 |---|---|
-| Figure 1 (PRISMA flow and designs) | `01_search/prisma_flow.json`; Additional File 1 sheets PRISMA_flow, Fulltext_exclusions, Not_retrieved, Set_aside_records, Studies |
+| Figure 1 (PRISMA flow and designs) | `01_search/prisma_flow.json`; Additional File 1 sheets PRISMA_flow, Fulltext_exclusions, Not_retrieved, Set_aside_records, Studies, Tasks, Task_entries |
 | Figure 2 (framework) | Schematic; no data |
 | Figure 3 (design choices by design) | Sheets Figure3_studies and Task_values; category checks in `03_extraction/category_checks/` |
 | Figure 4 (AUROC) | Sheets AUROC_records, AUROC_pairs, AUROC_pair_keys |
-| Figure 5 (reporting) | Sheet Reporting |
+| Figure 5 (reporting) | Sheet TRIPOD_AI_reporting (every item); sheet Reporting (main design items of the Results text) |
 | Figure 6 (MIMIC-IV) | `06_mimic_analysis/` |
 | Table 1 | Sheets Figure3_studies and Studies |
 | Supplementary Table S1 (search) | `01_search/search_strategy.csv` |
@@ -43,6 +43,7 @@ files remain in the git history.
 | Supplementary Table S3 (codebook) | `03_extraction/codebook_items_v2.json` |
 | Supplementary Table S5 (AUROC sensitivity) | Sheet AUROC_records (columns marked S5); `05_review_analysis/` |
 | Supplementary Table S6 (relation of the design questions to CHARMS, TRIPOD+AI and PROBAST+AI) | Text table; no data |
+| Supplementary Table S7 (structure counts) | Sheet Tasks (Structure); final extraction in sheet V3_evaluations and `05_review_analysis/v3/` |
 
 The sheet Reproduce of Additional File 1 describes each calculation; `05_review_analysis/reproduce_from_additional_file_1.py`
 checks the reported values against the workbook (86,418 model answers are in `04_ai_protocol/model_outputs/`).

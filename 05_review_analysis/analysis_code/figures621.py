@@ -18,6 +18,20 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 7.5, 'axes.edgec
 FLOW = json.load(open(os.path.join(GEN, 'flow621.json')))
 
 
+def structure_counts():
+    """v36: classified analysis tasks (and studies) of each representative structure A1-C2 (V3; same rule as supp_design_v13_math)."""
+    V = os.path.join(ROOT, 'results/derived/search_v3/coding_v1/v3')
+    T = [t for t in map(json.loads, open(os.path.join(V, 'tasks_v3.jsonl'))) if t['status'] == 'evaluated' and not t['variant']]
+    ev = collections.defaultdict(set)
+    for e in map(json.loads, open(os.path.join(V, 'evaluations_v3.jsonl'))): ev[e['study'], e['task'], e['design']].add(e['structure'])
+    K = {'at start': 'A1', 'start-relative': 'A2', 'sampled time(s)': 'B1', 'repeated updates': 'B2', 'end-relative': 'C1', 'whole stay': 'C2'}
+    tk, st = collections.Counter(), collections.defaultdict(set)
+    for t in T:
+        for x in ev[t['study'], t['task'], t['design']]:
+            if x in K: tk[K[x]] += 1; st[K[x]].add(t['study'])
+    return {k: (tk[k], len(st[k])) for k in K.values()}
+
+
 def save(f, name):
     f.savefig(os.path.join(OUT, name + '.pdf'), bbox_inches='tight'); f.savefig(os.path.join(OUT, name + '.png'), dpi=160, bbox_inches='tight'); plt.close(f)
 
@@ -72,8 +86,9 @@ def fig2():
         y -= hl + GA
     pos['included'] = y; y -= hh['included']
     flow_h = -min(y, rbot)
-    top = 1.45 + flow_h; Hf = top + 1.2
-    f = plt.figure(figsize=(FW, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, FW); ax.set_ylim(-1.1, top + .1); ax.axis('off')
+    CH = 1.0 if M_LINK == 'v3' else 0   # v36: room for panel C (six representative structures)
+    top = 1.45 + flow_h; Hf = top + 1.2 + CH
+    f = plt.figure(figsize=(FW, Hf * 8.6 / 8.8)); ax = f.add_axes([0, 0, 1, 1]); ax.set_xlim(0, FW); ax.set_ylim(-1.1 - CH, top + .1); ax.axis('off')
     def arrow(x0, y0, x1, y1): ax.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='-|>', lw=.9, color=INK, mutation_scale=8, shrinkA=0, shrinkB=0))
     for name, col, title, body in BX:
         x, w = (XL, WL) if col == 'L' else (XR, WR); y1 = top + pos[name]; h = hh[name]
@@ -90,7 +105,7 @@ def fig2():
     for l_, r_ in pairs: arrow(XL + WL, top + ya[l_], XR, top + ya[l_])
     # bottom: designs. Round 17 (author request 2026-12-12): no explanatory prose lines in the figure; panel B is shown as the
     # analysis tasks of the studies with a classified task, boxed in panel A and joined to panel B by zoom lines.
-    ax.add_patch(Rectangle((.1, -1.0), FW - .2, 2.2, facecolor='white', edgecolor='#4A5560', lw=.9))
+    ax.add_patch(Rectangle((.1, -1.0 - CH), FW - .2, 2.2 + CH, facecolor='white', edgecolor='#4A5560', lw=.9))
     cb = N['studies_design_combo']; multi = sum(v for k, v in cb.items() if '+' in k); ncls = N['studies'] - cb.get('none classified', 0)
     colr = dict(PAL, multi='#8A9BB0'); TXT = '#2B3036'
     ax.text(.25, 1.05, f"{N['studies']} included studies by the designs of their prediction tasks", fontsize=9, weight='bold', va='center')
@@ -117,7 +132,27 @@ def fig2():
         n = ab.get(d, 0); w = wtot * n / at['total']; ax.add_patch(Rectangle((x, YB), w - .02, HB, facecolor=colr[d], edgecolor='none'))
         ax.text(x + w / 2, YB + HB / 2, f"{n} ({100 * n / at['total']:.0f}%)", ha='center', va='center', fontsize=7, color='white', weight='bold')
         x += w
-    lx = .25 + (wtot - need) / 2; ly = -.72   # one shared legend in one row, centred under the bars
+    if CH:   # v36 (author request 2026-12-22): panel C splits each design into its representative structures (Figure 2, Supplementary Table S7)
+        SC = structure_counts(); YC, HC = -1.32, .26
+        ax.text(.32, YB - .22, "(C) The same tasks by representative structure (Figure 2)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
+        SN = {'A1': 'At the start', 'A2': 'Start-relative', 'B1': 'Sampled time(s)', 'B2': 'Repeated risk updates', 'C1': 'End-relative', 'C2': 'Whole stay'}
+        x = .25; rr_ = f.canvas.get_renderer()
+        def fits(txt, w):
+            t_ = ax.text(0, 0, txt, fontsize=6.6, weight='bold'); bb = t_.get_window_extent(rr_); t_.remove()
+            return bb.width / f.dpi * (FW / f.get_figwidth()) < w - .12
+        for d, ks in zip(DES, (('A1', 'A2'), ('B1', 'B2'), ('C1', 'C2'))):
+            for k in ks:
+                n = SC[k][0]; w = wtot * n / at['total']
+                ax.add_patch(Rectangle((x, YC), max(w - .02, .015), HC, facecolor=colr[d], edgecolor='none'))
+                full, short = f"{k} {SN[k]} {n}", f"{k} {n}"
+                if fits(full, w): ax.text(x + w / 2, YC + HC / 2, full, ha='center', va='center', fontsize=6.6, color='white', weight='bold')
+                elif fits(short, w): ax.text(x + w / 2, YC + HC / 2, short, ha='center', va='center', fontsize=6.6, color='white', weight='bold')
+                else:
+                    ax.plot([x + max(w, .015) / 2] * 2, [YC + HC, YC + HC + .07], color=TXT, lw=.6)
+                    ax.text(x + max(w, .015) / 2, YC + HC + .09, short, ha='center', va='bottom', fontsize=6.4, color=TXT)
+                x += w
+        ax.text(.25 + wtot / 2, YC - .13, '  '.join(f"{k} {SN[k]}" for k in SN), ha='center', va='center', fontsize=6.4, color=PAL['muted'])
+    lx = .25 + (wtot - need) / 2; ly = -.72 - CH   # one shared legend in one row, centred under the bars
     for (d, lab), w_ in zip(LABS, LW):
         ax.add_patch(Rectangle((lx, ly - .05), .1, .1, facecolor=colr[d], edgecolor='none'))
         ax.text(lx + .15, ly, lab, fontsize=6.6, va='center', color=TXT); lx += .15 + w_ + LGAP
@@ -157,7 +192,8 @@ def fig3():
             y -= .12; ax.text(.05, y, txt.upper(), fontsize=8.4, weight='bold', color=PAL['muted'], va='center'); y -= .24; continue
         if kind == 'title':
             y -= .06; ax.plot([.05, 7.15], [y + .1, y + .1], color=PAL['rule'], lw=.7); ax.text(.05, y, txt, fontsize=8.4, weight='bold', va='center'); y -= .23; continue
-        ax.text(.18, y, txt[:1].upper() + txt[1:], fontsize=7.8, va='center', color=PAL['muted'] if txt in ('Not stated', 'Coders differ (not classified)') else PAL['ink'])
+        txt_ = {'Only the record before the end of the stay': 'One end-anchored record per stay (common rule)'}.get(txt, txt)   # v36: display name only; category key unchanged
+        ax.text(.18, y, txt_[:1].upper() + txt_[1:], fontsize=7.8, va='center', color=PAL['muted'] if txt in ('Not stated', 'Coders differ (not classified)') else PAL['ink'])
         for j, d in enumerate(DES):
             # round 18: 'Pending' = a field the two coders left unresolved; shown with coders differ, not with not stated
             n = N['panels'][key][d].get(txt, 0) + (N['panels'][key][d].get('Pending', 0) if txt == 'Coders differ (not classified)' else 0); den = N['studies_by_design'][d]
@@ -243,7 +279,7 @@ def fig5():
             blocks.append(('item', it))
         else: run.append(it)
     if run: blocks.append(('none', run))
-    RH = .138; NW = 28
+    RH = .126; NW = 28   # v36: tighter rows so the figure can be printed larger
     def nrows(b):
         if b[0] == 'none': return len(textwrap.wrap('; '.join(f"{x['code']} {x['name']}" for x in b[1]), 112))
         return max(len(b[1]['subs']), len(textwrap.wrap(b[1]['name'], NW)))

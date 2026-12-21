@@ -6,8 +6,18 @@ import collections, json, os, statistics as st, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '03_extraction', 'Additional_File_1_studies_and_tasks.xlsx')
 VALUES = os.path.join(HERE, 'paper_values.json'); FLOWF = os.path.join(HERE, 'prisma_flow.json')
-DES = ["single_time_point", "repeated", "end_anchored"]
-GN = {"single_time_point": "Single-time-point prognosis", "repeated": "Repeated prediction", "end_anchored": "End-anchored prediction"}
+DES = tuple(["single_time_point", "repeated", "end_anchored"])
+GN = {'single_time_point': 'Start-anchored prediction', 'repeated': 'Within-stay prediction', 'end_anchored': 'End-anchored prediction'}   # v36: reader-facing names (internal keys unchanged)
+CN = {'single_time_point': 'Start-anchored', 'repeated': 'Within-stay', 'end_anchored': 'End-anchored'}   # short names in Design combination
+SN = {'at start': 'A1 At the start', 'start-relative': 'A2 Start-relative', 'sampled time(s)': 'B1 Sampled time(s)', 'repeated updates': 'B2 Repeated risk updates',
+      'end-relative': 'C1 End-relative', 'whole stay': 'C2 Whole stay'}   # structures of Supplementary Table S7
+def _f5(cnt, fld):
+    """Figure 5 bar parts of one item: dark, light, grey (figures621.fig5 parts())."""
+    if fld == 'processing.fit_scope': return cnt.get('every step on training data only', 0), cnt.get('at least one step on training data only', 0), cnt.get('not applicable', 0)
+    return cnt.get('stated', 0), cnt.get('partly', 0), cnt.get('not applicable', 0)
+
+
+S7_EXPECTED = {'A1': (16, 13), 'A2': (693, 367), 'B1': (3, 1), 'B2': (129, 49), 'C1': (191, 61), 'C2': (42, 16)}   # Supplementary Table S7 (tasks, studies)
 NG = {v: k for k, v in GN.items()}
 NONE = 'No value (not counted)'
 
@@ -26,7 +36,7 @@ def verify():
     chk('tasks unclassified', sum(t['Unclassified task'] == 'yes' for t in T), N['tasks_unclassified'])
     chk('analysis tasks', len({t['Analysis task ID'] for t in T if t['Analysis task ID']}), N['analysis_tasks']['total'])
     chk('analysis tasks by design (Figure 1B)', dict(collections.Counter(NG[t['Design group']] for t in {t['Analysis task ID']: t for t in T if t['Analysis task ID']}.values())), N['analysis_tasks']['by_design'])
-    chk('design combinations', dict(collections.Counter(s['Design combination'] for s in S)), N['studies_design_combo'])
+    chk('design combinations', dict(collections.Counter(s['Design combination'] for s in S)), {(' + '.join(CN[x] for x in k.split(' + ')) if k != 'none classified' else k): v for k, v in N['studies_design_combo'].items()})
     chk('conference', sum(s['Publication type'] != 'Journal article' for s in S), N['conference'])
     chk('mimic', sum(s['MIMIC'] == 'yes' for s in S), N['mimic']); chk('own data only', sum(s["Own data only"] == 'yes' for s in S), N['own_data_only'])
     chk('route strongest', dict(collections.Counter(s['Strongest validation route'] for s in S)), N['route_strongest'])
@@ -66,6 +76,33 @@ def verify():
     for col, key in (('Who is included at the prediction time', 'risk_set'), ('Records used to compute the AUROC', 'evaluation_records'), ('Every preprocessing step fitted on training data only', 'fit_scope'),
                      ('Calibration', 'calibration'), ('AUPRC with the death rate', 'auprc_prev'), ('Test or CI of the difference between two models', 'comparison_test'), ('When each value became available', 'availability')):
         chk(f'Fig 5 {key}', dict(collections.Counter(r[col] for r in RP)), N['reporting'][key])
+    # Figure 5, every TRIPOD+AI item (v36)
+    TR = sh('TRIPOD_AI_reporting'); dg = {s['Study ID']: (s['Design groups'] or '') for s in S}
+    PART = {'stated': 0, 'every step on training data only': 0, 'partly': 1, 'at least one step on training data only': 1, 'not applicable': 2}
+    got5 = collections.defaultdict(lambda: [0, 0, 0])
+    for r in TR:
+        k = PART.get(r['Reporting status'])
+        if k is None: continue
+        for d in ('all',) + DES:
+            if d == 'all' or GN[d] in dg[r['Study ID']]: got5[(d, r['Field'])][k] += 1
+    exp5 = {(d, sb['field']): list(_f5(N['tripod']['by_design'][d]['items'][sb['field']], sb['field'])) for it in N['tripod']['items'] for sb in it['subs'] for d in ('all',) + DES}
+    chk('Fig 5 all TRIPOD+AI items (rows x columns)', {k: got5[k] for k in exp5}, exp5)
+    chk('Fig 5 rows per item', len(TR), len(S) * sum(len(it['subs']) for it in N['tripod']['items']))
+    # Tasks status, IDs and structures (v36)
+    TE = sh('Task_entries'); EV = sh('V3_evaluations'); AL = sh('V3_AUROC_linkage')
+    chk('Tasks: Task class', dict(collections.Counter(t['Task class'] for t in T)), {'evaluated': 1460, 'not evaluated': 5})
+    chk('Tasks: evaluated = classified + unclassified', sum(t['Task class'] == 'evaluated' for t in T), sum(t['Counted in Figure 1'] == 'yes' for t in T) + sum(t['Unclassified task'] == 'yes' for t in T))
+    chk('Task_entries status', dict(collections.Counter(r['Entry status'] for r in TE)), {'evaluated': 1460, 'sensitivity variant': 33, 'not evaluated': 5})
+    tids = {t['Task ID'] for t in T}; eids = {e['Task ID'] for e in EV}
+    chk('ID join: every Tasks row has evaluations in V3_evaluations', len(tids - eids), 0)
+    chk('ID join: every V3_evaluations task is in Task_entries', len(eids - {r['Original task ID'] for r in TE}), 0)
+    chk('ID join: V3_AUROC_linkage tasks are in Task_entries (documented exception FT0928-T01)', sorted({x for a in AL for x in (a['Tasks'] or '').split('; ') if x} - {r['Original task ID'] for r in TE}), ['FT0928-T01'])
+    chk('ID form: Study ID prefix', sum(not str(x[1]).startswith(x[0] + '-') for x in [(t['Study ID'], t['Task ID']) for t in T] + [(e['Study ID'], e['Task ID']) for e in EV] + [(e['Study ID'], e['Evaluation ID']) for e in EV]), 0)
+    s7 = {}
+    for t in T:
+        if t['Counted in Figure 1'] == 'yes': s7.setdefault(t['Structure'].split()[0], []).append(t['Study ID'])
+    chk('Supplementary Table S7 structures (tasks, studies)', {k: (len(v), len(set(v))) for k, v in sorted(s7.items())}, S7_EXPECTED)
+    chk('Studies: Classified / Evaluated / Not-evaluated task columns', (sum(s['Classified analysis tasks'] for s in S), sum(s['Evaluated tasks'] for s in S), sum(s['Not-evaluated task entries'] for s in S)), (1074, 1460, 5))
     # Figure 4A
     bt = collections.defaultdict(float); des = {}
     for r in AR: k = r['Analysis task (Figure 4 unit)']; bt[k] = max(bt[k], r['AUROC used']); des[k] = r['Analysis task design (Figure 4A)']
