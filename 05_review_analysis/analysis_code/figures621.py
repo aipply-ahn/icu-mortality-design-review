@@ -142,24 +142,38 @@ def fig2():
         x += w
     if CH:   # v36 (author request 2026-12-22): panel C splits each design into its representative structures (Figure 2, Supplementary Table S7)
         SC = structure_counts(); YC, HC = -1.32, .26
-        ax.text(.32, YB - .22, "The same tasks by representative structure (panel A)" if SPLIT else "(C) The same tasks by representative structure (Figure 2)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
+        ax.text(.32, YB - .22, "The same tasks by structure and variant (panel A)" if SPLIT else "(C) The same tasks by representative structure (Figure 2)", fontsize=7.2, weight='bold', color=PAL['ink'], va='center')
         SN = {'A1': 'At the start', 'A2': 'Start-relative', 'B1': 'Sampled time(s)', 'B2': 'Repeated risk updates', 'C1': 'End-relative', 'C2': 'Whole stay'}
         x = .25; rr_ = f.canvas.get_renderer()
         def fits(txt, w):
             t_ = ax.text(0, 0, txt, fontsize=6.6, weight='bold'); bb = t_.get_window_extent(rr_); t_.remove()
             return bb.width / f.dpi * (FW / f.get_figwidth()) < w - .12
-        for d, ks in zip(DES, (('A1', 'A2'), ('B1', 'B2'), ('C1', 'C2'))):
+        if SPLIT:   # v37b (author request 2026-12-23): the last bar is split to the variant level (Figure 2A labels)
+            import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import variants_v3 as VV; VC = VV.counts()
+            GRP = (('A1', 'A2-i', 'A2-ii', 'A2-o'), ('B1-i', 'B1-ii', 'B2-i', 'B2-ii'), ('C1-i', 'C1-ii', 'C1-o', 'C2'))
+            VSN = {'A2-o': 'A2 other', 'C1-o': 'C1 other'}
+            SC = {k: VC[k] for g in GRP for k in g}
+            SN = {k: VSN.get(k, k) for g in GRP for k in g}
+        else:
+            GRP = (('A1', 'A2'), ('B1', 'B2'), ('C1', 'C2'))
+        out_i = 0
+        for d, ks in zip(DES, GRP):
             for k in ks:
                 n = SC[k][0]; w = wtot * n / at['total']
+                if n == 0: continue
                 ax.add_patch(Rectangle((x, YC), max(w - .02, .015), HC, facecolor=colr[d], edgecolor='none'))
-                full, short = f"{k} {SN[k]} {n}", f"{k} {n}"
+                full, short = (f"{SN[k]} {n}", f"{SN[k]} {n}") if SPLIT else (f"{k} {SN[k]} {n}", f"{k} {n}")
                 if fits(full, w): ax.text(x + w / 2, YC + HC / 2, full, ha='center', va='center', fontsize=6.6, color='white', weight='bold')
                 elif fits(short, w): ax.text(x + w / 2, YC + HC / 2, short, ha='center', va='center', fontsize=6.6, color='white', weight='bold')
                 else:
-                    ax.plot([x + max(w, .015) / 2] * 2, [YC + HC, YC + HC + .07], color=TXT, lw=.6)
-                    ax.text(x + max(w, .015) / 2, YC + HC + .09, short, ha='center', va='bottom', fontsize=6.4, color=TXT)
+                    lh = .07 + (.13 if SPLIT and out_i % 2 else 0); out_i += 1
+                    ax.plot([x + max(w, .015) / 2] * 2, [YC + HC, YC + HC + lh], color=TXT, lw=.6)
+                    ax.text(x + max(w, .015) / 2, YC + HC + lh + .02, short, ha='center', va='bottom', fontsize=6.4, color=TXT)
                 x += w
-        ax.text(.25 + wtot / 2, YC - .13, '  '.join(f"{k} {SN[k]}" for k in SN), ha='center', va='center', fontsize=6.4, color=PAL['muted'])
+        if SPLIT:
+            ax.text(.25 + wtot / 2, YC - .13, 'Variant names as in panel A; other = other or not stated; B1-ii periodic sampling and C1-ii fixed clock: no task identified', ha='center', va='center', fontsize=6.4, color=PAL['muted'])
+        else:
+            ax.text(.25 + wtot / 2, YC - .13, '  '.join(f"{k} {SN[k]}" for k in SN), ha='center', va='center', fontsize=6.4, color=PAL['muted'])
     lx = .25 + (wtot - need) / 2; ly = -.72 - CH   # one shared legend in one row, centred under the bars
     for (d, lab), w_ in zip(LABS, LW):
         ax.add_patch(Rectangle((lx, ly - .05), .1, .1, facecolor=colr[d], edgecolor='none'))
