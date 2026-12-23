@@ -5,7 +5,7 @@ Prints one line per check (OK / FAIL) and ALL MATCH when every check agrees."""
 import collections, json, os, statistics as st, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '03_extraction', 'Additional_File_1_studies_and_tasks.xlsx')
-VALUES = os.path.join(HERE, 'paper_values.json'); FLOWF = os.path.join(HERE, 'prisma_flow.json')
+VALUES = os.path.join(HERE, 'paper_values.json'); FLOWF = os.path.join(HERE, 'prisma_flow.json'); TABLE1V = os.path.join(HERE, 'table1_values.json')
 DES = tuple(["single_time_point", "repeated", "end_anchored"])
 GN = {'single_time_point': 'Start-anchored prediction', 'repeated': 'Within-stay prediction', 'end_anchored': 'End-anchored prediction'}   # v36: reader-facing names (internal keys unchanged)
 CN = {'single_time_point': 'Start-anchored', 'repeated': 'Within-stay', 'end_anchored': 'End-anchored'}   # short names in Design combination
@@ -17,7 +17,7 @@ def _f5(cnt, fld):
     return cnt.get('stated', 0), cnt.get('partly', 0), cnt.get('not applicable', 0)
 
 
-VAR_EXPECTED = {'A2-i': (560, 304), 'A2-ii': (27, 11), 'A2-o': (106, 67), 'B1-i': (3, 1), 'B1-ii': (0, 0), 'B2-i': (78, 19), 'B2-ii': (51, 32), 'C1-i': (121, 35), 'C1-ii': (0, 0), 'C1-o': (70, 32)}   # round 37: variants of Figure 2A (tasks, studies; variants_v3.py)
+VAR_EXPECTED = {'A2-i': (570, 311), 'A2-ii': (27, 11), 'A2-o': (17, 10), 'A2-n': (79, 49), 'B1-i': (3, 1), 'B1-ii': (0, 0), 'B2-i': (81, 21), 'B2-ii': (16, 11), 'B2-o': (18, 10), 'B2-n': (14, 9), 'C1-i': (121, 35), 'C1-ii': (0, 0), 'C1-o': (22, 14), 'C1-n': (48, 19)}   # round 38: variants of Figure 2 (tasks, studies; variants_v3.py; o other specified, n not stated)
 S7_EXPECTED = {'A1': (16, 13), 'A2': (693, 367), 'B1': (3, 1), 'B2': (129, 49), 'C1': (191, 61), 'C2': (42, 16)}   # Supplementary Table S7 (tasks, studies)
 NG = {v: k for k, v in GN.items()}
 NONE = 'No value (not counted)'
@@ -28,7 +28,7 @@ def verify():
     import openpyxl
     wb = openpyxl.load_workbook(OUT, read_only=True)
     sh = lambda n: (lambda rs: [dict(zip(rs[0], r)) for r in rs[1:]])(list(wb[n].iter_rows(values_only=True)))
-    N = json.load(open(VALUES)); out = []
+    N = json.load(open(VALUES)); out = []; TABLE1F = TABLE1V
     chk = lambda name, got, exp: out.append((name, got, exp, got == exp))
     S = sh('Studies'); T = sh('Tasks'); F3 = sh('Figure3_studies'); RP = sh('Reporting'); AR = sh('AUROC_records'); AP = sh('AUROC_pairs')
     chk('studies', len(S), N['studies'])
@@ -89,6 +89,11 @@ def verify():
     exp5 = {(d, sb['field']): list(_f5(N['tripod']['by_design'][d]['items'][sb['field']], sb['field'])) for it in N['tripod']['items'] for sb in it['subs'] for d in ('all',) + DES}
     chk('Fig 5 all TRIPOD+AI items (rows x columns)', {k: got5[k] for k in exp5}, exp5)
     chk('Fig 5 rows per item', len(TR), len(S) * sum(len(it['subs']) for it in N['tripod']['items']))
+    # Table 1 machine learning practices (round 38)
+    T1 = sh('Table1_ML'); EXP1 = json.load(open(TABLE1F))['sections']
+    got1 = {r_['label']: {d: sum(1 for x in T1 if x[r_['label']] == 'yes' and (d == 'all' or GN[d] in (x['Design groups'] or ''))) for d in ('all',) + DES} for s_ in EXP1 for r_ in s_['rows']}
+    chk('Table 1 machine learning practices (rows x columns)', got1, {r_['label']: r_['n'] for s_ in EXP1 for r_ in s_['rows']})
+    chk('Table 1 rows', len(T1), len(S))
     # Tasks status, IDs and structures (v36)
     TE = sh('Task_entries'); EV = sh('V3_evaluations'); AL = sh('V3_AUROC_linkage')
     chk('Tasks: Task class', dict(collections.Counter(t['Task class'] for t in T)), {'evaluated': 1460, 'not evaluated': 5})
@@ -106,7 +111,7 @@ def verify():
     vr = {k: [] for k in VAR_EXPECTED}
     for t in T:
         if t['Counted in Figure 2B'] == 'yes' and t['Variant']: vr[t['Variant'].split()[0]].append(t['Study ID'])
-    chk('Figure 2A variants (tasks, studies)', {k: (len(v), len(set(v))) for k, v in vr.items()}, VAR_EXPECTED)
+    chk('Figure 2 variants (tasks, studies)', {k: (len(v), len(set(v))) for k, v in vr.items()}, VAR_EXPECTED)
     chk('Studies: Classified / Evaluated / Not-evaluated task columns', (sum(s['Classified analysis tasks'] for s in S), sum(s['Evaluated tasks'] for s in S), sum(s['Not-evaluated task entries'] for s in S)), (1074, 1460, 5))
     # Figure 4A
     bt = collections.defaultdict(float); des = {}

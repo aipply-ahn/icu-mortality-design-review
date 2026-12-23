@@ -29,7 +29,7 @@ def _f5(cnt, fld):
     return cnt.get('stated', 0), cnt.get('partly', 0), cnt.get('not applicable', 0)
 
 
-VAR_EXPECTED = {'A2-i': (560, 304), 'A2-ii': (27, 11), 'A2-o': (106, 67), 'B1-i': (3, 1), 'B1-ii': (0, 0), 'B2-i': (78, 19), 'B2-ii': (51, 32), 'C1-i': (121, 35), 'C1-ii': (0, 0), 'C1-o': (70, 32)}   # round 37: variants of Figure 2A (tasks, studies; variants_v3.py)
+VAR_EXPECTED = {'A2-i': (570, 311), 'A2-ii': (27, 11), 'A2-o': (17, 10), 'A2-n': (79, 49), 'B1-i': (3, 1), 'B1-ii': (0, 0), 'B2-i': (81, 21), 'B2-ii': (16, 11), 'B2-o': (18, 10), 'B2-n': (14, 9), 'C1-i': (121, 35), 'C1-ii': (0, 0), 'C1-o': (22, 14), 'C1-n': (48, 19)}   # round 38: variants of Figure 2 (tasks, studies; variants_v3.py; o other specified, n not stated)
 S7_EXPECTED = {'A1': (16, 13), 'A2': (693, 367), 'B1': (3, 1), 'B2': (129, 49), 'C1': (191, 61), 'C2': (42, 16)}   # Supplementary Table S7 (tasks, studies)
 
 
@@ -305,7 +305,7 @@ def build():
             ('Task class', "evaluated = an analysis task evaluated in the report (1,460: classified or unclassified); not evaluated = task entry kept for audit whose task was not evaluated (5; counted nowhere)"),
             ('Design group', "Start-anchored / Within-stay / End-anchored prediction for classified tasks; 'Unclassified' for evaluated tasks without one classified design; 'Not counted' for task entries not evaluated"),
             ('Structure', 'Representative structure of a classified task (Supplementary Table S7): A1 At the start, A2 Start-relative, B1 Sampled time(s), B2 Repeated risk updates, C1 End-relative, C2 Whole stay; from the structure of its evaluations (sheet V3_evaluations); blank for tasks not classified'),
-            ('Variant', 'Illustrative variant of Figure 2A read from the extracted facts of the task\'s evaluations by a program rule (variants_v3.py): A2-i window from the start (prediction offset = history length), A2-ii delayed window (offset > history), A2-o other or not stated; B1-i random sampling, B1-ii periodic sampling; B2-i moving window (fixed history length), B2-ii cumulative window or history not stated (the facts do not separate the two); C1-i exact gap (stated offset from the end), C1-ii fixed clock (not identified), C1-o other or not stated. Blank for A1, C2 and tasks not classified'),
+            ('Variant', 'Variant of Figure 2 read from the extracted facts of the task\'s evaluations by a program rule (variants_v3.py; no new reading). History length = that of the evaluation or, when none is given, the study\'s single Figure 3C history category for the design. A2-i window from the start (prediction offset = history length, or cumulative history since admission), A2-ii delayed window (offset > history), A2-o other specified (window starting before admission, or evaluations in different variants), A2-n not stated; B1-i random sampling, B1-ii periodic sampling (not identified); B2-i moving window (fixed history length), B2-ii cumulative window (history since ICU admission), B2-o other specified (several or other histories), B2-n not stated; C1-i exact gap (stated offset from the end), C1-ii fixed clock (not identified), C1-o other specified (records within an interval before the end, at the last observation, or mixed selections), C1-n not stated. Blank for A1, C2 and tasks not classified'),
             ('Counted in Figure 2B', 'yes for classified tasks (Figure 2B; 1,074)'),
             ('Unclassified task', 'yes for evaluated tasks without a classified design (386)'),
             ('Evaluation IDs', 'Evaluations of the task (sheet V3_evaluations)'),
@@ -317,6 +317,7 @@ def build():
                  (f'{lab}: category source', 'classified (both AIs, from the coded text) / classified with the report (both AIs after reading the report) / coders differ / keyword rule; blank = no value attached')]
     import variants_v3 as VV
     VAR_ = {PID(f_, t_): f"{v_} {VV.VNAMES[v_]}" for (f_, t_), (s_, v_) in VV.task_variants().items() if v_}
+    assert {k: tuple(VV.counts()[k]) for k in VAR_EXPECTED} == VAR_EXPECTED and set(VAR_EXPECTED) == {v for o in VV.ORDER.values() for v in o}, 'update VAR_EXPECTED (variants_v3.py changed)'
     rows = []
     for r in task_rows:
         row = [r['f'], r['tid'], r['unit'], r['value'], r['tclass'], r['design'], r.get('structure', ''), VAR_.get(r['tid'], ''), r['counted'], r['uncl'], r['ev'], r['atid'], r['pinfo']]
@@ -351,7 +352,13 @@ def build():
               'comparison_test': 'yes / no / not stated', 'calibration': 'yes / no / not stated', 'auroc': 'yes / no / not stated',
               'auprc_prev': 'AUPRC with prevalence / AUPRC without prevalence / no AUPRC / not stated'}[k])) for k, it, t in REP]
     rows = [[f, j(GN[d] for d in G[f])] + [status(f, it, t) for k, it, t in REP] for f in STUDIES]
-    sheets.append(('Reporting', 'Reporting of the main design items (Results text; the full Figure 5 is in TRIPOD_AI_reporting), one row per study (621).', cols, rows))
+    sheets.append(('Reporting', 'Reporting of the main design items (Results text; Figure 5 and Supplementary Figure S4 are in TRIPOD_AI_reporting), one row per study (621).', cols, rows))
+    # round 38: Table 1 (machine learning development and evaluation practices), one row per study; rules in table_ml621.py
+    import table_ml621 as TM
+    t1 = [(r_[0], r_[2], r_[3]) for _, _, rs_ in TM.ROWS for r_ in rs_]
+    cols = [('Study ID', 'Study'), ('Design groups', 'As in Studies (the Table 1 columns; All studies = every row)')] + [(lab_, f'yes if the study reported this practice (Table 1; keyword rule of table_ml621.py on the coded values); blank = not reported or another practice') for lab_, _, _ in t1]
+    rows = [[f, j(GN[d] for d in G[f])] + ['yes' if cat_ in fn_(f) else '' for _, fn_, cat_ in t1] for f in STUDIES]
+    sheets.append(('Table1_ML', 'Table 1: machine learning development and evaluation practices reported by each study (621 rows).', cols, rows))
 
     # v36: every value behind Figure 5 (all TRIPOD+AI items), one row per study and reported item. The rules are those of
     # numbers621.main (TRIPOD+AI block, copied verbatim there as nested functions): codebook fields by status_share for one study,
@@ -379,7 +386,7 @@ def build():
     XL = {'reported': 'stated', 'partial': 'partly', 'not_reported': 'not stated', 'not_applicable': 'not applicable', 'coders differ': 'pending'}
     SHOW = {'pending': 'not stated (coders left different)', 'missing': 'not stated (not coded)'}
     cols = [('Study ID', 'Study (sheet Studies; its Design groups give the Figure 5 columns)'), ('Item ID', 'TRIPOD+AI item number'), ('Item', 'TRIPOD+AI item'),
-            ('Reported item', 'Row of Figure 5 (codebook item, or the TRIPOD+AI item itself when no codebook item corresponds)'), ('Field', 'Codebook field, or tripod:<item> for the separate TRIPOD+AI coding'),
+            ('Reported item', 'Row of Supplementary Figure S4 (codebook item, or the TRIPOD+AI item itself when no codebook item corresponds)'), ('Field', 'Codebook field, or tripod:<item> for the separate TRIPOD+AI coding'),
             ('Reporting status', "stated (dark bar) / partly (light bar) / not applicable (grey) / not stated (hatched; including 'coders left different' and 'not coded'); for preprocessing: every step on training data only (dark) / at least one step on training data only (light) / a step fitted on data outside the training set or not stated (hatched)"),
             ('Coding source', 'codebook item (two-AI coding of the report) / separate TRIPOD+AI coding (two AI systems) / TRIPOD+AI scoring of the title or abstract elements (two AI systems)')]
     rows = []
@@ -395,7 +402,7 @@ def build():
                     src = 'codebook item (two-AI coding of the report)'
                 if M.LINKAGE == 'v3' and x == 'pending': pass   # v33: shown as not stated
                 rows.append([f, it['code'], it['name'], sb['label'], fld, SHOW.get(x, x), src])
-    sheets.append(('TRIPOD_AI_reporting', 'Figure 5: reporting of every TRIPOD+AI item coded in this review, one row per study and reported item.', cols, rows))
+    sheets.append(('TRIPOD_AI_reporting', 'Supplementary Figure S4 (all items) and Figure 5 (temporal design and machine learning items): reporting of every TRIPOD+AI item coded in this review, one row per study and reported item.', cols, rows))
 
     # full-text exclusions / not retrieved / set aside
     SEL = [json.loads(l) for l in open(os.path.join(S3, 'screening_ft/final_run/selection_record.jsonl'))]
@@ -515,15 +522,21 @@ def build():
         ('Stated purpose vs dataset (Results)', 'Fields (task.design_purpose); Task_values / Figure3_studies (A_risk, A_later, E_eval); Tasks (Design group)',
          "Purpose = the label at the start of each coded task.design_purpose value (early_prognosis, repeated_monitoring, placed_before_end), attached to the design group of the task(s) its unit label names (the label-matching rule of numbers621.groups_of; 'all tasks' = every design of the study). For each design, count studies with the purpose, and among them the studies counted in Figure 3A as selected by information after the prediction time and their Figure 3E evaluation-record categories ('Not stated' when no category). Studies whose report states no purpose are not counted.",
          "; ".join(f"{CN[d]}: early prognosis {N['purpose_alignment'][d]['early_prognosis']['studies']} (later-information selection {N['purpose_alignment'][d]['early_prognosis']['selected_by_later_information']}), monitoring {N['purpose_alignment'][d]['repeated_monitoring']['studies']} (every prediction time {N['purpose_alignment'][d]['repeated_monitoring']['evaluation_records'].get('Every prediction time', 0)}; not stated {N['purpose_alignment'][d]['repeated_monitoring']['evaluation_records'].get('Not stated', 0)})" for d in DES)),
-        ('Table 1 (most common values)', 'Figure3_studies (components A_minstay, E_train, T1_grid, T1_fill and the Figure 3 components); Studies (Table 1 metric columns)',
+        ('Table 1 (machine learning practices)', 'Table1_ML; Studies: Design groups',
+         'For each practice column and table column (all studies, or studies whose Design groups contain the design): count rows with yes. Denominators 621, 374, 50, 73. The training-record note (47 of 73 end-anchored studies) = Figure3_studies E_train.',
+         '; '.join(f"{r_['label']}: " + '/'.join(str(r_['n'][d_]) for d_ in ('all',) + DES) for s_ in json.load(open(os.path.join(GEN, 'table_ml621.json')))['sections'] for r_ in s_['rows']) + ' (all/start/within/end)'),
+        ('Figure 5A and 5B (temporal design; machine learning development and evaluation)', 'TRIPOD_AI_reporting: Reported item, Field, Reporting status; Studies: Design groups',
+         'Same rule as Supplementary Figure S4 (all TRIPOD+AI items), for the rows of Figure 5A and 5B (fig5_split621.py); rows sorted by the all-study share stated.',
+         '; '.join(f"{t_[:3]} {l_}: " + '/'.join(str(v_[d_][0]) for d_ in ('all',) + DES) for t_, rr_ in json.load(open(os.path.join(GEN, 'fig5_split.json'))) for l_, _, _, v_ in rr_) + ' (stated: all/start/within/end)'),
+        ('Figure 3 components behind the former Table 1 (minimum stay, training records, grid, filling)', 'Figure3_studies (components A_minstay, E_train, T1_grid, T1_fill and the Figure 3 components); Studies (Table 1 metric columns)',
          'Most common categories per design as in Figure 3; minimum stay = A_minstay; training records = E_train; grid and filling = T1_grid, T1_fill; metrics = Studies rows of the design with AUROC reported / AUPRC with the death rate / Calibration reported (Table 1) = yes.',
          f"start-anchored: 24 h after ICU admission {P['B']['single_time_point'].get('24 h after ICU admission')}, history 24 h {P['C']['single_time_point'].get('24 h')}, before hospital discharge {P['D']['single_time_point'].get('Before hospital discharge')}; "
          f"end-anchored training relative to end {P['E_train']['end_anchored'].get('Records selected relative to the end of the ICU stay')}; metrics {json.dumps({CN[k]: v for k, v in N['metrics_by_design'].items()})}"),
         ('Figure 2B structures; Supplementary Table S7', 'Tasks: Structure, Counted in Figure 2B, Study ID',
          'Classified tasks (Counted in Figure 2B = yes) by Structure; studies = distinct Study ID per Structure (a study with tasks of several structures counts once in each).',
          '; '.join(f"{k}: {v['tasks']} tasks ({v['studies']} studies)" for k, v in S7.items())),
-        ('Figure 2A variants; Supplementary Table S7', 'Tasks: Variant, Study ID',
-         'Classified tasks by the variant code at the start of Variant (blank for A1, C2); studies = distinct Study ID per variant. The variant is read from the extracted facts by the program rule in the Variant column definition; B2-ii cannot be separated from a history that was not stated, and fixed-clock selection (C1-ii) was not identified.',
+        ('Figure 2 variants; Supplementary Table S7', 'Tasks: Variant, Study ID',
+         'Classified tasks by the variant code at the start of Variant (blank for A1, C2); studies = distinct Study ID per variant. The variant is read from the extracted facts by the program rule in the Variant column definition; o = other specified, n = not stated; periodic sampling (B1-ii) and fixed-clock selection (C1-ii) were not identified.',
          '; '.join(f"{k}: {v[0]} tasks ({v[1]} studies)" for k, v in VAR_EXPECTED.items())),
         ('Figure 4A', 'AUROC_records: Analysis task (Figure 4 unit), AUROC used, Analysis task design (Figure 4A); study-level sensitivity: largest per Study ID and design',
          'Per study x task, the largest AUROC used over all its cells and families; median per Task design (tasks without a single classified design are left out).',
@@ -546,7 +559,7 @@ def build():
          f"{pp['studies']} studies, median {pp['median_diff']}, IQR {pp['iqr'][0]} to {pp['iqr'][2]}, external lower in {pp['external_lower']}; " + '; '.join(f"{k}: n {v['n']}, median {v['median']}" for k, v in pp['by_update'].items())),
         ('Figure 5 (main design items, Results text)', 'Reporting', "Count rows with 'stated' (fit scope: 'every step on training data only', light bar 'at least one step on training data only'; calibration and comparison test: 'yes'; AUPRC: 'AUPRC with prevalence'). Denominator 621.",
          '; '.join(f"{REPLAB[k]}: {R[k].get('stated', R[k].get('yes', R[k].get('AUPRC with prevalence', R[k].get('every step on training data only'))))}" for k, _, _ in REP)),
-        ('Figure 5 (all TRIPOD+AI items)', 'TRIPOD_AI_reporting: Reported item, Field, Reporting status; Studies: Design groups',
+        ('Supplementary Figure S4 (all TRIPOD+AI items)', 'TRIPOD_AI_reporting: Reported item, Field, Reporting status; Studies: Design groups',
          "For each Field (one bar row) and column (all studies, or studies whose Design groups contain the design): dark = rows with 'stated' or 'every step on training data only'; light = 'partly' or 'at least one step on training data only'; grey = 'not applicable'; hatched = the rest. Bar length = count / studies in the column.",
          '; '.join(f"{sb['label']} [{sb['field']}]: " + '/'.join(str(x) for x in _f5(N['tripod']['by_design']['all']['items'][sb['field']], sb['field'])) for it in N['tripod']['items'] for sb in it['subs']) + ' (all studies; dark/light/grey)')]
     sheets.append(('Reproduce', 'How each figure and table is recomputed from this workbook; expected values are those of the manuscript analysis (numbers621.json).',
@@ -626,7 +639,7 @@ def verify():
     import openpyxl
     wb = openpyxl.load_workbook(OUT, read_only=True)
     sh = lambda n: (lambda rs: [dict(zip(rs[0], r)) for r in rs[1:]])(list(wb[n].iter_rows(values_only=True)))
-    N = json.load(open(os.path.join(GEN, 'numbers621.json'))); out = []
+    N = json.load(open(os.path.join(GEN, 'numbers621.json'))); out = []; TABLE1F = os.path.join(GEN, 'table_ml621.json')
     chk = lambda name, got, exp: out.append((name, got, exp, got == exp))
     S = sh('Studies'); T = sh('Tasks'); F3 = sh('Figure3_studies'); RP = sh('Reporting'); AR = sh('AUROC_records'); AP = sh('AUROC_pairs')
     chk('studies', len(S), N['studies'])
@@ -687,6 +700,11 @@ def verify():
     exp5 = {(d, sb['field']): list(_f5(N['tripod']['by_design'][d]['items'][sb['field']], sb['field'])) for it in N['tripod']['items'] for sb in it['subs'] for d in ('all',) + DES}
     chk('Fig 5 all TRIPOD+AI items (rows x columns)', {k: got5[k] for k in exp5}, exp5)
     chk('Fig 5 rows per item', len(TR), len(S) * sum(len(it['subs']) for it in N['tripod']['items']))
+    # Table 1 machine learning practices (round 38)
+    T1 = sh('Table1_ML'); EXP1 = json.load(open(TABLE1F))['sections']
+    got1 = {r_['label']: {d: sum(1 for x in T1 if x[r_['label']] == 'yes' and (d == 'all' or GN[d] in (x['Design groups'] or ''))) for d in ('all',) + DES} for s_ in EXP1 for r_ in s_['rows']}
+    chk('Table 1 machine learning practices (rows x columns)', got1, {r_['label']: r_['n'] for s_ in EXP1 for r_ in s_['rows']})
+    chk('Table 1 rows', len(T1), len(S))
     # Tasks status, IDs and structures (v36)
     TE = sh('Task_entries'); EV = sh('V3_evaluations'); AL = sh('V3_AUROC_linkage')
     chk('Tasks: Task class', dict(collections.Counter(t['Task class'] for t in T)), {'evaluated': 1460, 'not evaluated': 5})
@@ -704,7 +722,7 @@ def verify():
     vr = {k: [] for k in VAR_EXPECTED}
     for t in T:
         if t['Counted in Figure 2B'] == 'yes' and t['Variant']: vr[t['Variant'].split()[0]].append(t['Study ID'])
-    chk('Figure 2A variants (tasks, studies)', {k: (len(v), len(set(v))) for k, v in vr.items()}, VAR_EXPECTED)
+    chk('Figure 2 variants (tasks, studies)', {k: (len(v), len(set(v))) for k, v in vr.items()}, VAR_EXPECTED)
     chk('Studies: Classified / Evaluated / Not-evaluated task columns', (sum(s['Classified analysis tasks'] for s in S), sum(s['Evaluated tasks'] for s in S), sum(s['Not-evaluated task entries'] for s in S)), (1074, 1460, 5))
     # Figure 4A
     bt = collections.defaultdict(float); des = {}

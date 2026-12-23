@@ -32,18 +32,20 @@ files remain in the git history.
 | Manuscript item | Source |
 |---|---|
 | Figure 1 (PRISMA flow) | `01_search/prisma_flow.json`; Additional File 1 sheets PRISMA_flow, Fulltext_exclusions, Not_retrieved, Set_aside_records |
-| Figure 2A (six structures and their variants, with task counts) | Schematic; variant counts from sheet Tasks (Variant; rule in `05_review_analysis/analysis_code/variants_v3.py`) |
-| Figure 2B (studies, tasks and structures by design) | Sheets Studies, Tasks (Design group, Structure), Task_entries |
+| Figure 2A (six structures and their variants) | Schematic |
+| Figure 2B (studies, tasks, structures and variants by design) | Sheets Studies, Tasks (Design group, Structure, Variant), Task_entries; variant rule in `05_review_analysis/analysis_code/variants_v3.py` (other specified and not stated kept apart) |
 | Figure 3 (design choices by design) | Sheets Figure3_studies and Task_values; category checks in `03_extraction/category_checks/` |
 | Figure 4 (AUROC) | Sheets AUROC_records, AUROC_pairs, AUROC_pair_keys |
-| Figure 5 (reporting) | Sheet TRIPOD_AI_reporting (every item); sheet Reporting (main design items of the Results text) |
+| Figure 5 (reporting of temporal design and of machine learning development and evaluation) | Sheet TRIPOD_AI_reporting (rows listed in `analysis_code/fig5_split621.py`); sheet Reporting (main design items of the Results text) |
 | Figure 6 (MIMIC-IV) | `06_mimic_analysis/` |
-| Table 1 | Sheets Figure3_studies and Studies |
+| Table 1 (machine learning development and evaluation practices) | Sheet Table1_ML (rules in `analysis_code/table_ml621.py`) |
+| Table 2 (specifications for the intended use) | Text table; no data |
 | Supplementary Table S1 (search) | `01_search/search_strategy.csv` |
 | Supplementary Table S2 (selection, coding and checking steps) | `04_ai_protocol/README.md`, `model_manifest.csv` |
 | Supplementary Table S3 (codebook) | `03_extraction/codebook_items_v2.json` |
 | Supplementary Table S5 (AUROC sensitivity) | Sheet AUROC_records (columns marked S5); `05_review_analysis/` |
 | Supplementary Table S6 (relation of the design questions to CHARMS, TRIPOD+AI and PROBAST+AI) | Text table; no data |
+| Supplementary Figure S4 (all TRIPOD+AI items) | Sheet TRIPOD_AI_reporting |
 | Supplementary Table S7 (structure and variant counts) | Sheet Tasks (Structure, Variant); final extraction in sheet V3_evaluations and `05_review_analysis/v3/` |
 
 The sheet Reproduce of Additional File 1 describes each calculation; `05_review_analysis/reproduce_from_additional_file_1.py`

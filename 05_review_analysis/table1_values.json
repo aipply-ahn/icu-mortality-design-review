@@ -1,0 +1,330 @@
+{
+ "n": {
+  "all": 621,
+  "single_time_point": 374,
+  "repeated": 50,
+  "end_anchored": 73
+ },
+ "sections": [
+  {
+   "section": "Data representation and preprocessing",
+   "section_ko": "데이터 표현과 전처리",
+   "rows": [
+    {
+     "label": "1 h time grid",
+     "label_ko": "1시간 시간 격자",
+     "n": {
+      "all": 125,
+      "single_time_point": 83,
+      "repeated": 17,
+      "end_anchored": 23
+     }
+    },
+    {
+     "label": "time grid finer than 1 h",
+     "label_ko": "1시간보다 촘촘한 시간 격자",
+     "n": {
+      "all": 13,
+      "single_time_point": 6,
+      "repeated": 4,
+      "end_anchored": 6
+     }
+    },
+    {
+     "label": "time grid coarser than 1 h",
+     "label_ko": "1시간보다 성긴 시간 격자",
+     "n": {
+      "all": 45,
+      "single_time_point": 34,
+      "repeated": 11,
+      "end_anchored": 6
+     }
+    },
+    {
+     "label": "missing values: mean or median",
+     "label_ko": "결측값: 평균 또는 중앙값",
+     "n": {
+      "all": 170,
+      "single_time_point": 109,
+      "repeated": 19,
+      "end_anchored": 25
+     }
+    },
+    {
+     "label": "missing values: last value carried forward",
+     "label_ko": "결측값: 마지막 값 앞으로 채움",
+     "n": {
+      "all": 137,
+      "single_time_point": 83,
+      "repeated": 25,
+      "end_anchored": 25
+     }
+    },
+    {
+     "label": "missing values: model-based imputation",
+     "label_ko": "결측값: 모델 기반 대치",
+     "n": {
+      "all": 122,
+      "single_time_point": 90,
+      "repeated": 6,
+      "end_anchored": 7
+     }
+    },
+    {
+     "label": "missing values: complete-case exclusion",
+     "label_ko": "결측값: 완전 사례만 사용",
+     "n": {
+      "all": 145,
+      "single_time_point": 88,
+      "repeated": 10,
+      "end_anchored": 17
+     }
+    },
+    {
+     "label": "standardization",
+     "label_ko": "표준화",
+     "n": {
+      "all": 190,
+      "single_time_point": 124,
+      "repeated": 18,
+      "end_anchored": 25
+     }
+    },
+    {
+     "label": "min--max scaling",
+     "label_ko": "최소--최대 척도화",
+     "n": {
+      "all": 53,
+      "single_time_point": 30,
+      "repeated": 7,
+      "end_anchored": 12
+     }
+    },
+    {
+     "label": "a preprocessing step fitted on data outside the training set",
+     "label_ko": "훈련 자료 밖의 자료로 적합한 전처리 단계",
+     "n": {
+      "all": 102,
+      "single_time_point": 61,
+      "repeated": 10,
+      "end_anchored": 14
+     }
+    }
+   ]
+  },
+  {
+   "section": "Training data",
+   "section_ko": "훈련 자료",
+   "rows": [
+    {
+     "label": "class imbalance: oversampling",
+     "label_ko": "클래스 불균형: 과대표집",
+     "n": {
+      "all": 99,
+      "single_time_point": 63,
+      "repeated": 2,
+      "end_anchored": 7
+     }
+    },
+    {
+     "label": "class imbalance: undersampling",
+     "label_ko": "클래스 불균형: 과소표집",
+     "n": {
+      "all": 54,
+      "single_time_point": 36,
+      "repeated": 5,
+      "end_anchored": 6
+     }
+    },
+    {
+     "label": "class imbalance: class weights or weighted loss",
+     "label_ko": "클래스 불균형: 클래스 가중치 또는 가중 손실",
+     "n": {
+      "all": 100,
+      "single_time_point": 69,
+      "repeated": 7,
+      "end_anchored": 17
+     }
+    }
+   ]
+  },
+  {
+   "section": "Model development",
+   "section_ko": "모델 개발",
+   "rows": [
+    {
+     "label": "deep learning",
+     "label_ko": "딥러닝",
+     "n": {
+      "all": 419,
+      "single_time_point": 254,
+      "repeated": 36,
+      "end_anchored": 48
+     }
+    },
+    {
+     "label": "tree ensemble",
+     "label_ko": "트리 앙상블",
+     "n": {
+      "all": 317,
+      "single_time_point": 194,
+      "repeated": 23,
+      "end_anchored": 42
+     }
+    },
+    {
+     "label": "logistic regression",
+     "label_ko": "로지스틱 회귀",
+     "n": {
+      "all": 258,
+      "single_time_point": 171,
+      "repeated": 19,
+      "end_anchored": 32
+     }
+    },
+    {
+     "label": "hyperparameters: grid search",
+     "label_ko": "하이퍼파라미터: 격자 탐색",
+     "n": {
+      "all": 119,
+      "single_time_point": 77,
+      "repeated": 10,
+      "end_anchored": 16
+     }
+    },
+    {
+     "label": "hyperparameters: random or Bayesian search",
+     "label_ko": "하이퍼파라미터: 무작위 또는 베이즈 탐색",
+     "n": {
+      "all": 55,
+      "single_time_point": 36,
+      "repeated": 7,
+      "end_anchored": 6
+     }
+    }
+   ]
+  },
+  {
+   "section": "Validation",
+   "section_ko": "검증",
+   "rows": [
+    {
+     "label": "random hold-out split",
+     "label_ko": "무작위 보류 분할",
+     "n": {
+      "all": 346,
+      "single_time_point": 215,
+      "repeated": 27,
+      "end_anchored": 37
+     }
+    },
+    {
+     "label": "cross-validation",
+     "label_ko": "교차검증",
+     "n": {
+      "all": 192,
+      "single_time_point": 130,
+      "repeated": 16,
+      "end_anchored": 28
+     }
+    },
+    {
+     "label": "external: another site or database",
+     "label_ko": "외부: 다른 기관 또는 데이터베이스",
+     "n": {
+      "all": 82,
+      "single_time_point": 53,
+      "repeated": 11,
+      "end_anchored": 17
+     }
+    },
+    {
+     "label": "external: later period",
+     "label_ko": "외부: 이후 기간",
+     "n": {
+      "all": 42,
+      "single_time_point": 26,
+      "repeated": 7,
+      "end_anchored": 5
+     }
+    }
+   ]
+  },
+  {
+   "section": "Performance assessment",
+   "section_ko": "성능 평가",
+   "rows": [
+    {
+     "label": "AUROC",
+     "label_ko": "AUROC",
+     "n": {
+      "all": 522,
+      "single_time_point": 324,
+      "repeated": 45,
+      "end_anchored": 68
+     }
+    },
+    {
+     "label": "AUPRC with the death rate",
+     "label_ko": "사망률과 함께 제시한 AUPRC",
+     "n": {
+      "all": 84,
+      "single_time_point": 62,
+      "repeated": 9,
+      "end_anchored": 17
+     }
+    },
+    {
+     "label": "calibration",
+     "label_ko": "보정",
+     "n": {
+      "all": 174,
+      "single_time_point": 119,
+      "repeated": 19,
+      "end_anchored": 23
+     }
+    },
+    {
+     "label": "Brier score",
+     "label_ko": "Brier 점수",
+     "n": {
+      "all": 116,
+      "single_time_point": 79,
+      "repeated": 7,
+      "end_anchored": 16
+     }
+    },
+    {
+     "label": "confidence interval of performance",
+     "label_ko": "성능의 신뢰구간",
+     "n": {
+      "all": 215,
+      "single_time_point": 136,
+      "repeated": 28,
+      "end_anchored": 29
+     }
+    },
+    {
+     "label": "SD or SE over runs or folds",
+     "label_ko": "반복·폴드 간 표준편차 또는 표준오차",
+     "n": {
+      "all": 163,
+      "single_time_point": 112,
+      "repeated": 7,
+      "end_anchored": 20
+     }
+    },
+    {
+     "label": "test or CI of the difference between models",
+     "label_ko": "모델 간 차이의 검정 또는 신뢰구간",
+     "n": {
+      "all": 178,
+      "single_time_point": 120,
+      "repeated": 20,
+      "end_anchored": 22
+     }
+    }
+   ]
+  }
+ ]
+}

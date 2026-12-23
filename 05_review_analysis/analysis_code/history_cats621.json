@@ -1,0 +1,1673 @@
+{
+"FT0001|Start-anchored prediction": [
+"24 h"
+],
+"FT0002|Start-anchored prediction": [
+"48 h"
+],
+"FT0004|Start-anchored prediction": [
+"Another stated history",
+"24 h"
+],
+"FT0005|Start-anchored prediction": [
+"48 h"
+],
+"FT0006|Start-anchored prediction": [
+"24 h"
+],
+"FT0007|Start-anchored prediction": [
+"6 h",
+"12 h",
+"24 h"
+],
+"FT0008|Start-anchored prediction": [
+"24 h",
+"Everything since ICU admission",
+"48 h",
+"72 h",
+"96 h",
+"120 h"
+],
+"FT0009|Start-anchored prediction": [
+"48 h",
+"12 h",
+"24 h",
+"36 h"
+],
+"FT0012|Start-anchored prediction": [
+"48 h"
+],
+"FT0017|Within-stay prediction": [
+"12 h"
+],
+"FT0019|Start-anchored prediction": [
+"24 h",
+"Another stated history"
+],
+"FT0020|Start-anchored prediction": [
+"24 h"
+],
+"FT0022|Start-anchored prediction": [
+"24 h"
+],
+"FT0023|Start-anchored prediction": [
+"24 h",
+"48 h"
+],
+"FT0026|Start-anchored prediction": [
+"24 h"
+],
+"FT0030|Start-anchored prediction": [
+"24 h",
+"48 h",
+"72 h"
+],
+"FT0031|Start-anchored prediction": [
+"48 h"
+],
+"FT0035|Start-anchored prediction": [
+"Another stated history",
+"Data from before ICU admission"
+],
+"FT0036|Start-anchored prediction": [
+"48 h"
+],
+"FT0037|Start-anchored prediction": [
+"48 h"
+],
+"FT0038|Start-anchored prediction": [
+"24 h"
+],
+"FT0040|Start-anchored prediction": [
+"Not stated"
+],
+"FT0041|Start-anchored prediction": [
+"3 h",
+"6 h",
+"12 h"
+],
+"FT0044|Start-anchored prediction": [
+"24 h"
+],
+"FT0045|Start-anchored prediction": [
+"48 h"
+],
+"FT0047|Start-anchored prediction": [
+"24 h"
+],
+"FT0048|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0048|Start-anchored prediction": [
+"4 h",
+"24 h",
+"72 h",
+"168 h"
+],
+"FT0052|Start-anchored prediction": [
+"48 h",
+"24 h"
+],
+"FT0053|Start-anchored prediction": [
+"24 h"
+],
+"FT0053|Within-stay prediction": [
+"48 h",
+"Everything since ICU admission"
+],
+"FT0057|Start-anchored prediction": [
+"24 h"
+],
+"FT0058|Start-anchored prediction": [
+"24 h",
+"Another stated history"
+],
+"FT0059|Start-anchored prediction": [
+"12 h",
+"24 h"
+],
+"FT0061|Start-anchored prediction": [
+"24 h"
+],
+"FT0062|Start-anchored prediction": [
+"24 h"
+],
+"FT0068|Start-anchored prediction": [
+"24 h"
+],
+"FT0070|Start-anchored prediction": [
+"24 h"
+],
+"FT0071|Start-anchored prediction": [
+"48 h"
+],
+"FT0072|Start-anchored prediction": [
+"48 h"
+],
+"FT0075|End-anchored prediction": [
+"8 h",
+"16 h",
+"24 h",
+"48 h"
+],
+"FT0077|Start-anchored prediction": [
+"48 h"
+],
+"FT0080|Start-anchored prediction": [
+"48 h"
+],
+"FT0083|Start-anchored prediction": [
+"24 h"
+],
+"FT0086|Start-anchored prediction": [
+"24 h"
+],
+"FT0088|Start-anchored prediction": [
+"24 h",
+"Another stated history"
+],
+"FT0096|Start-anchored prediction": [
+"24 h"
+],
+"FT0097|Start-anchored prediction": [
+"48 h"
+],
+"FT0098|Start-anchored prediction": [
+"48 h"
+],
+"FT0098|Within-stay prediction": [
+"Another stated history"
+],
+"FT0100|Start-anchored prediction": [
+"24 h"
+],
+"FT0102|Start-anchored prediction": [
+"24 h"
+],
+"FT0104|Start-anchored prediction": [
+"0 h"
+],
+"FT0105|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0106|Start-anchored prediction": [
+"Not stated"
+],
+"FT0108|End-anchored prediction": [
+"48 h"
+],
+"FT0111|Start-anchored prediction": [
+"48 h"
+],
+"FT0112|Start-anchored prediction": [
+"48 h"
+],
+"FT0114|Within-stay prediction": [
+"Everything since ICU admission",
+"Another stated history"
+],
+"FT0116|End-anchored prediction": [
+"Not stated"
+],
+"FT0122|Start-anchored prediction": [
+"Another stated history",
+"24 h"
+],
+"FT0124|Start-anchored prediction": [
+"24 h"
+],
+"FT0128|Start-anchored prediction": [
+"48 h"
+],
+"FT0128|Within-stay prediction": [
+"320 h"
+],
+"FT0129|Start-anchored prediction": [
+"48 h"
+],
+"FT0132|Start-anchored prediction": [
+"0 h"
+],
+"FT0133|Start-anchored prediction": [
+"48 h"
+],
+"FT0136|Start-anchored prediction": [
+"24 h"
+],
+"FT0137|Start-anchored prediction": [
+"48 h",
+"576 h"
+],
+"FT0139|Start-anchored prediction": [
+"48 h"
+],
+"FT0140|Start-anchored prediction": [
+"24 h"
+],
+"FT0143|Start-anchored prediction": [
+"48 h"
+],
+"FT0145|Start-anchored prediction": [
+"24 h"
+],
+"FT0146|Start-anchored prediction": [
+"24 h"
+],
+"FT0151|End-anchored prediction": [
+"12 h"
+],
+"FT0153|Start-anchored prediction": [
+"48 h"
+],
+"FT0154|End-anchored prediction": [
+"5 h"
+],
+"FT0154|Within-stay prediction": [
+"5 h"
+],
+"FT0155|Start-anchored prediction": [
+"24 h"
+],
+"FT0156|End-anchored prediction": [
+"Not stated"
+],
+"FT0156|Within-stay prediction": [
+"Everything since ICU admission",
+"12 h",
+"24 h",
+"96 h"
+],
+"FT0157|Start-anchored prediction": [
+"24 h",
+"48 h"
+],
+"FT0158|Start-anchored prediction": [
+"48 h"
+],
+"FT0160|Within-stay prediction": [
+"Another stated history",
+"24 h"
+],
+"FT0162|Start-anchored prediction": [
+"48 h"
+],
+"FT0166|Start-anchored prediction": [
+"48 h"
+],
+"FT0167|Start-anchored prediction": [
+"12 h",
+"24 h",
+"48 h"
+],
+"FT0168|Start-anchored prediction": [
+"Another stated history"
+],
+"FT0170|Start-anchored prediction": [
+"48 h"
+],
+"FT0171|Start-anchored prediction": [
+"24 h"
+],
+"FT0172|Start-anchored prediction": [
+"24 h"
+],
+"FT0176|Start-anchored prediction": [
+"24 h"
+],
+"FT0180|End-anchored prediction": [
+"24 h"
+],
+"FT0181|Start-anchored prediction": [
+"48 h",
+"72 h"
+],
+"FT0184|Start-anchored prediction": [
+"10 h",
+"24 h"
+],
+"FT0186|Start-anchored prediction": [
+"48 h",
+"24 h",
+"12 h",
+"36 h",
+"Another stated history"
+],
+"FT0187|Start-anchored prediction": [
+"24 h"
+],
+"FT0188|Start-anchored prediction": [
+"48 h"
+],
+"FT0189|Start-anchored prediction": [
+"24 h"
+],
+"FT0194|End-anchored prediction": [
+"Another stated history"
+],
+"FT0197|Start-anchored prediction": [
+"Another stated history"
+],
+"FT0197|Within-stay prediction": [
+"36 h",
+"18 h"
+],
+"FT0200|Start-anchored prediction": [
+"24 h"
+],
+"FT0204|Start-anchored prediction": [
+"48 h"
+],
+"FT0205|Start-anchored prediction": [
+"12 h"
+],
+"FT0207|Start-anchored prediction": [
+"24 h"
+],
+"FT0210|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0213|Start-anchored prediction": [
+"24 h"
+],
+"FT0215|Start-anchored prediction": [
+"24 h"
+],
+"FT0221|Start-anchored prediction": [
+"48 h"
+],
+"FT0222|Start-anchored prediction": [
+"24 h"
+],
+"FT0223|Start-anchored prediction": [
+"24 h"
+],
+"FT0224|End-anchored prediction": [
+"Everything since ICU admission",
+"24 h"
+],
+"FT0225|Start-anchored prediction": [
+"24 h",
+"18 h",
+"12 h"
+],
+"FT0229|Start-anchored prediction": [
+"Another stated history"
+],
+"FT0231|Start-anchored prediction": [
+"24 h"
+],
+"FT0232|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0233|Start-anchored prediction": [
+"24 h"
+],
+"FT0234|End-anchored prediction": [
+"3 h"
+],
+"FT0234|Start-anchored prediction": [
+"3 h"
+],
+"FT0236|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0237|Start-anchored prediction": [
+"48 h"
+],
+"FT0238|Start-anchored prediction": [
+"48 h"
+],
+"FT0239|Start-anchored prediction": [
+"24 h"
+],
+"FT0240|Start-anchored prediction": [
+"Another stated history"
+],
+"FT0242|End-anchored prediction": [
+"24 h",
+"48 h",
+"72 h"
+],
+"FT0243|End-anchored prediction": [
+"Another stated history"
+],
+"FT0243|Start-anchored prediction": [
+"Another stated history"
+],
+"FT0246|Start-anchored prediction": [
+"48 h"
+],
+"FT0248|Start-anchored prediction": [
+"24 h"
+],
+"FT0251|End-anchored prediction": [
+"Not stated"
+],
+"FT0251|Start-anchored prediction": [
+"Not stated"
+],
+"FT0254|End-anchored prediction": [
+"48 h"
+],
+"FT0254|Within-stay prediction": [
+"48 h"
+],
+"FT0259|End-anchored prediction": [
+"48 h"
+],
+"FT0262|Start-anchored prediction": [
+"48 h"
+],
+"FT0263|Start-anchored prediction": [
+"Not stated"
+],
+"FT0264|Start-anchored prediction": [
+"24 h"
+],
+"FT0265|Within-stay prediction": [
+"Not stated"
+],
+"FT0266|Start-anchored prediction": [
+"24 h"
+],
+"FT0267|Start-anchored prediction": [
+"24 h"
+],
+"FT0272|Start-anchored prediction": [
+"24 h"
+],
+"FT0275|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0275|Start-anchored prediction": [
+"24 h",
+"48 h"
+],
+"FT0276|Start-anchored prediction": [
+"24 h",
+"48 h"
+],
+"FT0279|Start-anchored prediction": [
+"48 h"
+],
+"FT0280|Start-anchored prediction": [
+"48 h"
+],
+"FT0281|Start-anchored prediction": [
+"24 h"
+],
+"FT0282|Start-anchored prediction": [
+"24 h"
+],
+"FT0283|Within-stay prediction": [
+"Not stated"
+],
+"FT0284|End-anchored prediction": [
+"48 h",
+"24 h",
+"16 h",
+"8 h"
+],
+"FT0288|Start-anchored prediction": [
+"24 h"
+],
+"FT0289|Within-stay prediction": [
+"24 h",
+"48 h"
+],
+"FT0291|End-anchored prediction": [
+"Not stated"
+],
+"FT0291|Start-anchored prediction": [
+"24 h"
+],
+"FT0292|Start-anchored prediction": [
+"4 h",
+"168 h",
+"552 h",
+"3600 h",
+"Data from before ICU admission"
+],
+"FT0295|Start-anchored prediction": [
+"12 h"
+],
+"FT0296|Start-anchored prediction": [
+"24 h"
+],
+"FT0297|Start-anchored prediction": [
+"24 h"
+],
+"FT0301|End-anchored prediction": [
+"Everything since ICU admission",
+"Data from before ICU admission"
+],
+"FT0303|Start-anchored prediction": [
+"24 h"
+],
+"FT0307|Start-anchored prediction": [
+"24 h"
+],
+"FT0308|Start-anchored prediction": [
+"48 h"
+],
+"FT0310|Within-stay prediction": [
+"Not stated"
+],
+"FT0312|Start-anchored prediction": [
+"48 h"
+],
+"FT0319|Start-anchored prediction": [
+"48 h"
+],
+"FT0321|Start-anchored prediction": [
+"24 h"
+],
+"FT0322|Start-anchored prediction": [
+"Another stated history"
+],
+"FT0326|Start-anchored prediction": [
+"24 h"
+],
+"FT0328|Start-anchored prediction": [
+"Another stated history",
+"24 h",
+"Not stated",
+"168 h"
+],
+"FT0338|Start-anchored prediction": [
+"24 h"
+],
+"FT0340|Within-stay prediction": [
+"Everything since ICU admission"
+],
+"FT0341|Start-anchored prediction": [
+"48 h"
+],
+"FT0343|Within-stay prediction": [
+"168 h",
+"Data from before ICU admission"
+],
+"FT0344|Start-anchored prediction": [
+"24 h",
+"0 h"
+],
+"FT0351|Start-anchored prediction": [
+"24 h",
+"48 h"
+],
+"FT0352|Start-anchored prediction": [
+"24 h"
+],
+"FT0354|Start-anchored prediction": [
+"48 h"
+],
+"FT0356|Start-anchored prediction": [
+"Another stated history",
+"Data from before ICU admission"
+],
+"FT0357|Start-anchored prediction": [
+"Not stated"
+],
+"FT0358|End-anchored prediction": [
+"Data from before ICU admission"
+],
+"FT0359|Start-anchored prediction": [
+"48 h"
+],
+"FT0360|End-anchored prediction": [
+"Another stated history"
+],
+"FT0362|Start-anchored prediction": [
+"24 h"
+],
+"FT0363|Start-anchored prediction": [
+"24 h"
+],
+"FT0365|End-anchored prediction": [
+"Everything since ICU admission",
+"24 h",
+"Another stated history"
+],
+"FT0365|Within-stay prediction": [
+"Everything since ICU admission",
+"24 h"
+],
+"FT0367|Start-anchored prediction": [
+"24 h"
+],
+"FT0370|Start-anchored prediction": [
+"Another stated history"
+],
+"FT0373|End-anchored prediction": [
+"24 h"
+],
+"FT0375|Start-anchored prediction": [
+"48 h"
+],
+"FT0378|End-anchored prediction": [
+"48 h"
+],
+"FT0379|End-anchored prediction": [
+"Not stated"
+],
+"FT0380|Start-anchored prediction": [
+"24 h"
+],
+"FT0381|Start-anchored prediction": [
+"Another stated history"
+],
+"FT0382|Start-anchored prediction": [
+"48 h"
+],
+"FT0383|Start-anchored prediction": [
+"24 h"
+],
+"FT0388|Start-anchored prediction": [
+"1 h",
+"10 h"
+],
+"FT0390|Start-anchored prediction": [
+"48 h"
+],
+"FT0394|Start-anchored prediction": [
+"8 h",
+"16 h",
+"24 h",
+"32 h",
+"40 h",
+"48 h"
+],
+"FT0397|Start-anchored prediction": [
+"48 h"
+],
+"FT0398|End-anchored prediction": [
+"1 h"
+],
+"FT0400|Start-anchored prediction": [
+"24 h",
+"48 h"
+],
+"FT0403|End-anchored prediction": [
+"Not stated"
+],
+"FT0403|Within-stay prediction": [
+"Everything since ICU admission",
+"24 h"
+],
+"FT0406|Start-anchored prediction": [
+"48 h"
+],
+"FT0407|Start-anchored prediction": [
+"24 h"
+],
+"FT0408|Within-stay prediction": [
+"Everything since ICU admission"
+],
+"FT0410|Start-anchored prediction": [
+"6 h"
+],
+"FT0412|End-anchored prediction": [
+"Not stated"
+],
+"FT0412|Start-anchored prediction": [
+"48 h",
+"24 h"
+],
+"FT0412|Within-stay prediction": [
+"Everything since ICU admission"
+],
+"FT0413|End-anchored prediction": [
+"Another stated history",
+"120 h"
+],
+"FT0414|Start-anchored prediction": [
+"Not stated"
+],
+"FT0416|End-anchored prediction": [
+"12 h"
+],
+"FT0417|Start-anchored prediction": [
+"24 h"
+],
+"FT0419|Start-anchored prediction": [
+"48 h"
+],
+"FT0420|Start-anchored prediction": [
+"24 h"
+],
+"FT0423|End-anchored prediction": [
+"Another stated history"
+],
+"FT0426|Start-anchored prediction": [
+"48 h"
+],
+"FT0432|End-anchored prediction": [
+"Everything since ICU admission",
+"24 h",
+"6 h"
+],
+"FT0433|Start-anchored prediction": [
+"Not stated"
+],
+"FT0435|Start-anchored prediction": [
+"48 h"
+],
+"FT0436|Start-anchored prediction": [
+"Another stated history"
+],
+"FT0437|Start-anchored prediction": [
+"24 h",
+"48 h"
+],
+"FT0437|Within-stay prediction": [
+"Not stated"
+],
+"FT0439|Start-anchored prediction": [
+"Not stated"
+],
+"FT0439|Within-stay prediction": [
+"240 h"
+],
+"FT0440|Start-anchored prediction": [
+"24 h"
+],
+"FT0443|Start-anchored prediction": [
+"24 h"
+],
+"FT0444|Start-anchored prediction": [
+"24 h"
+],
+"FT0445|End-anchored prediction": [
+"72 h",
+"24 h"
+],
+"FT0447|Within-stay prediction": [
+"168 h"
+],
+"FT0448|Start-anchored prediction": [
+"4 h",
+"8 h",
+"12 h",
+"16 h",
+"20 h",
+"24 h"
+],
+"FT0453|Start-anchored prediction": [
+"48 h"
+],
+"FT0459|Start-anchored prediction": [
+"24 h"
+],
+"FT0462|Start-anchored prediction": [
+"Not stated"
+],
+"FT0463|Start-anchored prediction": [
+"1 h",
+"Data from before ICU admission"
+],
+"FT0465|Start-anchored prediction": [
+"24 h"
+],
+"FT0470|Start-anchored prediction": [
+"24 h"
+],
+"FT0472|Start-anchored prediction": [
+"48 h"
+],
+"FT0474|Start-anchored prediction": [
+"24 h"
+],
+"FT0478|Start-anchored prediction": [
+"24 h"
+],
+"FT0479|Start-anchored prediction": [
+"24 h"
+],
+"FT0480|Start-anchored prediction": [
+"24 h"
+],
+"FT0489|Start-anchored prediction": [
+"6 h",
+"12 h",
+"24 h"
+],
+"FT0491|Start-anchored prediction": [
+"24 h"
+],
+"FT0494|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0495|Start-anchored prediction": [
+"24 h"
+],
+"FT0496|End-anchored prediction": [
+"Not stated"
+],
+"FT0496|Start-anchored prediction": [
+"48 h"
+],
+"FT0496|Within-stay prediction": [
+"Everything since ICU admission"
+],
+"FT0497|Start-anchored prediction": [
+"24 h"
+],
+"FT0498|End-anchored prediction": [
+"8 h",
+"16 h",
+"24 h"
+],
+"FT0500|Start-anchored prediction": [
+"48 h"
+],
+"FT0501|Start-anchored prediction": [
+"24 h"
+],
+"FT0504|Start-anchored prediction": [
+"24 h"
+],
+"FT0506|Start-anchored prediction": [
+"48 h"
+],
+"FT0508|Start-anchored prediction": [
+"48 h"
+],
+"FT0510|Within-stay prediction": [
+"Not stated"
+],
+"FT0512|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0513|End-anchored prediction": [
+"48 h"
+],
+"FT0514|End-anchored prediction": [
+"1 h",
+"2 h",
+"3 h",
+"4 h",
+"5 h"
+],
+"FT0515|Start-anchored prediction": [
+"24 h"
+],
+"FT0517|Start-anchored prediction": [
+"24 h"
+],
+"FT0519|Start-anchored prediction": [
+"48 h"
+],
+"FT0520|Start-anchored prediction": [
+"24 h",
+"Another stated history"
+],
+"FT0521|Start-anchored prediction": [
+"24 h"
+],
+"FT0522|Start-anchored prediction": [
+"72 h"
+],
+"FT0523|Start-anchored prediction": [
+"Data from before ICU admission"
+],
+"FT0527|Start-anchored prediction": [
+"24 h"
+],
+"FT0532|End-anchored prediction": [
+"24 h"
+],
+"FT0533|Within-stay prediction": [
+"Not stated"
+],
+"FT0534|Start-anchored prediction": [
+"48 h"
+],
+"FT0538|Start-anchored prediction": [
+"48 h"
+],
+"FT0539|End-anchored prediction": [
+"Another stated history"
+],
+"FT0539|Start-anchored prediction": [
+"24 h"
+],
+"FT0545|Start-anchored prediction": [
+"1 h"
+],
+"FT0549|Start-anchored prediction": [
+"24 h",
+"Another stated history"
+],
+"FT0551|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0551|Start-anchored prediction": [
+"24 h"
+],
+"FT0554|Within-stay prediction": [
+"4 h",
+"24 h",
+"48 h"
+],
+"FT0561|Start-anchored prediction": [
+"48 h"
+],
+"FT0562|Start-anchored prediction": [
+"Data from before ICU admission"
+],
+"FT0563|Start-anchored prediction": [
+"48 h"
+],
+"FT0569|Within-stay prediction": [
+"Everything since ICU admission"
+],
+"FT0570|Start-anchored prediction": [
+"24 h"
+],
+"FT0573|Start-anchored prediction": [
+"48 h"
+],
+"FT0574|End-anchored prediction": [
+"Another stated history",
+"48 h"
+],
+"FT0574|Start-anchored prediction": [
+"48 h",
+"Everything since ICU admission"
+],
+"FT0575|Start-anchored prediction": [
+"Not stated"
+],
+"FT0579|Start-anchored prediction": [
+"24 h"
+],
+"FT0580|Start-anchored prediction": [
+"48 h"
+],
+"FT0583|Start-anchored prediction": [
+"24 h"
+],
+"FT0585|Start-anchored prediction": [
+"1 h",
+"Data from before ICU admission"
+],
+"FT0587|End-anchored prediction": [
+"48 h",
+"Another stated history"
+],
+"FT0587|Start-anchored prediction": [
+"48 h"
+],
+"FT0595|Start-anchored prediction": [
+"24 h"
+],
+"FT0597|Start-anchored prediction": [
+"Another stated history"
+],
+"FT0598|Within-stay prediction": [
+"0.5 h",
+"1 h",
+"Everything since ICU admission"
+],
+"FT0601|Start-anchored prediction": [
+"24 h"
+],
+"FT0603|Within-stay prediction": [
+"Not stated"
+],
+"FT0606|Start-anchored prediction": [
+"24 h"
+],
+"FT0609|Start-anchored prediction": [
+"48 h",
+"24 h"
+],
+"FT0610|Start-anchored prediction": [
+"24 h"
+],
+"FT0611|End-anchored prediction": [
+"5 h",
+"6 h",
+"7 h",
+"8 h",
+"9 h",
+"10 h"
+],
+"FT0614|Start-anchored prediction": [
+"720 h",
+"2160 h",
+"4320 h",
+"8760 h",
+"21900 h",
+"43800 h",
+"65700 h",
+"87600 h",
+"201480 h",
+"24 h"
+],
+"FT0616|Start-anchored prediction": [
+"24 h"
+],
+"FT0618|Start-anchored prediction": [
+"24 h"
+],
+"FT0619|Start-anchored prediction": [
+"24 h"
+],
+"FT0623|Start-anchored prediction": [
+"48 h"
+],
+"FT0627|Start-anchored prediction": [
+"24 h"
+],
+"FT0628|Start-anchored prediction": [
+"24 h"
+],
+"FT0631|Start-anchored prediction": [
+"Data from before ICU admission"
+],
+"FT0632|Within-stay prediction": [
+"Everything since ICU admission"
+],
+"FT0635|End-anchored prediction": [
+"24 h",
+"12 h"
+],
+"FT0636|End-anchored prediction": [
+"5 h"
+],
+"FT0638|Start-anchored prediction": [
+"Not stated"
+],
+"FT0644|Start-anchored prediction": [
+"24 h"
+],
+"FT0645|Start-anchored prediction": [
+"Not stated"
+],
+"FT0646|Start-anchored prediction": [
+"120 h"
+],
+"FT0646|Within-stay prediction": [
+"120 h"
+],
+"FT0647|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0647|Start-anchored prediction": [
+"24 h"
+],
+"FT0648|Start-anchored prediction": [
+"48 h"
+],
+"FT0649|Start-anchored prediction": [
+"48 h"
+],
+"FT0651|Start-anchored prediction": [
+"24 h"
+],
+"FT0652|Start-anchored prediction": [
+"24 h"
+],
+"FT0654|Start-anchored prediction": [
+"24 h"
+],
+"FT0656|Start-anchored prediction": [
+"24 h",
+"48 h",
+"Data from before ICU admission"
+],
+"FT0661|Start-anchored prediction": [
+"48 h"
+],
+"FT0662|Start-anchored prediction": [
+"48 h"
+],
+"FT0666|Start-anchored prediction": [
+"48 h"
+],
+"FT0667|End-anchored prediction": [
+"12 h",
+"24 h"
+],
+"FT0668|Start-anchored prediction": [
+"6 h"
+],
+"FT0669|Start-anchored prediction": [
+"48 h",
+"24 h"
+],
+"FT0670|Start-anchored prediction": [
+"24 h"
+],
+"FT0672|Start-anchored prediction": [
+"48 h"
+],
+"FT0674|Start-anchored prediction": [
+"24 h",
+"Data from before ICU admission"
+],
+"FT0677|Start-anchored prediction": [
+"24 h"
+],
+"FT0681|Within-stay prediction": [
+"Everything since ICU admission"
+],
+"FT0686|Start-anchored prediction": [
+"6 h"
+],
+"FT0690|Start-anchored prediction": [
+"24 h"
+],
+"FT0697|Within-stay prediction": [
+"48 h",
+"24 h"
+],
+"FT0702|Within-stay prediction": [
+"Not stated"
+],
+"FT0703|Start-anchored prediction": [
+"24 h",
+"48 h"
+],
+"FT0710|Start-anchored prediction": [
+"24 h"
+],
+"FT0712|Start-anchored prediction": [
+"24 h"
+],
+"FT0720|Start-anchored prediction": [
+"24 h"
+],
+"FT0722|End-anchored prediction": [
+"48 h"
+],
+"FT0722|Within-stay prediction": [
+"48 h"
+],
+"FT0725|Start-anchored prediction": [
+"48 h"
+],
+"FT0726|Start-anchored prediction": [
+"Not stated"
+],
+"FT0728|Start-anchored prediction": [
+"48 h"
+],
+"FT0731|Start-anchored prediction": [
+"24 h"
+],
+"FT0732|Start-anchored prediction": [
+"24 h",
+"36 h",
+"48 h"
+],
+"FT0736|Start-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0745|Start-anchored prediction": [
+"24 h"
+],
+"FT0747|Start-anchored prediction": [
+"24 h"
+],
+"FT0748|Start-anchored prediction": [
+"72 h",
+"Another stated history",
+"24 h"
+],
+"FT0748|Within-stay prediction": [
+"Everything since ICU admission"
+],
+"FT0750|Start-anchored prediction": [
+"24 h"
+],
+"FT0753|Start-anchored prediction": [
+"24 h"
+],
+"FT0757|Start-anchored prediction": [
+"48 h"
+],
+"FT0763|Start-anchored prediction": [
+"24 h"
+],
+"FT0765|Start-anchored prediction": [
+"24 h",
+"1 h",
+"Another stated history",
+"6 h"
+],
+"FT0765|Within-stay prediction": [
+"24 h",
+"1 h",
+"Another stated history",
+"6 h"
+],
+"FT0766|Start-anchored prediction": [
+"24 h"
+],
+"FT0770|Start-anchored prediction": [
+"24 h"
+],
+"FT0771|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0774|Start-anchored prediction": [
+"48 h",
+"Not stated"
+],
+"FT0777|End-anchored prediction": [
+"Another stated history"
+],
+"FT0781|Start-anchored prediction": [
+"24 h"
+],
+"FT0782|Start-anchored prediction": [
+"24 h"
+],
+"FT0785|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0788|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0788|Start-anchored prediction": [
+"24 h"
+],
+"FT0789|Start-anchored prediction": [
+"24 h"
+],
+"FT0790|Start-anchored prediction": [
+"Not stated"
+],
+"FT0792|Start-anchored prediction": [
+"48 h"
+],
+"FT0794|Start-anchored prediction": [
+"24 h"
+],
+"FT0803|Start-anchored prediction": [
+"48 h"
+],
+"FT0806|Start-anchored prediction": [
+"48 h"
+],
+"FT0807|Within-stay prediction": [
+"Everything since ICU admission"
+],
+"FT0810|Start-anchored prediction": [
+"24 h"
+],
+"FT0812|Start-anchored prediction": [
+"48 h"
+],
+"FT0813|End-anchored prediction": [
+"24 h"
+],
+"FT0814|Start-anchored prediction": [
+"48 h"
+],
+"FT0817|Within-stay prediction": [
+"Everything since ICU admission",
+"1 h"
+],
+"FT0819|Start-anchored prediction": [
+"72 h",
+"24 h"
+],
+"FT0820|Start-anchored prediction": [
+"Not stated"
+],
+"FT0830|Start-anchored prediction": [
+"48 h",
+"Another stated history"
+],
+"FT0832|Within-stay prediction": [
+"48 h",
+"Another stated history"
+],
+"FT0833|Start-anchored prediction": [
+"48 h"
+],
+"FT0834|Start-anchored prediction": [
+"24 h"
+],
+"FT0838|Start-anchored prediction": [
+"48 h"
+],
+"FT0850|Start-anchored prediction": [
+"168 h"
+],
+"FT0852|Start-anchored prediction": [
+"72 h"
+],
+"FT0854|Start-anchored prediction": [
+"Another stated history",
+"Data from before ICU admission"
+],
+"FT0863|End-anchored prediction": [
+"Everything since ICU admission",
+"Another stated history"
+],
+"FT0865|Start-anchored prediction": [
+"24 h"
+],
+"FT0869|Within-stay prediction": [
+"100 h",
+"300 h",
+"1 h"
+],
+"FT0870|Start-anchored prediction": [
+"48 h"
+],
+"FT0882|Start-anchored prediction": [
+"48 h"
+],
+"FT0886|Start-anchored prediction": [
+"24 h"
+],
+"FT0890|End-anchored prediction": [
+"Another stated history"
+],
+"FT0891|Start-anchored prediction": [
+"24 h"
+],
+"FT0892|Start-anchored prediction": [
+"4 h"
+],
+"FT0898|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0916|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT0918|Start-anchored prediction": [
+"24 h"
+],
+"FT0919|Start-anchored prediction": [
+"48 h"
+],
+"FT0920|Within-stay prediction": [
+"1 h",
+"Everything since ICU admission",
+"Another stated history"
+],
+"FT0923|Start-anchored prediction": [
+"48 h"
+],
+"FT0928|Start-anchored prediction": [
+"24 h"
+],
+"FT0936|Start-anchored prediction": [
+"24 h"
+],
+"FT0937|Start-anchored prediction": [
+"48 h"
+],
+"FT0945|Start-anchored prediction": [
+"48 h"
+],
+"FT0947|Start-anchored prediction": [
+"24 h"
+],
+"FT0949|Start-anchored prediction": [
+"48 h"
+],
+"FT0953|End-anchored prediction": [
+"Another stated history"
+],
+"FT0954|End-anchored prediction": [
+"168 h"
+],
+"FT0957|Start-anchored prediction": [
+"48 h"
+],
+"FT0968|Start-anchored prediction": [
+"12 h"
+],
+"FT0974|End-anchored prediction": [
+"24 h"
+],
+"FT0980|Within-stay prediction": [
+"Not stated"
+],
+"FT0983|Start-anchored prediction": [
+"6 h"
+],
+"FT0988|Start-anchored prediction": [
+"48 h"
+],
+"FT0989|Start-anchored prediction": [
+"Not stated"
+],
+"FT0990|Within-stay prediction": [
+"Not stated"
+],
+"FT0997|Start-anchored prediction": [
+"24 h",
+"Another stated history"
+],
+"FT0998|Start-anchored prediction": [
+"24 h"
+],
+"FT0999|Start-anchored prediction": [
+"48 h"
+],
+"FT1003|Start-anchored prediction": [
+"24 h"
+],
+"FT1011|Start-anchored prediction": [
+"24 h"
+],
+"FT1013|Start-anchored prediction": [
+"24 h"
+],
+"FT1022|Start-anchored prediction": [
+"48 h"
+],
+"FT1024|Start-anchored prediction": [
+"24 h"
+],
+"FT1027|Start-anchored prediction": [
+"24 h"
+],
+"FT1038|Start-anchored prediction": [
+"24 h"
+],
+"FT1042|Start-anchored prediction": [
+"Not stated"
+],
+"FT1044|Start-anchored prediction": [
+"72 h"
+],
+"FT1048|Start-anchored prediction": [
+"48 h"
+],
+"FT1050|Start-anchored prediction": [
+"48 h"
+],
+"FT1052|End-anchored prediction": [
+"5 h",
+"Everything since ICU admission",
+"Another stated history"
+],
+"FT1052|Start-anchored prediction": [
+"24 h",
+"48 h",
+"72 h",
+"12 h",
+"Another stated history"
+],
+"FT1058|Within-stay prediction": [
+"48 h"
+],
+"FT1060|Start-anchored prediction": [
+"48 h"
+],
+"FT1062|Start-anchored prediction": [
+"24 h",
+"18 h",
+"12 h",
+"6 h"
+],
+"FT1068|Start-anchored prediction": [
+"24 h"
+],
+"FT1070|Start-anchored prediction": [
+"48 h",
+"Another stated history"
+],
+"FT1072|Start-anchored prediction": [
+"24 h"
+],
+"FT1073|Start-anchored prediction": [
+"Not stated"
+],
+"FT1074|Start-anchored prediction": [
+"48 h"
+],
+"FT1078|Start-anchored prediction": [
+"48 h"
+],
+"FT1081|End-anchored prediction": [
+"24 h"
+],
+"FT1093|Start-anchored prediction": [
+"48 h"
+],
+"FT1094|Start-anchored prediction": [
+"24 h"
+],
+"FT1095|Start-anchored prediction": [
+"24 h"
+],
+"FT1096|Start-anchored prediction": [
+"24 h"
+],
+"FT1097|Start-anchored prediction": [
+"48 h"
+],
+"FT1099|Start-anchored prediction": [
+"24 h"
+],
+"FT1102|End-anchored prediction": [
+"72 h"
+],
+"FT1105|Start-anchored prediction": [
+"24 h"
+],
+"FT1111|Start-anchored prediction": [
+"24 h"
+],
+"FT1115|Start-anchored prediction": [
+"48 h",
+"36 h",
+"24 h"
+],
+"FT1121|Start-anchored prediction": [
+"24 h"
+],
+"FT1123|Start-anchored prediction": [
+"48 h"
+],
+"FT1126|Start-anchored prediction": [
+"48 h"
+],
+"FT1127|Start-anchored prediction": [
+"Another stated history",
+"24 h"
+],
+"FT1128|Start-anchored prediction": [
+"24 h"
+],
+"FT1133|Start-anchored prediction": [
+"48 h",
+"24 h"
+],
+"FT1137|Within-stay prediction": [
+"Not stated"
+],
+"FT1138|Start-anchored prediction": [
+"24 h"
+],
+"FT1140|Start-anchored prediction": [
+"Another stated history"
+],
+"FT1148|Start-anchored prediction": [
+"24 h"
+],
+"FT1150|Start-anchored prediction": [
+"48 h"
+],
+"FT1151|End-anchored prediction": [
+"Everything since ICU admission"
+],
+"FT1151|Start-anchored prediction": [
+"2 h",
+"24 h"
+],
+"FT1151|Within-stay prediction": [
+"Everything since ICU admission"
+],
+"FT1157|Start-anchored prediction": [
+"48 h",
+"24 h"
+],
+"FT1161|Start-anchored prediction": [
+"48 h"
+],
+"FT1163|Start-anchored prediction": [
+"24 h"
+],
+"FT1164|Start-anchored prediction": [
+"24 h"
+],
+"FT1165|Start-anchored prediction": [
+"24 h"
+],
+"FT1167|Start-anchored prediction": [
+"24 h"
+],
+"FT1169|Start-anchored prediction": [
+"24 h"
+],
+"FT1170|End-anchored prediction": [
+"24 h"
+],
+"FT1177|Start-anchored prediction": [
+"168 h",
+"24 h",
+"Data from before ICU admission"
+],
+"FT1201|Within-stay prediction": [
+"Everything since ICU admission"
+],
+"FT1209|Start-anchored prediction": [
+"24 h"
+],
+"FT1232|Start-anchored prediction": [
+"24 h"
+],
+"FT1242|Start-anchored prediction": [
+"48 h"
+],
+"FT1266|End-anchored prediction": [
+"4 h",
+"28 h"
+],
+"FT1266|Start-anchored prediction": [
+"24 h",
+"48 h"
+],
+"FT1266|Within-stay prediction": [
+"4 h",
+"28 h",
+"Another stated history",
+"32 h",
+"24 h",
+"48 h"
+],
+"FT1271|Start-anchored prediction": [
+"Not stated"
+]
+}

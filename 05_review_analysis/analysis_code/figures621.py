@@ -150,8 +150,8 @@ def fig2():
             return bb.width / f.dpi * (FW / f.get_figwidth()) < w - .12
         if SPLIT:   # v37b (author request 2026-12-23): the last bar is split to the variant level (Figure 2A labels)
             import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import variants_v3 as VV; VC = VV.counts()
-            GRP = (('A1', 'A2-i', 'A2-ii', 'A2-o'), ('B1-i', 'B1-ii', 'B2-i', 'B2-ii'), ('C1-i', 'C1-ii', 'C1-o', 'C2'))
-            VSN = {'A2-o': 'A2 other', 'C1-o': 'C1 other'}
+            GRP = (('A1', 'A2-i', 'A2-ii', 'A2-o', 'A2-n'), ('B1-i', 'B1-ii', 'B2-i', 'B2-ii', 'B2-o', 'B2-n'), ('C1-i', 'C1-ii', 'C1-o', 'C1-n', 'C2'))
+            VSN = {k: k[:2] + (' other' if k.endswith('-o') else ' n.s.') for g in GRP for k in g if k[-2:] in ('-o', '-n')}   # v38: other specified vs not stated
             SC = {k: VC[k] for g in GRP for k in g}
             SN = {k: VSN.get(k, k) for g in GRP for k in g}
         else:
@@ -161,17 +161,20 @@ def fig2():
             for k in ks:
                 n = SC[k][0]; w = wtot * n / at['total']
                 if n == 0: continue
-                ax.add_patch(Rectangle((x, YC), max(w - .02, .015), HC, facecolor=colr[d], edgecolor='none'))
+                _o, _n = SPLIT and k.endswith('-o'), SPLIT and k.endswith('-n')
+                ax.add_patch(Rectangle((x, YC), max(w - .02, .015), HC, facecolor=colr[d], edgecolor='none', alpha=.62 if (_o or _n) else 1))
+                if _n: ax.add_patch(Rectangle((x, YC), max(w - .02, .015), HC, facecolor='none', edgecolor='white', hatch='////', lw=0))
                 full, short = (f"{SN[k]} {n}", f"{SN[k]} {n}") if SPLIT else (f"{k} {SN[k]} {n}", f"{k} {n}")
-                if fits(full, w): ax.text(x + w / 2, YC + HC / 2, full, ha='center', va='center', fontsize=6.6, color='white', weight='bold')
-                elif fits(short, w): ax.text(x + w / 2, YC + HC / 2, short, ha='center', va='center', fontsize=6.6, color='white', weight='bold')
+                _kw = dict(color=TXT, bbox=dict(boxstyle='square,pad=.12', facecolor='white', edgecolor='none')) if (_o or _n) else dict(color='white')
+                if fits(full, w): ax.text(x + w / 2, YC + HC / 2, full, ha='center', va='center', fontsize=6.6, weight='bold', **_kw)
+                elif fits(short, w): ax.text(x + w / 2, YC + HC / 2, short, ha='center', va='center', fontsize=6.6, weight='bold', **_kw)
                 else:
-                    lh = .07 + (.13 if SPLIT and out_i % 2 else 0); out_i += 1
+                    lh = .07 + ((.13 * (out_i % 3)) if SPLIT else 0); out_i += 1
                     ax.plot([x + max(w, .015) / 2] * 2, [YC + HC, YC + HC + lh], color=TXT, lw=.6)
                     ax.text(x + max(w, .015) / 2, YC + HC + lh + .02, short, ha='center', va='bottom', fontsize=6.4, color=TXT)
                 x += w
         if SPLIT:
-            ax.text(.25 + wtot / 2, YC - .13, 'Variant names as in panel A; other = other or not stated; B1-ii periodic sampling and C1-ii fixed clock: no task identified', ha='center', va='center', fontsize=6.4, color=PAL['muted'])
+            ax.text(.25 + wtot / 2, YC - .13, 'Variant names as in panel A. Light, other specified; hatched, not stated (n.s.). B1-ii periodic sampling and C1-ii fixed clock: no task identified', ha='center', va='center', fontsize=6.4, color=PAL['muted'])
         else:
             ax.text(.25 + wtot / 2, YC - .13, '  '.join(f"{k} {SN[k]}" for k in SN), ha='center', va='center', fontsize=6.4, color=PAL['muted'])
     lx = .25 + (wtot - need) / 2; ly = -.72 - CH   # one shared legend in one row, centred under the bars
